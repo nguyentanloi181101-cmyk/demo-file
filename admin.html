@@ -251,33 +251,32 @@ button{background:#26364a;border-color:#40516a;border-radius:7px;padding:9px 13p
 .gi-pe{flex:0 0 30px;width:30px;text-align:center;font-size:22px;line-height:30px;align-self:center}
 </style>
 <script src="cong-phap-data.js?v=2"></script>
+<script src="item-icons.js?v=1"></script>
 <script>
 /* ===== ICON ẢNH giống trong game (ảnh lỗi/chưa có thì tự về emoji) =====
    Nếu admin.html KHÔNG nằm cùng thư mục với index.html của game, đặt IMG_BASE = '../' (hoặc đường dẫn gốc game). */
 const IMG_BASE = '';
-const GI = { silver:'giao-dien/icon-home/thoi-bac.webp', rice:'giao-dien/icon-home/gao.webp', gold:'giao-dien/icon-home/thoi-vang.webp',
-  than:'vat-pham-game/than-dan.webp', tien:'vat-pham-game/tien-dan.webp', pill:'vat-pham-game/vien-the-luc.webp',
-  hammer:'vat-pham-game/trang-bi/icon_hao_thien_chuy_khong_ten.webp', peach:'vat-pham-game/dao-tien.webp', hoathach:'vat-pham-game/trang-bi/hoa-thach.webp' };
+const GI = { hammer:'vat-pham-game/trang-bi/icon_hao_thien_chuy_khong_ten.webp', hoathach:'vat-pham-game/trang-bi/hoa-thach.webp' };
+const giKeySrc = k => ItemIcons.src(k) || (GI[k] ? IMG_BASE + GI[k] : '');
 const GI_EMO = { silver:'🥈', rice:'🌾', gold:'🪙', than:'🔮', tien:'🔴', pill:'💊', hammer:'🔨', peach:'🍑', hoathach:'☄️' };
 const GI_NAME = {};
 window.CP_BOOKS.slice(1).forEach(b=>{GI_NAME[b.name]='giao-dien/vat-pham-game/cong-phap/'+b.file;});
 [['Thú Noãn','thu-noan'],['Thú Hồn','thu-hon'],['Thú Linh','thu-linh'],['Đá Nữ Oa','da-nu-oa'],['Dị Linh','di-linh'],['Tử Linh Thạch','tu-linh-thach']].forEach(p => GI_NAME[p[0]] = 'vat-pham-game/bang/' + p[1] + '.webp');
 [['Đá Xanh Lá','da-linh/da-xanh-la'],['Đá Tím','da-linh/da-tim'],['Đá Đen','da-linh/da-den'],['Đá Vàng','da-linh/da-vang'],['Đá Cam','da-linh/da-cam'],['Đá Đỏ','da-linh/da-do'],['Đá Trắng','da-linh/da-trang'],
  ['Hỏa Thạch','trang-bi/hoa-thach'],['Linh Phách','phach/linh_phach'],['Tiên Phách','phach/tien_phach'],['Thần Phách','phach/than_phach'],
- ['Bí Kíp','ky-nang/bi-kip'],['Yếu Quyết','ky-nang/yeu-quyet'],['Vô Tự Thiên Thư','ky-nang/vo-tu-thien-thu']].forEach(p => GI_NAME[p[0]] = 'vat-pham-game/' + p[1] + '.webp');
+ ['Vô Tự Thiên Thư','ky-nang/vo-tu-thien-thu']].forEach(p => GI_NAME[p[0]] = 'vat-pham-game/' + p[1] + '.webp');
 GI_NAME['Thẻ Chiêu Mộ Sơ Cấp'] = 'vat-pham-game/the-chieu-mo/so-cap.png';
 GI_NAME['Thẻ Chiêu Mộ Cao Cấp'] = 'vat-pham-game/the-chieu-mo/cao-cap.png';
 [['Ngọc HP','ngo-hp'],['Ngọc Công','ngoc-cong'],['Ngọc Thủ','ngoc-thu'],['Ngọc Tốc','ngoc-toc']].forEach(p => GI_NAME[p[0]] = 'vat-pham-game/ngoc/' + p[1] + '.webp');
 [['Bảo Đan','bao-dan'],['Huyền Đan','huyen-dan'],['Kim Đan','kim-dan'],['Đế Đan','de-dan']].forEach(([n,f])=>GI_NAME[n]='vat-pham-game/trang-bi/'+f+'.png');
 const GI_ALT = { 'Ngọc HP': 'vat-pham-game/ngoc/ngoc-hp.webp' };   // game dự phòng tên file ngoc-hp khi không có ngo-hp
 [['Tiên Phù','tien-phu'],['Tôn Phù','ton-phu'],['Vương Phù','vuong-phu'],['Ma Phù','ma-phu'],['Thánh Phù','thanh-phu'],['Hoàng Phù','hoang-phu'],['Đế Phù','de-phu']].forEach(p => GI_NAME[p[0]] = 'vat-pham-game/phu-linh/' + p[1] + '.webp');
-GI_NAME['Thần Đan'] = GI.than; GI_NAME['Tiên Đan'] = GI.tien; GI_NAME['Viên Thể Lực'] = GI.pill; GI_NAME['Búa'] = GI.hammer;
-GI_NAME['Bạc'] = GI.silver; GI_NAME['Gạo'] = GI.rice; GI_NAME['Vàng'] = GI.gold;
-const giSrc = name => { name = String(name || ''); if (GI_NAME[name]) return IMG_BASE + GI_NAME[name]; if (name.indexOf('Đào Tiên') === 0) return IMG_BASE + GI.peach; if (name.indexOf('Châu ') === 0) return IMG_BASE + 'vat-pham-game/bang/chau.webp'; return ''; };
+GI_NAME['Búa'] = GI.hammer;
+const giSrc = name => { name = String(name || ''); const generated = ItemIcons.src(name); if (generated) return generated; if (GI_NAME[name]) return IMG_BASE + GI_NAME[name]; if (name.indexOf('Đào Tiên') === 0) return ItemIcons.src('peach'); if (name.indexOf('Châu ') === 0) return IMG_BASE + 'vat-pham-game/bang/chau.webp'; return ''; };
 const giTag = (src, emo, cls, alt) => src ? `<img class="${cls || 'gi'}" src="${src}" alt="${emo}" ${alt ? `data-alt="${alt}"` : ''} onerror="if(this.dataset.alt){var a=this.dataset.alt;delete this.dataset.alt;this.src=a;return}var e=document.createElement('span');e.className='gi-pe';e.textContent='${emo}';this.replaceWith(e)">` : `<span class="gi-pe">${emo}</span>`;
-const giKey = k => giTag(IMG_BASE + GI[k], GI_EMO[k]);
+const giKey = k => giTag(giKeySrc(k), GI_EMO[k]);
 /* ô xem trước ảnh cạnh ô chọn (vì <option> không chứa ảnh được) */
-const giPvType = t => GI[t] ? giTag(IMG_BASE + GI[t], GI_EMO[t], 'gi-pv') : '';
+const giPvType = t => { const src = giKeySrc(t); return src ? giTag(src, GI_EMO[t] || 'EXP', 'gi-pv') : ''; };
 const giPvItem = n => { const s = giSrc(n); return s ? giTag(s, (typeof ITEMS !== 'undefined' && ITEMS[n]) || '🎁', 'gi-pv', GI_ALT[n] ? IMG_BASE + GI_ALT[n] : '') : ''; };
 const giItemImg = n => { const s = giSrc(n); return s ? giTag(s, (typeof ITEMS !== 'undefined' && ITEMS[n]) || '🎁', 'gi', GI_ALT[n] ? IMG_BASE + GI_ALT[n] : '') : ''; };
 /* đổi emoji tiền tệ / vật phẩm trong mọi chữ hiển thị thành ảnh */
