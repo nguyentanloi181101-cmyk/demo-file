@@ -10458,7 +10458,7 @@ const GD_BOSS = [   // [tên, bang cấp, icon, cách đánh, đặc điểm, [4
   ['Tiên Lộc', 4, '🦌', 'Đơn công', 'Có kỹ năng trị liệu và miễn dịch', ['Tùng Lâm', 'Câu Hồn', 'Trường Xuân', 'Tất Sát'], 'Chí Tôn Tiên Lộc'],
   ['Long Quy', 5, '🐢', 'Đơn công', 'Có kỹ năng thôn phệ và miễn dịch', ['Quy Giáp', 'Phong Vân', 'Thôn Phệ', 'Tất Sát'], 'Kim Quy'],
   ['Báo Tuyết', 7, '🐆', 'Chủ yếu là tấn công đơn', 'Quái vật này có đặc điểm nổi bật là rất xấu và rất mạnh', ['Thiết Mã', 'Hạc Minh', 'Tất Sát', 'Mã Đề Tiễn'], 'Chí Tôn Báo Tuyết'],
-  ['Hắc Điêu', 8, '🦅', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Thiết Mã', 'Hạc Minh', 'Tất Sát', 'Mã Đề Tiễn'], 'Chí Tôn Hắc Điêu'],
+  ['Hắc Điêu', 8, '🦅', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Hắc Vũ Tiễn', 'Phong Cuồng', 'Ưng Trảo', 'Tất Sát'], 'Chí Tôn Hắc Điêu'],
   ['Cuồng Ngưu', 9, '🐂', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Thiết Mã', 'Hạc Minh', 'Tất Sát', 'Mã Đề Tiễn'], 'Chí Tôn Cuồng Ngưu']];
 const GD_BOSS_LV_DEF = GD_BOSS.map(b => b[1]);
 cfgOnApply(() => {
@@ -10628,6 +10628,201 @@ function bossProof(u) {
   Object.defineProperty(u, 'dn', { get: () => dn, set() {}, configurable: true });
 }
 function bbtBossBar() { }   // đã bỏ thanh nộ của boss (giữ hàm rỗng vì battle-panel.js còn gọi)
+/* === KỲ LÂN (BOSS BANG): 4 KỸ NĂNG RIÊNG — Dẫn Lôi • Thiết Mã • Mã Đề Tiễn • Tất Sát ===
+   Chỉ dùng cho boss Kỳ Lân thường (bossB.k === 0, không phải Chí Tôn). Hoạt ảnh vẽ bằng DOM/SVG + Web Animations, không cần file ảnh thêm.
+   Sát thương mỗi kỹ năng = Công boss × BOSS_CFG.ultMult (giống tuyệt kỹ boss cũ), đơn mục tiêu; dùng strike() như mọi chiêu khác.
+   Dẫn Lôi: sét đánh mục tiêu + choáng 1 hiệp • Thiết Mã: phi nước đại húc • Mã Đề Tiễn: 5 mũi tiễn móng ngựa • Tất Sát: tụ lực rồi lao tới chém chữ X. */
+const KL_SKILLS = GD_BOSS[0][5];
+function bossFxKit(e, tok, target) {
+  const g = nt(e), W = g.W, H = g.H, px = x => x * W / 100, py = y => y * H / 100;
+  const timers = [], anims = [], base = 'translate(-50%,-50%)';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = (el, frames, options) => {
+    const animation = el.animate(frames, { ...options, duration: seqT(options.duration), delay: seqT(options.delay ?? 0) });
+    anims.push(animation);
+    return animation;
+  };
+  const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
+  const wait = ms => new Promise(r => setTimeout(r, seqT(ms)));
+  const layer = document.createElement('div');
+  layer.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:106;overflow:visible';
+  g.box.appendChild(layer); g.made.push(layer);
+  const raw = e.atk * (Number(BOSS_CFG.ultMult) || 1), spr = e.el.querySelector('.bf-sprite');
+  const ex = px(e.x), ey = py(e.y), tx = px(target.x), ty = py(target.y);
+  let cur = base;
+  const moveTo = (dx, dy, ms, ease, extra) => {   // dịch chuyển boss (so với chỗ đứng gốc) bằng animation, hủy hết ở finally
+    const to = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))${extra ? ' ' + extra : ''}`;
+    animate(e.el, [{ transform: cur }, { transform: to }], { duration: ms, easing: ease || 'ease-out', fill: 'forwards' }); cur = to;
+  };
+  const glow = (c, ms, peak) => { if (spr) animate(spr, [{ filter: 'none' }, { filter: `drop-shadow(0 0 ${peak || 14}px ${c}) brightness(1.35)` }, { filter: 'none' }], { duration: ms, easing: 'ease-in-out' }); };
+  const flash = (col, peak, ms) => { if (reducedMotion) return; peak = Math.min(peak, .35); const d = document.createElement('div'); d.style.cssText = `position:absolute;inset:0;background:${col}`; layer.appendChild(d); animate(d, [{ opacity: 0 }, { opacity: peak }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }).onfinish = () => d.remove(); };
+  const dim = (ms, peak) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;inset:0;background:#050a1e'; layer.appendChild(d); animate(d, [{ opacity: 0 }, { opacity: peak, offset: .18 }, { opacity: peak, offset: .82 }, { opacity: 0 }], { duration: ms }).onfinish = () => d.remove(); };
+  const sparks = (x, y, col, n, r) => { for (let i = 0; i < n; i++) { const d = document.createElement('div'), a = Math.random() * 6.283, dist = r * (.5 + Math.random() * .7); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:6px;height:6px;margin:-3px;border-radius:50%;background:${col};box-shadow:0 0 8px ${col}`; layer.appendChild(d); animate(d, [{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist}px) scale(.2)`, opacity: 0 }], { duration: 420, easing: 'ease-out' }).onfinish = () => d.remove(); } };
+  const bolt = (x0, y0, x1, y1, w, col) => {   // tia sét gấp khúc (SVG)
+    const n = 9, pts = []; for (let i = 0; i <= n; i++) { const k = i / n, j = (i === 0 || i === n) ? 0 : (Math.random() - .5) * 52; pts.push((x0 + (x1 - x0) * k + j).toFixed(0) + ',' + (y0 + (y1 - y0) * k).toFixed(0)); }
+    const p = pts.join(' '), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('width', W); s.setAttribute('height', H); s.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+    s.innerHTML = `<polyline points="${p}" fill="none" stroke="${col}" stroke-width="${w * 3.2}" stroke-linejoin="round" opacity=".5" style="filter:blur(3px)"/><polyline points="${p}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round"/>`;
+    layer.appendChild(s); animate(s, [{ opacity: 1 }, { opacity: .25 }, { opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = () => s.remove();
+  };
+  const ghost = tint => {   // bóng mờ để lại khi phi nước đại
+    const img = e.el.querySelector('img.tt-img'); if (!img) return;
+    const r = e.el.getBoundingClientRect(), L = layer.getBoundingClientRect(), d = document.createElement('div');
+    d.style.cssText = `position:absolute;left:${r.left - L.left}px;top:${r.top - L.top}px;width:${r.width}px;height:${r.height}px;padding:14px 0 9px;box-sizing:border-box;opacity:.55;filter:drop-shadow(0 0 10px ${tint}) brightness(1.4)`;
+    d.innerHTML = `<img src="${img.currentSrc || img.src}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;${e.el.classList.contains('flip') ? 'transform:scaleX(-1)' : ''}">`;
+    layer.appendChild(d); animate(d, [{ opacity: .55 }, { opacity: 0 }], { duration: 320 }).onfinish = () => d.remove();
+  };
+  const dealHit = d => {
+    if (!e.alive || !target.alive) return false;
+    const landed = strike(e, target, d);
+    if (landed) rageOnHit(e); else floatText(target, 'NÉ');
+    refreshPanel();
+    return landed;
+  };
+  const dashDx = (tx - ex) - Math.sign(tx - ex) * 60, dashDy = ty - ey;
+  const feather = (x, y, ang, len, c1, c2) => {   // lông vũ (hình thoi dẹt, chuyển màu), xoay theo hướng bay
+    const d = document.createElement('div');
+    d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${len}px;height:${Math.round(len / 4)}px;margin:${-Math.round(len / 8)}px 0 0 ${-len / 2}px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:linear-gradient(90deg,${c1},${c2});box-shadow:0 0 10px ${c2};transform:rotate(${ang}deg)`;
+    layer.appendChild(d); return d;
+  };
+  return { g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, ghost, dealHit, dashDx, dashDy, layer, base, animate, feather,
+    done() {
+      timers.forEach(clearTimeout); anims.forEach(a => { try { a.cancel(); } catch (x) {} });
+      g.made.forEach(d => { try { d.remove(); } catch (x) {} });
+    }
+  };
+}
+
+async function kyLanSkill(e, tok, idx) {
+  const target = pickTarget(waveUnits.heroes); if (tok !== battleToken || !target || !e.alive) return;
+  const { g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, ghost, dealHit, dashDx, dashDy, layer, base, animate, done } = bossFxKit(e, tok, target);
+  try {
+    floatText(e, '⚡ ' + KL_SKILLS[idx]);
+    if (idx === 0) {   // ===== DẪN LÔI: mây giông + sét đánh trúng mục tiêu + choáng 1 hiệp =====
+      glow('#93c5fd', 900, 18); moveTo(0, -14, 280, 'ease-out');
+      dim(1300, .5);
+      for (let i = 0; i < 3; i++) at(250 + i * 90, () => { const x = tx + (i - 1) * 90 + (Math.random() - .5) * 30; bolt(x, -10, x + (Math.random() - .5) * 50, ty - 40 - Math.random() * 40, 2, '#60a5fa'); });
+      at(280, () => moveTo(0, 0, 300, 'ease-in'));
+      at(750, () => {
+        bolt(tx, -10, tx, ty, 5, '#38bdf8'); flash('#e0f2fe', .75, 320); g.ring(target.x, target.y, '#93c5fd'); g.shake();
+        sparks(tx, ty, '#bae6fd', 14, 90);
+        if (dealHit(raw) && target.alive) stunEnemy(target, 1);
+      });
+      at(900, () => { g.ring(target.x, target.y, '#fde047'); });
+      await wait(1500);
+    } else if (idx === 1) {   // ===== THIẾT MÃ: ép mình rồi phi nước đại húc mục tiêu =====
+      glow('#e2e8f0', 1100, 12); moveTo(14, 6, 300, 'ease-in-out', 'scale(.92)');
+      at(320, () => moveTo(dashDx, dashDy, 230, 'cubic-bezier(.5,0,.9,.6)'));
+      for (let k = 0; k < 6; k++) at(330 + k * 38, () => ghost('#cbd5e1'));
+      at(560, () => {
+        g.shake(); g.ring(target.x, target.y, '#e2e8f0'); sparks(tx, ty, '#f1f5f9', 12, 80); sparks(tx, ty, '#fde047', 6, 60); flash('#f8fafc', .4, 220); dealHit(raw);
+        if (target.el && target.alive) animate(target.el, [{ transform: base }, { transform: 'translate(calc(-50% - 14px),-50%)' }, { transform: base }], { duration: 220 });
+      });
+      at(780, () => moveTo(0, 0, 320, 'ease-in-out'));
+      await wait(1180);
+    } else if (idx === 2) {   // ===== MÃ ĐỀ TIỄN: lồng lên dậm móng, bắn 5 mũi tiễn móng ngựa =====
+      glow('#fde047', 1200, 16); moveTo(0, -22, 300, 'ease-out', 'rotate(-9deg)');
+      at(320, () => { moveTo(0, 0, 140, 'ease-in'); });
+      at(460, () => { g.shake(); g.ring(e.x, e.y + 6, '#fde047'); sparks(ex, ey + 30, '#fde047', 10, 60); });
+      const N = 5, ang = Math.atan2(ty - ey, tx - ex) * 180 / Math.PI;
+      for (let i = 0; i < N; i++) {
+        at(520 + i * 150, () => {
+          const jx = (Math.random() - .5) * 36, jy = (Math.random() - .5) * 36, a = document.createElement('div');
+          a.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:30px;height:30px;margin:-15px;box-sizing:border-box;border:6px solid #fde047;border-bottom-color:transparent;border-radius:50%;box-shadow:0 0 14px #60a5fa,0 0 6px #fff;transform:rotate(${ang + 90}deg)`;
+          layer.appendChild(a);
+          const an = animate(a, [{ transform: `translate(0,0) rotate(${ang + 90}deg) scale(.6)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - ey + jy}px) rotate(${ang + 90}deg) scale(1.15)`, opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' });
+          an.onfinish = () => { a.remove(); };
+          at(340, () => { sparks(tx + jx, ty + jy, '#fde68a', 6, 50); g.ring(target.x, target.y, '#93c5fd'); dealHit(raw / N); });
+        });
+      }
+      await wait(520 + (N - 1) * 150 + 340 + 260);
+    } else {   // ===== TẤT SÁT: tụ lực (trời tối, hào quang) → lao tới chém chữ X =====
+      dim(2100, .6); glow('#fde047', 900, 26);
+      const aura = document.createElement('div'); aura.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:230px;height:230px;margin:-115px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.85),rgba(56,189,248,.55) 45%,transparent 70%)`;
+      layer.appendChild(aura); animate(aura, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(.9)', opacity: .9 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 950, easing: 'ease-out' });
+      for (let i = 0; i < 12; i++) at(i * 55, () => { const a = Math.random() * 6.283, r0 = 130 + Math.random() * 60, d = document.createElement('div'); d.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fde047;box-shadow:0 0 10px #fde047`; layer.appendChild(d); animate(d, [{ transform: `translate(${Math.cos(a) * r0}px,${Math.sin(a) * r0}px)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(0,0)', opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = () => d.remove(); });
+      at(0, () => moveTo(10, 4, 800, 'ease-in-out', 'scale(.9)'));
+      at(950, () => moveTo(dashDx, dashDy, 170, 'cubic-bezier(.6,0,.9,.5)'));
+      for (let k = 0; k < 5; k++) at(960 + k * 30, () => ghost('#fde047'));
+      at(1130, () => {
+        flash('#ffffff', .85, 380); g.shake(); g.ring(target.x, target.y, '#fde047'); g.ring(target.x, target.y, '#38bdf8');
+        [45, -45].forEach(rot => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:240px;height:7px;margin:-3px 0 0 -120px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,#fde047,transparent);box-shadow:0 0 16px #fde047,0 0 28px #38bdf8;transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .35 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 480, easing: 'ease-out' }).onfinish = () => s.remove(); });
+        sparks(tx, ty, '#fde047', 18, 120); sparks(tx, ty, '#e0f2fe', 12, 90); dealHit(raw);
+      });
+      at(1400, () => moveTo(0, 0, 380, 'ease-in-out'));
+      await wait(2000);
+    }
+    if (tok !== battleToken) return;
+    dropDeadEffects(waveUnits.heroes);
+  } finally { done(); }
+}
+
+/* === HẮC ĐIÊU (BOSS BANG): 4 KỸ NĂNG RIÊNG — Hắc Vũ Tiễn • Phong Cuồng • Ưng Trảo • Tất Sát ===
+   Hắc Vũ Tiễn: loạt 6 lông vũ đen • Phong Cuồng: lốc xoáy trúng 3 nhịp • Ưng Trảo: bay vút lên rồi bổ xuống vuốt 3 đường • Tất Sát: tụ hắc khí trên cao rồi lao xuống nổ tung. */
+const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
+async function hacDieuSkill(e, tok, idx) {
+  const target = pickTarget(waveUnits.heroes); if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target), { g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, feather, layer, animate } = K;
+  const PU = '#a78bfa', DK = '#1e1b4b';
+  try {
+    floatText(e, '🦅 ' + HD_SKILLS[idx]);
+    if (idx === 0) {   // ===== HẮC VŨ TIỄN: vỗ cánh, bắn 6 lông vũ đen =====
+      glow(PU, 1000, 14); moveTo(0, -10, 260, 'ease-out', 'scale(1.06)'); at(300, () => moveTo(0, 0, 200, 'ease-in'));
+      const N = 6, ang = Math.atan2(ty - ey, tx - ex) * 180 / Math.PI;
+      for (let i = 0; i < N; i++) at(330 + i * 120, () => {
+        const jx = (Math.random() - .5) * 40, jy = (Math.random() - .5) * 40, f = feather(ex, ey, ang, 46, DK, PU);
+        animate(f, [{ transform: `translate(0,0) rotate(${ang}deg) scale(.7)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - ey + jy}px) rotate(${ang}deg) scale(1.1)`, opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' }).onfinish = () => f.remove();
+        at(340, () => { sparks(tx + jx, ty + jy, PU, 6, 50); g.ring(target.x, target.y, PU); dealHit(raw / N); });
+      });
+      await wait(330 + (N - 1) * 120 + 340 + 240);
+    } else if (idx === 1) {   // ===== PHONG CUỒNG: vỗ cánh dữ dội, lốc xoáy trúng 3 nhịp =====
+      glow('#c4b5fd', 1300, 16); moveTo(0, -16, 300, 'ease-out', 'scale(1.1)');
+      dim(1500, .3);
+      at(350, () => {
+        for (let k = 0; k < 4; k++) {
+          const r = 34 + k * 26, d = document.createElement('div');
+          d.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:${r * 2}px;height:${r * 1.1}px;margin:${-r * .55}px 0 0 ${-r}px;border-radius:50%;border:4px solid ${k % 2 ? '#c4b5fd' : '#e9d5ff'};border-bottom-color:transparent;opacity:.85;box-shadow:0 0 12px ${PU}`;
+          layer.appendChild(d); animate(d, [{ transform: `rotate(0deg) translateY(${k * -6}px)`, opacity: 0 }, { opacity: .9, offset: .15 }, { transform: `rotate(${k % 2 ? -720 : 720}deg) translateY(${k * -6}px)`, opacity: .9, offset: .85 }, { opacity: 0 }], { duration: 1000 }).onfinish = () => d.remove();
+        }
+      });
+      [450, 750, 1050].forEach(ms => at(ms, () => { g.shake(); sparks(tx, ty, '#ddd6fe', 8, 70); g.ring(target.x, target.y, '#c4b5fd'); dealHit(raw / 3); }));
+      at(600, () => moveTo(0, 0, 400, 'ease-in-out'));
+      await wait(1500);
+    } else if (idx === 2) {   // ===== ƯNG TRẢO: bay vút lên rồi bổ xuống, vuốt 3 đường =====
+      glow('#fde047', 800, 12); moveTo(30, -170, 300, 'ease-out', 'scale(.9)');
+      for (let k = 0; k < 4; k++) at(60 + k * 60, () => ghost(PU));
+      at(500, () => moveTo(dashDx, dashDy, 190, 'cubic-bezier(.6,0,.9,.5)'));
+      for (let k = 0; k < 5; k++) at(510 + k * 35, () => ghost('#fde047'));
+      at(690, () => {
+        g.shake(); flash('#f5f3ff', .5, 240); sparks(tx, ty, '#fde047', 10, 80);
+        [-22, 0, 22].forEach((o, i) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + o}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,#fde047,transparent);box-shadow:0 0 12px #fde047;transform:rotate(-35deg)`; layer.appendChild(s); animate(s, [{ transform: 'rotate(-35deg) scaleX(0)', opacity: 1 }, { transform: 'rotate(-35deg) scaleX(1)', opacity: 1, offset: .4 }, { transform: 'rotate(-35deg) scaleX(1.05)', opacity: 0 }], { duration: 380, delay: i * 50 }).onfinish = () => s.remove(); });
+        dealHit(raw);
+      });
+      at(900, () => moveTo(0, 0, 380, 'ease-in-out'));
+      await wait(1320);
+    } else {   // ===== TẤT SÁT: tụ hắc khí trên cao → lao xuống nổ tung =====
+      dim(2200, .62); glow(PU, 1000, 26); moveTo((tx - ex) * .5, -190, 500, 'ease-out', 'scale(1.15)');
+      const aura = document.createElement('div'); aura.style.cssText = `position:absolute;left:${(ex + tx) / 2}px;top:${ey - 190}px;width:240px;height:240px;margin:-120px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.85),rgba(30,27,75,.7) 50%,transparent 72%)`;
+      layer.appendChild(aura); animate(aura, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 1100, delay: 300, easing: 'ease-out' });
+      for (let i = 0; i < 14; i++) at(300 + i * 50, () => { const a = Math.random() * 360, r0 = 150, f = feather((ex + tx) / 2, ey - 190, a, 32, DK, PU); animate(f, [{ transform: `translate(${Math.cos(a * 0.01745) * r0}px,${Math.sin(a * 0.01745) * r0}px) rotate(${a}deg)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: `translate(0,0) rotate(${a + 200}deg)`, opacity: 0 }], { duration: 450, easing: 'ease-in' }).onfinish = () => f.remove(); });
+      at(1150, () => moveTo(dashDx, dashDy, 180, 'cubic-bezier(.6,0,.9,.5)'));
+      for (let k = 0; k < 5; k++) at(1160 + k * 30, () => ghost(PU));
+      at(1330, () => {
+        flash('#ffffff', .85, 420); g.shake(); g.ring(target.x, target.y, PU); g.ring(target.x, target.y, '#fde047'); g.ring(target.x, target.y, '#1e1b4b');
+        for (let i = 0; i < 16; i++) { const a = i * 22.5, f = feather(tx, ty, a, 40, DK, PU); animate(f, [{ transform: `translate(0,0) rotate(${a}deg)`, opacity: 1 }, { transform: `translate(${Math.cos(a * 0.01745) * 130}px,${Math.sin(a * 0.01745) * 130}px) rotate(${a + 120}deg)`, opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => f.remove(); }
+        sparks(tx, ty, '#fde047', 14, 110); dealHit(raw);
+      });
+      at(1600, () => moveTo(0, 0, 420, 'ease-in-out'));
+      await wait(2150);
+    }
+    if (tok !== battleToken) return;
+    dropDeadEffects(waveUnits.heroes);
+  } finally { K.done(); }
+}
+
+// Bảng kỹ năng theo tên boss (chỉ boss thường, không áp dụng Chí Tôn). Thêm thần thú mới: viết hàm xxxSkill(e,tok,idx) rồi thêm 1 dòng vào đây.
+const BOSS_SKILLS = { 'Kỳ Lân': { names: KL_SKILLS, fn: kyLanSkill }, 'Hắc Điêu': { names: HD_SKILLS, fn: hacDieuSkill } };
+
 // Lượt của boss: NGẪU NHIÊN 1 đòn đánh thường hoặc 1 ulti của 1 tướng bất kỳ (mượn id/skill của tướng đó). Được 2 lần liên tiếp giống nhau, KHÔNG được 3 lần liên tiếp.
 async function bossAct(e, tok) {
   const hist = e.acts || (e.acts = []), canUlt = !ultBlocked(e);
@@ -10635,6 +10830,14 @@ async function bossAct(e, tok) {
   if (hist.length >= 2 && hist[0] === hist[1]) doUlt = hist[1] === 'atk' && canUlt;   // đã 2 lần liền giống nhau -> lần này bắt buộc đổi kiểu
   hist.push(doUlt ? 'ult' : 'atk'); if (hist.length > 2) hist.shift();
   if (doUlt) {
+    const skills = bossB && !bossB.ct && BOSS_SKILLS[GD_BOSS[bossB.k][0]];
+    if (skills) {
+      const choices = skills.names.map((_, i) => i).filter(i => i !== e.skLast);
+      e.skLast = rand(choices);
+      try { await skills.fn(e, tok, e.skLast); } catch (err) { console.warn("Boss skill", err); }
+      if (tok === battleToken) refreshPanel();
+      return;
+    }
     const id = rand(HEROES.map(h => h.id).filter(i => i !== 1));   // Thanh Y (hồi sinh đồng đội) vô nghĩa với boss đơn
     floatText(e, '💥 ' + ((typeof HERO_ULT_NAME !== 'undefined' && HERO_ULT_NAME[id]) || 'Tuyệt kỹ'));
     refreshPanel();
@@ -10736,7 +10939,8 @@ const TT_SEQ = ['long-quy', 'bao-tuyet', 'xich-vu', 'thien-lan', 'cuu-vi-ho', 'c
 // Khung bị thiếu trong thư mục seq (thiếu file ảnh): lấy khung liền trước. Lân Sư chưa có khung nào → không nằm trong TT_SEQ, hiện ảnh tĩnh lan-su.webp.
 const TT_GAP = {};
 // Thần thú dùng thẳng file webp ĐỘNG (idle) tại giao-dien/bang-hoi/thanthu/anim/<slug>.webp — trình duyệt tự chạy, đúng tốc độ gốc. Muốn thêm: bỏ file vào thư mục anim + thêm slug vào đây (tăng TT_VER để tải lại).
-const TT_ANIM = ['ky-lan', 'tien-loc', 'hac-dieu'];
+const TT_ANIM = ['tien-loc', 'hac-dieu'];
+const KY_LAN_IDLE = 'giao-dien/bang-hoi/thanthu/anim/ky-lan-idle.webp';
 const TT_SEQ_NS = { 'thien-lan': 25, 'xich-vu': 25, 'long-quy': 25, 'bao-tuyet': 15, 'cuong-nguu': 25, 'cuu-vi-ho': 28, 'khong-tuoc': 20 }, ttN = sl => TT_SEQ_NS[sl] || TT_SEQ_N;   // số khung riêng từng loài (mặc định 16); Thiên Lân & Xích Vũ 25 khung
 const TT_VER = { 'ky-lan': 31, 'tien-loc': 31, 'hac-dieu': 31, 'long-quy': 28, 'bao-tuyet': 29, 'cuong-nguu': 29, 'cuu-vi-ho': 30, 'khong-tuoc': 30 };   // số ?v= riêng từng loài để trình duyệt tải lại ảnh mới
 const ttFrame = (sl, i) => { i %= ttN(sl); const g = TT_GAP[sl]; while (g && i > 0 && g.includes(i)) i--; return `giao-dien/bang-hoi/thanthu/seq/${sl}-${String(i).padStart(2, '0')}.webp?v=${TT_VER[sl] || 27}`; };
@@ -10937,7 +11141,7 @@ function ttRigHTML(n, ct) {
   return ct ? `<span class="ct-wrap">${cv}<i class="ct-crown">👑</i></span>` : cv;
 }
 function ttImgFail(el) { el.onerror = null; const b = TT_BEASTS.find(x => x[0] === el.alt), sp = document.createElement('span'); sp.className = 'tt-emo'; sp.textContent = b ? b[3] : '❔'; (el.parentNode.classList.contains('ct-wrap') ? el.parentNode.replaceChild(sp, el) : el.replaceWith(sp)); }   // thiếu ảnh thần thú → hiện icon thay vì ảnh vỡ
-function ttImgOld(n, ct) { const sl = TT_SLUG[n], b = TT_BEASTS.find(x => x[0] === n); if (sl && TT_SEQ.includes(sl)) ttWarm(sl); const sq = sl && TT_SEQ.includes(sl) ? ` data-seq="${sl}" data-f="0"` : ''; const src0 = sq ? ttFrame(sl, ttSeqI) : (TT_ANIM.includes(sl) ? `giao-dien/bang-hoi/thanthu/anim/${sl}.webp?v=${TT_VER[sl] || 31}` : `giao-dien/bang-hoi/thanthu/${sl}.webp`); return sl ? (ct ? `<span class="ct-wrap"><img class="tt-img ct"${sq} alt="${n}" src="${src0}" onerror="ttImgFail(this)"><i class="ct-crown">👑</i></span>` : `<img class="tt-img"${sq} alt="${n}" src="${src0}" onerror="ttImgFail(this)">`) : `<span class="tt-emo">${b ? b[3] : '❔'}</span>`; }
+function ttImgOld(n, ct) { const sl = TT_SLUG[n], b = TT_BEASTS.find(x => x[0] === n); if (sl && TT_SEQ.includes(sl)) ttWarm(sl); const sq = sl && TT_SEQ.includes(sl) ? ` data-seq="${sl}" data-f="0"` : ''; const src0 = sl === 'ky-lan' ? KY_LAN_IDLE : sq ? ttFrame(sl, ttSeqI) : (TT_ANIM.includes(sl) ? `giao-dien/bang-hoi/thanthu/anim/${sl}.webp?v=${TT_VER[sl] || 31}` : `giao-dien/bang-hoi/thanthu/${sl}.webp`); return sl ? (ct ? `<span class="ct-wrap"><img class="tt-img ct"${sq} alt="${n}" src="${src0}" onerror="ttImgFail(this)"><i class="ct-crown">👑</i></span>` : `<img class="tt-img"${sq} alt="${n}" src="${src0}" onerror="ttImgFail(this)">`) : `<span class="tt-emo">${b ? b[3] : '❔'}</span>`; }
 function ttImg(n, ct) { return ttRigUsable(TT_SLUG[n]) ? ttRigHTML(n, ct) : ttImgOld(n, ct); }   // thần thú có rig xương (JSON) thì dùng rig; chưa có/lỗi/tắt thì dùng chuỗi ảnh
 const ttBeast = n => TT_BEASTS.find(b => b[0] === n);
 function ttSt() {
