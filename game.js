@@ -836,54 +836,7 @@ async function cfgFetch() {
    - Danh Tướng Lầu: 15 tầng, bấm tầng nào đánh tầng đó với 1 tài khoản Tỷ Võ ngẫu nhiên, chỉ 1 trận. Thắng nhận VẬT PHẨM KỸ NĂNG (Bí Kíp / Yếu Quyết / Vô Tự Thiên Thư) ngẫu nhiên, số lượt rơi admin chỉnh bằng tower.skillMin / tower.skillMax.
    Admin chỉnh trong game_config (remote-config.js):  hang: {...}   tower: {...}   (xem HANG_CFG / TOWER_CFG bên dưới) */
 
-const GH_GRID_X = [18, 50.3, 82];
-function ghGridPlatforms(rows) {
-  return rows.flatMap((y,i)=>(i%2 ? GH_GRID_X : [...GH_GRID_X].reverse()).map(x=>[x,y]));
-}
-// Tọa độ phần trăm theo chính ảnh nền, tính từ tâm mặt trên của mỗi bục.
-const GH_MAPS = {
-  td: ['than-dan',938,1677,ghGridPlatforms([57.3,43.8,30.7])],
-  tr: ['tron',941,1672,[[51,88.4],[29,75.8],[71.5,68],[29,58.3],[72.5,48.4],[29,39.9],[71,30.8],[28.5,23.5],[73,15.9]]],
-  bk: ['bao-kho',938,1677,[[50,89.8],...ghGridPlatforms([55.4,41.5,28.1])]],
-  dt: ['dao-tien',938,1677,[[50,90.1],...ghGridPlatforms([56.6,42.6,28.9])]],
-  tower: ['danh-tuong-lau',941,1672,[[77.6,75.6],[49.4,68.8],[26.2,60.7],[76.5,52],[48,44.8],[25.2,37.7],[79.4,29.9],[51.3,25.2],[22.2,22.6]]],
-  hang: ['hang-tu-linh',938,1677,ghGridPlatforms([55.5,41.5,28.3])],
-  lk: ['luan-kiem',938,1677,[[47,73.1],[71.8,63.7],[26.1,57.3],[80.2,48.4],[47.4,41.2],[21.4,33.4],[78.4,28.3],[35.9,22],[73.1,14.8]]]
-};
-function ghStageMap(mode, stages) {
-  const [name,w,h,platforms]=GH_MAPS[mode];
-  let html='';
-  for(let start=0;start<stages.length;start+=platforms.length){
-    const nodes=stages.slice(start,start+platforms.length).map((stage,i)=>{
-      const [x,y]=platforms[i], label=stage.label;
-      return `<button class="gh-map-node ${stage.state}" style="left:${x}%;top:${y}%" aria-label="${label}" ${stage.action ? `onclick="${stage.action}"` : 'disabled'}><span>${label}</span></button>`;
-    }).join('');
-    html+=`<div class="gh-stage-map" style="aspect-ratio:${w}/${h}"><img src="giang-ho/ban-do/${name}.png" alt="" width="${w}" height="${h}" decoding="async" draggable="false">${nodes}</div>`;
-  }
-  return html;
-}
-function ghStageDetails(id) {
-  let dialog=document.getElementById('gh-stage-details');
-  if(!dialog){
-    dialog=document.createElement('dialog');
-    dialog.id='gh-stage-details';
-    dialog.className='md-box gh-stage-details';
-    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-    document.body.appendChild(dialog);
-  }
-  dialog.replaceChildren(document.getElementById(id).content.cloneNode(true));
-  dialog.showModal();
-}
-function ghStageDialog(id,title,rewards,actions,reason) {
-  return `<template id="${id}"><section><button type="button" class="md-x" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button><h3>${title}</h3><div class="gh-stage-rewards">${rewards}</div>${reason ? `<div class="hg-lock">${reason}</div>` : ''}<div class="bd-btnrow">${actions}</div></section></template>`;
-}
-function ghProgressMap(mode, current, action) {
-  const first=Math.floor((current-1)/9)*9+1;
-  return ghStageMap(mode,Array.from({length:9},(_,i)=>{
-    const n=first+i;
-    return {label:'Ải '+n,state:n===current?'current':n<current?'done':'lock',action:n===current?action:''};
-  }));
-}
+function ghSoon(t) { alert(t + ': tính năng đang phát triển'); }
 
 let ghB = null;   // trận Hang Tụ Linh đang đánh: { kind:'hang', tier }  (pve-battle.js đọc biến này)
 
@@ -942,17 +895,16 @@ function renderHang() {
   const sw = document.getElementById('hg-sweep'); if (sw) sw.innerText = `Quét còn ${hangSweepLeft()}/${Number(HANG_CFG.sweepPerDay) || 0} lần hôm nay`;
   const L = document.getElementById('hg-list'); if (!L) return;
   const sta10 = Math.max(0, Math.floor(Number(HANG_CFG.sta) || 0));
-  const stages=[], details=HANG_TIERS.map((t, i) => {
+  L.innerHTML = HANG_TIERS.map((t, i) => {
     const open = hangOpen(i), cleared = !!hangState.clear[i + 1];
-    const id='gh-hang-'+(i+1);
-    stages.push({label:'Hạng '+t.n,state:cleared?'done':open?'current':'lock',action:`ghStageDetails('${id}')`});
-    return ghStageDialog(id,'Hạng '+t.n,
-      `<span>${ghGemImg(t, 26)} <b>${HANG_CFG.gemMin}–${HANG_CFG.gemMax}</b> ${t.name}</span><span>✨ ${fmtN(HANG_CFG.exp)} EXP</span>`,
-      `<button class="bd-go" onclick="this.closest('dialog').close();hangStart(${i + 1})" ${open ? '' : 'disabled'}>Đánh (${sta10}⚡)</button>
-       <button class="bd-go sw" onclick="this.closest('dialog').close();hangSweep(${i + 1})" ${open && (cleared || Number(HANG_CFG.sweepNeedClear) === 0) ? '' : 'disabled'}>Quét</button>`,
-      open?'':hangWhy(i));
+    return `<div class="hg-row ${open ? '' : 'locked'}">` +
+      `<div class="hg-art"><img class="hg-ban" src="giao-dien/hang-tu-linh/${t.ban}.webp" alt="Hạng Tụ Linh ${t.n}" draggable="false">` +
+      `<div class="hg-drop"><span>Rớt: ${ghGemImg(t, 26)} <b>${HANG_CFG.gemMin}–${HANG_CFG.gemMax}</b> ${t.name}</span><span>✨ ${fmtN(HANG_CFG.exp)} EXP</span></div>` +
+      `</div>` +
+      `<div class="bd-btnrow"><button class="bd-go" onclick="hangStart(${i + 1})" ${open ? '' : 'disabled'}>Đánh (${sta10}⚡)</button>` +
+      `<button class="bd-go sw" onclick="hangSweep(${i + 1})" ${open && (cleared || Number(HANG_CFG.sweepNeedClear) === 0) ? '' : 'disabled'}>Quét</button></div>` +
+      `${open ? '' : `<div class="hg-lock">🔒 ${hangWhy(i)}</div>`}</div>`;
   }).join('');
-  L.innerHTML=ghStageMap('hang',stages)+details;
 }
 
 function hangGrant(tier) {   // trả chuỗi mô tả thưởng
@@ -1111,19 +1063,20 @@ function renderBD(m) {
   const sta = document.getElementById(m + '-sta'); if (sta) sta.innerText = `Thể lực ${staState.v}/${STA_MAX}`;
   const sw = document.getElementById(m + '-sweep'); if (sw) sw.innerText = `Quét còn ${bdSweepLeft(m)}/${bdN(m, 'sweepPerDay')} lần hôm nay`;
   const L = document.getElementById(m + '-list'); if (!L) return;
-  const sta10 = Math.max(0, Math.floor(bdN(m, 'sta')));
-  const stages=[], details=[];
+  const sta10 = Math.max(0, Math.floor(bdN(m, 'sta'))), roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+  let h = '';
   for (let ai = 1; ai <= (M.ais || BD_AI); ai++) {
     const open = bdOpen(m, ai), cleared = !!bdSt[m].clear[ai], s = bdStats(m, ai), r = bdReward(m, ai);
     const rw = m === 'bk' ? `<span>${IC_SILVER} <b>${fmtN(r)}</b> bạc</span><span>${IC_RICE} <b>${fmtN(bdReward(m, ai, true))}</b> gạo</span>` : m === 'tr' ? `<span>${icoImg('hammer', '1.2em')} <b>${fmtN(r)}</b> Búa</span>` : `<span>${IC_PEACH} <b>${fmtN(r)}</b> Đào Tiên</span>`;
-    const id='gh-'+m+'-'+ai,label='Ải '+ai;
-    stages.push({label,state:cleared?'done':open?'current':'lock',action:`ghStageDetails('${id}')`});
-    details.push(ghStageDialog(id,M.name+' · '+label,`${rw}<span>❤️ ${fmtN(s.hp)} ⚔️ ${fmtN(s.atk)}</span>`,
-      `<button class="bd-go" onclick="this.closest('dialog').close();bdStart('${m}',${ai})" ${open ? '' : 'disabled'}>Đánh (${sta10}⚡)</button>
-       <button class="bd-go sw" onclick="this.closest('dialog').close();bdSweep('${m}',${ai})" ${open && (cleared || bdN(m, 'sweepNeedClear') === 0) ? '' : 'disabled'}>Quét</button>`,
-      open?'':bdWhy(m,ai)));
+    h += `<div class="hg-row ${open ? '' : 'locked'}">` +
+      `<div class="hg-art"><img class="hg-ban" src="${M.ban}${ai}.${M.ext}" alt="${M.name} ${roman[ai - 1]}" draggable="false">` +
+      `<div class="bd-info">${rw}<span>❤️ ${fmtN(s.hp)} ⚔️ ${fmtN(s.atk)}</span></div>` +
+      `</div>` +
+      `<div class="bd-btnrow"><button class="bd-go" onclick="bdStart('${m}',${ai})" ${open ? '' : 'disabled'}>Đánh (${sta10}⚡)</button>` +
+      `<button class="bd-go sw" onclick="bdSweep('${m}',${ai})" ${open && (cleared || bdN(m, 'sweepNeedClear') === 0) ? '' : 'disabled'}>Quét</button></div>` +
+      `${open ? '' : `<div class="hg-lock">🔒 ${bdWhy(m, ai)}</div>`}</div>`;
   }
-  L.innerHTML = ghStageMap(m,stages)+details.join('');
+  L.innerHTML = h;
 }
 function bdStart(m, ai) {
   bdDay(m); const M = BD_MODES[m];
@@ -1311,11 +1264,11 @@ function renderTd() {
   const chips = team5.length ? team5.map(h => { const own = tdIsOwn(h, tdPage); return `<div class="td-chip ${own ? 'ok' : 'bad'}"><div class="e">${heroIcon(h)}</div><div class="n">${h.name}</div><div class="t">${own ? '×' + tdNum('dealMul') + ' đánh • -' + Math.round((1 - tdNum('ownTake')) * 100) + '% nhận' : '⚠️ nhận ×' + tdNum('otherTake')}</div></div>`; }).join('') : '<div class="td-none">Chưa chọn Đội ngũ ra trận</div>';
   const own = team5.filter(h => tdIsOwn(h, tdPage)).length;
   document.getElementById('td-body').innerHTML =
-    ghProgressMap('td',st.ai,'tdEnter()') +
-    `<div class="td-sub">Hôm nay: ${P.ico} ${P.name} • Boss ${tdPct(st.ai) > 0 ? '+' + fmtN(tdPct(st.ai)) + '% so với ải 1' : 'ở mức khởi đầu'} • Đã thắng hôm nay: ${st.wins}<br>Ngày mai: ${tdNextPageName()}</div>` +
+    `<div class="td-ai">Ải <b>${st.ai}</b></div><div class="td-sub">Hôm nay: ${P.ico} ${P.name} • Boss ${tdPct(st.ai) > 0 ? '+' + fmtN(tdPct(st.ai)) + '% so với ải 1' : 'ở mức khởi đầu'} • Đã thắng hôm nay: ${st.wins}<br>Ngày mai: ${tdNextPageName()}</div>` +
     `<div class="td-rule"><div class="ok">✅ Tướng <b>${P.name}</b>: gây <b>×${tdNum('dealMul')}</b> sát thương, miễn <b>${Math.round((1 - tdNum('ownTake')) * 100)}%</b> sát thương nhận</div><div class="bad">⚠️ Tướng khác: nhận <b>×${tdNum('otherTake')}</b> sát thương khi bị đánh</div></div>` +
     `<div class="td-team">${chips}</div>` +
     (team5.length && !own ? `<div class="td-warn">Đội của bạn chưa có tướng ${P.name} — cả đội sẽ nhận ×${tdNum('otherTake')} sát thương!</div>` : '') +
+    `<button class="td-go" onclick="tdEnter()">⚔️ ${st.wins ? 'Đánh Tiếp' : 'Khiêu Chiến'} Ải ${st.ai}</button>` +
     `<div class="td-note">Không tốn thể lực • không giới hạn lượt • đánh liên tục, thắng là tự sang ải sau<br>Mỗi ải boss <b>+${tdNum('stepPct')}%</b> chỉ số • mỗi ải chỉ nhận thưởng <b>1 lần/ngày</b> • thoát giữa chừng vào lại đánh tiếp<br>Thắng mỗi ải nhận <b>${tdNum('stoneMin')}–${tdNum('stoneMax')}</b> viên ${gdIco(TD_STONE, '🪨')} ${TD_STONE} (vào túi ngay)</div>`;
   document.getElementById('td-body').insertAdjacentHTML('beforeend','<button class="td-go" onclick="mh4TdBoard()">Bảng xếp hạng 5 hệ</button>');
   tdTick();
@@ -1392,6 +1345,7 @@ function tdExit(g) {   // closeBattle gọi khi người chơi thoát giữa ch�
 // ================= DANH TƯỚNG LẦU =================
 const TOWER_FLOORS = 15;
 // vị trí số tầng trên ảnh (tỉ lệ % của ảnh 941×1672): tầng 15 ở trên cùng, tầng 1 ở cửa dưới
+const TOWER_Y = { 15: 185, 14: 252, 13: 325, 12: 402, 11: 482, 10: 566, 9: 653, 8: 742, 7: 832, 6: 930, 5: 1027, 4: 1130, 3: 1240, 2: 1355, 1: 1465 };
 let towerState = null;
 // Làm mới hằng ngày: sang ngày mới (mặc định 0h, admin đổi bằng tower.resetHour) thì xóa hết tầng đã chinh phục để đánh lại từ tầng 1
 const towerKey = () => { const h = Number(TOWER_CFG.resetHour) >= 0 && TOWER_CFG.resetHour !== '' && TOWER_CFG.resetHour != null ? Number(TOWER_CFG.resetHour) : 0; const d = new Date(Date.now() - h * 3600e3); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -1407,16 +1361,17 @@ const towerOpenF = f => !towerWhy(f);
 function openTower() {
   if (Number(TOWER_CFG.on) === 0) return scToast('Danh Tướng Lầu đang tạm đóng');
   renderTower(); switchScreen('tower');
+  setTimeout(() => { const s = document.getElementById('tw-scroll'); if (s) s.scrollTop = s.scrollHeight; }, 60);   // mở ra thấy tầng 1 ở dưới
 }
 function renderTower() {
   towerInit();
   const box = document.getElementById('tw-floors'); if (!box) return;
-  const stages=[];
+  let h = '';
   for (let f = 1; f <= TOWER_FLOORS; f++) {
     const done = !!towerState.clear[f], open = towerOpenF(f);
-    stages.push({label:'Tầng '+f,state:done?'done':open?'current':'lock',action:`towerGo(${f})`});
+    h += `<button class="tw-f ${done ? 'done' : ''} ${open ? '' : 'lock'}" style="top:${TOWER_Y[f] / 1672 * 100}%" onclick="towerGo(${f})" aria-label="Tầng ${f}">${done ? '<i>✓</i>' : ''}</button>`;
   }
-  box.innerHTML=ghStageMap('tower',stages);
+  box.innerHTML = h;
   const c = Object.keys(towerState.clear).length, ct = document.getElementById('tw-count'); if (ct) ct.innerText = `Đã chinh phục ${c}/${TOWER_FLOORS} tầng`;
 }
 // Danh Tướng Lầu: thưởng = VẬT PHẨM KỸ NĂNG. Mỗi tầng thắng rơi skillMin–skillMax lượt, mỗi lượt 1 loại ngẫu nhiên trong Bí Kíp / Yếu Quyết / Vô Tự Thiên Thư (trùng thì cộng dồn).
@@ -1642,7 +1597,7 @@ const SM_W = 1199, SM_H = 1312;
 const SM_FIT = 'blur';
 
 /* Bật = vẽ thêm số Ải bằng code (dùng khi ảnh KHÔNG có sẵn chữ "Ải N"). */
-const SM_DRAW_LABEL = false;
+const SM_DRAW_LABEL = true;
 
 /* Mỗi trang = 1 ảnh = 9 Ải liên tiếp.
    x,y = tâm CỔNG của Ải (khi direct:true) tính theo hệ toạ độ w×h của trang.
@@ -1650,25 +1605,48 @@ const SM_DRAW_LABEL = false;
    nodeW = bề rộng vùng bấm (% bề rộng ảnh). back = vị trí nút "Trở về".
    CĂN TAY: mở màn chọn Ải, nhấn F2, kéo từng cổng cho đúng, bấm "Sao chép" rồi dán đè lên trang tương ứng. */
 const STAGE_PAGES = [
-  { from: 1, img: 'giang-ho/ai-map-1.webp', w: 1000, h: 1500, direct: true, nodeW: 20,
-    back: { x: 109, y: 147 }, nodes: [
-    { n: 1, x: 205, y: 433 }, { n: 2, x: 503, y: 433 }, { n: 3, x: 803, y: 433 },
-    { n: 4, x: 201, y: 707 }, { n: 5, x: 504, y: 707 }, { n: 6, x: 825, y: 707 },
-    { n: 7, x: 197, y: 1023 }, { n: 8, x: 513, y: 1023 }, { n: 9, x: 842, y: 1023 }
+  { from: 1, img: 'giang-ho/ban-do/than-dan.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 1, x: 169, y: 515 }, { n: 2, x: 472, y: 515 }, { n: 3, x: 769, y: 515 },
+    { n: 4, x: 769, y: 735 }, { n: 5, x: 472, y: 735 }, { n: 6, x: 169, y: 735 },
+    { n: 7, x: 169, y: 961 }, { n: 8, x: 472, y: 961 }, { n: 9, x: 769, y: 961 }
   ]},
-  { from: 10, img: 'giang-ho/ai-map-2.webp', w: 1199, h: 1312, direct: true, nodeW: 24,
-    back: { x: 115, y: 138 }, nodes: [
-    { n: 10, x: 242, y: 966 }, { n: 11, x: 621, y: 964 }, { n: 12, x: 986, y: 978 },
-    { n: 13, x: 245, y: 657 }, { n: 14, x: 607, y: 657 }, { n: 15, x: 980, y: 657 },
-    { n: 16, x: 248, y: 412 }, { n: 17, x: 626, y: 424 }, { n: 18, x: 975, y: 426 }
+  { from: 10, img: 'giang-ho/ban-do/tron.png', w: 941, h: 1672, direct: true, nodeW: 21,
+    back: { x: 108, y: 142 }, nodes: [
+    { n: 10, x: 480, y: 1478 }, { n: 11, x: 273, y: 1267 }, { n: 12, x: 673, y: 1137 },
+    { n: 13, x: 273, y: 975 }, { n: 14, x: 682, y: 809 }, { n: 15, x: 273, y: 667 },
+    { n: 16, x: 668, y: 515 }, { n: 17, x: 268, y: 393 }, { n: 18, x: 687, y: 266 }
   ]},
-  { from: 19, img: 'giang-ho/ai-map-3.webp', w: 1199, h: 1312, direct: true, nodeW: 24,
-    back: { x: 115, y: 138 }, nodes: [
-    { n: 19, x: 629, y: 1085 }, { n: 20, x: 280, y: 913 }, { n: 21, x: 906, y: 947 },
-    { n: 22, x: 389, y: 733 }, { n: 23, x: 917, y: 764 }, { n: 24, x: 698, y: 599 },
-    { n: 25, x: 421, y: 478 }, { n: 26, x: 919, y: 412 }, { n: 27, x: 655, y: 303 }
+  { from: 19, img: 'giang-ho/ban-do/bao-kho.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 19, x: 169, y: 471 }, { n: 20, x: 472, y: 471 }, { n: 21, x: 769, y: 471 },
+    { n: 22, x: 769, y: 696 }, { n: 23, x: 472, y: 696 }, { n: 24, x: 169, y: 696 },
+    { n: 25, x: 169, y: 929 }, { n: 26, x: 472, y: 929 }, { n: 27, x: 769, y: 929 }
+  ]},
+  { from: 28, img: 'giang-ho/ban-do/dao-tien.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 28, x: 169, y: 485 }, { n: 29, x: 472, y: 485 }, { n: 30, x: 769, y: 485 },
+    { n: 31, x: 769, y: 714 }, { n: 32, x: 472, y: 714 }, { n: 33, x: 169, y: 714 },
+    { n: 34, x: 169, y: 949 }, { n: 35, x: 472, y: 949 }, { n: 36, x: 769, y: 949 }
+  ]},
+  { from: 37, img: 'giang-ho/ban-do/danh-tuong-lau.png', w: 941, h: 1672, direct: true, nodeW: 21,
+    back: { x: 108, y: 142 }, nodes: [
+    { n: 37, x: 209, y: 378 }, { n: 38, x: 483, y: 421 }, { n: 39, x: 747, y: 500 },
+    { n: 40, x: 237, y: 630 }, { n: 41, x: 452, y: 749 }, { n: 42, x: 720, y: 869 },
+    { n: 43, x: 247, y: 1015 }, { n: 44, x: 465, y: 1150 }, { n: 45, x: 730, y: 1264 }
+  ]},
+  { from: 46, img: 'giang-ho/ban-do/hang-tu-linh.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 46, x: 169, y: 475 }, { n: 47, x: 472, y: 475 }, { n: 48, x: 769, y: 475 },
+    { n: 49, x: 769, y: 696 }, { n: 50, x: 472, y: 696 }, { n: 51, x: 169, y: 696 },
+    { n: 52, x: 169, y: 931 }, { n: 53, x: 472, y: 931 }, { n: 54, x: 769, y: 931 }
+  ]},
+  { from: 55, img: 'giang-ho/ban-do/luan-kiem.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 55, x: 441, y: 1226 }, { n: 56, x: 673, y: 1068 }, { n: 57, x: 245, y: 961 },
+    { n: 58, x: 752, y: 812 }, { n: 59, x: 445, y: 691 }, { n: 60, x: 201, y: 560 },
+    { n: 61, x: 735, y: 475 }, { n: 62, x: 337, y: 369 }, { n: 63, x: 686, y: 248 }
   ]}
-  /* Ảnh 4 (Ải 28–36) bổ sung sau */
 ];
 const SM_MAX_STAGE = 100;
 const SM_ORB_UP = 105; /* cổng nằm phía trên bảng số bấy nhiêu px */
@@ -1676,7 +1654,7 @@ const SM_ORB_UP = 105; /* cổng nằm phía trên bảng số bấy nhiêu px *
 let smPage = -1;
 /* kích thước THẬT của từng ảnh. Khai báo sẵn để lần vẽ đầu (ảnh chưa tải xong, nhất là mạng chậm) đã đúng tỉ lệ, không bị nhảy vị trí cổng Ải khi ảnh về; vẫn tự đo lại khi ảnh tải xong.
    Thay ảnh bản đồ bằng ảnh khác kích thước thì sửa số ở đây (toạ độ cổng trong STAGE_PAGES vẫn theo w×h riêng của từng trang). */
-const smDims = { 'giang-ho/ai-map-1.webp': { w: 1024, h: 1536 }, 'giang-ho/ai-map-2.webp': { w: 1024, h: 1536 }, 'giang-ho/ai-map-3.webp': { w: 1024, h: 1536 } };
+const smDims = Object.fromEntries(STAGE_PAGES.map(({img,w,h})=>[img,{w,h}]));
 
 /* Kích thước hệ toạ độ của trang: ưu tiên pg.w/pg.h (nếu khai báo), rồi kích thước thật của ảnh, cuối cùng SM_W×SM_H */
 function smSize(pg) {
@@ -1795,11 +1773,11 @@ function stageMapRender(host) {
   }).join('');
 
   host.innerHTML = `
-    <div class="sm-wrap sm-fit-${SM_FIT}" style="--bg:url('${pg.img}')">
+    <div class="sm-wrap sm-platforms sm-fit-${SM_FIT}" style="--bg:url('${pg.img}')">
       <div class="sm-bgfill"></div>
       <div class="sm-stage" style="--r:${sz.R};background-image:url('${pg.img}')">
         ${nodes}
-        <button class="sm-back ${smEditOn ? 'sm-editing' : ''}" style="left:${(bk.x / W) * 100}%;top:${(bk.y / H) * 100}%" aria-label="Trở về">${smEditOn ? '↩' : ''}</button>
+        <button class="sm-back ${smEditOn ? 'sm-editing' : ''}" style="left:${(bk.x / W) * 100}%;top:${(bk.y / H) * 100}%" aria-label="Trở về">${smEditOn ? '↩' : 'Trở về'}</button>
         ${smPage > 0 ? '<button class="sm-arrow sm-prev" aria-label="Trang trước">‹</button>' : ''}
         ${smPage < STAGE_PAGES.length - 1 ? '<button class="sm-arrow sm-next" aria-label="Trang sau">›</button>' : ''}
       </div>
@@ -8705,10 +8683,10 @@ cfgOnApply(() => {
           : `<div class="luan-last lose">💀 Thua trận ${st.last.lv} — cứ khiêu chiến lại (không giới hạn lượt).</div>`;
       }
       el.innerHTML =
-        ghProgressMap('lk',lv,'luanStart()') +
         `<div class="luan-top"><div class="luan-lv">Trận <b>${lv}</b></div><div class="luan-sub">${stats.length} Boss • Chỉ số Boss <b>+${pct}%</b>${lv > 1 ? ' (đã thắng ' + (lv - 1) + ' trận)' : ''}</div><div class="luan-sub">Công Pháp Boss: <b>${luanCpName(lv)}</b> • Phe ta đánh trước</div></div>` +
         `<div class="luan-bosses">${cards}</div>` +
         `<div class="luan-bot">${last}<div class="luan-rwt">🧩 Thắng mỗi trận nhận ${luanShardCount()} Mảnh Bảo Vật ngẫu nhiên</div><div class="luan-pool">${pool}</div>` +
+        `<button class="luan-go" onclick="luanStart()">⚔️ Khiêu Chiến</button>` +
         `<div class="luan-reset" id="luan-reset"></div><div class="luan-hint">Thắng → Boss mạnh thêm ${Math.round(luanGrowth() * 1000) / 10}% (số Boss ${b1 === b2 ? b1 : b1 + '–' + b2}). Độ khó làm mới lúc ${luanResetHour()}:00 hằng ngày.</div></div>`;
       luanTick();
     }
