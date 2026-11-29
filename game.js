@@ -3586,19 +3586,19 @@ function addAccExp(n) {
       let cost = '', btns = '';
       if (mode === 'sao') {
         const need = starCost(p.star + 1), have = shardsOf(upgId), phs = maxed ? [] : starPhach(p.star + 1), ok = have >= need && phs.every(x => skbQty(x.name) >= x.n);
-        cost = maxed ? (p.star >= STAR_ABS_MAX ? '<div class="up-max">Đã đạt sao tối đa</div>' : '<div class="up-max">🔒 Cần tướng cấp ' + PROG_CFG.lvPerStar * (p.star + 1) + ' để lên ★' + (p.star + 1) + ' — hãy Thăng Cấp trước</div>') : `<div class="up-cost"><div class="up-it"><div class="e">${heroIcon(h)}</div><b class="${ok ? '' : 'bad'}">${have}/${need}</b><small>Mảnh ${h.name}</small></div>${phs.map(x => `<div class="up-it"><div class="e">${gdIco(x.name, '🔮')}</div><b class="${skbQty(x.name) >= x.n ? '' : 'bad'}">${fmtN(skbQty(x.name))}/${fmtN(x.n)}</b><small>${x.name}</small></div>`).join('')}</div>`;
+        cost = maxed ? (p.star >= STAR_ABS_MAX ? '<div class="up-max">Đã đạt sao tối đa</div>' : '<div class="up-max">🔒 Cần tướng cấp ' + PROG_CFG.lvPerStar * (p.star + 1) + ' để lên ★' + (p.star + 1) + ' — hãy Thăng Cấp trước</div>') : `<div class="up-cost"><div class="up-it"><div class="e item-slot">${heroIcon(h)}</div><b class="${ok ? '' : 'bad'}">${have}/${need}</b><small>Mảnh ${h.name}</small></div>${phs.map(x => `<div class="up-it"><div class="e item-slot">${gdIco(x.name, '🔮')}</div><b class="${skbQty(x.name) >= x.n ? '' : 'bad'}">${fmtN(skbQty(x.name))}/${fmtN(x.n)}</b><small>${x.name}</small></div>`).join('')}</div>`;
         btns = `<button class="up-go" ${maxed || !ok ? 'disabled' : ''} onclick="upgradeHero('star',1)">Tăng Sao</button>`;
       } else if (mode === 'boiduong') {
         const c = lvCost(p.lv + 1), exN = heroExpNeed(p.lv), exHave = heroExpAvail(upgId), k = lvAffordable(p.lv, 1) >= 1 && exHave >= exN;
-        cost = maxed ? '<div class="up-max">Đã chạm cấp acc (vượt Ải nhận EXP để lên cấp acc)</div>' : (() => { const own = heroExpOf(upgId), pct = Math.min(100, Math.round(exHave / exN * 100)), miss = Math.max(0, exN - exHave); return `<div style="margin:10px 18px 0"><div style="display:flex;justify-content:space-between;font-size:11px;color:#fde68a;margin-bottom:3px"><span>EXP lên cấp ${p.lv + 1}</span><b>${fmtN(exHave)}/${fmtN(exN)}${miss > 0 ? ' · còn thiếu ' + fmtN(miss) : ' · đủ'}</b></div><div style="height:10px;border-radius:6px;background:#0008;border:1px solid #fde047;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#f59e0b,#fde047)"></div></div><div style="font-size:10px;color:#a0aec0;margin-top:2px">EXP tướng ${fmtN(own)} + ${fmtN(taoQty())} đào × ${TAO_EXP}</div></div>`; })() + `<div class="up-cost"><div class="up-it"><div class="e">${UPG_RES_ICO('thoi-bac')}</div><b class="${silver >= c.silver ? '' : 'bad'}">${fmtN(silver)}/${fmtN(c.silver)}</b><small>Bạc</small></div><div class="up-it"><div class="e">${UPG_RES_ICO('gao')}</div><b class="${rice >= c.rice ? '' : 'bad'}">${fmtN(rice)}/${fmtN(c.rice)}</b><small>Gạo</small></div><div class="up-it"><div class="e">${gdIco('Đào Tiên', '')}</div><b class="${exHave >= exN ? '' : 'bad'}">${fmtN(exHave)}/${fmtN(exN)}</b><small>EXP (có ${fmtN(taoQty())} đào)</small></div></div>`;
+        cost = maxed ? '<div class="up-max">Đã chạm cấp acc (vượt Ải nhận EXP để lên cấp acc)</div>' : (() => { const own = heroExpOf(upgId), pct = Math.min(100, Math.round(exHave / exN * 100)), miss = Math.max(0, exN - exHave); return `<div style="margin:10px 18px 0"><div style="display:flex;justify-content:space-between;font-size:11px;color:#fde68a;margin-bottom:3px"><span>EXP lên cấp ${p.lv + 1}</span><b>${fmtN(exHave)}/${fmtN(exN)}${miss > 0 ? ' · còn thiếu ' + fmtN(miss) : ' · đủ'}</b></div><div style="height:10px;border-radius:6px;background:#0008;border:1px solid #fde047;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#f59e0b,#fde047)"></div></div><div style="font-size:10px;color:#a0aec0;margin-top:2px">EXP tướng ${fmtN(own)} + ${fmtN(taoQty())} đào × ${TAO_EXP}</div></div>`; })() + `<div class="up-cost"><div class="up-it"><div class="e item-slot">${UPG_RES_ICO('thoi-bac')}</div><b class="${silver >= c.silver ? '' : 'bad'}">${fmtN(silver)}/${fmtN(c.silver)}</b><small>Bạc</small></div><div class="up-it"><div class="e item-slot">${UPG_RES_ICO('gao')}</div><b class="${rice >= c.rice ? '' : 'bad'}">${fmtN(rice)}/${fmtN(c.rice)}</b><small>Gạo</small></div><div class="up-it"><div class="e item-slot">${gdIco('Đào Tiên', '')}</div><b class="${exHave >= exN ? '' : 'bad'}">${fmtN(exHave)}/${fmtN(exN)}</b><small>EXP (có ${fmtN(taoQty())} đào)</small></div></div>`;
         btns = `<button class="up-go" ${maxed || !k ? 'disabled' : ''} onclick="upgradeHero('lv',1)">+1 Cấp</button><button class="up-go alt" ${maxed || !k ? 'disabled' : ''} onclick="upgradeHero('lv',10)">+10 Cấp</button>`;
       } else if (mode === 'phamchat') {
         const need = maxed ? [] : qlCost(p.ql + 1), starLock = !maxed && p.star < qlMinStar(), ok = !starLock && need.every(x => qlHave(x.k, upgId) >= x.n);
-        cost = maxed ? '<div class="up-max">Phẩm chất đã đạt tối đa (SSS)</div>' : `${starLock ? `<div class="up-max" style="color:#f87171">🔒 Cần tướng đạt ★${qlMinStar()} mới được nâng phẩm chất (hiện ★${p.star})</div>` : ''}<div class="up-max" style="color:#fde68a;margin-bottom:0">Nâng lên <b style="color:${QL_COLOR[p.ql + 1]}">${QL_NAMES[p.ql + 1]}</b> cần:</div><div class="up-cost ql">${need.map(x => `<div class="up-it"><div class="e">${qlIco(x.k, upgId)}</div><b class="${qlHave(x.k, upgId) >= x.n ? '' : 'bad'}">${fmtN(qlHave(x.k, upgId))}/${fmtN(x.n)}</b><small>${qlName(x.k, upgId)}</small></div>`).join('')}</div>`;
+        cost = maxed ? '<div class="up-max">Phẩm chất đã đạt tối đa (SSS)</div>' : `${starLock ? `<div class="up-max" style="color:#f87171">🔒 Cần tướng đạt ★${qlMinStar()} mới được nâng phẩm chất (hiện ★${p.star})</div>` : ''}<div class="up-max" style="color:#fde68a;margin-bottom:0">Nâng lên <b style="color:${QL_COLOR[p.ql + 1]}">${QL_NAMES[p.ql + 1]}</b> cần:</div><div class="up-cost ql">${need.map(x => `<div class="up-it"><div class="e item-slot">${qlIco(x.k, upgId)}</div><b class="${qlHave(x.k, upgId) >= x.n ? '' : 'bad'}">${fmtN(qlHave(x.k, upgId))}/${fmtN(x.n)}</b><small>${qlName(x.k, upgId)}</small></div>`).join('')}</div>`;
         btns = `<button class="up-go" ${maxed || !ok ? 'disabled' : ''} onclick="qlUpgrade()">Nâng Phẩm Chất</button>`;
       } else {
         const sc = maxed || typeof skbCost !== 'function' ? null : skbCost(p.sk + 1), have = sc ? skbQty(sc.item) : 0, okSk = !sc || sc.n <= 0 || have >= sc.n;   // sc = null: miễn phí (Lv1 → Lv2)
-        cost = maxed ? '<div class="up-max">Kỹ năng đã tối đa</div>' : (sc && sc.n > 0 ? `<div class="up-cost"><div class="up-it"><div class="e">${gdIco(sc.item, '📘')}</div><b class="${okSk ? '' : 'bad'}">${fmtN(have)}/${fmtN(sc.n)}</b><small>${sc.item}</small></div></div>` : '<div class="up-max" style="color:#86efac">Nâng kỹ năng miễn phí</div>');
+        cost = maxed ? '<div class="up-max">Kỹ năng đã tối đa</div>' : (sc && sc.n > 0 ? `<div class="up-cost"><div class="up-it"><div class="e item-slot">${gdIco(sc.item, '📘')}</div><b class="${okSk ? '' : 'bad'}">${fmtN(have)}/${fmtN(sc.n)}</b><small>${sc.item}</small></div></div>` : '<div class="up-max" style="color:#86efac">Nâng kỹ năng miễn phí</div>');
         btns = `<button class="up-go" ${maxed || !okSk ? 'disabled' : ''} onclick="upgradeHero('sk',1)">Nâng Kỹ Năng</button>`;
       }
       document.getElementById('upg-body').innerHTML = `
@@ -8830,7 +8830,7 @@ cfgOnApply(() => {
       let last = '';
       if (st.last) {
         last = st.last.win
-          ? `<div class="luan-last win">🏆 Thắng trận ${st.last.lv}: ${(st.last.items || []).map(r => `<span class="luan-it">${luanIco(r.ico, 22)}<small>${luanEsc(r.name)} ×${fmtN(r.n)}</small></span>`).join('')}</div>`
+          ? `<div class="luan-last win">🏆 Thắng trận ${st.last.lv}: ${(st.last.items || []).map(r => `<span class="luan-it">${itemSlotHTML(luanIco(r.ico, 22))}${itemQuantityHTML(r.n)}<small>${luanEsc(r.name)}</small></span>`).join('')}</div>`
           : `<div class="luan-last lose">💀 Thua trận ${st.last.lv} — cứ khiêu chiến lại (không giới hạn lượt).</div>`;
       }
       el.innerHTML =
@@ -9442,8 +9442,8 @@ setTimeout(mailInboxFetch, 4000); setTimeout(mailInboxFetch, 12000);   // sau kh
       const items = bagItems(); if (!items.some(x => x.k === bagSel)) { bagSel = items.length ? items[0].k : null; bagStack = 0; bagQty = 1; }
       const cur = bagCur(), list = [];
       items.forEach(x => { for (let i = 0, S = bagStackOf(x), n = Math.ceil(x.qty / S); i < n; i++) list.push({ x, i, q: Math.min(S, x.qty - i * S) }); });
-      const cells = list.map(c => `<div class="bg-cell ${c.x.k === bagSel && c.i === bagStack ? 'sel' : ''}" onclick="bagPick('${c.x.k.replace(/'/g, "\\'")}',${c.i})"><span class="bg-i">${c.x.ico}</span><em>x${fmtN(c.q)}</em></div>`).join('');
-      const blanks = '<div class="bg-cell empty"></div>'.repeat(Math.max(0, 20 - list.length));
+      const cells = list.map(c => `<div class="bg-cell ${c.x.k === bagSel && c.i === bagStack ? 'sel' : ''}" onclick="bagPick('${c.x.k.replace(/'/g, "\\'")}',${c.i})">${itemSlotHTML(c.x.ico, 'bg-i')}${itemQuantityHTML(c.q)}</div>`).join('');
+      const blanks = '<div class="bg-cell empty"><span class="item-slot bg-i"></span></div>'.repeat(Math.max(0, 20 - list.length));
       document.getElementById('bag-list').innerHTML =
         `<div class="bg-top">Túi Đồ <b>${list.length}/90</b></div><div class="bg-grid">${cells}${blanks}</div>` +
         (cur ? `<div class="bg-info"><div class="bg-l"><div>Có <b>${fmtN(cur.qty)}</b>${cur.stacks > 1 ? ` <small>(tổng ${fmtN(cur.total)})</small>` : ''}</div><div>Giá <b>${cur.price ? fmtN(cur.price) + ' ' + BAG_SILVER_ICO : 'Không bán'}</b></div>
@@ -12221,7 +12221,7 @@ function qsManual(id) { if (confirm('Chế độ này chưa mở trong game. T�
 function qsChest(th) {
   const s = qsSt(), c = QS_CHESTS.find(x => x[0] === th); if (!c) return; if (s.claimed[th]) return scToast('Đã nhận rồi');
   const m = document.getElementById('qs-modal'), ok = qsPts(s) >= th;
-  m.innerHTML = `<div class="md-box"><div class="hd-name" style="text-align:center;color:#fde047">Quà Tích Cực (${th} điểm)</div><div class="qs-gifts">${c[1].map(g => { const i = rwInfo(g); return `<div>${i.ico}<em>${fmtN(i.n)}</em><small>${i.name}</small></div>`; }).join('')}</div>
+  m.innerHTML = `<div class="md-box"><div class="hd-name" style="text-align:center;color:#fde047">Quà Tích Cực (${th} điểm)</div><div class="qs-gifts">${c[1].map(g => { const i = rwInfo(g); return `<div>${itemSlotHTML(i.ico)}${itemQuantityHTML(i.n)}<small>${i.name}</small></div>`; }).join('')}</div>
     <div class="gs-act"><button style="margin:auto" ${ok ? '' : 'disabled'} onclick="qsClaim(${th})">${ok ? 'Nhận' : 'Chưa đủ điểm'}</button></div></div>`; m.style.display = 'flex';
 }
 function qsClaim(th) {
@@ -12258,8 +12258,8 @@ const evReady = (s, e) => { if (evWindow(e) !== 'ok') return false; const k = ev
 const evRange = e => { const f = t => { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }; return e.from && e.to ? f(e.from) + ' - ' + f(e.to) : e.from ? 'Từ ' + f(e.from) : e.to ? 'Đến ' + f(e.to) : ''; };
 function openEvLogin(e) {
   const o = evLoginSt(e), rows = evRows(e), m = document.getElementById('qs-modal'), esc = x => String(x).replace(/[<>&"]/g, '');
-  if (!document.getElementById('ev-login-css')) { const st = document.createElement('style'); st.id = 'ev-login-css'; st.textContent = '.evl-box{max-width:460px;width:94%}.evl-list{max-height:70vh;overflow-y:auto;padding:2px 2px 6px}.evl-row{background:rgba(0,0,0,.35);border:2px solid #8b6b2e;border-radius:10px;padding:6px 8px;margin:8px 0}.evl-t{font-weight:900;color:#fde68a;font-size:13px;margin-bottom:5px}.evl-t b.ok{color:#4ade80}.evl-t b.no{color:#f87171}.evl-line{display:flex;gap:5px;align-items:stretch}.evl-slot{flex:1 1 0;min-width:0;aspect-ratio:1/1;background:rgba(0,0,0,.45);border:1px solid #6b5a3a;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:800;overflow:hidden}.evl-slot.empty{opacity:.55}.evl-slot .ic{font-size:22px;line-height:1.1}.evl-slot .ic img{height:26px;width:auto}.evl-slot .ic .hero-img{width:28px;height:28px}.evl-slot .ic .eq-img{height:28px;width:auto;max-width:100%}.evl-slot small{font-size:8px;font-weight:600;opacity:.85;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evl-btn{flex:0 0 74px;border:2px solid #14532d;border-radius:9px;background:linear-gradient(#16a34a,#14532d);color:#fff;font-weight:900;font-size:13px;cursor:pointer}.evl-btn:disabled{background:#1f2937;border-color:#374151;color:#9ca3af;cursor:default}'; document.head.appendChild(st); }
-  const slot = r => { if (!r) return '<div class="evl-slot empty"></div>'; const i = rwInfo(r); return `<div class="evl-slot" title="${esc(i.name)}"><span>x${fmtN(i.n)}</span><span class="ic">${i.ico}</span><small>${esc(i.name)}</small></div>`; };
+  if (!document.getElementById('ev-login-css')) { const st = document.createElement('style'); st.id = 'ev-login-css'; st.textContent = '.evl-box{max-width:460px;width:94%}.evl-list{max-height:70vh;overflow-y:auto;padding:2px 2px 6px}.evl-row{background:rgba(0,0,0,.35);border:2px solid #8b6b2e;border-radius:10px;padding:6px 8px;margin:8px 0}.evl-t{font-weight:900;color:#fde68a;font-size:13px;margin-bottom:5px}.evl-t b.ok{color:#4ade80}.evl-t b.no{color:#f87171}.evl-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-items:start}.evl-slot{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:11px;color:#fff;font-weight:800;overflow:hidden}.evl-slot.empty{opacity:.55}.evl-slot .item-slot{font-size:22px;line-height:1.1}.evl-slot small{font-size:8px;font-weight:600;opacity:.85;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evl-btn{box-sizing:border-box;width:100%;min-width:0;aspect-ratio:1;padding:2px;overflow-wrap:anywhere;border:2px solid #14532d;border-radius:9px;background:linear-gradient(#16a34a,#14532d);color:#fff;font-weight:900;font-size:13px;cursor:pointer}.evl-btn:disabled{background:#1f2937;border-color:#374151;color:#9ca3af;cursor:default}'; document.head.appendChild(st); }
+  const slot = r => { if (!r) return '<div class="evl-slot empty"><span class="item-slot"></span></div>'; const i = rwInfo(r); return `<div class="evl-slot" title="${esc(i.name)}">${itemSlotHTML(i.ico)}${itemQuantityHTML(i.n)}<small>${esc(i.name)}</small></div>`; };
   const list = rows.map((g, i) => {
     const need = i + 1, can = o.days >= need, done = !!o.claimed[i];
     const btn = done ? '<button class="evl-btn" disabled>Đã nhận</button>' : (!g.length ? '<button class="evl-btn" disabled>Chưa có quà</button>' : (can ? `<button class="evl-btn" onclick="evLoginClaim('${esc(e.id)}',${i})">Nhận</button>` : '<button class="evl-btn" disabled>Nhận</button>'));
@@ -13867,7 +13867,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 #screen-kyngo.kb-dt{background-image:url(giao-dien/icon-home/do-than.png)}
 #screen-kyngo.kb-dk .ky-ttl,#screen-kyngo.kb-ru .ky-ttl,#screen-kyngo.kb-ph .ky-ttl,#screen-kyngo.kb-dt .ky-ttl,#screen-kyngo.kb-dk .ky-note,#screen-kyngo.kb-ru .ky-note,#screen-kyngo.kb-ph .ky-note,#screen-kyngo.kb-dt .ky-note{text-shadow:0 1px 3px #000,0 0 7px #000}
 .ky-ddc{position:absolute;width:14.64%;height:12.09%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:6.5cqw;border-radius:1.8cqw}
-.ky-ddc img{max-width:62%;max-height:54%}
+.ky-ddc .item-slot,.ky-bv .ky-cell .item-slot{flex:1 1 0;min-height:0;width:100%;aspect-ratio:auto}
 .ky-ddc small{font-size:2.7cqw;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000}
 .ky-ddc .ky-d{position:absolute;top:.5cqw;left:1.4cqw;font-size:2.4cqw;font-weight:800;color:#dbe4ff;text-shadow:0 1px 2px #000}
 .ky-ddc.done{opacity:.5}
@@ -13881,7 +13881,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 .ky-note{font-size:12px;color:#cbd5e1;text-align:center;margin:6px 0}
 .ky-g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .ky-cell{aspect-ratio:1;border:1px solid #6b5b3a;border-radius:8px;background:rgba(0,0,0,.32);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:22px;overflow:hidden}
-.ky-cell img{max-width:70%;max-height:60%}
+.ky-cell:has(.item-slot){aspect-ratio:auto;overflow:visible}
 .ky-cell small{font-size:11px;font-weight:800;color:#fff}
 .ky-cell.done{opacity:.45}.ky-cell.cur{border-color:#fde047;box-shadow:0 0 8px #fde047}
 .ky-cell .ky-d{position:absolute;top:1px;left:3px;font-size:9px;color:#94a3b8}
@@ -13919,7 +13919,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 
   const TABS = [['dd', '📅 Báo Danh'], ['lv', '📈 Thăng Cấp'], ['dk', '⚔️ Đao Kiếm'], ['ru', '🍶 Uống Rượu'], ['ph', '🏯 Phái Võ Hiệp'], ['dt', '🎲 Đổ Thần']];
   let tab = 'dd', selItem = null, selNum = null, selQty = 1, busy = false;
-  const cell = (r, extra) => { if (!r) return `<div class="ky-cell ${extra || ''}"></div>`; const i = rwInfo(r); return `<div class="ky-cell ${extra || ''}">${i.ico}<small>×${f(i.n)}</small></div>`; };
+  const cell = (r, extra) => { if (!r) return `<div class="ky-cell ${extra || ''}"></div>`; const i = rwInfo(r); return `<div class="ky-cell ${extra || ''}">${itemSlotHTML(i.ico)}${itemQuantityHTML(i.n)}</div>`; };
   const cellMulti = (L, extra) => { const l = asList(L); return l.length ? cell(l[0], extra) + '' : cell(null, extra); };
 
   /* ---------- Báo Danh ---------- */
@@ -13929,7 +13929,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
   function renderDD() {   // nền = giao-dien/diem-danh.webp (20 ô, nền trong suốt); game dùng 15 ngày = 3 hàng đầu, hàng 4 là thanh nút Báo Danh
     ddSync(); const cfg = ddCfg(), n = st.dd.n, can = ddCan(), LEFT = [10.4, 26.6, 42.8, 58.8, 75.0], TOP = [28.3, 42.7, 57.3];
     const cells = cfg.map((l, i) => { const done = i < n, cur = i === n && can, c = l.length ? rwInfo(l[0]) : null;
-      return `<div class="ky-ddc ${done ? 'done' : ''} ${cur ? 'cur' : ''}" style="left:${LEFT[i % 5]}%;top:${TOP[Math.floor(i / 5)]}%"><span class="ky-d">${i + 1}</span>${c ? c.ico + '<small>×' + f(c.n) + (l.length > 1 ? '+' : '') + '</small>' : ''}${done ? '<span class="ky-ck">✔</span>' : ''}</div>`; }).join('');
+      return `<div class="ky-ddc ${done ? 'done' : ''} ${cur ? 'cur' : ''}" style="left:${LEFT[i % 5]}%;top:${TOP[Math.floor(i / 5)]}%"><span class="ky-d">${i + 1}</span>${c ? itemSlotHTML(c.ico) + itemQuantityHTML(c.n, l.length > 1 ? '+' : '') : ''}${done ? '<span class="ky-ck">✔</span>' : ''}</div>`; }).join('');
     $('ky-body').innerHTML = `<div class="ky-bv dd">${cells}<div class="ky-ddbar"><div class="ky-ddt">Đã nhận <b>${n}/15</b> ngày<br>Làm mới lúc 05h00 mỗi ngày</div><button class="ky-btn" ${can ? '' : 'disabled'} onclick="kyDD()">${can ? 'Báo Danh' : 'Đã báo danh'}</button></div></div>`;
   }
   window.kyDD = function () {
@@ -14112,7 +14112,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
   function renderDT() {
     const items = bagItems(), M = Math.max(2, Math.floor(cfgNum('kyngo.dothan.mult', 3)));
     $('ky-body').innerHTML = `<div class="ky-dtwrap"><div class="ky-ttl">Đổ Thần • Cá Cược</div><div class="ky-note">Chọn 1 món trong túi đồ và 1 số từ 1 đến 6. Xúc xắc ra đúng số: nhận <b>×${M}</b> món đã cược. Sai: mất toàn bộ số lượng đã cược.</div>
-      <div class="ky-bag">${items.map((it, i) => `<div class="ky-cell ${selItem === it.name ? 'sel' : ''}" onclick="kyPick(${i})">${it.ico}<small>×${f(it.qty)}</small></div>`).join('') || '<div class="ky-note" style="grid-column:1/-1">Túi đồ trống</div>'}</div>
+      <div class="ky-bag">${items.map((it, i) => `<div class="ky-cell ${selItem === it.name ? 'sel' : ''}" onclick="kyPick(${i})">${itemSlotHTML(it.ico)}${itemQuantityHTML(it.qty)}</div>`).join('') || '<div class="ky-note" style="grid-column:1/-1">Túi đồ trống</div>'}</div>
       <div class="ky-dtbot"><div class="ky-nums" style="align-items:center"><span style="font-weight:800;color:#fde68a">Số lượng cược:</span><button class="ky-btn" onclick="kyQty(-10)">-10</button><button class="ky-btn" onclick="kyQty(-1)">-</button><b style="min-width:44px;text-align:center;font-size:16px">${f(Math.min(selQty, (bagItems().find(x => x.name === selItem) || { qty: 1 }).qty))}</b><button class="ky-btn" onclick="kyQty(1)">+</button><button class="ky-btn" onclick="kyQty(10)">+10</button><button class="ky-btn" style="width:auto;padding:8px 10px" onclick="kyQty(1e9)">Tối đa</button></div>
       <div class="ky-nums">${[1, 2, 3, 4, 5, 6].map(n => `<button class="ky-btn ${selNum === n ? 'sel' : ''}" onclick="kyNum(${n})">${n}</button>`).join('')}</div>
       <div class="ky-ctr"><div class="ky-die" id="ky-dice">${dieFace(lastFace)}</div><div id="ky-dres" class="ky-note">${lastMsg}</div><button class="ky-btn" onclick="kyRoll()">Đổ xúc xắc</button></div></div></div>`;
@@ -14238,7 +14238,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 .cx-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 .cx-st{border:2px solid #64748b;border-radius:10px;background:#0006;padding:6px 2px;text-align:center;color:#94a3b8;font-size:11px;font-weight:800;line-height:1.25}
 .cx-st .ic{height:38px;display:flex;align-items:center;justify-content:center;font-size:24px}
-.cx-st .ic img{max-height:38px;max-width:100%;object-fit:contain}
+.cx-st .ic.item-slot{width:38px;margin:0 auto}
 .cx-st.done{border-color:#fbbf24;color:#fff;background:linear-gradient(180deg,#78350f88,#0006)}
 .cx-st.next{border-color:#4ade80;color:#fff;animation:cxpulse 1.4s ease-in-out infinite}
 .cx-st small{display:block;font-size:10px;font-weight:600;opacity:.85}
@@ -14280,7 +14280,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 
   function renderLT(){
     const id=cur.lyt,h=heroById(id),p=getProg(id),i=ltSelected,t=LT_STAGES[i],counts=ltCounts(id),available=ltAvailable(id,i),ok=p.star>=LT_MIN_STAR();
-    document.getElementById('lyt-body').innerHTML=`<div class="cx-nm"><button onclick="cxNav('lyt',-1)">◀</button><b>${h.name} · ★${p.star}</b><button onclick="cxNav('lyt',1)">▶</button></div><div class="cx-top"><div class="cx-hero">${heroIcon(h)}</div><img class="cx-ban" src="${KINDS.lyt.banner}"></div><div class="cx-steps">${LT_STAGES.map((d,j)=>`<button class="cx-st ${j===i?'next':''}" onclick="ltSelect(${j})"><div class="ic">${gdIco(d.dan,'💊')}</div><span>${d.name}</span><small>Đã ăn: ${fmtN(counts[j])}</small><small>Kho: ${fmtN(ltHave(j))}</small></button>`).join('')}</div><div class="cx-sec">Tổng chỉ số Luyện Thể</div><div class="cx-sum">${bonusHTML(window.luyenTheBonus(id),true)}</div><div class="cx-sec">${t.name} · mỗi viên</div><div class="cx-sum">${bonusHTML(ltRule(i),true)}</div><div class="cx-sec">Có thể ăn: ${fmtN(available)}${ltLimit(i)?' / giới hạn '+fmtN(ltLimit(i)):''}</div>${ok?'':`<div class="cx-lock">Cần ★${LT_MIN_STAR()}</div>`}<div class="up-btns" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${[1,10,100,0].map(q=>`<button class="up-go" style="min-width:65px;flex:1;padding:8px" ${ok&&available>=(q||1)?'':'disabled'} onclick="ltEat(${q})">${q?'Ăn ×'+q:'Tối đa'}</button>`).join('')}</div>`;
+    document.getElementById('lyt-body').innerHTML=`<div class="cx-nm"><button onclick="cxNav('lyt',-1)">◀</button><b>${h.name} · ★${p.star}</b><button onclick="cxNav('lyt',1)">▶</button></div><div class="cx-top"><div class="cx-hero">${heroIcon(h)}</div><img class="cx-ban" src="${KINDS.lyt.banner}"></div><div class="cx-steps">${LT_STAGES.map((d,j)=>`<button class="cx-st ${j===i?'next':''}" onclick="ltSelect(${j})">${itemSlotHTML(gdIco(d.dan,'💊'), 'ic')}${itemQuantityHTML(ltHave(j))}<span>${d.name}</span><small>Đã ăn: ${fmtN(counts[j])}</small></button>`).join('')}</div><div class="cx-sec">Tổng chỉ số Luyện Thể</div><div class="cx-sum">${bonusHTML(window.luyenTheBonus(id),true)}</div><div class="cx-sec">${t.name} · mỗi viên</div><div class="cx-sum">${bonusHTML(ltRule(i),true)}</div><div class="cx-sec">Có thể ăn: ${fmtN(available)}${ltLimit(i)?' / giới hạn '+fmtN(ltLimit(i)):''}</div>${ok?'':`<div class="cx-lock">Cần ★${LT_MIN_STAR()}</div>`}<div class="up-btns" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${[1,10,100,0].map(q=>`<button class="up-go" style="min-width:65px;flex:1;padding:8px" ${ok&&available>=(q||1)?'':'disabled'} onclick="ltEat(${q})">${q?'Ăn ×'+q:'Tối đa'}</button>`).join('')}</div>`;
   }
   window.ltSelect=i=>{if(Number.isInteger(i)&&i>=0&&i<4){ltSelected=i;renderLT();}};
   window.ltEat=q=>{const id=cur.lyt,i=ltSelected;if(!ownedHeroes().some(h=>h.id===id)||getProg(id).star<LT_MIN_STAR()||![0,1,10,100].includes(q))return;const avail=ltAvailable(id,i),n=q||avail;if(!Number.isSafeInteger(n)||n<=0||n>avail)return;const state=loadJSON('lut_prog'),counts=ltCounts(id),bag=gdSt(),item=bag.kho[LT_STAGES[i].dan];if(!item||Number(item.qty)<n)return;counts[i]+=n;state[id]=counts;item.qty-=n;gdSave(bag);saveJSON('lut_prog',state);try{renderHomeTeam();updatePower();}catch(e){}renderLT();try{scToast('Đã ăn '+fmtN(n)+' '+LT_STAGES[i].dan);}catch(e){}};
@@ -14291,7 +14291,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
     const steps = K.list.map((t, i) => {
       const cls = i < n ? 'done' : (i === n ? 'next' : '');
       const ic = key === 'lyt' ? gdIco(t.dan, '💊') : gdIco(window.CP_BOOKS[i+1].name, K.icon);
-      return `<div class="cx-st ${cls}" style="${i < n ? 'border-color:' + t.color : ''}"><div class="ic">${ic}</div><span style="color:${i < n ? t.color : ''}">${t.name}</span><small>${i < n ? '✔ Đã đạt' : (i === n ? 'Sắp nâng' : '🔒')}</small></div>`;
+      return `<div class="cx-st ${cls}" style="${i < n ? 'border-color:' + t.color : ''}">${itemSlotHTML(ic, 'ic')}<span style="color:${i < n ? t.color : ''}">${t.name}</span><small>${i < n ? '✔ Đã đạt' : (i === n ? 'Sắp nâng' : '🔒')}</small></div>`;
     }).join('');
     let block = '', btn = '';
     if (max) {
@@ -14302,7 +14302,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
       block = `<div class="cx-sec">Nâng lên <b style="color:${next.color}">${next.name}</b> được:</div><div class="cx-sum">${key==='cph' ? (cpTierText(id,n+1)||'Chưa có cấu hình') : bonusHTML(next.bonus, true)}</div>`;
       if (!starOk) block += `<div class="cx-lock">🔒 Cần tướng đạt ★${K.min()} (hiện ★${p.star})</div>`;
       if (!cfgd) block += `<div class="cx-warn">⏳ Chưa cấu hình nguyên liệu cho ${next.name} — chưa nâng được</div>`;
-      else if (need.length) block += `<div class="cx-sec">Nguyên liệu cần:</div><div class="up-cost ql">${need.map(x => `<div class="up-it"><div class="e">${qlIco(x.k, id)}</div><b class="${qlHave(x.k, id) >= x.n ? '' : 'bad'}">${fmtN(qlHave(x.k, id))}/${fmtN(x.n)}</b><small>${qlName(x.k, id)}</small></div>`).join('')}</div>`;
+      else if (need.length) block += `<div class="cx-sec">Nguyên liệu cần:</div><div class="up-cost ql">${need.map(x => `<div class="up-it"><div class="e item-slot">${qlIco(x.k, id)}</div><b class="${qlHave(x.k, id) >= x.n ? '' : 'bad'}">${fmtN(qlHave(x.k, id))}/${fmtN(x.n)}</b><small>${qlName(x.k, id)}</small></div>`).join('')}</div>`;
       else block += `<div class="up-max" style="color:#86efac">Nâng miễn phí</div>`;
       btn = `<div class="up-btns"><button class="up-go" ${ok ? '' : 'disabled'} onclick="cxUpgrade('${key}')">${K.btn}</button></div>`;
     }
@@ -14395,8 +14395,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 .sh-tm b{display:block;color:#fff;font-size:3.1cqw}
 .sh-c{position:absolute;width:22.9%;height:17.4%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:1.2cqw 1cqw .8cqw;cursor:pointer;color:#5b2c06}
 .sh-ic{position:relative;flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;font-size:11cqw}
-.sh-ic img{max-width:78%;max-height:100%;object-fit:contain}
-.sh-q{position:absolute;right:6%;bottom:0;font-size:3cqw;font-weight:900;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000}
+.sh-ic.item-slot{aspect-ratio:auto}
 .sh-n{font-size:2.5cqw;font-weight:800;line-height:1.15;text-align:center;height:5.8cqw;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .sh-p{width:100%;margin-top:.4cqw;display:flex;align-items:center;justify-content:center;gap:.8cqw;padding:.6cqw 0;border-radius:2cqw;background:linear-gradient(#c2410c,#7c2d12);border:.3cqw solid #fde047;color:#fff;font-weight:900;font-size:3cqw;text-shadow:0 1px 2px #000}
 .sh-p img{height:3.4cqw;width:auto}
@@ -14415,7 +14414,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
     sync(); offers = genOffers(st.h);
     const cells = offers.map((o, i) => {
       const inf = rwInfo(o.r), sold = !!(st.bought || [])[i], can = gold >= o.price;
-      return `<div class="sh-c ${sold ? 'sold' : ''}" style="left:${LEFT[i % 3]}%;top:${TOP[Math.floor(i / 3)]}%" onclick="shBuy(${i})"><div class="sh-ic">${inf.ico}<span class="sh-q">×${fm(inf.n)}</span></div><div class="sh-n">${inf.name}</div><div class="sh-p ${!sold && !can ? 'no' : ''}">${sold ? 'Đã mua' : goldIco() + fm(o.price)}</div></div>`;
+      return `<div class="sh-c ${sold ? 'sold' : ''}" style="left:${LEFT[i % 3]}%;top:${TOP[Math.floor(i / 3)]}%" onclick="shBuy(${i})">${itemSlotHTML(inf.ico, 'sh-ic')}${itemQuantityHTML(inf.n)}<div class="sh-n">${inf.name}</div><div class="sh-p ${!sold && !can ? 'no' : ''}">${sold ? 'Đã mua' : goldIco() + fm(o.price)}</div></div>`;
     }).join('');
     sc.innerHTML = `<div class="sh-wrap"><button class="sh-back" onclick="switchScreen('home')">Trở về</button><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
   }

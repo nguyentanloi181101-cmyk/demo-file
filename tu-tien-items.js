@@ -129,7 +129,7 @@
         if (r.progress >= 1) Object.assign(r, this.rune(false));
       }
     }
-    render(ctx) {
+    render(ctx, fitted = false) {
       const crystal = crystals[this.type];
       const [main, sub, glow] = colors[this.type] || [crystal[3],crystal[1],'rgba(148,163,184,.28)'];
       const t = this.time, pulse = 1 + Math.sin(t * 3.5) * .04 + this.surge * .25;
@@ -145,6 +145,13 @@
       ctx.save();
       ctx.translate(0, Math.sin(t * 2.2) * 7);
       const sphere = spheres[this.type];
+      if (fitted) {
+        const extents = { than:132, tien:86, thienthu:152, bua:86 };
+        const extent = crystal ? (crystal[5] || 46) * 2 : sphere ? sphere[0] * 2 : extents[this.type];
+        const zoom = 238 / extent;
+        ctx.scale(zoom, zoom);
+        if (this.type === 'tien' || this.type === 'bua' || this.type === 'thienthu') ctx.translate(0, -12);
+      }
       if (crystal) {
         this.bicone(ctx, t, pulse, crystal);
         if (this.type === 'linh') this.sphere(ctx, 0, 0, 14*pulse, ['#fff','#6ee7b7','#10b981','#065f46'], t);
@@ -306,13 +313,13 @@
     previous = time;
     const rendered = new Set();
     for (const icon of visible) {
-      const { type, ctx } = icon;
-      const frame = frames.get(type);
-      if (!rendered.has(type)) {
-        rendered.add(type);
+      const { frameKey, ctx, fitted } = icon;
+      const frame = frames.get(frameKey);
+      if (!rendered.has(frameKey)) {
+        rendered.add(frameKey);
         frame.ctx.clearRect(0,0,240,240);
         if (!reducedMotion.matches) frame.sprite.update(dt);
-        frame.sprite.render(frame.ctx);
+        frame.sprite.render(frame.ctx, fitted);
       }
       ctx.clearRect(0,0,240,240);
       ctx.drawImage(frame.canvas,0,0);
@@ -336,6 +343,8 @@
       if (this.ctx) return observer.observe(this);
       this.type = this.dataset.type;
       if (!isType(this.type)) return;
+      this.fitted = !!this.closest('.item-slot');
+      this.frameKey = this.fitted ? this.type + ':slot' : this.type;
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 240;
       canvas.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
@@ -344,10 +353,10 @@
       style.textContent = ':host{display:inline-block;aspect-ratio:1;vertical-align:middle}';
       shadow.append(style, canvas);
       this.ctx = canvas.getContext('2d');
-      if (!frames.has(this.type)) {
+      if (!frames.has(this.frameKey)) {
         const buffer = document.createElement('canvas');
         buffer.width = buffer.height = 240;
-        frames.set(this.type, { canvas:buffer, ctx:buffer.getContext('2d'),
+        frames.set(this.frameKey, { canvas:buffer, ctx:buffer.getContext('2d'),
           sprite:new TuTienItemSprite(this.type,{x:120,y:120,scale:.86}) });
       }
       observer.observe(this);
