@@ -472,13 +472,13 @@ window.GP = (function () {
   // === THỦY TINH (id 59787, hỗ trợ) ===
   if (!window.HERO_DATA.heroes.some(h => h.id === 59787)) window.HERO_DATA.heroes.push({
     id: 59787, key: 'thuytinh', slug: 'thuy-tinh', name: 'Thủy Tinh', emoji: '🌊',
-    img: 'thuy-tinh.webp?v=1', body: 'thuy-tinh-body.webp?v=1', bodyH: 96,
+    img: 'thuy-tinh.webp?v=20261129body2', body: 'thuy-tinh.webp?v=20261129body2', bodyH: 96,
     stats: { hp: 6500, atk: 700, spd: 130 },
     combat: { def: 320, dodge: 60, acc: 300, crit: 0, critDmg: 0, tough: 0, pierce: 0, block: 0 },
     tia: 1, role: 'sup', startRage: 100,
     constants: { lv: 1, star: 1, border: 'purple', ultName: 'Thủy Triều Cuồng Nộ' },
     idle: { sheet: 'ttinhIdle', h: 130, ms: 1440 }, ultFn: 'thuyTinhUlt', audio: 'thuy-tinh-ult.mp3?v=2',
-    sprites: { ttinhIdle: { src: 'thuy-tinh-idle.webp?v=1', cw: 328, ch: 299, n: 16, face: 'R' },
+    sprites: { ttinhIdle: {"src":"thuy-tinh-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
       ttinhWave: { src: 'thuy-tinh-ult.webp?v=1', cw: 385, ch: 369, n: 13, face: 'R' } },
     skillConfig: { TTINH_HITS: 3, TTINH_STUN: 1 }
   });
@@ -522,7 +522,7 @@ window.GP = (function () {
   const joinName = s => String(s || '').replace(/Đ/g, 'D').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","img":"luc-tieu-phung.png?v=20261129ltp1","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2},"LTPFx":{"src":"luc-tieu-phung-fx.png?v=20261129ltp3","cw":362,"ch":362,"n":12,"grid":true,"cols":6,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "img": "tay-mon-xuy-tuyet.webp", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTFx": {"src":"tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1","cw":341.3333333333333,"ch":341,"n":12,"grid":true,"cols":6,"rows":2}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "img": "phong-thanh-duong.webp", "body": "phong-thanh-duong-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src": "phong-thanh-duong-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "PTDCast": {"src": "phong-thanh-duong-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "img":"phong-thanh-duong.webp?v=20261129body2","body":"phong-thanh-duong.webp?v=20261129body2", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src":"phong-thanh-duong-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}, "PTDCast": {"src":"phong-thanh-duong-ult.webp?v=20261129body2","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "img": "tieu-long-nu.webp", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "img": "dong-phuong-bat-bai.webp", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 73649)) window.HERO_DATA.heroes.push({"id": 73649, "audio": "duong-qua-ult.mp3", "key": "duongqua", "slug": "duong-qua", "name": "Dương Quá", "emoji": "🦅", "role": "atk", "img": "duong-qua.webp", "body": "duong-qua-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ám Nhiên Tiêu Hồn Chưởng"}, "sprites": {"DQIdle": {"src": "duong-qua-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQAtk": {"src": "duong-qua-atk.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQCast": {"src": "duong-qua-ult.webp", "cw": 512, "ch": 512, "n": 16, "face": "R"}, "DQTornado": {"src": "duong-qua-tornado.webp?v=20261128dq", "cw": 320, "ch": 320, "n": 20}}, "idle": {"sheet": "DQIdle", "h": 120, "ms": 1760}, "ultFn": "duongQuaUlt", "skillConfig": {"DQ_HITS": 5, "DQ_TARGETS": 3, "DQ_ACC": 300, "DQ_DODGE": 300, "DQ_TURNS": 2}});
@@ -5037,7 +5037,6 @@ async function duCoUlt(u, tok) {
       const idle = u.el.querySelector('.bf-sprite .hero-seq');
       const w = Math.round((idle ? idle.offsetHeight : SEQ_IDLE[4].h) * S.cw / S.ch);
       const cast = seqOverlay(u, S, w), oldZ = u.el.style.zIndex;
-      cast.el.classList.add('bf-ttp-cast');
       const oldFilter = f.style.filter, oldTransition = f.style.transition;
       const fx = [], timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => { if(tok === battleToken) fn(); }, seqT(ms)));
@@ -5123,16 +5122,15 @@ async function duCoUlt(u, tok) {
 /* ÂU CƠ (id 5): tuyệt kỹ hoa sen
    Ảnh hiệu ứng (nền trong suốt) nằm trong heros/au-co/:
      • hoa-no-sheet.webp    — 1 ảnh ghép 5×4 = 20 khung HOA SEN NỞ (búp → nở rộ) hiện TRÊN ĐẦU Âu Cơ khi ulti
-     • canh-hoa-sheet.webp  — 1 ảnh ghép 5×4 = 20 khung CÁNH HOA BAY ĐẦY TRỜI phủ cả sân khi ulti
      • bup-sen.webp         — BÚP SEN dùng làm icon khi đồng đội được hồi máu (heal() ở ultimate.js) và viên bay tới đồng đội */
 
     const AC_DIR = 'heros/au-co/', AC_V = '?v=3', AC_N = 20, AC_COLS = 5, AC_ROWS = 4;   // AC_COLS × AC_ROWS = AC_N khung trong mỗi ảnh ghép
     // Kích thước ảnh: mỗi khung = ô gốc + LỀ trong suốt (để các chi tiết vắt qua ranh giới ô không bị cắt vuông). cw/ch = ô gốc, W/H = cả khung ảnh.
-    const AC_LOTUS = { cw: 307, ch: 256, W: 367, H: 316 }, AC_PETAL = { cw: 334, ch: 235, W: 430, H: 331 };
+    const AC_LOTUS = { cw: 307, ch: 256, W: 367, H: 316 };
     const acImgCache = {};
-    function acPreload() {   // tải sẵn 2 ảnh ghép (mỗi ảnh chứa đủ 20 khung) + búp sen để lần ulti đầu không bị chớp
+    function acPreload() {   // tải sẵn hoa sen nở và búp sen để lần ulti đầu không bị chớp
       try {
-        ['hoa-no', 'canh-hoa'].forEach(p => { if (!acImgCache[p]) { const im = new Image(); im.decoding = 'async'; im.src = AC_DIR + p + '-sheet.webp' + AC_V; acImgCache[p] = im; } });
+        ['hoa-no'].forEach(p => { if (!acImgCache[p]) { const im = new Image(); im.decoding = 'async'; im.src = AC_DIR + p + '-sheet.webp' + AC_V; acImgCache[p] = im; } });
         if (!acImgCache.bup) { const im = new Image(); im.src = AC_DIR + 'bup-sen.webp' + AC_V; acImgCache.bup = im; }
       } catch (e) {}
     }
@@ -5147,7 +5145,7 @@ async function duCoUlt(u, tok) {
     }
     const acBupImg = (w, extra) => { const o = document.createElement('img'); o.src = AC_DIR + 'bup-sen.webp' + AC_V; o.alt = ''; o.draggable = false; o.style.cssText = 'width:' + w + 'px;height:auto;pointer-events:none;filter:drop-shadow(0 0 6px #f0abfc);' + (extra || ''); return o; };
 
-    // Âu Cơ: hoa sen nở trên đầu (chuỗi hoa-no) + cánh hoa bay đầy trời (chuỗi canh-hoa), rồi búp sen bay tới từng đồng đội và hồi máu = 150% × (công + thủ) của bản thân
+    // Âu Cơ: hoa sen nở trên đầu (chuỗi hoa-no), rồi búp sen bay tới từng đồng đội và hồi máu = 150% × (công + thủ) của bản thân
     async function lotusUlt(u, tok) {
   // Công Pháp: chụp tham số của người tung chiêu, an toàn qua await/timer.
 
@@ -5159,21 +5157,13 @@ async function duCoUlt(u, tok) {
       acPreload();
       const LW = Math.round(Math.max(190, Math.min(W * 0.46, 300))), ls = LW / AC_LOTUS.cw;       // LW = bề rộng của bông hoa (ô gốc); ls = tỉ lệ phóng
       const lotus = acFrames('hoa-no', 'left:' + u.x + '%;top:' + ly + '%;width:' + Math.round(AC_LOTUS.W * ls) + 'px;height:' + Math.round(AC_LOTUS.H * ls) + 'px;transform:' + base + ';z-index:30');
-      const ps = Math.max(W / AC_PETAL.cw, H / AC_PETAL.ch);                                   // cánh hoa: phủ kín sân (ô gốc phủ vừa đủ, phần lề trong suốt tràn ra ngoài)
-      const petals = acFrames('canh-hoa', 'left:50%;top:50%;width:' + Math.round(AC_PETAL.W * ps) + 'px;height:' + Math.round(AC_PETAL.H * ps) + 'px;transform:' + base + ';z-index:40;opacity:0');
-      lotus.show(0); box.appendChild(lotus); box.appendChild(petals);
+      lotus.show(0); box.appendChild(lotus);
       const S=SEQ.acCast, cast=seqOverlay(u,S,Math.round(S.cw*SEQ_IDLE[u.id].h/S.ch));
       try {
         u.el.animate([{ transform: base }, { transform: 'translate(-50%,calc(-50% - 14px))' }, { transform: base }], { duration: 700 });
         lotus.animate([{ opacity: 0, transform: base + ' scale(.6)' }, { opacity: 1, transform: base + ' scale(1)' }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
         for (let i = 0; i < AC_N; i++) timers.push(setTimeout(() => { if (tok === battleToken) lotus.show(i); }, seqT(i * 75)));          // hoa nở: 20 khung × 75ms
         for(let i=0;i<S.n;i++) timers.push(setTimeout(()=>{if(tok===battleToken)cast.show(i);},seqT(i*AC_N*75/S.n)));
-        timers.push(setTimeout(() => {                                                                                                 // khi hoa gần nở rộ: cánh hoa bay đầy trời
-          if (tok !== battleToken) return;
-          petals.style.transition = 'opacity .25s'; petals.style.opacity = '1';
-          for (let i = 0; i < AC_N; i++) timers.push(setTimeout(() => { if (tok === battleToken) petals.show(i); }, seqT(i * 90)));    // 20 khung × 90ms
-          timers.push(setTimeout(() => { petals.style.opacity = '0'; }, seqT(AC_N * 90 - 250)));
-        }, seqT(600)));
         await sleep(AC_N * 75); if (tok !== battleToken) return;   // hoa đã nở rộ
         // Hoa nở xong: búp sen bay về từng đồng đội rồi hồi máu
         lotus.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
@@ -5185,9 +5175,8 @@ async function duCoUlt(u, tok) {
         await sleep(480 + allies.length * 50); if (tok !== battleToken) return;
         made.forEach(d => d.remove());
         allies.forEach(h => { if (h.alive) heal(h, amount); });
-        await sleep(450);                                           // chờ cánh hoa bay nốt
       } finally {
-        timers.forEach(clearTimeout); cast.end(); lotus.remove(); petals.remove(); made.forEach(d => d.remove());
+        timers.forEach(clearTimeout); cast.end(); lotus.remove(); made.forEach(d => d.remove());
         u.el.getAnimations().forEach(a => a.cancel());
       }
     }
@@ -7082,6 +7071,7 @@ async function phongThanhDuongUlt(u, tok) {
 
   const g=nt(u), targets=shuffled(g.es()).slice(0,Math.max(1,Math.floor(PTD_TARGETS))); if(!targets.length)return;
   const S=SEQ.PTDCast, cast=seqOverlay(u,S,120), oldZ=u.el.style.zIndex;
+  cast.el.classList.add('bf-ptd-cast');
   const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms))), n=Math.max(1,Math.floor(PTD_HITS));
   let sound;
   try {

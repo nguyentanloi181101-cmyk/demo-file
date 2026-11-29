@@ -174,23 +174,74 @@ window.HERO_DATA = {
     "name": "Trương Tam Phong",
     "emoji": "🧙🏻‍♂️",
     "role": "skill",
-    "img": "truong-tam-phong.webp?v=20261129body1",
-    "body": "truong-tam-phong.webp?v=20261129body1",
+    "img": "truong-tam-phong.webp?v=20261129body2",
+    "body": "truong-tam-phong-body.webp?v=20261129body2",
     "bodyH": 80,
-    "stats": { "hp": 3500, "atk": 290, "spd": 40, "startRage": 100, "alwaysUlt": true },
-    "combat": { "def": 60, "dodge": 5, "acc": 300, "crit": 10, "critDmg": 2, "tough": 20, "pierce": 20, "block": 15 },
+    "stats": {
+      "hp": 3500,
+      "atk": 290,
+      "spd": 40,
+      "startRage": 100,
+      "alwaysUlt": true
+    },
+    "combat": {
+      "def": 60,
+      "dodge": 5,
+      "acc": 300,
+      "crit": 10,
+      "critDmg": 2,
+      "tough": 20,
+      "pierce": 20,
+      "block": 15
+    },
     "tia": 1,
-    "constants": { "lv": 73, "star": 3, "border": "orange", "ultName": "Thái Cực Quyền" },
+    "constants": {
+      "lv": 73,
+      "star": 3,
+      "border": "orange",
+      "ultName": "Thái Cực Quyền"
+    },
     "audio": "04-truong-tam-phong.mp3?v=2",
     "sprites": {
-      "ttpIdle": {"src":"truong-tam-phong-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
-      "ttpCast": {"src":"truong-tam-phong-ult.webp?v=20261129body1","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
-      "ttpStorm": { "src": "truong-tam-phong-storm.webp?v=32", "cw": 128, "ch": 128, "n": 16 },
-      "ttpBagua": { "src": "truong-tam-phong-bagua.webp?v=32", "cw": 128, "ch": 126, "n": 16 }
+      "ttpIdle": {
+        "src": "truong-tam-phong-idle.webp?v=20261129body2",
+        "cw": 336,
+        "ch": 336,
+        "n": 16,
+        "face": "R"
+      },
+      "ttpCast": {
+        "src": "truong-tam-phong-ult.webp?v=20261129body2",
+        "cw": 336,
+        "ch": 336,
+        "n": 16,
+        "face": "R"
+      },
+      "ttpStorm": {
+        "src": "truong-tam-phong-storm.webp?v=32",
+        "cw": 128,
+        "ch": 128,
+        "n": 16
+      },
+      "ttpBagua": {
+        "src": "truong-tam-phong-bagua.webp?v=32",
+        "cw": 128,
+        "ch": 126,
+        "n": 16
+      }
     },
-    "idle": { "sheet": "ttpIdle", "h": 120, "ms": 1500 },
+    "idle": {
+      "sheet": "ttpIdle",
+      "h": 120,
+      "ms": 1500
+    },
     "ultFn": "taichiUlt",
-    "skillConfig": { "TAICHI_MULT": 1, "TAICHI_HITS": 4, "TAICHI_BLEED_TURNS": 2, "TAICHI_BLEED_PCT": 0.4 }
+    "skillConfig": {
+      "TAICHI_MULT": 1,
+      "TAICHI_HITS": 4,
+      "TAICHI_BLEED_TURNS": 2,
+      "TAICHI_BLEED_PCT": 0.4
+    }
   },
 
   // ===== 5 · Âu Cơ =====
@@ -268,18 +319,69 @@ window.HERO_DATA = {
     "name": "Thủy Long",
     "emoji": "🐲",
     "role": "tank",
-    "img": "thuy-long.webp?v=20261129body1",
-    "body": "thuy-long.webp?v=20261129body1",
+    "img": "thuy-long.webp?v=20261129body2",
+    "body": "thuy-long-body.webp?v=20261129body2",
     "bodyH": 80,
-    "stats": { "hp": 5000, "atk": 300, "spd": 1000, "startRage": 100, "alwaysUlt": true, "taunt": true },
-    "combat": { "def": 120, "dodge": 70, "acc": 300, "crit": 10, "critDmg": 2, "tough": 30, "pierce": 10, "block": 30 },
+    "stats": {
+      "hp": 5000,
+      "atk": 300,
+      "spd": 1000,
+      "startRage": 100,
+      "alwaysUlt": true,
+      "taunt": true
+    },
+    "combat": {
+      "def": 120,
+      "dodge": 70,
+      "acc": 300,
+      "crit": 10,
+      "critDmg": 2,
+      "tough": 30,
+      "pierce": 10,
+      "block": 30
+    },
     "tia": 1,
-    "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Thủy Thần Hộ Thể" },
+    "constants": {
+      "lv": 70,
+      "star": 5,
+      "border": "orange",
+      "ultName": "Thủy Thần Hộ Thể"
+    },
     "audio": "08-thuy-long.mp3?v=3",
     "ultFn": "waterUlt",
-    "sprites": {"tlIdle":{"src":"thuy-long-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},"tlUlt":{"src":"thuy-long-ult.webp?v=1","cw":270,"ch":220,"n":25,"face":"R"},"tlDragon":{"src":"rong-bay-idle.webp?v=1","cw":307,"ch":204,"n":25}},
-    "idle": { "sheet": "tlIdle", "h": 120, "ms": 1200 },
-    "skillConfig": { "TL_BUBBLES": 36, "TL_HITS": 5, "TL_MULT": 1, "TL_RAGE": 50 }
+    "skillConfig": {
+      "TL_BUBBLES": 36,
+      "TL_HITS": 5,
+      "TL_MULT": 1,
+      "TL_RAGE": 50
+    },
+    "idle": {
+      "sheet": "tlIdle",
+      "h": 120,
+      "ms": 1200
+    },
+    "sprites": {
+      "tlIdle": {
+        "src": "thuy-long-idle.webp?v=20261129body2",
+        "cw": 307,
+        "ch": 204,
+        "n": 25,
+        "face": "R"
+      },
+      "tlUlt": {
+        "src": "thuy-long-ult.webp?v=1",
+        "cw": 270,
+        "ch": 220,
+        "n": 25,
+        "face": "R"
+      },
+      "tlDragon": {
+        "src": "rong-bay-idle.webp?v=1",
+        "cw": 307,
+        "ch": 204,
+        "n": 25
+      }
+    }
   },
 
   // ===== 9 · Đông Phương Cô Nương =====
@@ -792,8 +894,8 @@ window.HERO_DATA = {
   "name": "Phong Thanh Dương",
   "emoji": "⚔️",
   "role": "skill",
-  "img": "phong-thanh-duong.webp",
-  "body": "phong-thanh-duong-body.webp",
+  "img": "phong-thanh-duong.webp?v=20261129body2",
+  "body": "phong-thanh-duong.webp?v=20261129body2",
   "bodyH": 96,
   "stats": {
     "hp": 6000,
@@ -820,17 +922,23 @@ window.HERO_DATA = {
   "audio": "phong-thanh-duong-ult.mp3",
   "sprites": {
     "PTDIdle": {
-      "src": "phong-thanh-duong-idle.webp",
-      "cw": 320,
-      "ch": 320,
-      "n": 16,
+      "src": "phong-thanh-duong-idle.webp?v=20261129body2",
+      "cw": 362,
+      "ch": 362,
+      "n": 12,
+      "grid": true,
+      "cols": 4,
+      "rows": 3,
       "face": "R"
     },
     "PTDCast": {
-      "src": "phong-thanh-duong-ult.webp",
-      "cw": 320,
-      "ch": 320,
+      "src": "phong-thanh-duong-ult.webp?v=20261129body2",
+      "cw": 315.75,
+      "ch": 311.5,
       "n": 16,
+      "grid": true,
+      "cols": 4,
+      "rows": 4,
       "face": "R"
     }
   },
