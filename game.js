@@ -502,7 +502,7 @@ window.GP = (function () {
     stats:{hp:6500,atk:700,spd:1600}, combat:{def:320,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'sup', tia:1, constants:{lv:1,star:1,border:'purple',ultName:'Vĩnh Đông Chi Vực'},
     idle:{sheet:'tuyetDeIdle',h:130,ms:1900}, ultFn:'tuyetDeUlt', audio:'tuyet-de-ult.mp3',
-    sprites:{tuyetDeIdle:{src:'tuyet-de-idle.webp?v=20261129heroes3',cw:128,ch:128,n:16,face:'R'},tuyetDeUlt:{src:'tuyet-de-ult.webp?v=20261129heroes3',cw:128,ch:128,n:16,face:'R'},tuyetDeFx:{src:'ulti-tuyet-de.webp?v=20261129heroes3',cw:128,ch:126,n:16,face:'R'}},
+    sprites:{tuyetDeIdle:{src:'tuyet-de-idle.png?v=20261129heroes8',cw: 313.5, ch: 313.5, grid:true,n:16,face:'R',directBattleSize:true},tuyetDeUlt:{src:'tuyet-de-ult.png?v=20261129heroes8',cw: 313.5, ch: 313.5, grid:true,n:16,face:'R'},tuyetDeSnow:{src:'tuyet-de-snowflake.png?v=20261129heroes9',cw:1254,ch:1254,n:1}},
     skillConfig:{TDE_HITS:4,TDE_FREEZE:2}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 58271)) window.HERO_DATA.heroes.push({
@@ -520,8 +520,8 @@ window.GP = (function () {
   // Tướng CŨ (id 0-34): id cũ vẫn là khóa lưu tiến trình / cấu hình admin nên KHÔNG đổi; cặp ID mới khai ở bảng HERO_UID dưới đây (admin.html có bảng y hệt).
   // Tướng MỚI: id = ID số 5 chữ số + trường key = ID chữ. Sai 1 trong 2 (hoặc trùng) → bộ nạp BỎ tướng đó và báo lỗi trong Console.
   const joinName = s => String(s || '').replace(/Đ/g, 'D').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id": 90770, "key": "luctieuphung", "slug": "luc-tieu-phung", "name": "Lục Tiểu Phụng", "emoji": "🪭", "role": "skill", "img": "luc-tieu-phung.webp", "body": "luc-tieu-phung-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Phụng Vĩ Cữu Thiên"}, "audio": "luc-tieu-phung-ult.mp3", "sprites": {"LTPIdle": {"src": "luc-tieu-phung-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "LTPCast": {"src": "luc-tieu-phung-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "LTPFx": {"src": "luc-tieu-phung-fx.webp", "cw": 320, "ch": 320, "n": 16}}, "idle": {"sheet": "LTPIdle", "h": 120, "ms": 1600}, "ultFn": "luctieuphungUlt", "skillConfig": {"LTP_HITS": 4, "LTP_DODGE": 0.7, "LTP_TURNS": 2, "LTP_ATK": 0.5}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "img": "tay-mon-xuy-tuyet.webp", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "audio": "tay-mon-xuy-tuyet-ult.mp3", "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTFx": {"src": "tay-mon-xuy-tuyet-fx.webp", "cw": 320, "ch": 320, "n": 16}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","img":"luc-tieu-phung.png?v=20261129ltp1","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2},"LTPFx":{"src":"luc-tieu-phung-fx.png?v=20261129ltp3","cw":362,"ch":362,"n":12,"grid":true,"cols":6,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "img": "tay-mon-xuy-tuyet.webp", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTFx": {"src":"tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1","cw":341.3333333333333,"ch":341,"n":12,"grid":true,"cols":6,"rows":2}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "img": "phong-thanh-duong.webp", "body": "phong-thanh-duong-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src": "phong-thanh-duong-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "PTDCast": {"src": "phong-thanh-duong-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "img": "tieu-long-nu.webp", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "img": "dong-phuong-bat-bai.webp", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
@@ -1247,7 +1247,7 @@ function tdEnsureScreen() {
   if (document.getElementById('screen-thandan')) return;
   const ref = document.getElementById('screen-giangho') || document.querySelector('.screen'); if (!ref || !ref.parentNode) return;
   const sc = document.createElement('div'); sc.className = 'screen'; sc.id = 'screen-thandan';
-  sc.innerHTML = '<div class="td-head"><button class="td-back" onclick="switchScreen(\'giangho\')">◀</button><div class="td-title">⛩️ THẦN ĐÀN</div><div class="td-rst" id="td-rst"></div></div>' +
+  sc.innerHTML = '<div class="td-head"><button class="td-back" onclick="switchScreen(\'giangho\')">Trở về</button><div class="td-title">⛩️ THẦN ĐÀN</div><div class="td-rst" id="td-rst"></div></div>' +
     '<div class="td-tabs" id="td-tabs"></div><div class="td-body" id="td-body"></div>';
   ref.parentNode.appendChild(sc);
 }
@@ -1597,7 +1597,7 @@ const SM_W = 1199, SM_H = 1312;
 const SM_FIT = 'blur';
 
 /* Bật = vẽ thêm số Ải bằng code (dùng khi ảnh KHÔNG có sẵn chữ "Ải N"). */
-const SM_DRAW_LABEL = false;
+const SM_DRAW_LABEL = true;
 
 /* Mỗi trang = 1 ảnh = 9 Ải liên tiếp.
    x,y = tâm CỔNG của Ải (khi direct:true) tính theo hệ toạ độ w×h của trang.
@@ -1605,25 +1605,48 @@ const SM_DRAW_LABEL = false;
    nodeW = bề rộng vùng bấm (% bề rộng ảnh). back = vị trí nút "Trở về".
    CĂN TAY: mở màn chọn Ải, nhấn F2, kéo từng cổng cho đúng, bấm "Sao chép" rồi dán đè lên trang tương ứng. */
 const STAGE_PAGES = [
-  { from: 1, img: 'giang-ho/ai-map-1.webp', w: 1000, h: 1500, direct: true, nodeW: 20,
-    back: { x: 109, y: 147 }, nodes: [
-    { n: 1, x: 205, y: 433 }, { n: 2, x: 503, y: 433 }, { n: 3, x: 803, y: 433 },
-    { n: 4, x: 201, y: 707 }, { n: 5, x: 504, y: 707 }, { n: 6, x: 825, y: 707 },
-    { n: 7, x: 197, y: 1023 }, { n: 8, x: 513, y: 1023 }, { n: 9, x: 842, y: 1023 }
+  { from: 1, img: 'giang-ho/ban-do/than-dan.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 1, x: 169, y: 515 }, { n: 2, x: 472, y: 515 }, { n: 3, x: 769, y: 515 },
+    { n: 4, x: 769, y: 735 }, { n: 5, x: 472, y: 735 }, { n: 6, x: 169, y: 735 },
+    { n: 7, x: 169, y: 961 }, { n: 8, x: 472, y: 961 }, { n: 9, x: 769, y: 961 }
   ]},
-  { from: 10, img: 'giang-ho/ai-map-2.webp', w: 1199, h: 1312, direct: true, nodeW: 24,
-    back: { x: 115, y: 138 }, nodes: [
-    { n: 10, x: 242, y: 966 }, { n: 11, x: 621, y: 964 }, { n: 12, x: 986, y: 978 },
-    { n: 13, x: 245, y: 657 }, { n: 14, x: 607, y: 657 }, { n: 15, x: 980, y: 657 },
-    { n: 16, x: 248, y: 412 }, { n: 17, x: 626, y: 424 }, { n: 18, x: 975, y: 426 }
+  { from: 10, img: 'giang-ho/ban-do/tron.png', w: 941, h: 1672, direct: true, nodeW: 21,
+    back: { x: 108, y: 142 }, nodes: [
+    { n: 10, x: 480, y: 1478 }, { n: 11, x: 273, y: 1267 }, { n: 12, x: 673, y: 1137 },
+    { n: 13, x: 273, y: 975 }, { n: 14, x: 682, y: 809 }, { n: 15, x: 273, y: 667 },
+    { n: 16, x: 668, y: 515 }, { n: 17, x: 268, y: 393 }, { n: 18, x: 687, y: 266 }
   ]},
-  { from: 19, img: 'giang-ho/ai-map-3.webp', w: 1199, h: 1312, direct: true, nodeW: 24,
-    back: { x: 115, y: 138 }, nodes: [
-    { n: 19, x: 629, y: 1085 }, { n: 20, x: 280, y: 913 }, { n: 21, x: 906, y: 947 },
-    { n: 22, x: 389, y: 733 }, { n: 23, x: 917, y: 764 }, { n: 24, x: 698, y: 599 },
-    { n: 25, x: 421, y: 478 }, { n: 26, x: 919, y: 412 }, { n: 27, x: 655, y: 303 }
+  { from: 19, img: 'giang-ho/ban-do/bao-kho.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 19, x: 169, y: 471 }, { n: 20, x: 472, y: 471 }, { n: 21, x: 769, y: 471 },
+    { n: 22, x: 769, y: 696 }, { n: 23, x: 472, y: 696 }, { n: 24, x: 169, y: 696 },
+    { n: 25, x: 169, y: 929 }, { n: 26, x: 472, y: 929 }, { n: 27, x: 769, y: 929 }
+  ]},
+  { from: 28, img: 'giang-ho/ban-do/dao-tien.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 28, x: 169, y: 485 }, { n: 29, x: 472, y: 485 }, { n: 30, x: 769, y: 485 },
+    { n: 31, x: 769, y: 714 }, { n: 32, x: 472, y: 714 }, { n: 33, x: 169, y: 714 },
+    { n: 34, x: 169, y: 949 }, { n: 35, x: 472, y: 949 }, { n: 36, x: 769, y: 949 }
+  ]},
+  { from: 37, img: 'giang-ho/ban-do/danh-tuong-lau.png', w: 941, h: 1672, direct: true, nodeW: 21,
+    back: { x: 108, y: 142 }, nodes: [
+    { n: 37, x: 209, y: 378 }, { n: 38, x: 483, y: 421 }, { n: 39, x: 747, y: 500 },
+    { n: 40, x: 237, y: 630 }, { n: 41, x: 452, y: 749 }, { n: 42, x: 720, y: 869 },
+    { n: 43, x: 247, y: 1015 }, { n: 44, x: 465, y: 1150 }, { n: 45, x: 730, y: 1264 }
+  ]},
+  { from: 46, img: 'giang-ho/ban-do/hang-tu-linh.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 46, x: 169, y: 475 }, { n: 47, x: 472, y: 475 }, { n: 48, x: 769, y: 475 },
+    { n: 49, x: 769, y: 696 }, { n: 50, x: 472, y: 696 }, { n: 51, x: 169, y: 696 },
+    { n: 52, x: 169, y: 931 }, { n: 53, x: 472, y: 931 }, { n: 54, x: 769, y: 931 }
+  ]},
+  { from: 55, img: 'giang-ho/ban-do/luan-kiem.png', w: 938, h: 1677, direct: true, nodeW: 21,
+    back: { x: 108, y: 143 }, nodes: [
+    { n: 55, x: 441, y: 1226 }, { n: 56, x: 673, y: 1068 }, { n: 57, x: 245, y: 961 },
+    { n: 58, x: 752, y: 812 }, { n: 59, x: 445, y: 691 }, { n: 60, x: 201, y: 560 },
+    { n: 61, x: 735, y: 475 }, { n: 62, x: 337, y: 369 }, { n: 63, x: 686, y: 248 }
   ]}
-  /* Ảnh 4 (Ải 28–36) bổ sung sau */
 ];
 const SM_MAX_STAGE = 100;
 const SM_ORB_UP = 105; /* cổng nằm phía trên bảng số bấy nhiêu px */
@@ -1631,7 +1654,7 @@ const SM_ORB_UP = 105; /* cổng nằm phía trên bảng số bấy nhiêu px *
 let smPage = -1;
 /* kích thước THẬT của từng ảnh. Khai báo sẵn để lần vẽ đầu (ảnh chưa tải xong, nhất là mạng chậm) đã đúng tỉ lệ, không bị nhảy vị trí cổng Ải khi ảnh về; vẫn tự đo lại khi ảnh tải xong.
    Thay ảnh bản đồ bằng ảnh khác kích thước thì sửa số ở đây (toạ độ cổng trong STAGE_PAGES vẫn theo w×h riêng của từng trang). */
-const smDims = { 'giang-ho/ai-map-1.webp': { w: 1024, h: 1536 }, 'giang-ho/ai-map-2.webp': { w: 1024, h: 1536 }, 'giang-ho/ai-map-3.webp': { w: 1024, h: 1536 } };
+const smDims = Object.fromEntries(STAGE_PAGES.map(({img,w,h})=>[img,{w,h}]));
 
 /* Kích thước hệ toạ độ của trang: ưu tiên pg.w/pg.h (nếu khai báo), rồi kích thước thật của ảnh, cuối cùng SM_W×SM_H */
 function smSize(pg) {
@@ -1750,11 +1773,11 @@ function stageMapRender(host) {
   }).join('');
 
   host.innerHTML = `
-    <div class="sm-wrap sm-fit-${SM_FIT}" style="--bg:url('${pg.img}')">
+    <div class="sm-wrap sm-platforms sm-fit-${SM_FIT}" style="--bg:url('${pg.img}')">
       <div class="sm-bgfill"></div>
       <div class="sm-stage" style="--r:${sz.R};background-image:url('${pg.img}')">
         ${nodes}
-        <button class="sm-back ${smEditOn ? 'sm-editing' : ''}" style="left:${(bk.x / W) * 100}%;top:${(bk.y / H) * 100}%" aria-label="Trở về">${smEditOn ? '↩' : ''}</button>
+        <button class="sm-back ${smEditOn ? 'sm-editing' : ''}" style="left:${(bk.x / W) * 100}%;top:${(bk.y / H) * 100}%" aria-label="Trở về">${smEditOn ? '↩' : 'Trở về'}</button>
         ${smPage > 0 ? '<button class="sm-arrow sm-prev" aria-label="Trang trước">‹</button>' : ''}
         ${smPage < STAGE_PAGES.length - 1 ? '<button class="sm-arrow sm-next" aria-label="Trang sau">›</button>' : ''}
       </div>
@@ -2135,9 +2158,9 @@ const seqT = ms => (typeof battleFast !== 'undefined' && battleFast) ? 0 : ms * 
 const seqFlip = (s, side) => (side === 'hero') !== (s.face === 'R');
 // HTML dáng đứng (thay ảnh thân tĩnh) — gọi từ applyRole trong battle/engine.js
 // Ảnh gốc các chuỗi khung quay mặt sang TRÁI: đội ta (bên trái) phải lật ngang để nhìn sang phải, đội địch (bên phải) giữ nguyên → 2 đội nhìn vào nhau
-function seqIdleHTML(id, hb, side) {   // ưu tiên rig xương (JSON) nếu tướng có trong HERO_RIG, không thì chuỗi ảnh như cũ
+function seqIdleHTML(id, hb, side, depth) {   // ưu tiên rig xương (JSON) nếu tướng có trong HERO_RIG, không thì chuỗi ảnh như cũ
   const rg = heroRigOf(id);
-  return rg ? heroRigIdleHTML(id, hb, side, rg) : seqIdleHTMLSeq(id, hb, side);
+  return rg ? heroRigIdleHTML(id, hb, side, rg) : seqIdleHTMLSeq(id, hb, side, depth);
 }
 function rigPlaceholderAttr(s) { return s && s.staticFallback ? ' data-rig-placeholder="1"' : ''; }
 function rigPlaceholderStyle(s) { return s && s.staticFallback ? 'background:url(' + s.src + ') center bottom/contain no-repeat;' : ''; }
@@ -2148,18 +2171,38 @@ function heroRigIdleHTML(id, hb, side, rg) {   // cùng hình học với dáng 
   return '<div class="hero-seq hero-rig" data-hid="' + id + '" data-side="' + side + '" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip({ face: rg.face }, side) ? 'transform:scaleX(-1);' : '') + 'animation:none">' +
     '<canvas data-rig="' + rg.slug + '" data-hero="' + id + '"' + rigPlaceholderAttr(fallback) + ' style="display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;' + rigPlaceholderStyle(fallback) + '"></canvas></div>';
 }
-function seqIdleHTMLSeq(id, hb, side) {
+function seqGridBackground(s) {
+  return (s.cols || 4) * 100 + '% ' + (s.rows || 4) * 100 + '%';
+}
+function seqGridAnimation(s, ms) {
+  return (s.rows === 2 ? 'seqGridTwoRows' : 'seqGrid') + ' ' + ms + 'ms step-end infinite';
+}
+function seqIdleHTMLSeq(id, hb, side, depth = 1) {
   const c = SEQ_IDLE[id]; if (!c) return '';
-  const s = SEQ[c.sheet], h = s.staticFallback && HERO_RIG[id] ? HERO_RIG[id].h : c.h, w = Math.round(h * s.cw / s.ch), lift = h - ((hb && hb.bodyH) || 76) - Math.round((s.drop || 0) * h);
+  const s = SEQ[c.sheet];
+  const h = s.staticFallback && HERO_RIG[id] ? HERO_RIG[id].h : Math.round(c.h * depth);
+  const w = Math.round(h * s.cw / s.ch);
+  const lift = h - Math.round(((hb && hb.bodyH) || 76) * depth) - Math.round((s.drop || 0) * h);
+  if (s.grid) {
+    return '<div class="hero-seq" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + seqGridBackground(s) + ';animation:' + seqGridAnimation(s,c.ms) + '"></div>';
+  }
   return '<div class="hero-seq" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + (w * s.n) + 'px ' + h + 'px;--end:' + (-w * s.n) + 'px;--ms:' + c.ms + 'ms;animation:' + (s.staticFallback ? 'none' : 'seqRun ' + c.ms + 'ms steps(' + s.n + ') infinite') + '"></div>';
 }
 // Phần tử hiển thị chuỗi khung, rộng w px. d.show(i) = dừng ở khung i; d.loop(ms) = lặp liên tục.
 function seqEl(s, w) {
   const h = Math.round(w * s.ch / s.cw), d = document.createElement('div');
+  const cols = s.cols || 4, rows = s.rows || 4;
   d.className = 'hero-seq'; d.style.width = w + 'px'; d.style.height = h + 'px';
-  d.style.backgroundImage = 'url(' + s.src + ')'; d.style.backgroundSize = (w * s.n) + 'px ' + h + 'px';
-  d.show = i => { i = Math.max(0, Math.min(s.n - 1, Math.floor(Number(i) || 0))); if (d.style.animation !== 'none') d.style.animation = 'none'; const pos = (-i * w) + 'px 0px'; if (d.style.backgroundPosition !== pos) d.style.backgroundPosition = pos; };
-  d.loop = ms => { d.style.setProperty('--end', (-w * s.n) + 'px'); d.style.animation = 'seqRun ' + ms + 'ms steps(' + s.n + ') infinite'; };
+  d.style.backgroundImage = 'url(' + s.src + ')'; d.style.backgroundSize = s.grid ? seqGridBackground(s) : (w * s.n) + 'px ' + h + 'px';
+  d.show = i => {
+    i = Math.max(0, Math.min(s.n - 1, Math.floor(Number(i) || 0)));
+    if (d.style.animation !== 'none') d.style.animation = 'none';
+    d.style.backgroundPosition = s.grid ? (i % cols) * 100 / (cols - 1) + '% ' + Math.floor(i / cols) * 100 / (rows - 1) + '%' : (-i * w) + 'px 0px';
+  };
+  d.loop = ms => {
+    if (s.grid) { d.style.animation = seqGridAnimation(s,ms); return; }
+    d.style.setProperty('--end', (-w * s.n) + 'px'); d.style.animation = 'seqRun ' + ms + 'ms steps(' + s.n + ') infinite';
+  };
   d.show(0); if(window.HBNPerf) HBNPerf.canvasSprite(d,s,w,h); return d;
 }
 // Phủ chuỗi khung lên tướng u (ẩn ảnh thân/dáng đứng trong lúc diễn, căn đáy giữa). end() trả lại như cũ.
@@ -2186,6 +2229,9 @@ function seqAvatarHTML(id, w, extraStyle) {   // ưu tiên rig xương (JSON) n�
 function seqAvatarSeqHTML(id, w, extraStyle) {
   const c = SEQ_IDLE[id]; if (!c) return '';
   const s = SEQ[c.sheet];
+  if (s.grid) {
+    return '<div class="seq-av" style="width:' + (typeof w === 'number' ? w + 'px' : w) + ';aspect-ratio:' + s.cw + '/' + s.ch + ';background-image:url(' + s.src + ');background-size:' + seqGridBackground(s) + ';animation:' + seqGridAnimation(s,c.ms) + ';' + (extraStyle || '') + '"></div>';
+  }
   return '<div class="seq-av" style="width:' + (typeof w === 'number' ? w + 'px' : w) + ';aspect-ratio:' + s.cw + '/' + s.ch + ';background-image:url(' + s.src + ');background-size:' + (s.n * 100) + '% 100%;--ms:' + c.ms + 'ms;--stp:' + Math.max(1, s.n - 1) + ';' + (s.staticFallback ? 'animation:none;' : '') + (extraStyle || '') + '"></div>';
 }
 
@@ -2377,13 +2423,19 @@ function seqAvatarSeqHTML(id, w, extraStyle) {
       if (!lock && tsView === 'merge') { document.getElementById('ts-note').innerHTML = ''; document.getElementById('ts-list').innerHTML = tsMergeHTML(); return; }
       document.getElementById('ts-note').innerHTML = lock
         ? `Chọn Bảo Vật gắn vào <b>Khung ${tsCtx + 1}</b> (${tsOfFrame(tsCtx).length}/${TS_PER_HERO}). Bấm ô khung để gắn / tháo.`
-        : `Tăng cấp: dùng Búa ${icoImg('hammer', '1.2em')} (1 búa = ${TS_HAM_EXP} EXP, bạn có <b>${fmtN(hammerCount())}</b> ${icoImg('hammer', '1.2em')}). Tăng sao: tiêu 1 Bảo Vật cùng loại (chưa gắn) để +1★ (% tăng theo phẩm chất, màu viền = phẩm chất). Bảo Vật giúp tăng sức mạnh Võ Hiệp. Mỗi khung gắn tối đa ${TS_PER_HERO} Bảo Vật và không được trùng loại, gắn vào khung nào thì tướng đứng ở khung đó nhận chỉ số (giống trang bị). Bấm ô khung để gắn / đổi, bấm ✕ để tháo. Ghép mảnh ở tab <b>Mảnh Bảo Vật</b> (${TS_MERGE_COST} mảnh = 1 Bảo Vật).`;
-      document.getElementById('ts-list').innerHTML = tsBag.map(t => {
+        : `<div class="management-resource">${icoImg('hammer', '1.2em')} <span>Búa đang có</span><b>${fmtN(hammerCount())}</b></div>
+           <details class="management-help"><summary>Cách nâng và gắn Bảo Vật</summary><ul>
+             <li><b>Tăng cấp.</b> Mỗi Búa cộng ${TS_HAM_EXP} EXP.</li>
+             <li><b>Tăng sao.</b> Dùng 1 Bảo Vật cùng loại chưa gắn. Mức tăng phụ thuộc phẩm chất.</li>
+             <li><b>Gắn vào khung.</b> Tối đa ${TS_PER_HERO} Bảo Vật khác loại cho mỗi khung. Bấm ô khung để gắn hoặc đổi, bấm ✕ để tháo.</li>
+             <li><b>Ghép mảnh.</b> Cần ${TS_MERGE_COST} mảnh cùng loại trong mục Mảnh Bảo Vật.</li>
+           </ul></details>`;
+      document.getElementById('ts-list').innerHTML = tsBag.length ? tsBag.map(t => {
         const act = lock ? `tsToggle(${t.u})` : `frPick('ts',${t.u})`;
         return `<div class="ts-row"><div class="ts-ico"><div class="ts-em" style="${tsFrameStyle(tsKindOf(t.id))}">${tsIcon(t.id)}</div><div class="ts-nm">${tsName(t.id)} ${tsGradeTag(tsKindOf(t.id))}</div>${tsExpBar(t)}</div><div class="ts-link">🔗</div>${frSlot(t.f, act, `tsUnequip(${t.u})`)}
           <div class="ts-st"><b>Lv.${t.lv} <span style="color:#fbbf24">★${t.star}/${TS_STAR_MAX}</span></b>${tsLines(t)}${t.f >= 0 ? `<div class="ts-cnt">Khung ${t.f + 1} (${tsOfFrame(t.f).length}/${TS_PER_HERO})</div>` : ''}</div>
           <div class="ts-btns"><button class="btn-attack" ${t.lv >= TS_MAX ? 'disabled' : ''} title="Dùng 1 búa" onclick="tsUp(${t.u},1)">Tăng</button><button class="btn-close-battle" ${t.lv >= TS_MAX ? 'disabled' : ''} title="Dùng 10 búa" onclick="tsUp(${t.u},10)">+10</button><button class="btn-attack" style="background:linear-gradient(180deg,#a855f7,#6b21a8)" ${(t.star | 0) >= TS_STAR_MAX ? 'disabled' : ''} onclick="tsStarUp(${t.u})">⭐ Tăng sao</button></div></div>`;
-      }).join('');
+      }).join('') : '<p class="eq-empty">Bạn chưa có Bảo Vật.</p>';
     }
     // n = số búa muốn dùng (tối đa bằng số búa đang có; dừng khi đạt cấp tối đa). Mỗi búa +TS_HAM_EXP exp, đủ exp thì lên cấp.
     function tsUp(u, n) {
@@ -3446,10 +3498,20 @@ function addAccExp(n) {
       document.getElementById('eq-sub').innerHTML = eqLock
         ? `Chọn ${e.name} gắn vào Khung ${eqCtx + 1}. Tướng đứng ở khung nào thì nhận chỉ số của khung đó.`
         : eqMode === 'star'
-        ? `Tăng sao: tiêu ${EQ_STONE} (rơi từ Ải sau / quà hằng ngày) để +1★ cho món được chọn. Bạn có ${fmtN(skbQty(EQ_STONE))} ${gdIco(EQ_STONE, '🪨')}. Mỗi ★ +${Math.round(eqStarAdd() * 100)}% chỉ số gốc, mỗi cấp +${Math.round(eqLvAdd() * 100)}%. Tối đa ${eqStarMax()}★.`
+        ? `<div class="management-resource">${gdIco(EQ_STONE, '🪨')} <span>${EQ_STONE} đang có</span><b>${fmtN(skbQty(EQ_STONE))}</b></div>
+           <details class="management-help"><summary>Cách tăng sao</summary><ul>
+             <li>Dùng ${EQ_STONE} để tăng 1 sao, tối đa ${eqStarMax()} sao.</li>
+             <li>Mỗi sao tăng ${Math.round(eqStarAdd() * 100)}% chỉ số gốc, mỗi cấp tăng ${Math.round(eqLvAdd() * 100)}%.</li>
+             <li>Nhận ${EQ_STONE} từ ải sau hoặc quà hằng ngày.</li>
+           </ul></details>`
         : `Cấp acc ${accLevel} → trang bị nâng tối đa tới cấp ${eqLvCap()} (vượt Ải nhận EXP để lên cấp acc). Nâng cấp tốn Đá Linh từ Hang Tụ Linh. Gắn vào khung nào thì tướng đứng ở khung đó được cộng chỉ số.`;
-      const frBtn = f => { const h = f >= 0 && teamSlots[f] != null ? heroById(teamSlots[f]) : null, n = f >= 0 ? EQUIP.filter(x => eqAt(f, x.k)).length : eqBag.filter(i => i.f < 0).length; return `<button class="eq-tab ${f === eqFrameSel ? 'on' : ''}" onclick="eqSetFrame(${f})">${f >= 0 ? 'Khung ' + (f + 1) : '🎒 Túi đồ'} <small>${f >= 0 ? (h ? h.name : '(trống)') : n}</small></button>`; };
-      document.getElementById('eq-tabs').innerHTML = eqLock ? '' : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%">${[0, 1, 2, 3, 4, -1].map(frBtn).join('')}</div>`;
+      const frBtn = f => {
+        const h=f>=0 && teamSlots[f]!=null ? heroById(teamSlots[f]) : null;
+        const label=f>=0 ? 'Khung '+(f+1) : 'Túi đồ';
+        const sub=f>=0 ? (h?.name || 'Trống') : fmtN(eqBag.filter(it=>it.f<0).length)+' món';
+        return `<button class="eq-tab ${f===eqFrameSel?'on':''}" aria-pressed="${f===eqFrameSel}" onclick="eqSetFrame(${f})"><b>${label}</b><small>${sub}</small></button>`;
+      };
+      document.getElementById('eq-tabs').innerHTML = eqLock ? '' : [0, 1, 2, 3, 4, -1].map(frBtn).join('');
       const all = eqBag.filter(i => i.k === eqTab).sort((a, b) => a.id - b.id);
       const rank = it => eqBag.filter(i => i.k === it.k).sort((a, b) => a.id - b.id).indexOf(it) + 1;
       const list = eqLock
@@ -4057,7 +4119,10 @@ function addAccExp(n) {
       u.el.dataset.role = r; u.el.style.setProperty('--rc', ROLE_COLOR[r]);
       const sp = u.el.querySelector('.bf-sprite'), hb = heroById(u.id);
       if (u.id === 7 && sp && typeof pdMountIdle === 'function') { pdMountIdle(u, sp, Math.round(PD_IDLE_H * HERO_SCALE * (HERO_SIZE_ADJ[7] || 1))); return; }   // Phạm Dao: dáng đứng yên bằng chuỗi 20 khung hòa mượt (heros/pham-dao/pham-dao.js)
-      const sq = (typeof seqIdleHTML === 'function') ? seqIdleHTML(u.id, hb, u.side) : '';   // dáng đứng bằng chuỗi khung (hero-seq.js)
+      const directSize = SEQ[SEQ_IDLE[u.id]?.sheet]?.directBattleSize;
+      const depth = directSize ? Number(u.el.style.getPropertyValue('--dep')) || 1 : 1;
+      if (directSize && sp) sp.classList.add('bf-sprite-direct');
+      const sq = (typeof seqIdleHTML === 'function') ? seqIdleHTML(u.id, hb, u.side, depth) : '';   // dáng đứng bằng chuỗi khung (hero-seq.js)
       if (sp && sq) { if (!sp.querySelector('.hero-seq')) sp.innerHTML = sq; if(u.id===4){const d=sp.querySelector('.hero-seq');if(d)d.style.transform=u.side==='hero'?'none':'scaleX(-1)';} return; }
       if (sp && hb && hb.body && !sp.querySelector('.hero-body')) { sp.innerHTML = '<img class="hero-body" style="height:' + (hb.bodyH || 76) + 'px" src="' + hb.body + '">'; return; }
       if (sp && hb && hb.img && !hb.body && !sp.querySelector('.hero-body')) { sp.innerHTML = '<img class="hero-body hero-portrait" style="height:80px" src="' + hb.img + '">'; return; }
@@ -4528,7 +4593,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
     }
     function ultimateOnce(u, tok) {
       if (u.isSoldier) return lcUlt(u, tok);   // Lính phụ (cờ/kiếm/cung/đao/chuỳ/thương): heros/linh-cam.js
-      playHeroSound(u.id);
+      if (u.id !== 90770 && u.id !== 97950) playHeroSound(u.id);
       { const uf = heroUltFn(u.id); if (uf) return uf(u, tok); }   // tên hàm tuyệt kỹ khai báo trong heros/hero-data.js (ultFn)
       return attack(u, foesOf(u), ULT_HITS, u.atk * (u.sk || 1) / Math.max(1, ULT_HITS), tok, true);   // tổng = Công × HL, chia đều số đòn
     }
@@ -4898,6 +4963,8 @@ async function duCoUlt(u, tok) {
   const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms)));
   const nHit=Math.max(1,Math.floor(DUCO_HIT_COUNT)), per=u.atk*(u.sk||1)/nHit;
   const h=Math.round(Math.min(g.H*.8,340));
+  const grounded='translate(-50%,-100%)';
+  const offscreen=`translate(-50%,calc(-100% - ${g.H+h}px))`;
   const animate=(el,frames,ms,easing='linear')=>{const a=el.animate(frames,{duration:seqT(ms)||1,easing,fill:'both'});animations.push(a);return a;};
   const sword=(t,up)=>{
     const el=g.mk('bf-dc-sword','',t.x,t.y);
@@ -4910,23 +4977,33 @@ async function duCoUlt(u, tok) {
   try{
     u.el.querySelectorAll('.bf-sprite, .seq-over').forEach(el=>{hidden.push([el,el.style.visibility]);el.style.visibility='hidden';});
     const launch=sword(u,true);
-    animate(launch,[{opacity:0,transform:'translate(-50%,-100%) scale(.3)'},{opacity:1,transform:'translate(-50%,-100%) scale(1)'}],260,'ease-out');
+    animate(launch,[{opacity:0,transform:grounded+' scale(.3)'},{opacity:1,transform:grounded+' scale(1)'}],260,'ease-out');
     await wait(260);if(tok!==battleToken)return;
     sfxSwordFly();
-    animate(launch,[{opacity:1,transform:'translate(-50%,-100%)'},{opacity:1,transform:`translate(-50%,calc(-100% - ${g.H+h}px))`}],420,'ease-in');
+    animate(launch,[{transform:grounded},{transform:offscreen}],420,'ease-in');
     await wait(420);if(tok!==battleToken)return;
     launch.remove();
-    const falls=es0.filter(e=>e.alive).map(e=>({e,el:sword(e,false)}));
+    await wait(140);if(tok!==battleToken)return;
+    const falls=g.es().map(e=>({e,el:sword(e,false)}));
     if(!falls.length)return;
     sfxSwordFly();
-    falls.forEach(({el})=>animate(el,[{opacity:1,transform:`translate(-50%,calc(-100% - ${g.H+h}px))`},{opacity:1,transform:'translate(-50%,-100%)'}],460,'cubic-bezier(.5,0,.9,.6)'));
+    falls.forEach(({e,el})=>{
+      const startY=Math.ceil(e.y*g.H/100+e.el.offsetHeight/2);
+      animate(el,[{transform:`translate(-50%,calc(-100% - ${startY}px))`},{transform:grounded}],460,'ease-in');
+    });
     await wait(460);if(tok!==battleToken)return;
     sfxSwordStab();
     falls.forEach(({e,el})=>{
       if(!e.alive){el.remove();return;}
       const fl=g.mk('bf-bflash','',e.x,e.y);fl.style.top=el.style.top;fl.style.setProperty('--fc','#ffe7a0');fl.style.width='110px';fl.style.height='110px';fl.style.zIndex='107';
       animate(fl,[{opacity:1,transform:'translate(-50%,-50%) scale(.4)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.25},{opacity:0,transform:'translate(-50%,-50%) scale(1.5)'}],300,'ease-out');
-      animate(el,[{opacity:1,filter:'drop-shadow(0 0 18px #fff)'},{opacity:1,filter:'drop-shadow(0 0 8px #ffe7a0)',offset:.55},{opacity:0,filter:'drop-shadow(0 0 12px #fff)'}],380,'ease-out');
+      const planted='translate(-50%,calc(-100% + 8px))';
+      animate(el,[
+        {transform:grounded,opacity:1,filter:'drop-shadow(0 0 18px #fff)'},
+        {transform:planted,opacity:1,filter:'drop-shadow(0 0 14px #fff)',offset:.12},
+        {transform:planted,opacity:1,filter:'drop-shadow(0 0 8px #ffe7a0)',offset:.55},
+        {transform:planted,opacity:0,filter:'drop-shadow(0 0 12px #fff)'}
+      ],380,'ease-out');
     });
     const hit=j=>{falls.forEach(({e})=>{if(!e.alive)return;skillHit(e,per,u);if(j===0&&e.alive){pctMod(e,'spd',-DUCO_SLOW,DUCO_BUFF_TURNS,'debuff','duco');floatText(e,'⚡ TỐC -'+Math.round(DUCO_SLOW*100)+'%');}});refreshPanel();};
     hit(0);
@@ -5770,40 +5847,53 @@ var dragonUlt = phamDaoUlt;   // giữ tên cũ để index.html gọi dragonUlt
 /* VÔ NHAI TỬ (id 11): tuyệt kỹ cờ vây
    (tách từ index.html cũ — script) */
 
-    // Vô Nhai Tử: dùng SEQ.vntCast mới; bỏ hình cờ cũ, giữ sát thương từng lần và choáng.
-    // Sau đó: tướng địch có CÔNG cao nhất choáng VNT_STUN_TOP hiệp, VNT_STUN_OTHERS tướng ngẫu nhiên còn lại choáng VNT_STUN_OTHER hiệp
-    // Choáng dùng stunEnemy (engine); buff Công dùng addMod(kind 'buff') -> tự trừ lại Công khi hết VNT_ATK_TURNS hiệp, bị Độc Cô khoá tăng phúc thì không nhận
+    // Vô Nhai Tử: tung chiêu, phóng cờ xuống địch rồi gây choáng.
     function vntStun(e, turns) {
       stunEnemy(e, Math.max(turns, e.stun || 0));
       if (e.stun) floatText(e, '💫 CHOÁNG ' + turns + ' HIỆP');
     }
-    function vntAtkBuff(a, pct, turns) {
-      if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; }
-      addMod(a, 'atk', Math.round(a.atk * pct), turns, 'buff', 'vnt');
-      floatText(a, 'CÔNG +' + Math.round(pct * 100) + '%');
-    }
     async function goUlt(u, tok) {
       const VNT_STUN_TOP=cpParam(u,'VNT_STUN_TOP',window.VNT_STUN_TOP), VNT_STUN_OTHERS=cpParam(u,'VNT_STUN_OTHERS',window.VNT_STUN_OTHERS), VNT_STUN_OTHER=cpParam(u,'VNT_STUN_OTHER',window.VNT_STUN_OTHER);
-      const foes=foesOf(u).filter(e=>e.alive);if(!foes.length)return;
-      const S=SEQ.vntCast,I=SEQ.vntIdle,oldZ=u.el.style.zIndex,timers=[];
+      const g=nt(u), foes=g.es();if(!foes.length)return;
+      const S=SEQ.vntCast,I=SEQ.vntIdle,F=SEQ.vntFlag,oldZ=u.el.style.zIndex,timers=[];
       const at=(ms,fn)=>timers.push(setTimeout(()=>{if(tok===battleToken)fn();},seqT(ms)));
       const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms)));
       const cast=seqOverlay(u,S,Math.round(S.cw*SEQ_IDLE[u.id].h/I.ch));
+      const flagStart=900, hitInterval=130, frameMs=46, fallMs=5*frameMs, fadeMs=180;
+      const flagEnd=F.n*frameMs+fadeMs;
       try{
         u.el.style.zIndex=95;
         for(let i=0;i<S.n;i++)at(i*80,()=>cast.show(i));
         const strikes=Array.from({length:GO_STONES},()=>rand(foes));
-        strikes.forEach((e,k)=>at(900+5*46+k*130,()=>{
-          if(!e.alive)return;playGoStone();
-          for(let r=0,n=tiaOf(u);r<n&&e.alive;r++)hit(e,Math.max(1,Math.round(e.hp*GO_STONE_PCT)),false,u,false,undefined,{i:r,wait:rayWait(r)});
-        }));
-        await wait(Math.max(S.n*80,900+5*46+Math.max(0,strikes.length-1)*130));if(tok!==battleToken)return;
+        strikes.forEach((e,k)=>{
+          const start=flagStart+k*hitInterval;
+          let flag, sprite;
+          at(start,()=>{
+            const x=e.x+(Math.random()-.5)*5, y=e.y+(Math.random()-.5)*3;
+            flag=g.mk('bf-seq-fx','',x,y);
+            flag.style.top=`calc(${y}% + 34px)`;
+            flag.style.transform='translate(-50%,-90%)';
+            sprite=seqEl(F,170);
+            flag.appendChild(sprite);
+            sprite.animate([{transform:'translateY(-300px)',opacity:.2},{transform:'translateY(0)',opacity:1}],{duration:seqT(fallMs),easing:'cubic-bezier(.5,0,1,.6)',fill:'both'});
+          });
+          for(let i=1;i<F.n;i++) at(start+i*frameMs,()=>sprite.show(i));
+          at(start+fallMs,()=>{
+            if(!e.alive)return;
+            playGoStone();
+            for(let r=0,n=tiaOf(u);r<n&&e.alive;r++)hit(e,Math.max(1,Math.round(e.hp*GO_STONE_PCT)),false,u,false,undefined,{i:r,wait:rayWait(r)});
+          });
+          at(start+F.n*frameMs,()=>flag.animate([{opacity:1},{opacity:0}],{duration:seqT(fadeMs),fill:'forwards'}));
+          at(start+flagEnd,()=>flag.remove());
+        });
+        at(S.n*80,()=>cast.end());
+        await wait(Math.max(S.n*80,flagStart+Math.max(0,strikes.length-1)*hitInterval+flagEnd));if(tok!==battleToken)return;
         const alive=foes.filter(e=>e.alive);
         if(alive.length){
           const top=alive.reduce((b,e)=>e.atk>b.atk?e:b,alive[0]);vntStun(top,VNT_STUN_TOP);
           alive.filter(e=>e!==top).sort(()=>Math.random()-.5).slice(0,VNT_STUN_OTHERS).forEach(e=>vntStun(e,VNT_STUN_OTHER));
         }
-      }finally{timers.forEach(clearTimeout);cast.end();u.el.style.zIndex=oldZ;}
+      }finally{timers.forEach(clearTimeout);cast.end();g.made.forEach(el=>el.remove());u.el.style.zIndex=oldZ;}
     }
 
 /* === doan-du === */
@@ -6950,17 +7040,53 @@ async function luctieuphungUlt(u, tok) {
   const LTP_DODGE=cpParam(u,'LTP_DODGE',window.LTP_DODGE), LTP_ATK=cpParam(u,'LTP_ATK',window.LTP_ATK);
 
   const g=nt(u), targets=g.es(); if (!targets.length) return;
-  const S=SEQ.LTPCast,F=SEQ.LTPFx, cast=seqOverlay(u,S,120), oldZ=u.el.style.zIndex;
+  const S=SEQ.LTPCast,F=SEQ.LTPFx, cast=seqOverlay(u,S,174), oldZ=u.el.style.zIndex;
+  cast.el.classList.add('bf-ltp-cast');
   const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms))), n=Math.max(1,Math.floor(LTP_HITS));
+  const castWindup=[145,165];
   try {
     u.el.style.zIndex=99;
     g.as().forEach(a=>{if(noBuff(a))return; pctMod(a,'dodge',LTP_DODGE,LTP_TURNS,'buff','LTP:dodge'); pctMod(a,'atk',LTP_ATK,LTP_TURNS,'buff','LTP:atk'); });
     refreshPanel(); const per=u.atk*(u.sk||1)/n;
-    for(let i=0;i<S.n;i++){cast.show(i);await wait(75);if(tok!==battleToken)return;}
-    const locations=[g.box0(targets)];
-    const fx=locations.map(b=>{const d=g.mk('bf-seq-fx','',b.cx,b.cy), w=Math.round(Math.min(g.W*.65, 380));d.style.width=w+'px';d.style.height=w+'px';d.style.zIndex=104;const el=seqEl(F,w);d.appendChild(el);return el;});
+    for(let i=0;i<castWindup.length;i++){
+      cast.show(i);
+      await wait(castWindup[i]);
+      if(tok!==battleToken)return;
+    }
+    // Quạt mở: vòng lửa hiện. Phượng trong khung tung chiêu và bên địch cùng xoè cánh.
+    cast.show(2);
+    const b=g.box0(targets), d=g.mk('bf-seq-fx','',b.cx,b.cy);
+    const width=Math.round(Math.min(g.W*.72,410));
+    d.style.zIndex='104';
+    d.style.transform='translate(-50%,-75%)';
+    const phoenix=seqEl(F,width);
+    phoenix.classList.add('bf-ltp-phoenix');
+    if(seqFlip(S,u.side)) phoenix.style.transform='scaleX(-1)';
+    d.appendChild(phoenix);
     let hits=0;
-    for(let i=0;i<F.n;i++){fx.forEach(e=>e.show(i));while(hits<n && i>=Math.floor(hits*(F.n-1)/n)){targets.filter(e=>e.alive).forEach(e=>skillHit(e,per,u));hits++;refreshPanel();}await wait(80);if(tok!==battleToken)return;}
+    for(let i=0;i<F.n;i++){
+      phoenix.show(i);
+      if(i===3) cast.show(3);
+      if(i===5) cast.show(4);
+      if(i===9) cast.show(5);
+      if(i===6 && !battleFast) playHeroSound(u.id);
+      if(i===7 && !battleFast){
+        for(let j=0;j<12;j++){
+          const ember=g.mk('bf-ltp-ember','',b.cx,b.cy+4);
+          const spread=(j-5.5)*width/13;
+          ember.animate([
+            {transform:'translate(0,0) rotate(0deg)',opacity:1},
+            {transform:`translate(${spread}px,${-36-Math.random()*85}px) rotate(${spread}deg)`,opacity:0}
+          ],{duration:seqT(420),easing:'ease-out',fill:'both'});
+        }
+      }
+      while(hits<n && i>=3+Math.round(hits*6/Math.max(1,n-1))){
+        targets.filter(e=>e.alive).forEach(e=>skillHit(e,per,u));
+        hits++;refreshPanel();
+      }
+      await wait(i===6 || i===7 ? 160 : 96);
+      if(tok!==battleToken)return;
+    }
     
     dropDeadEffects(targets);refreshPanel();
   } finally {cast.end();u.el.style.zIndex=oldZ;g.made.forEach(d=>d.remove());}
@@ -7008,11 +7134,32 @@ async function taymonxuytuyetUlt(u, tok) {
     u.el.style.zIndex=99;
     g.as().forEach(a=>{if(noBuff(a))return; pctMod(a,'dodge',TMXT_DODGE,TMXT_TURNS,'buff','TMXT:dodge');  });
     refreshPanel(); const per=u.atk*(u.sk||1)/n;
-    for(let i=0;i<S.n;i++){cast.show(i);await wait(75);if(tok!==battleToken)return;}
-    const locations=targets.map(e=>({cx:e.x,cy:e.y}));
-    const fx=locations.map(b=>{const d=g.mk('bf-seq-fx','',b.cx,b.cy), w=Math.round(Math.min(g.W*.28, 180));d.style.width=w+'px';d.style.height=w+'px';d.style.zIndex=104;const el=seqEl(F,w);d.appendChild(el);return el;});
+    const windup=4;
+    for(let i=0;i<windup;i++){cast.show(i);await wait(65);if(tok!==battleToken)return;}
+    const fx=targets.map(e=>{
+      const d=g.mk('bf-seq-fx','',e.x,e.y);
+      d.style.zIndex='104';
+      d.style.transform='translate(-50%,-80%)';
+      const el=seqEl(F,Math.round(Math.min(g.W*.32,200)));
+      if(seqFlip(S,u.side)) el.style.transform='scaleX(-1)';
+      d.appendChild(el);
+      return el;
+    });
     let hits=0;
-    for(let i=0;i<F.n;i++){fx.forEach(e=>e.show(i));while(hits<n && i>=Math.floor(hits*(F.n-1)/n)){targets.filter(e=>e.alive).forEach(e=>skillHit(e,per,u));hits++;refreshPanel();}await wait(80);if(tok!==battleToken)return;}
+    for(let i=0;i<F.n;i++){
+      cast.show(windup+i);
+      fx.forEach(e=>e.show(i));
+      if(!battleFast){
+        if(i===6) sfxSwordFly();
+        if(i===8) sfxGlassBreak();
+      }
+      while(hits<n && i>=6+Math.round(hits*3/Math.max(1,n-1))){
+        targets.filter(e=>e.alive).forEach(e=>skillHit(e,per,u));
+        hits++;refreshPanel();
+      }
+      await wait(i===8 ? 135 : 85);
+      if(tok!==battleToken)return;
+    }
     targets.filter(e=>e.alive).forEach(e=>stunEnemy(e,Math.max(e.stun||0,TMXT_STUN)));
     dropDeadEffects(targets);refreshPanel();
   } finally {cast.end();u.el.style.zIndex=oldZ;g.made.forEach(d=>d.remove());}
@@ -7260,18 +7407,35 @@ async function tuyetDeUlt(u,tok) {
   const TDE_HITS=cpParam(u,'TDE_HITS',window.TDE_HITS), TDE_FREEZE=cpParam(u,'TDE_FREEZE',window.TDE_FREEZE);
 
   const g=nt(u), es=g.es(); if(!es.length)return;
-  const S=SEQ.tuyetDeUlt,F=SEQ.tuyetDeFx,timers=[],end=1500;
+  const S=SEQ.tuyetDeUlt,timers=[],end=1500;
   const at=(ms,fn)=>timers.push(setTimeout(()=>{if(tok===battleToken)fn();},seqT(ms)));
   const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms)));
   const n=Math.max(1,Math.floor(TDE_HITS)),per=u.atk*(u.sk||1)/n;
   let cast;
   try {
     cast=seqOverlay(u,S,Math.round(S.cw*((SEQ_IDLE[u.id]||{}).h||130)/S.ch));
-    const b=g.box0(es), fx=g.mk('bf-seq-fx','',b.cx,b.cy);
-    fx.style.zIndex='106';fx.style.pointerEvents='none';
-    const field=seqEl(F,Math.round(Math.max(130,Math.min(g.W*.95,Math.max(g.W*.65,(b.maxX-b.minX)*g.W/100+120,(b.maxY-b.minY)*g.H/100+120)))));fx.appendChild(field);
+    if (!battleFast) {
+      const snow=g.mk('bf-tuyet-snow','',0,0);
+      snow.setAttribute('aria-hidden','true');
+      snow.style.setProperty('--snow-fade',seqT(end)+'ms');
+      snow.style.setProperty('--snow-fall',(g.H+160)+'px');
+      const count=window.BattleQuality?.getQuality()==='low' ? 24 : 42;
+      for (let i=0;i<count;i++) {
+        const flake=document.createElement('img');
+        const size=i%7===0 ? 48+Math.random()*40 : 12+Math.random()*28;
+        const duration=seqT(1100+Math.random()*1000);
+        flake.src=SEQ.tuyetDeSnow.src;
+        flake.alt='';
+        flake.style.width=size+'px';
+        flake.style.left=((i+Math.random())/count*100)+'%';
+        flake.style.setProperty('--snow-drift',((Math.random()-.35)*150)+'px');
+        flake.style.setProperty('--snow-spin',(i%2 ? -1 : 1)*(120+Math.random()*240)+'deg');
+        flake.style.animationDuration=duration+'ms';
+        flake.style.animationDelay=(-Math.random()*duration)+'ms';
+        snow.appendChild(flake);
+      }
+    }
     for(let i=0;i<S.n;i++)at(i*end/S.n,()=>cast.show(i));
-    for(let i=0;i<F.n;i++)at(i*end/F.n,()=>field.show(i));
     for(let i=0;i<n;i++)at(n===1?1050:600+450*i/(n-1),()=>{
       es.forEach(e=>{if(e.alive)skillHit(e,per,u);});
       if(i===n-1)es.forEach(e=>{if(!e.alive)return;stunEnemy(e,Math.max(e.stun||0,TDE_FREEZE));if(e.stun>0)floatText(e,'ĐÓNG BĂNG');});
@@ -7292,18 +7456,55 @@ async function sonTinhUlt(u,tok) {
   const cast=seqOverlay(u,S,Math.round(S.cw*((SEQ_IDLE[u.id]||{}).h||130)/I.ch));
   const n=Math.max(1,Math.floor(STINH_HITS)), per=u.atk*(u.sk||1)/n;
   const mod=(t,k,p,kind,tag)=>{const old=(t.mods||[]).find(m=>m.k===k&&m.tag===tag);if(old){t[k]-=old.d;t.mods.splice(t.mods.indexOf(old),1);}pctMod(t,k,p,STINH_TURNS,kind,tag);};
+  const impact=760, lastHit=1180, end=1510;
+  const animate=(el,frames,ms,easing='linear')=>animations.push(el.animate(frames,{duration:seqT(ms)||1,easing,fill:'both'}));
+  const drop=(sprite,x,y,landsAt,fallMs,drift,spin)=>{
+    const rock=g.mk('bf-seq-fx bf-stinh-rock','',x,y);
+    rock.appendChild(sprite);
+    at(landsAt-fallMs,()=>{
+      rock.style.visibility='visible';
+      animate(rock,[
+        {transform:`translate(calc(-50% + ${drift}px),calc(-100% - ${y*g.H/100+20}px)) rotate(${spin}deg)`},
+        {transform:'translate(-50%,-100%) rotate(0deg)'}
+      ],fallMs,'cubic-bezier(.45,.12,.8,.65)');
+    });
+    at(landsAt,()=>{
+      animate(rock,[
+        {transform:'translate(-50%,-100%)',opacity:1},
+        {transform:'translate(-50%,-93%) scale(1.025,.96)',opacity:1,offset:.17},
+        {transform:'translate(-50%,-91%) scale(1.05,.94)',opacity:0}
+      ],290,'ease-out');
+      const dust=g.mk('bf-stinh-dust','',x,y);
+      animate(dust,[
+        {transform:'translate(-50%,-50%) scale(.3)',opacity:.95},
+        {transform:'translate(-50%,-58%) scale(1.8)',opacity:0}
+      ],300,'ease-out');
+    });
+  };
   try {
     g.as().forEach(a=>{if(noBuff(a))return; mod(a,'def',STINH_DEF,'buff','stinh:def'); (a.dn||(a.dn={})).stinhCC=STINH_TURNS+((a.side==='hero'||pvp)?1:0); refreshDbf(a);});
     es.forEach(e=>mod(e,'atk',-STINH_ATK,'debuff','stinh:atk'));
     for(let i=0;i<S.n;i++)at(i*1000/S.n,()=>cast.show(i));
-    for(let i=0;i<n;i++){
-      const t=(2000+3000*i/Math.max(1,n-1))/6;
-      const be=g.box0(es), rockW=Math.ceil(Math.max(g.W*0.85, g.W*(be.maxX-be.minX)/100+180, (g.H*(be.maxY-be.minY)/100+180)*F.cw/F.ch));
-      const rock=g.mk('bf-seq-fx','',be.cx,be.cy-65); rock.style.opacity='0'; rock.style.zIndex='106'; rock.appendChild(seqEl(F,rockW));
-      at(t-550/6,()=>{animations.push(rock.animate([{top:(be.cy-65)+'%',opacity:1},{top:be.cy+'%',opacity:1}],{duration:seqT(550/6)||1,fill:'forwards'}));});
-      at(t,()=>{rock.remove();if(target.alive)skillHit(target,per,u);refreshPanel();});
+    if (!battleFast) {
+      const be=g.box0(es);
+      const width=Math.ceil(Math.max(g.W*.72, (be.maxX-be.minX)*g.W/100+160));
+      drop(seqEl(F,width),be.cx,be.maxY+5,impact,550,-25,-9);
+      es.forEach((e,i)=>{
+        for(let j=0;j<2;j++){
+          const size=Math.round(38+Math.random()*34);
+          const pebble=document.createElement('div');
+          pebble.className='bf-stinh-pebble';
+          pebble.style.width=size+'px';
+          pebble.style.backgroundImage='url('+F.src+')';
+          drop(pebble,e.x+(j?3:-3),e.y+6,impact-70+i%5*45+j*155,390+Math.random()*95,j?40:-40,j?55:-40);
+        }
+      });
     }
-    refreshPanel(); await wait(1000); if(tok!==battleToken)return; dropDeadEffects(es);
+    for(let i=0;i<n;i++)at(impact+(lastHit-impact)*i/Math.max(1,n-1),()=>{
+      if(target.alive)skillHit(target,per,u);
+      refreshPanel();
+    });
+    refreshPanel(); await wait(end); if(tok!==battleToken)return; dropDeadEffects(es);
   }finally{timers.forEach(clearTimeout);animations.forEach(a=>a.cancel());cast.end();g.made.forEach(e=>e.remove());}
 }
 /* === linh-danh-thue (tuyệt kỹ Lính Đánh Thuê) === */
@@ -9373,39 +9574,91 @@ function gcGrant(r) {
   return '';
 }
 
-// Hỏi máy chủ: kiểm tra + ghi nhận lượt dùng trong CÙNG 1 transaction (không thể vượt lượt hoặc nhập 2 lần dù bấm nhanh)
+// Lưu quà và lượt đổi cùng lúc trong một giao dịch Firestore.
 let gcBusy = false;
 async function gcRedeem() {
   if(gcBusy) return;
   const inp=document.getElementById('gc-input'); if(!inp) return;
+  const status=document.getElementById('gc-status'), submit=document.getElementById('gc-submit');
   const code=gcNorm(inp.value);
-  if(!/^[A-Z0-9_-]{4,32}$/.test(code)) return scToast('Gift Code không hợp lệ');
-  if(!clUser || !clDb) return scToast('Hãy đăng nhập để nhập Gift Code');
-  gcBusy=true; const uid=clUser.uid;
+  if(!/^[A-Z0-9_-]{4,32}$/.test(code)) {
+    status.textContent='Mã cần 4–32 ký tự, gồm chữ, số, dấu gạch ngang hoặc gạch dưới.';
+    inp.focus();
+    return;
+  }
+  if(!clUser || !clDb || clReady!==clUser.uid) { status.textContent='Hãy đăng nhập và chờ đồng bộ tài khoản.'; return; }
+  if(mhClaimFlight || mailInboxBusy) { status.textContent='Đang nhận quà khác. Vui lòng thử lại.'; return; }
+  gcBusy=true;
+  const uid=clUser.uid;
+  submit.disabled=true;
+  status.textContent='Đang kiểm tra mã…';
+  let holdingSave=false;
   try {
-    await mh12Functions();
-    const result=await firebase.app().functions('us-central1').httpsCallable('redeemGiftCode')({code,sid:clSidGet()});
-    if(!clUser || clUser.uid!==uid) return;
-    inp.value=''; closeGiftCode(); await mailInboxFetch();
-    scToast(result.data.already ? 'Mã đã đổi trước đó. Kiểm tra Hộp Thư.' : 'Đổi mã thành công. Quà đã gửi vào Hộp Thư!');
+    if(!await clPush() || clDirty || clUser?.uid!==uid) throw new Error('Chưa lưu được tiến trình. Hãy chờ đồng bộ rồi thử lại.');
+    mhClaimFlight=true;
+    holdingSave=true;
+    clearTimeout(clTimer);clTimer=null;
+    const expected=mh12Base(uid), gift=clDb.collection('gift_codes').doc(code);
+    const receipt=gift.collection('redeemed').doc(uid), save=clDb.collection('saves').doc(uid);
+    const starter=clDb.collection('gift_starter').doc(uid);
+    const updated=await clDb.runTransaction(async tx=>{
+      const [g,r,s]=await Promise.all([tx.get(gift),tx.get(receipt),tx.get(save)]);
+      if(r.exists) throw new Error('Tài khoản này đã dùng mã.');
+      if(!g.exists) throw new Error('Mã không tồn tại.');
+      const d=g.data(), current=s.data(), now=Date.now();
+      const used=d.used??0, max=d.max??0;
+      if(d.targetUid && d.targetUid!==uid) throw new Error('Mã không dành cho tài khoản này.');
+      if(d.enabled!==true || (d.exp && d.exp<=now) || !Number.isSafeInteger(used) || used<0 ||
+         used>=Number.MAX_SAFE_INTEGER || !Number.isSafeInteger(max) || max<0 || (max>0 && used>=max)) {
+        throw new Error('Mã đã tắt, hết hạn hoặc hết lượt.');
+      }
+      if(d.kind==='starter' && (await tx.get(starter)).exists) throw new Error('Tài khoản đã dùng mã tân thủ.');
+      if(!current || !expected || current.t!==expected.t || (current.ep??0)!==expected.ep) {
+        throw new Error('Bản lưu đã thay đổi. Hãy tải lại game rồi thử lại.');
+      }
+      const data=window.GiftRewards.applyRewards(current.data,d.rewards,GAME_CFG,now);
+      const next={...current,ep:current.ep??0,t:Math.max(now,current.t+1),data};
+      const t=firebase.firestore.FieldValue.serverTimestamp();
+      tx.update(gift,{used:used+1});
+      tx.set(receipt,{t});
+      if(d.kind==='starter') tx.set(starter,{t,code});
+      tx.set(save,next);
+      return next;
+    });
+    if(clUser?.uid!==uid) return;
+    inp.value='';
+    closeGiftCode();
+    scToast('Đổi mã thành công. Quà đã vào tài khoản!');
+    clApplyCloud(updated,uid);
   } catch(e) {
-    const messages={'functions/not-found':'Mã không tồn tại','functions/failed-precondition':'Mã bị khóa, hết hạn hoặc hết lượt','functions/permission-denied':'Mã không dành cho tài khoản này hoặc tài khoản bị khóa','functions/unauthenticated':'Hãy đăng nhập lại','functions/resource-exhausted':'Thử quá nhiều mã. Hãy đợi một phút.'};
-    scToast(messages[e.code] || 'Chưa kết nối được máy chủ đổi mã. Vui lòng thử lại.');
-  } finally {gcBusy=false;}
+    status.textContent=e.code==='permission-denied' ? 'Firestore chưa cấp quyền đổi mã cho tài khoản này. Mã chưa được đổi.' : (e.message || 'Chưa đổi được mã.');
+  } finally {
+    if(holdingSave)mhClaimFlight=false;
+    gcBusy=false;submit.disabled=false;
+  }
 }
 
 function openGiftCode() {
   const m = document.getElementById('gc-modal');
-  m.innerHTML = `<div class="md-box" style="max-width:320px"><button class="md-x" onclick="closeGiftCode()">✕</button>
-    <div class="hd-name" style="text-align:center;color:#fde047">🎁 Gift Code</div>
-    <div class="set-note" style="text-align:center">Nhập mã để nhận quà qua Hộp Thư. Mỗi tài khoản chỉ đổi một lần cho mỗi mã.</div>
-    <input id="gc-input" type="text" maxlength="32" placeholder="Nhập Gift Code" class="gc-input" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')gcRedeem()">
-    <div class="gs-act" style="justify-content:center;gap:10px;margin:8px 0 0"><button onclick="closeGiftCode()">Hủy</button><button onclick="gcRedeem()">Nhận Quà</button></div></div>`;
-  m.style.display = 'flex'; setTimeout(() => { const i = document.getElementById('gc-input'); if (i) i.focus(); }, 50);
+  if(!gcBusy) document.getElementById('gc-status').textContent='';
+  m.style.display='flex';
+  document.getElementById('gc-input').focus();
 }
 function closeGiftCode() { document.getElementById('gc-modal').style.display = 'none'; }
 
-(function () { const d = document.createElement('div'); d.id = 'gc-modal'; d.className = 'md-wrap'; d.style.zIndex = 400; d.onclick = e => { if (e.target === d) d.style.display = 'none'; }; document.body.appendChild(d); })();
+(function () {
+  const m=document.createElement('div');
+  m.id='gc-modal';m.className='md-wrap';
+  m.innerHTML = `<form class="md-box" style="max-width:320px"><button type="button" class="md-x" onclick="closeGiftCode()">✕</button>
+    <div class="hd-name" style="text-align:center;color:#fde047">🎁 Gift Code</div>
+    <div class="set-note" style="text-align:center">Nhập mã để nhận quà trực tiếp vào tài khoản. Mỗi tài khoản chỉ đổi một lần cho mỗi mã.</div>
+    <input id="gc-input" type="text" maxlength="32" placeholder="Nhập Gift Code" aria-label="Gift Code" class="gc-input" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div id="gc-status" class="set-note" role="status"></div>
+    <div class="gs-act" style="justify-content:center;gap:10px;margin:8px 0 0"><button type="button" onclick="closeGiftCode()">Hủy</button><button id="gc-submit" type="submit">Nhận Quà</button></div></form>`;
+  m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();gcRedeem();});
+  m.onclick=e=>{if(e.target===m)closeGiftCode();};
+  document.body.appendChild(m);
+})();
 
 ;
 /* === js/core/backup.js === */
@@ -13724,7 +13977,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
       const inf = rwInfo(o.r), sold = !!(st.bought || [])[i], can = gold >= o.price;
       return `<div class="sh-c ${sold ? 'sold' : ''}" style="left:${LEFT[i % 3]}%;top:${TOP[Math.floor(i / 3)]}%" onclick="shBuy(${i})"><div class="sh-ic">${inf.ico}<span class="sh-q">×${fm(inf.n)}</span></div><div class="sh-n">${inf.name}</div><div class="sh-p ${!sold && !can ? 'no' : ''}">${sold ? 'Đã mua' : goldIco() + fm(o.price)}</div></div>`;
     }).join('');
-    sc.innerHTML = `<div class="sh-wrap"><button class="sh-back" onclick="switchScreen('home')">◀ Về</button><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
+    sc.innerHTML = `<div class="sh-wrap"><button class="sh-back" onclick="switchScreen('home')">Trở về</button><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
   }
   window.shBuy = function (i) {
     const o = offers[i]; if (!o || (st.bought || [])[i]) return;

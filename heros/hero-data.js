@@ -149,8 +149,8 @@ window.HERO_DATA = {
     "name": "Độc Cô Cầu Bại",
     "emoji": "🧔🏻‍♂️",
     "role": "atk",
-    "img": "doc-co-cau-bai.webp?v=20261129heroes3",
-    "body": "doc-co-cau-bai-body.webp?v=20261129heroes3",
+    "img": "doc-co-cau-bai.webp?v=20261129heroes4",
+    "body": "doc-co-cau-bai-body.webp?v=20261129heroes4",
     "bodyH": 80,
     "stats": { "hp": 2900, "atk": 360, "spd": 50 },
     "combat": { "def": 35, "dodge": 10, "acc": 300, "crit": 50, "critDmg": 5, "tough": 5, "pierce": 40, "block": 0 },
@@ -158,8 +158,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 4, "border": "orange", "ultName": "Độc Cô Cửu Kiếm" },
     "audio": "03-doc-co-cau-bai.mp3?v=2",
     "sprites": {
-      "dcIdle": { "src": "doc-co-idle.webp?v=20261129heroes3", "cw": 128, "ch": 126, "n": 16, "face": "R" },
-      "dcSword": { "src": "kiem-doc-co.png?v=20261129heroes3", "cw": 1254, "ch": 1254, "n": 1 }
+      "dcIdle": { "src": "doc-co-idle.png?v=20261129heroes8", "cw": 315.5, "ch": 311.5, "grid": true, "n": 16, "face": "R" , "directBattleSize": true},
+      "dcSword": { "src": "kiem-doc-co.png?v=20261129heroes4", "cw": 1254, "ch": 1254, "n": 1 }
     },
     "idle": { "sheet": "dcIdle", "h": 120, "ms": 1500 },
     "ultFn": "duCoUlt",
@@ -339,8 +339,8 @@ window.HERO_DATA = {
     "name": "Vô Nhai Tử",
     "emoji": "♟️",
     "role": "sup",
-    "img": "vo-nhai-tu.webp?v=20261129heroes3",
-    "body": "vo-nhai-tu-body.webp?v=20261129heroes3",
+    "img": "vo-nhai-tu.webp?v=20261129heroes4",
+    "body": "vo-nhai-tu-body.webp?v=20261129heroes4",
     "bodyH": 80,
     "stats": { "hp": 3200, "atk": 260, "spd": 62, "startRage": 100, "alwaysUlt": true, "noEnemy": true },
     "combat": { "def": 45, "dodge": 12, "acc": 300, "crit": 15, "critDmg": 2, "tough": 10, "pierce": 15, "block": 5 },
@@ -348,8 +348,9 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Hổ Khẩu Thôn Thiên" },
     "audio": "11-vo-nhai-tu.mp3?v=2",
     "sprites": {
-      "vntIdle": { "src": "vo-nhai-tu-idle.webp?v=20261129heroes3", "cw": 128, "ch": 126, "n": 16, "face": "R" },
-      "vntCast": { "src": "vo-nhai-tu-ult.webp?v=20261129heroes3", "cw": 128, "ch": 126, "n": 16, "face": "R" }
+      "vntIdle": { "src": "vo-nhai-tu-idle.png?v=20261129heroes8", "cw": 315.25, "ch": 311.75, "grid": true, "n": 16, "face": "R" , "directBattleSize": true},
+      "vntCast": { "src": "vo-nhai-tu-ult.png?v=20261129heroes8", "cw": 315.25, "ch": 311.75, "grid": true, "n": 16, "face": "R" },
+      "vntFlag": { "src": "vo-nhai-tu-flag.webp?v=20261129heroes6", "cw": 339, "ch": 361, "n": 15 }
     },
     "idle": { "sheet": "vntIdle", "h": 132, "ms": 3200 },
     "ultFn": "goUlt",
@@ -638,8 +639,8 @@ window.HERO_DATA = {
   "name": "Lục Tiểu Phụng",
   "emoji": "🪭",
   "role": "skill",
-  "img": "luc-tieu-phung.webp",
-  "body": "luc-tieu-phung-body.webp",
+  "img": "luc-tieu-phung.png?v=20261129ltp1",
+  "body": "luc-tieu-phung.png?v=20261129ltp1",
   "bodyH": 96,
   "stats": {
     "hp": 6000,
@@ -663,33 +664,43 @@ window.HERO_DATA = {
     "border": "orange",
     "ultName": "Phụng Vĩ Cữu Thiên"
   },
-  "audio": "luc-tieu-phung-ult.mp3",
+  "audio": "luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6",
   "sprites": {
     "LTPIdle": {
-      "src": "luc-tieu-phung-idle.webp",
-      "cw": 320,
-      "ch": 320,
-      "n": 16,
-      "face": "R"
+      "src": "luc-tieu-phung-idle.png?v=20261129ltp1",
+      "cw": 443.5,
+      "ch": 443.5,
+      "n": 8,
+      "face": "R",
+      "grid": true,
+      "cols": 4,
+      "rows": 2,
+      "directBattleSize": true
     },
     "LTPCast": {
-      "src": "luc-tieu-phung-ult.webp",
-      "cw": 320,
-      "ch": 320,
-      "n": 16,
-      "face": "R"
+      "src": "luc-tieu-phung-ult.png?v=20261129ltp1",
+      "cw": 512,
+      "ch": 512,
+      "n": 6,
+      "face": "R",
+      "grid": true,
+      "cols": 3,
+      "rows": 2
     },
     "LTPFx": {
-      "src": "luc-tieu-phung-fx.webp",
-      "cw": 320,
-      "ch": 320,
-      "n": 16
+      "src": "luc-tieu-phung-fx.png?v=20261129ltp3",
+      "cw": 362,
+      "ch": 362,
+      "n": 12,
+      "grid": true,
+      "cols": 6,
+      "rows": 2
     }
   },
   "idle": {
     "sheet": "LTPIdle",
     "h": 120,
-    "ms": 1600
+    "ms": 800
   },
   "ultFn": "luctieuphungUlt",
   "skillConfig": {
@@ -731,7 +742,6 @@ window.HERO_DATA = {
     "border": "orange",
     "ultName": "Nhất Kiếm Tây Lai"
   },
-  "audio": "tay-mon-xuy-tuyet-ult.mp3",
   "sprites": {
     "TMXTIdle": {
       "src": "tay-mon-xuy-tuyet-idle.webp",
@@ -748,10 +758,13 @@ window.HERO_DATA = {
       "face": "R"
     },
     "TMXTFx": {
-      "src": "tay-mon-xuy-tuyet-fx.webp",
-      "cw": 320,
-      "ch": 320,
-      "n": 16
+      "src": "tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1",
+      "cw": 341.3333333333333,
+      "ch": 341,
+      "n": 12,
+      "grid": true,
+      "cols": 6,
+      "rows": 2
     }
   },
   "idle": {
