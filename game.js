@@ -1400,12 +1400,21 @@ function ghTowerFinish(m, win, timeout) {   // pvp-battle.js gọi khi trận T�
 /* CHUYỂN MÀN HÌNH CHÍNH (switchScreen)
    (tách từ index.html cũ — script) */
 
+    const SCREEN_FADE_MS = 1000;
+    function fadeInScreen(screen) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      screen.animate?.([{ opacity: 0.25 }, { opacity: 1 }], { duration: SCREEN_FADE_MS, easing: 'ease-out' });
+    }
+
     function switchScreen(screenId) {
+      const screen = document.getElementById('screen-' + screenId);
+      const entering = !screen.classList.contains('active');
       if(screenId!=="pve") mhStopChain();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
       
-      document.getElementById(`screen-${screenId}`).classList.add('active');
+      screen.classList.add('active');
+      if (entering) fadeInScreen(screen);
       const navBtn = document.getElementById(`nav-btn-${screenId}`);
       if(navBtn) navBtn.classList.add('active');
       
@@ -3779,6 +3788,7 @@ function addAccExp(n) {
     var battleFast = false;   // Tỷ Võ: bấm "Bỏ Qua" để tua nhanh trận đấu
     var ultTimeScale = 1;   // các lần ulti lặp (lần 2, 3) chạy nhanh gấp đôi: thu ngắn cả thời gian chờ lẫn hoạt ảnh
     var battleSlow = 1;     // PvE: nút "Chậm" -> 2 = mọi thứ (chờ + hoạt ảnh) chậm gấp đôi; 1 = bình thường
+    const battleTurnPause = () => new Promise(resolve => setTimeout(resolve, battleFast ? 0 : 1500 * battleSlow));
     const sleep = ms => new Promise(r => setTimeout(r, battleFast ? 0 : ms * ultTimeScale * battleSlow));
     (() => {
       const _an = Element.prototype.animate;
@@ -8665,6 +8675,8 @@ cfgOnApply(() => {
           mh13Frame(replayUlt?'ult':'normal',u);
           refreshPanel();
           if (ended()) return;
+          await battleTurnPause();
+          if (tok !== battleToken) return;
         }
         // hết hiệp (2 bên đã ra đòn xong): mọi tướng còn sống hồi máu theo chỉ số hồi máu
         [...H, ...E].forEach(u => { if (u.alive && u.regen) heal(u, u.regen); });
@@ -8951,6 +8963,8 @@ function hbnWavePlan() { return hbnEncounterPlan?.token === battleToken ? hbnEnc
 // Wait in real time only at the entrance to an encounter. Cancel on exit or changed roster.
 async function startPreparedWave(tok, versus) {
   const roster = waveUnits.enemies;
+  fadeInScreen(document.getElementById('battle-overlay'));
+  const entrance = new Promise(resolve => setTimeout(resolve, SCREEN_FADE_MS));
   const valid = () => tok === battleToken && roster === waveUnits.enemies && document.getElementById('battle-overlay').style.display !== 'none';
   try {
     if (hbnPreparedToken !== tok) {
@@ -8962,6 +8976,7 @@ async function startPreparedWave(tok, versus) {
       else await new Promise(r => setTimeout(r, 2000));
     } else { window.HBNPerf?.warmRoster(); }
   } catch (e) { console.warn('Battle warmup', e); }
+  await entrance;
   if (!valid()) return;
   mhApplyBonds();
   if (pvp?.mhChallenge && pvp.mhChallenge.rule === 2) waveUnits.heroes.forEach(u=>{u.dodge=Math.round(u.dodge*.5);});
@@ -9019,8 +9034,7 @@ async function startPreparedWave(tok, versus) {
       // Chảy máu: đầu mỗi hiệp địch, mỗi địch đang chảy máu mất 20% HP hiện tại
       if (await tickBleed(waveUnits.enemies)) { await sleep(autoMode ? 80 : 500); if (tok !== battleToken) return; }
       const es = waveUnits.enemies.filter(e => e.alive);
-      const enemyAct = async (e, i) => {
-        if (i > 0) await sleep(i * 200);
+      const enemyAct = async e => {
         if (tok !== battleToken) return;
         if (!e.alive) return;
         if (e.stun > 0) {
@@ -9039,14 +9053,17 @@ async function startPreparedWave(tok, versus) {
         } else {
           await attack(e, waveUnits.heroes, 1, e.atk, tok);
         }
+        return true;
       };
-      if (autoMode) {
-        const ordered = es.slice().sort((a,b)=>(b.spd||0)-(a.spd||0));
-        for (const e of ordered) {
-          if (tok !== battleToken || !waveUnits.heroes.some(h=>h.alive) || !waveUnits.enemies.some(h=>h.alive)) break;
-          await enemyAct(e, 0);
+      const ordered = autoMode ? es.sort((a, b) => (b.spd || 0) - (a.spd || 0)) : es;
+      for (const e of ordered) {
+        if (tok !== battleToken || !waveUnits.heroes.some(h => h.alive) || !waveUnits.enemies.some(h => h.alive)) break;
+        if (await enemyAct(e)) {
+          if (tok !== battleToken) return;
+          refreshPanel();
+          if (waveUnits.heroes.some(h => h.alive) && waveUnits.enemies.some(h => h.alive)) await battleTurnPause();
         }
-      } else await Promise.all(es.map(enemyAct));
+      }
       if (tok !== battleToken) return;
       tickImmortal(waveUnits.heroes); tickImmortal(waveUnits.enemies);   // hết 1 hiệp: bất tử giảm 1
       waveRound++;
@@ -9105,7 +9122,6 @@ async function startPreparedWave(tok, versus) {
 
     async function afterAction(tok) {
       if (tok !== battleToken) return;
-      // Hành động đã await đầy đủ animation; không chờ thêm trước khi chuyển lượt.
       if (waveUnits.heroes.every(h => !h.alive)) { loseBattle(); return; }   // tướng ta gục vì sát thương phản của khiên địch
       if (waveUnits.enemies.every(e => !e.alive)) {
         isPlayerTurn = false; refreshPanel();
@@ -9113,6 +9129,9 @@ async function startPreparedWave(tok, versus) {
         nextWave();
         return;
       }
+      refreshPanel();
+      await battleTurnPause();
+      if (tok !== battleToken) return;
       busy = false;
       if (waveUnits.heroes.filter(h => h.alive).every(h => h.acted)) { endTurn(); return; }
       refreshPanel();
