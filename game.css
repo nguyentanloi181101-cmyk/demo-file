@@ -781,12 +781,9 @@
     @keyframes sparkFall{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(var(--h)) scale(1.1) rotate(180deg)}}
 
 /* === doc-co-cau-bai === */
-/* HIỆU ỨNG TUYỆT KỸ: Độc Cô Cầu Bại — Độc Cô Cửu Kiếm (chuỗi khung SEQ.dcIdle / dcCast / dcSword + trận pháp) */
-.bf-dc-circle{position:absolute;transform:translate(-50%,-34%);pointer-events:none;z-index:1;filter:drop-shadow(0 0 10px #a855f7)}
-.bf-dc-circle img{display:block;width:100%;height:auto}
-.bf-dc-sword{position:absolute;transform:translate(-50%,-92%);transform-origin:50% 92%;pointer-events:none;z-index:106;filter:drop-shadow(0 0 8px #a855f7) drop-shadow(0 0 7px #7c3aed)}
-.bf-dc-sword .hero-seq{position:absolute;left:0;top:0}
-.bf-dc-sword.mir .hero-seq{transform:scaleX(-1)}   /* đội ta ở bên TRÁI: lật để kiếm bay từ trên-trái xuống-phải, mũi hướng về địch */
+/* HIỆU ỨNG TUYỆT KỸ: Độc Cô Cầu Bại — kiếm khổng lồ */
+.bf-dc-sword{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;pointer-events:none;z-index:106;filter:drop-shadow(0 0 8px #ffe7a0)}
+.bf-dc-sword img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* === truong-tam-phong === */
 /* HIỆU ỨNG TUYỆT KỸ: truong-tam-phong
@@ -864,7 +861,7 @@
 
 /* === vo-nhai-tu === */
 /* HIỆU ỨNG TUYỆT KỸ: vo-nhai-tu
-   Ulti dùng chuỗi khung hình (SEQ.vntCast + SEQ.vntFlag trong js/heroes/hero-seq.js); đã bỏ hủ cờ, bàn cờ và quân cờ rơi. */
+   Ulti dùng chuỗi khung hình SEQ.vntCast mới; không dùng hiệu ứng cờ cũ. */
 
 /* === doan-du === */
 /* HIỆU ỨNG TUYỆT KỸ: doan-du

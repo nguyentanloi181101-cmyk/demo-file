@@ -149,8 +149,8 @@ window.HERO_DATA = {
     "name": "Độc Cô Cầu Bại",
     "emoji": "🧔🏻‍♂️",
     "role": "atk",
-    "img": "doc-co-cau-bai.webp",
-    "body": "doc-co-cau-bai-body.webp",
+    "img": "doc-co-cau-bai.webp?v=20261129heroes3",
+    "body": "doc-co-cau-bai-body.webp?v=20261129heroes3",
     "bodyH": 80,
     "stats": { "hp": 2900, "atk": 360, "spd": 50 },
     "combat": { "def": 35, "dodge": 10, "acc": 300, "crit": 50, "critDmg": 5, "tough": 5, "pierce": 40, "block": 0 },
@@ -158,14 +158,13 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 4, "border": "orange", "ultName": "Độc Cô Cửu Kiếm" },
     "audio": "03-doc-co-cau-bai.mp3?v=2",
     "sprites": {
-      "dcIdle": { "src": "doc-co-idle.webp?v=60", "cw": 335, "ch": 284, "n": 20, "drop": 0.03, "face": "R" },
-      "dcCast": { "src": "doc-co-ult.webp?v=60", "cw": 366, "ch": 305, "n": 15, "drop": -0.05 },
-      "dcSword": { "src": "doc-co-sword.webp?v=60", "cw": 307, "ch": 256, "n": 20 }
+      "dcIdle": { "src": "doc-co-idle.webp?v=20261129heroes3", "cw": 128, "ch": 126, "n": 16, "face": "R" },
+      "dcSword": { "src": "kiem-doc-co.png?v=20261129heroes3", "cw": 1254, "ch": 1254, "n": 1 }
     },
     "idle": { "sheet": "dcIdle", "h": 120, "ms": 1500 },
     "ultFn": "duCoUlt",
     "skillConfig": { "DUCO_TWISTERS": 3, "DUCO_HITS": 7, "DUCO_MULT": 1, "DUCO_SPD_DOWN": 0.3, "DUCO_SPD_UP": 0.3, "DUCO_TURNS": 3 },
-    "skillNote": "Độc Cô Cầu Bại — Độc Cô Cửu Kiếm: 3 thanh kiếm (DUCO_TWISTERS) mỗi thanh cắm 1 địch, 7 lần sát thương chia đều, tổng 100% Công; địch trúng -30% Tốc, cả đội ta +30% Tốc trong 3 hiệp"
+    "skillNote": "Độc Cô Cầu Bại — Độc Cô Cửu Kiếm: hóa kiếm khổng lồ, bay lên trời rồi giáng một kiếm xuống mỗi địch còn sống; giữ nguyên DUCO_HIT_COUNT, DUCO_SLOW, DUCO_HASTE, DUCO_BUFF_TURNS."
   },
 
   // ===== 4 · Trương Tam Phong =====
@@ -340,8 +339,8 @@ window.HERO_DATA = {
     "name": "Vô Nhai Tử",
     "emoji": "♟️",
     "role": "sup",
-    "img": "vo-nhai-tu.webp",
-    "body": "vo-nhai-tu-body.webp",
+    "img": "vo-nhai-tu.webp?v=20261129heroes3",
+    "body": "vo-nhai-tu-body.webp?v=20261129heroes3",
     "bodyH": 80,
     "stats": { "hp": 3200, "atk": 260, "spd": 62, "startRage": 100, "alwaysUlt": true, "noEnemy": true },
     "combat": { "def": 45, "dodge": 12, "acc": 300, "crit": 15, "critDmg": 2, "tough": 10, "pierce": 15, "block": 5 },
@@ -349,9 +348,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Hổ Khẩu Thôn Thiên" },
     "audio": "11-vo-nhai-tu.mp3?v=2",
     "sprites": {
-      "vntIdle": { "src": "vo-nhai-tu-idle.webp?v=33", "cw": 288, "ch": 300, "n": 32, "drop": 0.137 },
-      "vntCast": { "src": "vo-nhai-tu-ult.webp?v=29", "cw": 398, "ch": 355, "n": 15, "drop": 0.15 },
-      "vntFlag": { "src": "vo-nhai-tu-flag.webp?v=29", "cw": 339, "ch": 361, "n": 15 }
+      "vntIdle": { "src": "vo-nhai-tu-idle.webp?v=20261129heroes3", "cw": 128, "ch": 126, "n": 16, "face": "R" },
+      "vntCast": { "src": "vo-nhai-tu-ult.webp?v=20261129heroes3", "cw": 128, "ch": 126, "n": 16, "face": "R" }
     },
     "idle": { "sheet": "vntIdle", "h": 132, "ms": 3200 },
     "ultFn": "goUlt",
