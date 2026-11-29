@@ -10598,15 +10598,21 @@ function bbFight() {
   loadWave();   // -> loadBossWave() vì bossB != null
 }
 
+function makeBeastUnit(side, beast, ct, x, y, hp, atk, name = beast) {
+  const unit = makeUnit(side, ttImg(beast, ct), x, y, hp, atk, true, name);
+  unit.el.classList.add("bossu");
+  const facesLeft = TT_FACE_LEFT.includes(beast);
+  unit.el.classList.toggle("flip", side === "enemy" ? !facesLeft : facesLeft);
+  return unit;
+}
+
 function loadBossWave() {
   const B = bossB, tok = battleToken, b = GD_BOSS[B.k], nm = B.ct ? b[6] : b[0];
   document.getElementById('ui-stage-title').innerText = `${nm} • Bang cấp ${B.ct ? 10 : b[1]}`;
   document.getElementById('ui-wave-title').innerText = `Hiệp 1/${BOSS_CFG.maxRounds}`;
   document.getElementById('ui-enemy-name').innerText = 'BOSS BANG: ' + String(nm).toUpperCase();
   waveUnits.enemies.forEach(e => e.el.remove());
-  const faceL = TT_FACE_LEFT.includes(b[0]);   // ảnh gốc quay trái thì giữ, quay phải thì lật để boss nhìn sang đội ta
-  const u = makeUnit('enemy', ttImg(b[0], B.ct), 76, 58, B.cur, gdBossAtk(B.k, B.ct), true, nm);
-  u.el.classList.add('bossu'); if (!faceL) u.el.classList.add('flip');
+  const u = makeBeastUnit('enemy', b[0], B.ct, 76, 58, B.cur, gdBossAtk(B.k, B.ct), nm);
   u.max = B.mx; u.hp = B.cur; u.acc = 99999; u.def = 0; u.spd = 0; u.tia = 1; setHpBar(u);
   bossProof(u);
   u.el.insertAdjacentHTML('beforeend', '<div class="bf-imm">🛡️ MIỄN NHIỄM</div>');
@@ -10737,8 +10743,8 @@ function bossFxKit(e, tok, target) {
    Sát thương mỗi kỹ năng = Công boss × BOSS_CFG.ultMult, đơn mục tiêu, qua skillHit() như mọi chiêu. Hoạt ảnh vẽ bằng DOM/SVG + Web Animations (không cần ảnh thêm).
    Dẫn Lôi: sét + choáng 1 hiệp • Thiết Mã: phi nước đại húc • Mã Đề Tiễn: 5 mũi tiễn móng ngựa • Tất Sát: tụ lực lao tới chém chữ X. */
 const KL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Kỳ Lân')[5];
-async function kyLanSkill(e, tok, idx) {
-  const target = pickTarget(waveUnits.heroes); if (tok !== battleToken || !target || !e.alive) return;
+async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
+  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
   const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
   try {
     floatText(e, '⚡ ' + KL_SKILLS[idx]);
@@ -10796,15 +10802,15 @@ async function kyLanSkill(e, tok, idx) {
       await wait(2000);
     }
     if (tok !== battleToken) return;
-    dropDeadEffects(waveUnits.heroes);
+    dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
 /* === HẮC ĐIÊU (BOSS BANG): 4 KỸ NĂNG RIÊNG — Hắc Vũ Tiễn • Phong Cuồng • Ưng Trảo • Tất Sát ===
    Hắc Vũ Tiễn: loạt 6 lông vũ đen • Phong Cuồng: lốc xoáy trúng 3 nhịp • Ưng Trảo: bay vút lên rồi bổ xuống vuốt 3 đường • Tất Sát: tụ hắc khí trên cao rồi lao xuống nổ tung. */
 const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
-async function hacDieuSkill(e, tok, idx) {
-  const target = pickTarget(waveUnits.heroes); if (tok !== battleToken || !target || !e.alive) return;
+async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
+  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
   const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, feather, layer, animate } = K;
   const PU = '#a78bfa', DK = '#1e1b4b';
   try {
@@ -10860,15 +10866,15 @@ async function hacDieuSkill(e, tok, idx) {
       await wait(2150);
     }
     if (tok !== battleToken) return;
-    dropDeadEffects(waveUnits.heroes);
+    dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
 /* === BÁO TUYẾT (BOSS BANG): 4 KỸ NĂNG RIÊNG + ÂM THANH — Băng Trảo • Tuyết Bão • Tàn Ảnh • Tất Sát ===
    Băng Trảo: lao tới vuốt 3 đường băng • Tuyết Bão: bão tuyết xoáy trúng 3 nhịp • Tàn Ảnh: 4 cú lao liên tiếp từ 4 hướng (mỗi cú 1/4 sát thương) • Tất Sát: nhảy cao tụ băng rồi đáp xuống, gai băng trồi lên. */
 const BT_SKILLS = GD_BOSS.find(boss => boss[0] === 'Báo Tuyết')[5];
-async function baoTuyetSkill(e, tok, idx) {
-  const target = pickTarget(waveUnits.heroes); if (tok !== battleToken || !target || !e.alive) return;
+async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
+  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
   const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
   const IC = '#7dd3fc', IW = '#e0f2fe';
   const claw = (dy, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + dy}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,${IC},transparent);box-shadow:0 0 12px ${IC};transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .4 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 360, delay }).onfinish = () => s.remove(); };
@@ -10922,7 +10928,7 @@ async function baoTuyetSkill(e, tok, idx) {
       await wait(2200);
     }
     if (tok !== battleToken) return;
-    dropDeadEffects(waveUnits.heroes);
+    dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
@@ -10931,8 +10937,8 @@ async function baoTuyetSkill(e, tok, idx) {
    Tùng Lâm: cành thông trồi lên dưới chân mục tiêu, 3 nhịp • Câu Hồn: hồn xanh bị rút khỏi mục tiêu bay về Tiên Lộc, 2 nhịp
    Trường Xuân: sinh khí cuộn quanh Tiên Lộc rồi bắn 3 đợt lưỡi lá • Tất Sát: Thiên Lộc Giáng Thế — gạc vàng tụ quang, cột sáng giáng xuống rồi húc. */
 const TL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Tiên Lộc')[5];
-async function tienLocSkill(e, tok, idx) {
-  const target = pickTarget(waveUnits.heroes); if (tok !== battleToken || !target || !e.alive) return;
+async function tienLocSkill(e, tok, idx, foes = waveUnits.heroes) {
+  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
   const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
   const GR = '#4ade80', GL = '#bbf7d0', GD = '#15803d', GO = '#fde047', BL = '#7dd3fc';
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -11019,7 +11025,7 @@ async function tienLocSkill(e, tok, idx) {
       await wait(2500);
     }
     if (tok !== battleToken) return;
-    dropDeadEffects(waveUnits.heroes);
+    dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
