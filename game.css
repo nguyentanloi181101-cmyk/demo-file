@@ -1575,6 +1575,19 @@ img.gi-g{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block}.bm-
 }
 :is(.sm-platforms .sm-back:not(.sm-editing),.btn-back,.pi-back,.td-back,.sh-wrap .sh-back):focus-visible{outline:2px solid #ffe27a;outline-offset:2px}
 
+.sm-platforms .sm-node{aspect-ratio:2.6}
+.sm-platforms .sm-lbl{top:50%;transform:translate(-50%,-50%);padding:2px 7px;font:800 clamp(10px,2.7vw,14px)/1.2 system-ui;z-index:1}
+.sm-platforms .sm-locked::before{inset:0;background:#08061865}
+.sm-platforms .sm-locked::after{left:88%;top:50%;font-size:clamp(10px,2.6vw,15px);z-index:2}
+.sm-platforms .sm-current::before{inset:0;box-shadow:0 0 0 2px #ffe27a,0 0 15px #ffc850}
+.sm-platforms .sm-cleared::after{right:4%;top:50%;transform:translateY(-50%);width:17px;height:17px;line-height:17px;font-size:10px;z-index:2}
+.sm-platforms .sm-back:not(.sm-editing),.btn-back,.pi-back,.td-back,.sh-wrap .sh-back{
+  height:auto;width:auto;padding:5px 11px;border:1px solid #c9a44a;border-radius:9px;
+  background:#0d1327e8;color:#fff1c0;font-size:13px;font-weight:800;line-height:1.25;
+  white-space:nowrap;cursor:pointer;text-shadow:none
+}
+:is(.sm-platforms .sm-back:not(.sm-editing),.btn-back,.pi-back,.td-back,.sh-wrap .sh-back):focus-visible{outline:2px solid #ffe27a;outline-offset:2px}
+
 /* Mũi tên chuyển trang */
 .sm-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
