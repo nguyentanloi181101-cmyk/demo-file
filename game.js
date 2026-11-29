@@ -13303,13 +13303,13 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
     { k: 'spd', name: 'Ngọc Tốc',  stat: 'spd', label: 'Tốc',  base: 2,    img: 'ngoc-toc' }
   ];
   const PHU_TYPES = [
-    { k: 'tien',  name: 'Tiên Phù',  img: 'tien-phu',  col: '#60a5fa', fx: 'xanh dương nhấp nháy' },
-    { k: 'ton',   name: 'Tôn Phù',   img: 'ton-phu',   col: '#ef4444', fx: 'đỏ chiếu sáng' },
-    { k: 'vuong', name: 'Vương Phù', img: 'vuong-phu', col: '#fb923c', fx: 'cam, tia xoay tròn' },
-    { k: 'ma',    name: 'Ma Phù',    img: 'ma-phu',    col: '#a855f7', fx: 'lửa tím đen bốc cháy' },
-    { k: 'thanh', name: 'Thánh Phù', img: 'thanh-phu', col: '#facc15', fx: 'vàng chớp chớp' },
-    { k: 'hoang', name: 'Hoàng Phù', img: 'hoang-phu', col: '#4ade80', fx: 'xanh lá lấp lánh' },
-    { k: 'de',    name: 'Đế Phù',    img: 'de-phu',    col: '#f472b6', fx: '7 màu đổi liên tục, chớp tắt' }
+    { k: 'tien',  name: 'Tiên Phù',  img: 'tien-phu',  col: '#60a5fa', fx: 'pháp trận xanh dương' },
+    { k: 'ton',   name: 'Tôn Phù',   img: 'ton-phu',   col: '#ef4444', fx: 'pháp trận đỏ' },
+    { k: 'vuong', name: 'Vương Phù', img: 'vuong-phu', col: '#fb923c', fx: 'pháp trận cam' },
+    { k: 'ma',    name: 'Ma Phù',    img: 'ma-phu',    col: '#a855f7', fx: 'pháp trận tím' },
+    { k: 'thanh', name: 'Thánh Phù', img: 'thanh-phu', col: '#facc15', fx: 'pháp trận vàng' },
+    { k: 'hoang', name: 'Hoàng Phù', img: 'hoang-phu', col: '#4ade80', fx: 'pháp trận xanh lá' },
+    { k: 'de',    name: 'Đế Phù',    img: 'de-phu',    col: '#f472b6', fx: 'pháp trận hồng' }
   ];
   const GEM_SLOTS = 3, PHU_COST = 25;
   const gemMax = () => Math.max(1, Math.floor(cfgNum('gem.max', 10)));
@@ -13381,9 +13381,6 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 
   /* ---------- giao diện ---------- */
   function addCss() {
-    const cols = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7'];
-    let de = ''; cols.forEach((c, i) => { const p = i * 100 / 7; de += `${p.toFixed(2)}%{color:${c};opacity:1}${(p + 4.5).toFixed(2)}%{color:${c};opacity:.1}${(p + 7).toFixed(2)}%{color:${c};opacity:1}`; });
-    de += `100%{color:${cols[0]};opacity:1}`;
     const st = document.createElement('style');
     st.textContent = `
 .gp-body{padding:10px 10px 96px;overflow-y:auto;color:#fde68a;font-size:13px}
@@ -13423,54 +13420,11 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 .gp-tab.on{border-color:#fde047;opacity:1;box-shadow:0 0 8px rgba(253,224,71,.5)}
 .gp-card.cur{border-color:#fde047;box-shadow:0 0 0 1px #fde047}
 .gp-det{margin-top:10px;background:rgba(0,0,0,.35);border:2px solid #a16207;border-radius:10px;padding:8px;font-size:13px;line-height:1.6}
-/* ===== HÀO QUANG LINH PHÙ (trong trận) ===== */
-.bf-phu{position:absolute;left:50%;top:50%;width:calc(var(--dep,.85)*125px);height:calc(var(--dep,.85)*125px);margin:0;transform:translate(-50%,-50%) scaleY(.32);pointer-events:none;z-index:0;mix-blend-mode:screen}   /* vòng dẹt GỌN dưới chân tướng (gắn vào .bf-shadow), không còn bao quanh thân */
-.bf-phu *{position:absolute;pointer-events:none}
-.bf-phu .in{inset:0;border-radius:50%}
-.phu-tien .in{background:radial-gradient(circle,transparent 30%,rgba(59,130,246,.7) 54%,rgba(96,165,250,.28) 67%,transparent 75%);animation:phuTien 1.1s infinite}
-.phu-tien .in2{inset:12%;border-radius:50%;background:radial-gradient(circle,transparent 40%,rgba(147,197,253,.65) 62%,transparent 76%);animation:phuTien 1.1s infinite -.5s}
-@keyframes phuTien{0%{opacity:.95}12%{opacity:.25}24%{opacity:1}40%{opacity:.4}55%{opacity:.95}72%{opacity:.3}88%{opacity:1}100%{opacity:.95}}
-.phu-ton .in{background:radial-gradient(circle,transparent 28%,rgba(239,68,68,.65) 50%,rgba(185,28,28,.38) 63%,transparent 75%);animation:phuTon 1.7s ease-in-out infinite}
-.phu-ton .in2{inset:-8%;border-radius:50%;background:radial-gradient(circle,transparent 52%,rgba(248,113,113,.35) 66%,transparent 80%);animation:phuTon 1.7s ease-in-out infinite -.85s}
-@keyframes phuTon{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.12);opacity:1}}
-.phu-vuong .in{background:repeating-conic-gradient(rgba(251,146,60,.95) 0 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(circle,transparent 33%,#000 44%,#000 64%,transparent 74%);mask:radial-gradient(circle,transparent 33%,#000 44%,#000 64%,transparent 74%);animation:phuSpin 3s linear infinite}
-.phu-vuong .in2{inset:10%;border-radius:50%;background:radial-gradient(circle,transparent 42%,rgba(249,115,22,.5) 62%,transparent 76%);animation:phuTon 2s ease-in-out infinite}
-@keyframes phuSpin{to{transform:rotate(360deg)}}
-.phu-ma{mix-blend-mode:normal}
-.phu-ma .in{background:radial-gradient(circle,transparent 32%,rgba(20,0,40,.85) 50%,rgba(88,28,135,.5) 65%,transparent 76%)}
-.phu-ma .f{width:26%;height:40%;margin:-20% 0 0 -13%;border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 85%,#e9d5ff 0,#a855f7 26%,#3b0764 58%,rgba(10,0,20,.85) 66%,transparent 74%);animation:phuFlame 1s ease-in infinite;animation-delay:calc(var(--i)*-.14s)}
-@keyframes phuFlame{0%{transform:translateY(14%) scale(.7,.6);opacity:0}25%{opacity:1}100%{transform:translateY(-75%) scale(.3,1.15);opacity:0}}
-.phu-thanh .in{background:radial-gradient(circle,transparent 30%,rgba(250,204,21,.85) 52%,rgba(253,224,71,.32) 65%,transparent 75%);animation:phuFlash .95s infinite}
-@keyframes phuFlash{0%,38%{opacity:.12;transform:scale(.97)}42%{opacity:1;transform:scale(1.08)}52%{opacity:.25}58%{opacity:1;transform:scale(1.04)}70%,100%{opacity:.12;transform:scale(.97)}}
-.phu-hoang .in{background:radial-gradient(circle,transparent 32%,rgba(34,197,94,.45) 54%,transparent 72%);animation:phuTw 2.4s ease-in-out infinite}
-.phu-hoang .s{width:13%;height:13%;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:radial-gradient(circle,#fff 0,#86efac 30%,#16a34a 55%,transparent 72%);animation:phuTw 1.4s infinite;animation-delay:calc(var(--i)*-.31s)}
-@keyframes phuTw{0%,100%{opacity:.05;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
-.phu-de .in{border:7px solid currentColor;box-shadow:0 0 22px currentColor,inset 0 0 22px currentColor;animation:phuDe 4s linear infinite}
-.phu-de .in2{inset:14%;border-radius:50%;border:4px solid currentColor;box-shadow:0 0 14px currentColor;animation:phuDe 4s linear infinite -2s}
-@keyframes phuDe{${de}}
-/* ----- BẢN ĐẬM + SẮC NÉT: viền cứng (không mờ dần), màu đặc, ánh sáng toả mạnh — ghi đè các luật phía trên ----- */
-.bf-phu{width:calc(var(--dep,.85)*140px);height:calc(var(--dep,.85)*140px);mix-blend-mode:normal;filter:saturate(1.35) brightness(1.2) drop-shadow(0 0 2px var(--c,#fff)) drop-shadow(0 0 10px var(--c,#fff))}
-.phu-tien{--c:#3b82f6}
-.phu-tien .in{background:radial-gradient(circle,transparent 0 33%,#dbeafe 34% 37%,#2563eb 37% 55%,#60a5fa 55% 59%,transparent 60%)}
-.phu-tien .in2{background:radial-gradient(circle,transparent 0 40%,#fff 41% 44%,transparent 45% 62%,#bfdbfe 63% 66%,transparent 67%)}
-.phu-ton{--c:#ef4444}
-.phu-ton .in{background:radial-gradient(circle,rgba(220,38,38,.6) 0 30%,#fecaca 31% 34%,#dc2626 34% 56%,#ef4444 56% 60%,transparent 61%)}
-.phu-ton .in2{background:radial-gradient(circle,transparent 0 56%,#fca5a5 57% 61%,transparent 63%)}
-.phu-vuong{--c:#fb923c}
-.phu-vuong .in{background:repeating-conic-gradient(#fdba74 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,transparent 0 32%,#000 33% 66%,transparent 67%);mask:radial-gradient(circle,transparent 0 32%,#000 33% 66%,transparent 67%)}
-.phu-vuong .in2{background:radial-gradient(circle,transparent 0 40%,#fff7ed 41% 44%,#f97316 44% 62%,#fdba74 62% 66%,transparent 67%)}
-.phu-ma{--c:#a855f7}
-.phu-ma .in{background:radial-gradient(circle,rgba(10,0,25,.96) 0 34%,#d8b4fe 35% 38%,#2e1065 38% 58%,#a855f7 58% 62%,transparent 63%)}
-.phu-ma .f{filter:brightness(1.35) saturate(1.3)}
-.phu-thanh{--c:#facc15}
-.phu-thanh .in{background:radial-gradient(circle,transparent 0 30%,#fffbeb 31% 34%,#facc15 34% 56%,#fde047 56% 60%,transparent 61%)}
-.phu-hoang{--c:#22c55e}
-.phu-hoang .in{background:radial-gradient(circle,transparent 0 32%,#dcfce7 33% 36%,#16a34a 36% 56%,#4ade80 56% 60%,transparent 61%);animation:phuHg 2.4s ease-in-out infinite}
-@keyframes phuHg{0%,100%{opacity:.8}50%{opacity:1}}
-.phu-hoang .s{width:17%;height:17%;margin:-8.5% 0 0 -8.5%}
-.phu-de{--c:#f0abfc}
-.phu-de .in{border-width:9px;box-shadow:0 0 14px currentColor,0 0 28px currentColor,inset 0 0 18px currentColor}
-.phu-de .in2{border-width:6px;box-shadow:0 0 12px currentColor,0 0 22px currentColor}
+/* Pháp trận nằm trên mặt đất, các lớp quay trong mặt phẳng trước khi nén theo góc nhìn. */
+.bf-phu{position:absolute;left:50%;top:50%;width:calc(var(--dep,.85)*168px);height:calc(var(--dep,.85)*168px);transform:translate(-50%,-50%) scaleY(.43);pointer-events:none;z-index:0}
+.bf-phu-ring{position:absolute;inset:0;width:100%;height:100%;animation:phuRingSpin var(--period) linear infinite var(--direction,normal)}
+@keyframes phuRingSpin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.bf-phu-ring{animation:none}}
 `;
     document.head.appendChild(st);
   }
@@ -13684,12 +13638,62 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
     if (sh) { try { if (getComputedStyle(sh).position === 'static') sh.style.position = 'relative'; sh.style.overflow = 'visible'; } catch (e) {} return sh; }
     return el;
   }
+  const phuRingImages = new Map();
+  const phuRings = [
+    { radius: 149, runes: 48, sides: 12, speed: .35 },
+    { radius: 107, runes: 32, sides: 4, speed: -.65 },
+    { radius: 60, runes: 18, sides: 3, speed: 1.15 }
+  ];
+  function drawPhuRing(color, { radius, runes, sides }) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 320;
+    const ctx = canvas.getContext('2d');
+    ctx.translate(160, 160);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    for (const r of [radius, radius - 9]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (let i = 0; i < runes; i++) {
+      ctx.save();
+      ctx.rotate(i * 2 * Math.PI / runes);
+      ctx.translate(0, -radius + 4.5);
+      ctx.moveTo(-4, 0);
+      ctx.lineTo(0, -3);
+      ctx.lineTo(4, 0);
+      ctx.lineTo(0, 3);
+      ctx.closePath();
+      ctx.restore();
+    }
+    ctx.stroke();
+    for (let j = 0; j < 2; j++) {
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const angle = (2 * i + j) * Math.PI / sides;
+        const x = Math.cos(angle) * (radius - 13), y = Math.sin(angle) * (radius - 13);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+    return canvas.toDataURL();
+  }
   function auraHtml(k) {
-    let inner = '<i class="in"></i><i class="in2"></i>';
-    if (k === 'ma') { inner = '<i class="in"></i>'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; inner += `<i class="f" style="--i:${i};left:${(50 + Math.cos(a) * 36).toFixed(1)}%;top:${(52 + Math.sin(a) * 36).toFixed(1)}%"></i>`; } }
-    else if (k === 'hoang') { inner = '<i class="in"></i>'; for (let i = 0; i < 9; i++) { const a = i * 2.4; const r = 28 + (i % 3) * 7; inner += `<i class="s" style="--i:${i};left:${(50 + Math.cos(a) * r).toFixed(1)}%;top:${(52 + Math.sin(a) * r).toFixed(1)}%"></i>`; } }
-    else if (k === 'thanh') inner = '<i class="in"></i>';
-    return `<div class="bf-phu phu-${k}" data-p="${k}">${inner}</div>`;
+    const type = pT(k);
+    if (!type) return '';
+    if (!phuRingImages.has(k)) {
+      const layers = phuRings.map(ring => {
+        const period = 2 * Math.PI / Math.abs(ring.speed);
+        const direction = ring.speed < 0 ? 'reverse' : 'normal';
+        return `<img class="bf-phu-ring" alt="" style="--period:${period}s;--direction:${direction}" src="${drawPhuRing(type.col, ring)}">`;
+      });
+      phuRingImages.set(k, layers.join(''));
+    }
+    return `<div class="bf-phu" data-p="${k}" aria-hidden="true">${phuRingImages.get(k)}</div>`;
   }
   /* ----- CĂN TÂM HÀO QUANG VÀO CHÂN TƯỚNG: người trong khung ảnh thường lệch khỏi giữa khung → đo vị trí chân (tâm các điểm ảnh thấp nhất) rồi dịch hào quang theo ----- */
   const FOOT = {};   // 'url|n' → tỉ lệ vị trí chân trong khung (0..1, ảnh chưa lật); null = đang tải
