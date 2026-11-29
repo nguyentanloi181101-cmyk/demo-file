@@ -10788,19 +10788,118 @@ function bossFxKit(e, tok, target, theme) {
 /* === KỲ LÂN (BOSS BANG): 4 KỸ NĂNG RIÊNG — Dẫn Lôi • Thiết Mã • Mã Đề Tiễn • Tất Sát ===
    Sát thương mỗi kỹ năng = Công boss × BOSS_CFG.ultMult, đơn mục tiêu, qua skillHit() như mọi chiêu. Hoạt ảnh vẽ bằng DOM/SVG + Web Animations (không cần ảnh thêm).
    Dẫn Lôi: sét + choáng 1 hiệp • Thiết Mã: phi nước đại húc • Mã Đề Tiễn: 5 mũi tiễn móng ngựa • Tất Sát: tụ lực lao tới chém chữ X. */
+function playKyLanLightning(layer, width, height, x, y, tok) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'bf-ky-lan-lightning';
+  canvas.width = 320;
+  canvas.height = 180;
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none';
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !width || !height) return;
+  layer.appendChild(canvas);
+  const targetX = Math.round(x * canvas.width / width);
+  const targetY = Math.round(y * canvas.height / height);
+  const fps = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 12 : 30;
+  const duration = Math.max(1, seqT(1120)), impact = 500;
+  const start = performance.now();
+  let previousFrame = -1;
+  // Mỗi tia có vỏ màu riêng, tia chính lam và lõi trắng.
+  const branches = [
+    [-28,-19,'#c084fc'], [24,-28,'#facc15'], [13,-11,'#a4b3c8']
+  ];
+  const mainColor = '#38bdf8';
+  const line = (points, color, thickness) => {
+    ctx.beginPath();
+    points.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = thickness;
+    ctx.stroke();
+  };
+  function bolt(x0, y0, x1, y1, seed, alpha, main, color) {
+    const points = Array.from({ length: 10 }, (_, i) => {
+      const p = i / 9;
+      const offset = i === 0 || i === 9 ? 0 : Math.sin(seed + i * 8.37) * (main ? 12 : 7);
+      return [Math.round(x0 + (x1 - x0) * p + offset), Math.round(y0 + (y1 - y0) * p)];
+    });
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.shadowColor = color;
+    ctx.shadowBlur = main ? 10 : 4;
+    line(points, color, main ? 6 : 2);
+    ctx.shadowBlur = 0;
+    line(points, main ? '#bae6fd' : color, main ? 3 : 1);
+    if (main) {
+      line(points, '#effdff', 1);
+      branches.forEach(([dx, dy, color], i) => {
+        const [branchX, branchY] = points[2+i*2];
+        line([[branchX,branchY],[branchX+dx*.45,branchY+7],[branchX+dx,branchY+12-dy*.25]], color, .9);
+      });
+    }
+    ctx.restore();
+  }
+  function draw(now) {
+    if (tok !== battleToken || !canvas.isConnected || now - start >= duration) {
+      canvas.remove();
+      return;
+    }
+    const frame = Math.floor((now - start) * fps / 1000);
+    if (frame !== previousFrame) {
+      previousFrame = frame;
+      const elapsed = (now - start) * 1120 / duration;
+      ctx.clearRect(0,0,320,180);
+      if (elapsed < impact) {
+        branches.forEach(([dx, dy, color], i) => {
+          const life = (elapsed - i * 90) / 220;
+          if (life >= 0 && life < 1) bolt(targetX + dx, 0, targetX + dx * .65, targetY + dy, frame + i * 4, (1 - life) * .72, false, color);
+        });
+      } else {
+        const life = (elapsed - impact) / 620;
+        if (life < .42) bolt(targetX - 10, 0, targetX, targetY, 2 + Math.floor(life * 9), 1 - life * 2, true, mainColor);
+        if (life < .65) {
+          const alpha = 1 - life / .65;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const glow = ctx.createRadialGradient(targetX, targetY, 1, targetX, targetY, 31);
+          glow.addColorStop(0, `rgba(180,236,255,${alpha * .65})`);
+          glow.addColorStop(1, 'transparent');
+          ctx.fillStyle = glow;
+          ctx.fillRect(targetX - 31, targetY - 31, 62, 62);
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = '#bae6fd';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(targetX,targetY,6+life*40,3+life*22,0,0,2*Math.PI);
+          ctx.stroke();
+          for (let i = 0; i < 12; i++) {
+            ctx.fillStyle = i % 4 === 3 ? mainColor : branches[i%4][2];
+            const a = i * Math.PI / 6;
+            const distance = (4 + life * 47) * (.6 + i % 3 * .2);
+            ctx.fillRect(Math.round(targetX + Math.cos(a) * distance), Math.round(targetY + Math.sin(a) * distance * .55), 2, 1);
+          }
+          ctx.restore();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
 const KL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Kỳ Lân')[5];
 async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'lightning'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
+  const K = bossFxKit(e, tok, target, 'lightning'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
   try {
     floatText(e, '⚡ ' + KL_SKILLS[idx]);
     if (idx === 0) {   // ===== DẪN LÔI: mây giông + sét đánh trúng mục tiêu + choáng 1 hiệp =====
       glow('#93c5fd', 900, 18); moveTo(0, -14, 280, 'ease-out'); snd.neigh(); snd.charge(.7); at(200, () => snd.gust(.8));
       dim(1300, .5);
-      for (let i = 0; i < 3; i++) at(250 + i * 90, () => { const x = tx + (i - 1) * 90 + (Math.random() - .5) * 30; bolt(x, -10, x + (Math.random() - .5) * 50, ty - 40 - Math.random() * 40, 2, '#60a5fa'); snd.zap(); });
+      at(250, () => playKyLanLightning(layer, g.W, g.H, tx, ty, tok));
+      for (let i = 0; i < 3; i++) at(250 + i * 90, () => snd.zap());
       at(280, () => moveTo(0, 0, 300, 'ease-in'));
       at(750, () => {
-        bolt(tx, -10, tx, ty, 5, '#38bdf8'); snd.thunder(); snd.zap(); flash('#e0f2fe', .75, 320); g.ring(target.x, target.y, '#93c5fd'); g.shake();
+        snd.thunder(); snd.zap(); flash('#e0f2fe', .75, 320); g.ring(target.x, target.y, '#93c5fd'); g.shake();
         sparks(tx, ty, '#bae6fd', 14, 90); if (dealHit(raw) && target.alive) stunEnemy(target, 1);
       });
       at(900, () => { g.ring(target.x, target.y, '#fde047'); snd.chime(); snd.ping(900); });
@@ -10854,6 +10953,122 @@ async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
 
 /* === HẮC ĐIÊU (BOSS BANG): 4 KỸ NĂNG RIÊNG — Hắc Vũ Tiễn • Phong Cuồng • Ưng Trảo • Tất Sát ===
    Hắc Vũ Tiễn: loạt 6 lông vũ đen • Phong Cuồng: lốc xoáy trúng 3 nhịp • Ưng Trảo: bay vút lên rồi bổ xuống vuốt 3 đường • Tất Sát: tụ hắc khí trên cao rồi lao xuống nổ tung. */
+function playHacDieuVortex(layer, x, y, tok) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'bf-hac-dieu-vortex';
+  canvas.width = 220;
+  canvas.height = 240;
+  canvas.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:clamp(132px,46%,220px);height:auto;transform:translate(-50%,-82%);pointer-events:none`;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  layer.appendChild(canvas);
+
+  const tau = 2 * Math.PI, cx = 110, cy = 197;
+  const colors = { rim:'#e879f9', hot:'#fdf4ff', mid:'#9333ea', deep:'#4c1d95' };
+  const duration = Math.max(1, seqT(1100)), start = performance.now();
+  const fps = matchMedia('(prefers-reduced-motion: reduce)').matches ? 15 : 30;
+  let lastFrame = -1;
+
+  function render(time, opacity) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    const phase = time * 6.8;
+    const radius = 40, height = 174;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1,.56);
+    const pool = ctx.createRadialGradient(0,0,3,0,0,76);
+    pool.addColorStop(0,'rgba(168,85,247,.5)');
+    pool.addColorStop(1,'transparent');
+    ctx.fillStyle = pool;
+    ctx.fillRect(-76,-76,152,152);
+    for (let i = 0; i < 4; i++) {
+      const life = (time * 1.3 + i / 4) % 1;
+      ctx.globalAlpha = opacity * (1-life) * .65;
+      ctx.strokeStyle = colors.rim;
+      ctx.lineWidth = 2-life;
+      ctx.beginPath();
+      ctx.arc(0,0,18+51*life,0,tau);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    const segments = [];
+    for (let band = 0; band < 5; band++) {
+      const offset = band * tau / 5;
+      let previous;
+      for (let i = 0; i <= 22; i++) {
+        const f = i / 22;
+        const r = radius * (.58 + Math.pow(f,.85) * .92);
+        const angle = f * 5.2 + phase + offset;
+        const z = Math.sin(angle);
+        const point = { x:cx+Math.cos(angle)*r+Math.sin(f*4.5+time*2.2)*9*f, y:cy-f*height+z*r*.12, z };
+        if (previous) segments.push({ previous, point, z:(previous.z+z)/2, f });
+        previous = point;
+      }
+    }
+    segments.sort((a,b) => a.z-b.z);
+    const stroke = ({ previous, point, f }, front) => {
+      ctx.globalAlpha = opacity * (1-f*.55) * (front ? .9 : .56);
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = front ? colors.mid : colors.deep;
+      ctx.lineWidth = (11+Math.sin(f*Math.PI)*9)*(1-f*.35);
+      ctx.beginPath();
+      ctx.moveTo(previous.x,previous.y);
+      ctx.lineTo(point.x,point.y);
+      ctx.stroke();
+      if (front && f < .82) {
+        ctx.strokeStyle = f < .42 ? colors.rim : colors.mid;
+        ctx.lineWidth *= .45;
+        ctx.stroke();
+      }
+    };
+    let firstFront = segments.findIndex(segment => segment.z >= .08);
+    if (firstFront < 0) firstFront = segments.length;
+    for (const segment of segments.slice(0,firstFront)) stroke(segment,false);
+    ctx.globalAlpha = opacity * .88;
+    const core = ctx.createLinearGradient(cx,cy,cx,cy-height*.88);
+    core.addColorStop(0,colors.hot);
+    core.addColorStop(.28,colors.rim);
+    core.addColorStop(.68,colors.mid);
+    core.addColorStop(1,'rgba(147,51,234,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.moveTo(cx-14,cy);
+    ctx.quadraticCurveTo(cx-18+Math.sin(phase)*6,cy-height*.45,cx-36,cy-height*.88);
+    ctx.lineTo(cx+36,cy-height*.88);
+    ctx.quadraticCurveTo(cx+18+Math.sin(phase)*6,cy-height*.45,cx+14,cy);
+    ctx.closePath();
+    ctx.fill();
+    for (const segment of segments.slice(firstFront)) stroke(segment,true);
+    for (let i = 0; i < 32; i++) {
+      const f = (i * .137 + time * (.35 + i % 7 * .07)) % 1;
+      const angle = i * .91 + time * (3 + i % 5 * .3);
+      const x = cx + Math.cos(angle) * radius * (.35 + f);
+      ctx.globalAlpha = opacity * Math.sin(f*Math.PI) * .9;
+      ctx.fillStyle = i % 3 ? colors.rim : colors.hot;
+      ctx.fillRect(x,cy-f*height*1.08,2+i%2,2);
+    }
+    ctx.restore();
+  }
+
+  function draw(now) {
+    const progress = (now-start)/duration;
+    if (tok !== battleToken || !canvas.isConnected || progress >= 1) {
+      canvas.remove();
+      return;
+    }
+    const frame = Math.floor((now-start)*fps/1000);
+    if (frame !== lastFrame) {
+      lastFrame = frame;
+      render(progress*1.1,Math.min(1,progress*10,(1-progress)*6));
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
 const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
 async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
@@ -10875,11 +11090,7 @@ async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
       dim(1500, .3);
       at(350, () => {
         snd.gust(1.1); snd.wind(1);
-        for (let k = 0; k < 4; k++) {
-          const r = 34 + k * 26, d = document.createElement('div');
-          d.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:${r * 2}px;height:${r * 1.1}px;margin:${-r * .55}px 0 0 ${-r}px;border-radius:50%;border:4px solid ${k % 2 ? '#c4b5fd' : '#e9d5ff'};border-bottom-color:transparent;opacity:.85;box-shadow:0 0 12px ${PU}`;
-          layer.appendChild(d); animate(d, [{ transform: `rotate(0deg) translateY(${k * -6}px)`, opacity: 0 }, { opacity: .9, offset: .15 }, { transform: `rotate(${k % 2 ? -720 : 720}deg) translateY(${k * -6}px)`, opacity: .9, offset: .85 }, { opacity: 0 }], { duration: 1000 }).onfinish = () => d.remove();
-        }
+        playHacDieuVortex(layer, tx, ty + 10, tok);
       });
       [450, 750, 1050].forEach((ms, i) => at(ms, () => { snd.gust(.35); snd.thud(); snd.ping(1300 - i * 200); g.shake(); sparks(tx, ty, '#ddd6fe', 8, 70); g.ring(target.x, target.y, '#c4b5fd'); dealHit(raw / 3); }));
       at(600, () => moveTo(0, 0, 400, 'ease-in-out'));
