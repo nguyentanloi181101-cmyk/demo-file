@@ -252,13 +252,13 @@ button{background:#26364a;border-color:#40516a;border-radius:7px;padding:9px 13p
 </style>
 <script src="cong-phap-data.js?v=2"></script>
 <script src="item-icons.js?v=1"></script>
-<script src="tu-tien-items.js?v=2"></script>
+<script src="tu-tien-items.js?v=5-linh-bao"></script>
 <script>
 /* ===== ICON ẢNH giống trong game (ảnh lỗi/chưa có thì tự về emoji) =====
    Nếu admin.html KHÔNG nằm cùng thư mục với index.html của game, đặt IMG_BASE = '../' (hoặc đường dẫn gốc game). */
 const IMG_BASE = '';
 const giKeySrc = k => ItemIcons.src(k);
-const giCanvasNames = { hammer:'Búa', hoathach:'Hỏa Thạch' };
+const giCanvasNames = { hammer:'Búa', hoathach:'Hỏa Thạch', tshard:'Thú Châu' };
 const GI_EMO = { silver:'🥈', rice:'🌾', gold:'🪙', than:'🔮', tien:'🔴', pill:'💊', hammer:'🔨', peach:'🍑', hoathach:'☄️' };
 const GI_NAME = {};
 window.CP_BOOKS.slice(1).forEach(b=>{GI_NAME[b.name]='giao-dien/vat-pham-game/cong-phap/'+b.file;});
