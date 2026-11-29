@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261129giangho3">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
+  <link rel="stylesheet" href="game.css?v=20261129back1">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
   <style id="bf-icon-size">
     /* Icon trạng thái trên đầu tướng trong trận (choáng, độc, chảy máu, buff/debuff...). Muốn to/nhỏ hơn: đổi 2 số --bf-ic và --bf-ic-n */
     :root { --bf-ic: 26px; --bf-ic-n: 15px; --bf-lift: -22px; }  /* --bf-lift: số âm càng lớn thì icon càng cao hơn đầu tướng */
@@ -60,7 +60,7 @@
       <input class="cl-in" id="rg-pass2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" onkeydown="if(event.key==='Enter'){lgRegister()}">
       <div class="set-note"><b>Tài khoản mới sẽ chơi lại từ đầu.</b> Tên tài khoản 3-20 ký tự, chữ thường không dấu, số hoặc dấu _.</div>
       <div class="set-saved" id="rg-msg" style="height:auto;min-height:16px;text-align:center"></div>
-      <div class="md-acts"><button class="btn-attack" onclick="lgRegister()">Đăng ký</button><button class="btn-close-battle" onclick="lgReg(false)">Quay lại</button></div>
+      <div class="md-acts"><button class="btn-attack" onclick="lgRegister()">Đăng ký</button><button class="btn-back" onclick="lgReg(false)">Trở về</button></div>
     </div></div>
   </div>
   <script>try{if(localStorage.getItem('cl_was_in')==='1')document.getElementById('login-screen').style.display='none';}catch(e){}</script>
@@ -445,7 +445,7 @@
   <script src="battle-quality.js?v=20261128d30"></script>
   <script src="hero-perf.js?v=20261128d33"></script>
   <script src="functions/rewards.js?v=20261129gift2"></script>
-  <script src="game.js?v=20261129giangho3"></script>
+  <script src="game.js?v=20261129back1"></script>
   <script src="demo.js?v=20261128bg2"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>

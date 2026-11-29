@@ -1247,7 +1247,7 @@ function tdEnsureScreen() {
   if (document.getElementById('screen-thandan')) return;
   const ref = document.getElementById('screen-giangho') || document.querySelector('.screen'); if (!ref || !ref.parentNode) return;
   const sc = document.createElement('div'); sc.className = 'screen'; sc.id = 'screen-thandan';
-  sc.innerHTML = '<div class="td-head"><button class="td-back" onclick="switchScreen(\'giangho\')">◀</button><div class="td-title">⛩️ THẦN ĐÀN</div><div class="td-rst" id="td-rst"></div></div>' +
+  sc.innerHTML = '<div class="td-head"><button class="td-back" onclick="switchScreen(\'giangho\')">Trở về</button><div class="td-title">⛩️ THẦN ĐÀN</div><div class="td-rst" id="td-rst"></div></div>' +
     '<div class="td-tabs" id="td-tabs"></div><div class="td-body" id="td-body"></div>';
   ref.parentNode.appendChild(sc);
 }
@@ -13799,7 +13799,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
       const inf = rwInfo(o.r), sold = !!(st.bought || [])[i], can = gold >= o.price;
       return `<div class="sh-c ${sold ? 'sold' : ''}" style="left:${LEFT[i % 3]}%;top:${TOP[Math.floor(i / 3)]}%" onclick="shBuy(${i})"><div class="sh-ic">${inf.ico}<span class="sh-q">×${fm(inf.n)}</span></div><div class="sh-n">${inf.name}</div><div class="sh-p ${!sold && !can ? 'no' : ''}">${sold ? 'Đã mua' : goldIco() + fm(o.price)}</div></div>`;
     }).join('');
-    sc.innerHTML = `<div class="sh-wrap"><button class="sh-back" onclick="switchScreen('home')">◀ Về</button><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
+    sc.innerHTML = `<div class="sh-wrap"><button class="sh-back" onclick="switchScreen('home')">Trở về</button><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
   }
   window.shBuy = function (i) {
     const o = offers[i]; if (!o || (st.bought || [])[i]) return;
