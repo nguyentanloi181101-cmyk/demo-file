@@ -8,6 +8,23 @@
   const beastNames = Object.keys(BOSS_SKILLS);
   const D = { beast: false, idx: 0, enemySide: false, hero: null, allies: [], foes: [], busy: false, open: false, cpTier: null };
   const $ = id => document.getElementById(id);
+  const demoPortrait = (h, lazy = false) => h.body
+    ? `<img class="hero-img" src="${h.body}" data-demo-portrait="${h.id}" alt="${h.name}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
+    : h.emoji;
+  function retryPortrait(event) {
+    const img = event.target;
+    const id = img.dataset?.demoPortrait;
+    if (id === undefined) return;
+    if (!img.dataset.retried) {
+      img.dataset.retried = '1';
+      const url = new URL(img.src);
+      url.searchParams.set('retry', '1');
+      img.src = url.href;
+      return;
+    }
+    const hero = HEROES.find(h => h.id === Number(id));
+    img.replaceWith(document.createTextNode(hero?.emoji || '⚔️'));
+  }
 
   /* ================= CSS ================= */
   const css = document.createElement('style');
@@ -52,19 +69,21 @@
   sc.innerHTML = '<div class="pve-header"><button class="btn-back" onclick="switchScreen(\'home\')">Trở về</button><h2 class="pve-title">Demo</h2></div>' +
     '<div class="dm-sub">Chọn thần thú hoặc tướng để thử kỹ năng</div><div class="dm-grid" id="dm-grid"></div>';
   document.querySelector('.main-content').appendChild(sc);
+  sc.addEventListener('error', retryPortrait, true);
+  $('bf-units').addEventListener('error', retryPortrait, true);
 
   window.openDemo = function () {
     const beasts = beastNames.map((name, i) =>
       `<button type="button" class="dm-card p" onclick="demoOpen(${i}, true)"><div class="e">${ttImg(name)}</div><div class="n">${name}</div></button>`).join('');
     $('dm-grid').innerHTML = '<h3>Thần thú</h3>' + beasts + '<h3>Võ hiệp</h3>' + HEROES.map((h, i) =>
-      `<div class="dm-card ${(HERO_BORDER[h.id] || 'orange') === 'purple' ? 'p' : ''}" onclick="demoOpen(${i})"><div class="e">${heroIcon(h)}</div><div class="n">${h.name}</div><div class="u">${HERO_ULT_NAME[h.id] || ''}</div></div>`).join('');
+      `<div class="dm-card ${(HERO_BORDER[h.id] || 'orange') === 'purple' ? 'p' : ''}" onclick="demoOpen(${i})"><div class="e">${demoPortrait(h, true)}</div><div class="n">${h.name}</div><div class="u">${HERO_ULT_NAME[h.id] || ''}</div></div>`).join('');
     switchScreen('demo');
   };
 
   /* ================= BẢNG ĐIỀU KHIỂN TRONG TRẬN ================= */
   const ctl = document.createElement('div');
   ctl.id = 'dm-ctl';
-  ctl.innerHTML = '<div class="dm-info"><b id="dm-name"></b><em id="dm-idx"></em><span class="u" id="dm-ult"></span><small id="dm-desc"></small></div>' +
+  ctl.innerHTML = '<div class="dm-info"><b id="dm-name"></b><em id="dm-idx"></em><small id="dm-stats"></small><span class="u" id="dm-ult"></span><small id="dm-desc"></small></div>' +
     '<div class="dm-row sm"><button id="dm-prev">◀ Trước</button><button id="dm-next">Sau ▶</button><button id="dm-side"></button><button id="dm-slow"></button></div><div class="dm-row sm"><select id="dm-cp" style="width:100%;background:#162449;color:white"><option value="-1">Công Pháp đang sở hữu</option><option value="0">Gốc</option><option value="1">Hoàng</option><option value="2">Huyền</option><option value="3">Địa</option><option value="4">Thiên</option></select></div>' +
     '<div class="dm-row sm" id="dm-skills" hidden>' + [0, 1, 2, 3].map(i => '<button type="button" data-skill="' + i + '"></button>').join('') + '</div>' +
     '<div class="dm-row"><button data-a="idle">Đứng Yên</button><button data-a="atk">Đánh Thường</button><button data-a="ult" class="u">Ulti</button><button data-a="blast" style="display:none">Tự bạo</button><button id="dm-exit" class="x">Thoát</button></div>';
@@ -90,8 +109,9 @@
     const F = HERO_POS[5].map(p => [mx(100 - p[0]), p[1] + HERO_DY]);      // 5 cọc gỗ phía đối diện
 
     const tier=D.cpTier===null?cpLevel(h.id):D.cpTier;
-    const u = makeUnit(hs, heroIcon(h), T[0][0], T[0][1], s.hp, s.atk, false, h.name);
-    Object.assign(u, { id: h.id, emoji: heroIcon(h), def: s.def, spd: s.spd, dodge: s.dodge, acc: s.acc, crit: s.crit, critDmg: s.critDmg, tough: s.tough, pierce: s.pierce, tia: s.tia || 1, block: s.block, regen: 0,
+    const portrait = demoPortrait(h);
+    const u = makeUnit(hs, portrait, T[0][0], T[0][1], s.hp, s.atk, false, h.name);
+    Object.assign(u, { id: h.id, emoji: portrait, def: s.def, spd: s.spd, dodge: s.dodge, acc: s.acc, crit: s.crit, critDmg: s.critDmg, tough: s.tough, pierce: s.pierce, tia: s.tia || 1, block: s.block, regen: 0,
       sk: skillMultOf(getProg(h.id).sk,h.id,undefined,tier), cpTier:tier, alwaysUlt: !!h.alwaysUlt, taunt: !!h.taunt, prio2: !!h.prio2, rage: h.startRage || 0, acted: false });
     if (es) u.isHero = true;
     grantStart(u);
@@ -105,6 +125,7 @@
 
     $('dm-name').textContent = h.name;
     $('dm-idx').textContent = (D.idx + 1) + '/' + HEROES.length + ' • ' + (ROLE_NAME[roleOf(h.id)] || '');
+    $('dm-stats').textContent = `HP ${fmtN(s.hp)} · Công ${fmtN(s.atk)} · Thủ ${fmtN(s.def)} · Tốc ${fmtN(s.spd)}`;
     $('dm-ult').textContent = '💥 ' + (HERO_ULT_NAME[h.id] || 'Tuyệt kỹ');
     let d = ''; try { d = heroUltShort(h.id,tier) || ''; } catch (e) {}
     $('dm-desc').textContent = d;
@@ -125,6 +146,7 @@
     ctl.querySelector("[data-a=blast]").style.display = "none";
     $("dm-name").textContent = name;
     $("dm-idx").textContent = (D.idx + 1) + "/" + beastNames.length;
+    $("dm-stats").textContent = "";
     $("dm-ult").textContent = "";
     $("dm-desc").textContent = "";
     updateSide();
