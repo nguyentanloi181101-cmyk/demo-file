@@ -174,8 +174,8 @@ window.HERO_DATA = {
     "name": "Trương Tam Phong",
     "emoji": "🧙🏻‍♂️",
     "role": "skill",
-    "img": "truong-tam-phong.webp",
-    "body": "truong-tam-phong-body.webp",
+    "img": "truong-tam-phong.webp?v=20261129body1",
+    "body": "truong-tam-phong.webp?v=20261129body1",
     "bodyH": 80,
     "stats": { "hp": 3500, "atk": 290, "spd": 40, "startRage": 100, "alwaysUlt": true },
     "combat": { "def": 60, "dodge": 5, "acc": 300, "crit": 10, "critDmg": 2, "tough": 20, "pierce": 20, "block": 15 },
@@ -183,8 +183,8 @@ window.HERO_DATA = {
     "constants": { "lv": 73, "star": 3, "border": "orange", "ultName": "Thái Cực Quyền" },
     "audio": "04-truong-tam-phong.mp3?v=2",
     "sprites": {
-      "ttpIdle": { "src": "truong-tam-phong-idle.webp?v=29", "cw": 336, "ch": 336, "n": 16, "face": "R" },
-      "ttpCast": { "src": "truong-tam-phong-ult.webp?v=29", "cw": 336, "ch": 336, "n": 16, "face": "R" },
+      "ttpIdle": {"src":"truong-tam-phong-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
+      "ttpCast": {"src":"truong-tam-phong-ult.webp?v=20261129body1","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
       "ttpStorm": { "src": "truong-tam-phong-storm.webp?v=32", "cw": 128, "ch": 128, "n": 16 },
       "ttpBagua": { "src": "truong-tam-phong-bagua.webp?v=32", "cw": 128, "ch": 126, "n": 16 }
     },
@@ -200,8 +200,8 @@ window.HERO_DATA = {
     "name": "Âu Cơ",
     "emoji": "🪷",
     "role": "heal",
-    "img": "au-co.webp",
-    "body": "au-co-body.webp",
+    "img": "au-co.webp?v=20261129body1",
+    "body": "au-co.webp?v=20261129body1",
     "bodyH": 74,
     "stats": { "hp": 3000, "atk": 300, "spd": 50, "startRage": 50 },
     "combat": { "def": 50, "dodge": 10, "acc": 300, "crit": 10, "critDmg": 2, "tough": 10, "pierce": 10, "block": 5 },
@@ -209,8 +209,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Liên Hoa Hồi Xuân" },
     "audio": "05-au-co.mp3?v=2",
     "sprites": {
-      "acCast": { "src": "au-co-ult.webp", "cw": 304, "ch": 201, "n": 16 },
-      "acIdle": { "src": "au-co-idle.webp?v=23", "cw": 227, "ch": 201, "n": 12 }
+      "acCast": {"src":"au-co-ult.webp?v=20261129body1","cw":361.75,"ch":271.75,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
+      "acIdle": {"src":"au-co-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}
     },
     "idle": { "sheet": "acIdle", "h": 104, "ms": 1300 },
     "ultFn": "lotusUlt"
@@ -268,8 +268,8 @@ window.HERO_DATA = {
     "name": "Thủy Long",
     "emoji": "🐲",
     "role": "tank",
-    "img": "thuy-long.webp",
-    "body": "thuy-long-body.webp",
+    "img": "thuy-long.webp?v=20261129body1",
+    "body": "thuy-long.webp?v=20261129body1",
     "bodyH": 80,
     "stats": { "hp": 5000, "atk": 300, "spd": 1000, "startRage": 100, "alwaysUlt": true, "taunt": true },
     "combat": { "def": 120, "dodge": 70, "acc": 300, "crit": 10, "critDmg": 2, "tough": 30, "pierce": 10, "block": 30 },
@@ -277,6 +277,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Thủy Thần Hộ Thể" },
     "audio": "08-thuy-long.mp3?v=3",
     "ultFn": "waterUlt",
+    "sprites": {"tlIdle":{"src":"thuy-long-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},"tlUlt":{"src":"thuy-long-ult.webp?v=1","cw":270,"ch":220,"n":25,"face":"R"},"tlDragon":{"src":"rong-bay-idle.webp?v=1","cw":307,"ch":204,"n":25}},
+    "idle": { "sheet": "tlIdle", "h": 120, "ms": 1200 },
     "skillConfig": { "TL_BUBBLES": 36, "TL_HITS": 5, "TL_MULT": 1, "TL_RAGE": 50 }
   },
 
@@ -391,8 +393,8 @@ window.HERO_DATA = {
     "name": "Bắc Cái",
     "emoji": "🍶",
     "role": "skill",
-    "img": "bac-cai.webp",
-    "body": "bac-cai-body.webp",
+    "img": "bac-cai.webp?v=20261129body1",
+    "body": "bac-cai.webp?v=20261129body1",
     "bodyH": 82,
     "stats": { "hp": 3000, "atk": 330, "spd": 56 },
     "combat": { "def": 40, "dodge": 15, "acc": 300, "crit": 30, "critDmg": 3, "tough": 10, "pierce": 30, "block": 5 },
@@ -400,9 +402,10 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Thiên Địa Trúc Vũ" },
     "audio": "13-bac-cai.mp3?v=2",
     "sprites": {
-      "bcIdle": { "src": "bac-cai-idle.webp", "cw": 301, "ch": 201, "n": 16 }
+      "bcCast": {"src":"bac-cai-ult.webp?v=20261129body1","cw":361.75,"ch":271.75,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
+      "bcIdle": {"src":"bac-cai-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}
     },
-    "idle": { "sheet": "bcIdle", "h": 104, "ms": 1300 },
+    "idle": { "sheet": "bcIdle", "h": 128, "ms": 1300 },
     "ultFn": "bacCaiUlt",
     "skillConfig": { "BC_HITS": 18, "BC_DMG_HITS": 3, "BC_MULT": 1, "BC_DEF_DOWN": 0.3, "BC_ATK_UP": 0.3, "BC_TURNS": 1 },
     "skillNote": "Bắc Cái: 18 cây tre (chỉ là hiệu ứng) nhưng chỉ gây sát thương 3 lần lên toàn địch, tổng 100% Công (chia 3 lần); -30% Thủ địch, +30% Công đội 1 hiệp"
@@ -415,8 +418,8 @@ window.HERO_DATA = {
     "name": "Đông Tà",
     "emoji": "🎋",
     "role": "skill",
-    "img": "dong-ta.webp",
-    "body": "dong-ta-body.webp",
+    "img": "dong-ta.webp?v=20261129body1",
+    "body": "dong-ta.webp?v=20261129body1",
     "bodyH": 82,
     "stats": { "hp": 2800, "atk": 350, "spd": 60 },
     "combat": { "def": 35, "dodge": 20, "acc": 300, "crit": 40, "critDmg": 4, "tough": 10, "pierce": 30, "block": 0 },
@@ -424,8 +427,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "orange", "ultName": "Bích Hải Triều Sinh" },
     "audio": "14-dong-ta.mp3?v=2",
     "sprites": {
-      "dtIdle": { "src": "dong-ta-idle.webp?v=23", "cw": 227, "ch": 201, "n": 12 },
-      "dtCast": { "src": "dong-ta-ult.webp?v=23", "cw": 227, "ch": 201, "n": 12 }
+      "dtIdle": {"src":"dong-ta-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
+      "dtCast": {"src":"dong-ta-ult.webp?v=20261129body1","cw":384,"ch":256,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}
     },
     "idle": { "sheet": "dtIdle", "h": 104, "ms": 1300 },
     "ultFn": "dongTaUlt",
@@ -440,8 +443,8 @@ window.HERO_DATA = {
     "name": "Tây Độc",
     "emoji": "🐍",
     "role": "tank",
-    "img": "tay-doc.webp",
-    "body": "tay-doc-body.webp",
+    "img": "tay-doc.webp?v=20261129body1",
+    "body": "tay-doc.webp?v=20261129body1",
     "bodyH": 84,
     "stats": { "hp": 4200, "atk": 280, "spd": 48 },
     "combat": { "def": 80, "dodge": 10, "acc": 300, "crit": 15, "critDmg": 2, "tough": 25, "pierce": 20, "block": 25 },
@@ -449,7 +452,7 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Hà Mô Công" },
     "audio": "15-tay-doc.mp3?v=2",
     "sprites": {
-      "tdIdle": { "src": "tay-doc-idle.webp?v=23", "cw": 227, "ch": 201, "n": 12 },
+      "tdIdle": {"src":"tay-doc-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
       "tdToad": { "src": "tay-doc-ult.webp?v=2", "cw": 307, "ch": 204, "n": 25 }
     },
     "idle": { "sheet": "tdIdle", "h": 104, "ms": 1300 },
@@ -465,8 +468,8 @@ window.HERO_DATA = {
     "name": "Nam Đế",
     "emoji": "🙏",
     "role": "sup",
-    "img": "nam-de.webp",
-    "body": "nam-de-body.webp",
+    "img": "nam-de.webp?v=20261129body1",
+    "body": "nam-de.webp?v=20261129body1",
     "bodyH": 82,
     "stats": { "hp": 3300, "atk": 270, "spd": 52 },
     "combat": { "def": 50, "dodge": 15, "acc": 300, "crit": 15, "critDmg": 2, "tough": 15, "pierce": 15, "block": 10 },
@@ -474,7 +477,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Nhất Dương Vạn Ấn" },
     "audio": "16-nam-de.mp3?v=2",
     "sprites": {
-      "ndIdle": { "src": "nam-de-idle.webp?v=23", "cw": 227, "ch": 201, "n": 12 }
+      "ndCast": {"src":"nam-de-ult.webp?v=20261129body1","cw":384,"ch":256,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
+      "ndIdle": {"src":"nam-de-idle.webp?v=20261129body1","cw":384,"ch":256,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}
     },
     "idle": { "sheet": "ndIdle", "h": 104, "ms": 1300 },
     "ultFn": "namDeUlt",
@@ -489,8 +493,8 @@ window.HERO_DATA = {
     "name": "Vương Trùng Dương",
     "emoji": "☯️",
     "role": "sup",
-    "img": "vuong-trung-duong.webp",
-    "body": "vuong-trung-duong-body.webp",
+    "img": "vuong-trung-duong.webp?v=20261129body1",
+    "body": "vuong-trung-duong.webp?v=20261129body1",
     "bodyH": 82,
     "stats": { "hp": 3200, "atk": 280, "spd": 54 },
     "combat": { "def": 45, "dodge": 12, "acc": 300, "crit": 20, "critDmg": 3, "tough": 10, "pierce": 20, "block": 10 },
@@ -498,8 +502,8 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Cửu Chuyển Thái Cực" },
     "audio": "17-vuong-trung-duong.mp3?v=2",
     "sprites": {
-      "vtdIdle": { "src": "vuong-trung-duong-idle.webp?v=23", "cw": 227, "ch": 201, "n": 12 },
-      "vtdCast": { "src": "vuong-trung-duong-ult.webp?v=24", "cw": 181, "ch": 230, "n": 12 },
+      "vtdIdle": {"src":"vuong-trung-duong-idle.webp?v=20261129body1","cw":361.75,"ch":362.3333333333333,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
+      "vtdCast": {"src":"vuong-trung-duong-ult.webp?v=20261129body1","cw":317.75,"ch":309.25,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
       "vtdStorm": { "src": "vuong-trung-duong-storm.webp?v=24", "cw": 181, "ch": 250, "n": 12 }
     },
     "idle": { "sheet": "vtdIdle", "h": 92, "ms": 1300 },

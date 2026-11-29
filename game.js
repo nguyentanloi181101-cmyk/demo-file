@@ -484,11 +484,11 @@ window.GP = (function () {
   });
 
   if (!window.HERO_DATA.heroes.some(h => h.id === 84621)) window.HERO_DATA.heroes.push({
-    id: 84621, key: 'sontinh', slug: 'son-tinh', name: 'Sơn Tinh', emoji: '⛰️', img: 'son-tinh.webp?v=1', body: 'son-tinh-body.webp?v=1', bodyH: 96,
+    id: 84621, key: 'sontinh', slug: 'son-tinh', name: 'Sơn Tinh', emoji: '⛰️', img: 'son-tinh.webp?v=20261129body1', body: 'son-tinh.webp?v=20261129body1', bodyH: 96,
     stats: {hp:10000, atk:600, spd:110}, combat: {def:500,dodge:40,acc:300,crit:0,critDmg:0,tough:50,pierce:0,block:30},
     tia:1, role:'tank', startRage:100, constants:{lv:1,star:1,border:'orange',ultName:'Vạn Sơn Trấn Địa'},
     idle:{sheet:'stinhIdle',h:130,ms:1600}, ultFn:'sonTinhUlt', audio:'son-tinh-ult.mp3?v=2',
-    sprites:{stinhIdle:{src:'son-tinh-idle.webp?v=1',cw:128,ch:125,n:16,face:'R'},stinhUlt:{src:'son-tinh-ult.webp?v=1',cw:128,ch:125,n:16,face:'R'},stinhFx:{src:'son-tinh-fx.webp?v=1',cw:1536,ch:1024,n:1,face:'R'}},
+    sprites:{stinhIdle:{"src":"son-tinh-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R","directBattleSize":true},stinhUlt:{"src":"son-tinh-ult.webp?v=20261129body1","cw":361.75,"ch":271.75,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},stinhFx:{src:'son-tinh-fx.webp?v=1',cw:1536,ch:1024,n:1,face:'R'}},
     skillConfig:{STINH_HITS:3,STINH_TURNS:2,STINH_DEF:.3,STINH_ATK:.3,STINH_BLOCK:.7,STINH_HP:.1}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 61813)) window.HERO_DATA.heroes.push({
@@ -498,11 +498,11 @@ window.GP = (function () {
     sprites:{hccIdle:{src:'hai-cong-chua-idle.webp',cw:256,ch:460,n:8,face:'R'},hccUlt:{src:'hai-cong-chua-ult.webp?v=23',cw:240,ch:300,n:20,face:'R'}},skillConfig:{HCC_HITS:6,HCC_SILENCE:1,HCC_NOBUFF:2,HCC_HP:.1,HCC_BLAST:50000}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 67926)) window.HERO_DATA.heroes.push({
-    id:67926, key:'tuyetde', slug:'tuyet-de', name:'Tuyết Đế', emoji:'❄️', img:'tuyet-de.webp', body:'tuyet-de-body.webp', bodyH:96,
+    id:67926, key:'tuyetde', slug:'tuyet-de', name:'Tuyết Đế', emoji:'❄️', img:'tuyet-de.webp?v=20261129body1', body:'tuyet-de.webp?v=20261129body1', bodyH:96,
     stats:{hp:6500,atk:700,spd:1600}, combat:{def:320,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'sup', tia:1, constants:{lv:1,star:1,border:'purple',ultName:'Vĩnh Đông Chi Vực'},
     idle:{sheet:'tuyetDeIdle',h:130,ms:1900}, ultFn:'tuyetDeUlt', audio:'tuyet-de-ult.mp3',
-    sprites:{tuyetDeIdle:{src:'tuyet-de-idle.png?v=20261129heroes8',cw: 313.5, ch: 313.5, grid:true,n:16,face:'R',directBattleSize:true},tuyetDeUlt:{src:'tuyet-de-ult.png?v=20261129heroes8',cw: 313.5, ch: 313.5, grid:true,n:16,face:'R'},tuyetDeSnow:{src:'tuyet-de-snowflake.png?v=20261129heroes9',cw:1254,ch:1254,n:1}},
+    sprites:{tuyetDeIdle:{"src":"tuyet-de-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R","directBattleSize":true},tuyetDeUlt:{"src":"tuyet-de-ult.webp?v=20261129body1","cw":315.25,"ch":311.75,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},tuyetDeSnow:{src:'tuyet-de-snowflake.png?v=20261129heroes9',cw:1254,ch:1254,n:1}},
     skillConfig:{TDE_HITS:4,TDE_FREEZE:2}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 58271)) window.HERO_DATA.heroes.push({
@@ -2085,27 +2085,6 @@ const SEQ = HERO_T.seq;
 // Dáng đứng trong trận: id tướng → { sheet, h = chiều cao hiển thị (px), ms = thời gian 1 vòng }
 const SEQ_IDLE = HERO_T.seqIdle;
 
-// THỦY LONG (id 8): hình ảnh trong heros/thuy-long/
-//   thuy-long-idle.webp   : 25 khung đứng yên     • (đã bỏ hiệu ứng đánh thường thuy-long-attack.webp)
-//   thuy-long-body.webp   : ảnh thân tĩnh          • thuy-long.webp        : ảnh đại diện thẻ tướng
-(function () {
-  const D = 'heros/thuy-long/', V = '?v=2';
-  const h = HEROES.find(x => x.id === 8), m = (window.HERO_META || []).find(x => x.id === 8);
-  if (m) { Object.keys(m.sprites || {}).forEach(k => { delete SEQ[k]; }); m.name = 'Thủy Long'; m.sprites = { tlIdle: {}, tlUlt: {}, tlDragon: {} }; }
-  if (h) { h.name = 'Thủy Long'; h.img = D + 'thuy-long.webp' + V; h.body = D + 'thuy-long-body.webp' + V; }
-  SEQ.tlIdle = { src: D + 'thuy-long-idle.webp?v=5', cw: 307, ch: 204, n: 25, face: 'R' };                 // ảnh đứng yên mới (2806×184 = 23 khung 122×184), quay mặt sang TRÁI (mặc định)
-  SEQ.tlUlt    = { src: D + 'thuy-long-ult.webp?v=1', cw: 270, ch: 220, n: 25, face: 'R' };                     // ulti: 25 khung 270×220 (Thủy Long thả rồng, KHÔNG biến lớn)
-  SEQ.tlDragon = { src: D + 'rong-bay-idle.webp?v=1', cw: 307, ch: 204, n: 25 };                // rồng lượn trên trời: 25 khung 307×204 (phát 2 vòng)
-  SEQ_IDLE[8] = { sheet: 'tlIdle', h: 120, ms: 1600 };                                           // h = chiều cao hiển thị (px), ms = thời gian 1 vòng
-})();
-
-// BẮC CÁI: bộ ảnh mới trong heros/bac-cai/ — bac-cai-idle.webp (6140×256 = 20 khung 307×256, quay mặt sang PHẢI) • bac-cai-ult.webp (7800×500 = 13 khung 600×500 trong 1 hàng, quay mặt sang TRÁI)
-(function () {
-  const m = (window.HERO_META || []).find(x => x.slug === 'bac-cai' || x.name === 'Bắc Cái'); if (!m) return;
-  const old = SEQ_IDLE[m.id];
-  SEQ.bcIdle = { src: 'heros/bac-cai/bac-cai-idle.webp?v=3', cw: 307, ch: 256, n: 20, face: 'R' };
-  SEQ_IDLE[m.id] = { sheet: 'bcIdle', h: 128, ms: (old && old.ms) || 1600 };   // h = chiều cao hiển thị (px); thấy to/nhỏ hơn các tướng khác thì sửa số này
-})();
 
 // HOA MÃN LÂU (id 6): bộ ảnh mới trong heros/hoa-man-lau/ — hoa-man-lau-idle.webp (đứng yên) • hoa-man-lau-ult.webp (tung tuyệt kỹ); mỗi sheet 1 hàng 16 khung 315×311, quay mặt sang PHẢI
 (function () {
@@ -2175,7 +2154,8 @@ function seqGridBackground(s) {
   return (s.cols || 4) * 100 + '% ' + (s.rows || 4) * 100 + '%';
 }
 function seqGridAnimation(s, ms) {
-  return (s.rows === 2 ? 'seqGridTwoRows' : 'seqGrid') + ' ' + ms + 'ms step-end infinite';
+  const name = s.rows === 2 ? 'seqGridTwoRows' : s.rows === 3 ? 'seqGridThreeRows' : 'seqGrid';
+  return name + ' ' + ms + 'ms step-end infinite';
 }
 function seqIdleHTMLSeq(id, hb, side, depth = 1) {
   const c = SEQ_IDLE[id]; if (!c) return '';
@@ -5053,10 +5033,11 @@ async function duCoUlt(u, tok) {
 
       const g = nt(u), { f, box, made } = g, targets = g.es().slice();
       if (!targets.length) return;
-      const S = SEQ.ttpCast, I = SEQ[SEQ_IDLE[4].sheet];
+      const S = SEQ.ttpCast;
       const idle = u.el.querySelector('.bf-sprite .hero-seq');
-      const w = Math.round((idle ? idle.offsetHeight : SEQ_IDLE[4].h) * S.cw / I.ch);
+      const w = Math.round((idle ? idle.offsetHeight : SEQ_IDLE[4].h) * S.cw / S.ch);
       const cast = seqOverlay(u, S, w), oldZ = u.el.style.zIndex;
+      cast.el.classList.add('bf-ttp-cast');
       const oldFilter = f.style.filter, oldTransition = f.style.transition;
       const fx = [], timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => { if(tok === battleToken) fn(); }, seqT(ms)));
@@ -5181,10 +5162,12 @@ async function duCoUlt(u, tok) {
       const ps = Math.max(W / AC_PETAL.cw, H / AC_PETAL.ch);                                   // cánh hoa: phủ kín sân (ô gốc phủ vừa đủ, phần lề trong suốt tràn ra ngoài)
       const petals = acFrames('canh-hoa', 'left:50%;top:50%;width:' + Math.round(AC_PETAL.W * ps) + 'px;height:' + Math.round(AC_PETAL.H * ps) + 'px;transform:' + base + ';z-index:40;opacity:0');
       lotus.show(0); box.appendChild(lotus); box.appendChild(petals);
+      const S=SEQ.acCast, cast=seqOverlay(u,S,Math.round(S.cw*SEQ_IDLE[u.id].h/S.ch));
       try {
         u.el.animate([{ transform: base }, { transform: 'translate(-50%,calc(-50% - 14px))' }, { transform: base }], { duration: 700 });
         lotus.animate([{ opacity: 0, transform: base + ' scale(.6)' }, { opacity: 1, transform: base + ' scale(1)' }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
         for (let i = 0; i < AC_N; i++) timers.push(setTimeout(() => { if (tok === battleToken) lotus.show(i); }, seqT(i * 75)));          // hoa nở: 20 khung × 75ms
+        for(let i=0;i<S.n;i++) timers.push(setTimeout(()=>{if(tok===battleToken)cast.show(i);},seqT(i*AC_N*75/S.n)));
         timers.push(setTimeout(() => {                                                                                                 // khi hoa gần nở rộ: cánh hoa bay đầy trời
           if (tok !== battleToken) return;
           petals.style.transition = 'opacity .25s'; petals.style.opacity = '1';
@@ -5204,7 +5187,7 @@ async function duCoUlt(u, tok) {
         allies.forEach(h => { if (h.alive) heal(h, amount); });
         await sleep(450);                                           // chờ cánh hoa bay nốt
       } finally {
-        timers.forEach(clearTimeout); lotus.remove(); petals.remove(); made.forEach(d => d.remove());
+        timers.forEach(clearTimeout); cast.end(); lotus.remove(); petals.remove(); made.forEach(d => d.remove());
         u.el.getAnimations().forEach(a => a.cancel());
       }
     }
@@ -5660,7 +5643,7 @@ var dragonUlt = phamDaoUlt;   // giữ tên cũ để index.html gọi dragonUlt
       };
       const dragonOut = () => { if (dragon) dragon.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }); };
 
-      const cast = SEQ.tlUlt && SEQ_IDLE[8] ? seqOverlay(u, SEQ.tlUlt, Math.round(SEQ.tlUlt.cw * SEQ_IDLE[8].h / SEQ.tlIdle.ch)) : null;
+      const cast = SEQ.tlUlt && SEQ_IDLE[8] ? seqOverlay(u, SEQ.tlUlt, Math.round(SEQ.tlUlt.cw * SEQ_IDLE[8].h / SEQ.tlUlt.ch)) : null;
       const tm = [];
       try {
         u.el.style.zIndex = 95;
@@ -5992,14 +5975,13 @@ var dragonUlt = phamDaoUlt;   // giữ tên cũ để index.html gọi dragonUlt
     const BC_IMG = 'heros/bac-cai/bac-cai-bamboo.webp';   // ảnh cây tre Bắc Cái (Đả Cẩu Bổng)
     // Chuỗi 13 khung hành động khi tung tuyệt kỹ (1 hàng 13 khung 600×500, ảnh gốc quay mặt sang TRÁI; k = độ to so với dáng đứng)
     //  khung 0-4 chạy đà • 5-7 bật lên, vung gậy • 8-9 đập đất (hào quang vàng) • 10-12 thu thế
-    const BC_SEQ = { src: 'heros/bac-cai/bac-cai-ult.webp?v=3', cw: 600, ch: 500, n: 13, k: 0.85 };
-GP.add(BC_SEQ.src, 2);
+    const BC_SEQ = SEQ.bcCast;
 GP.add('heros/bac-cai/bac-cai-bamboo.webp', 2);
 
     // ---------- BẮC CÁI: bay qua đội hình địch, phóng 18 cây tre từ góc chéo trên xuống ----------
     // Phủ chuỗi khung lên tướng (ẩn ảnh thân thường trong lúc diễn). show(i, lật?) đổi khung; end() trả lại ảnh thân.
     function bcSeq(u) {
-      const S = BC_SEQ, idleH = (SEQ_IDLE[u.id] && SEQ_IDLE[u.id].h) || 128, ov = seqOverlay(u, S, Math.round(S.cw * idleH / 256 * S.k)), d = ov.el;
+      const S = BC_SEQ, idleH = (SEQ_IDLE[u.id] && SEQ_IDLE[u.id].h) || 128, ov = seqOverlay(u, S, Math.round(S.cw * idleH / S.ch)), d = ov.el;
       const api = {
         show(i, back) {   // ảnh gốc quay mặt sang TRÁI: đội ta lật để nhìn sang phải; back = true → quay đầu chạy về (lật ngược lại)
           ov.show(i);
@@ -6027,7 +6009,7 @@ GP.add('heros/bac-cai/bac-cai-bamboo.webp', 2);
         [0, 80, 160, 240, 320, 400, 480, 560].forEach((ms, i) => at(ms, i));   // chạy đà → bật lên → vung gậy
         await sleep(680); if (tok !== battleToken) return;
         seq.show(8);                                                          // chạm đất, bung hào quang vàng
-        at(120, 9); at(380, 10); at(640, 11); at(900, 12);                    // đập gậy → thu thế trong lúc tre rơi
+        for(let i=9;i<BC_SEQ.n;i++) at(120+(i-9)*130,i);
         g.ring(landX, landY, '#84cc16');
         // TRƯỚC KHI ULTI: hiệu ứng CỘNG THÊM (+Công đội) rồi hiệu ứng GIẢM (-Thủ địch) — sát thương các cây tre tính sau đó
         g.as().forEach(a => { if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; } pctMod(a, 'atk', BC_ATK_UP, BC_TURNS, 'buff', 'bc'); sayLater(a, '⚔️ CÔNG +' + Math.round(BC_ATK_UP * 100) + '%'); });
@@ -6083,7 +6065,7 @@ GP.add('heros/dong-ta/dong-ta-burst.webp', 2);
       try {
         u.el.style.zIndex = 99;
         [0, 110, 220, 330].forEach((ms, i) => fr(ms, i));
-        [4, 5, 6, 7, 8, 9, 10].forEach((fi, i) => fr(450 + i * 340, fi));
+        for(let i=4;i<SEQ.dtCast.n-1;i++) fr(450+(i-4)*2040/(SEQ.dtCast.n-6),i);
         await sleep(450); if (tok !== battleToken) return;
         // TRƯỚC KHI ULTI: hiệu ứng CỘNG THÊM (+Bạo đội) rồi hiệu ứng GIẢM (-Bạo địch) — 4 sóng âm tính sau đó
         g.as().forEach(a => { if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; } pctMod(a, 'crit', DT_CRIT, DT_TURNS, 'buff', 'dt'); sayLater(a, '💥 BẠO +' + Math.round(DT_CRIT * 100) + '%'); });
@@ -6111,7 +6093,7 @@ GP.add('heros/dong-ta/dong-ta-burst.webp', 2);
           await sleep(320); if (tok !== battleToken) return;
         }
         refreshPanel(); await sleep(250); if (tok !== battleToken) return;
-        cast.show(11);   // đáp đất
+        cast.show(SEQ.dtCast.n-1);
         await sleep(350);
       } finally { timers.forEach(clearTimeout); cast.end(); made.forEach(d => d.remove()); u.el.getAnimations().forEach(a => a.cancel()); u.el.style.zIndex = oldZ; }
     }
@@ -6165,7 +6147,9 @@ GP.add('heros/tay-doc/tay-doc-toad3d.webp', 2);
       const g = nt(u), { H, made } = g, es0 = g.es(); if (!es0.length) return;
       const b = g.box0(es0);
       const upPx = Math.round((100 - b.cy) / 100 * H + 170);   // quãng từ tâm đội địch xuống dưới đáy sân (+ chữ Vạn ló khỏi màn hình)
+      const S=SEQ.ndCast, cast=seqOverlay(u,S,Math.round(S.cw*SEQ_IDLE[u.id].h/S.ch)), timers=[];
       try {
+        for(let i=0;i<S.n;i++) timers.push(setTimeout(()=>{if(tok===battleToken)cast.show(i);},seqT(i*95)));
         u.el.animate([{ filter: 'drop-shadow(0 0 0 #fde047)' }, { filter: 'drop-shadow(0 0 7px #fde047)' }, { filter: 'drop-shadow(0 0 0 #fde047)' }], { duration: 700 });
         const halo = g.mk('bf-wan-halo', '', b.cx, b.cy); halo.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 700, fill: 'forwards' });
         const DUR = 1050;
@@ -6182,7 +6166,7 @@ GP.add('heros/tay-doc/tay-doc-toad3d.webp', 2);
         g.es().forEach(e => { MOD_STATS.forEach(k => k==='block'&&cpUnitLevel(u) ? blockMod(e,-ND_ALL_DOWN,ND_TURNS,'debuff','nd:block') : pctMod(e, k, -ND_ALL_DOWN, ND_TURNS, 'debuff', 'nd:' + k)); floatText(e, '卍 ẤN PHONG'); sayLater(e, '⬇ TẤT CẢ -' + Math.round(ND_ALL_DOWN * 100) + '%', 280); });
         refreshPanel(); await sleep(900); if (tok !== battleToken) return;
         [top, bot, halo].forEach(d => d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-in', fill: 'forwards' })); await sleep(520);
-      } finally { made.forEach(d => d.remove()); }
+      } finally { timers.forEach(clearTimeout); cast.end(); made.forEach(d => d.remove()); }
     }
 
 /* === vuong-trung-duong (tuyệt kỹ Vương Trùng Dương) === */
@@ -6201,7 +6185,7 @@ GP.add('heros/vuong-trung-duong/vuong-trung-duong-taiji-vortex.webp', 2);
       const cast = seqOverlay(u, SEQ.vtdCast, 130), timers = [], oldZ = u.el.style.zIndex; let storm = null;
       try {
         u.el.style.zIndex = 99;
-        for (let i = 0; i < 12; i++) timers.push(setTimeout(() => { if (tok === battleToken) cast.show(i); }, seqT(i * 110)));
+        for (let i = 0; i < SEQ.vtdCast.n; i++) timers.push(setTimeout(() => { if (tok === battleToken) cast.show(i); }, seqT(i * 1320/SEQ.vtdCast.n)));
         timers.push(setTimeout(() => {   // đĩa Thái Cực đã lên cao → lốc xoáy mở ra bên địch
           if (tok !== battleToken) return;
           storm = g.mk('bf-seq-fx', '', cx, cy); storm.style.width = SW + 'px'; storm.style.height = SH + 'px';
@@ -7450,10 +7434,10 @@ async function sonTinhUlt(u,tok) {
   const STINH_DEF=cpParam(u,'STINH_DEF',window.STINH_DEF), STINH_ATK=cpParam(u,'STINH_ATK',window.STINH_ATK), STINH_TURNS=cpParam(u,'STINH_TURNS',window.STINH_TURNS);
 
   const g=nt(u), es=g.es(), target=es.reduce((a,b)=>!a||b.atk>a.atk?b:a,null); if(!target)return;
-  const S=SEQ.stinhUlt, I=SEQ.stinhIdle, F=SEQ.stinhFx, timers=[], animations=[];
+  const S=SEQ.stinhUlt, F=SEQ.stinhFx, timers=[], animations=[];
   const at=(ms,fn)=>timers.push(setTimeout(()=>{if(tok===battleToken)fn();},seqT(ms)));
   const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms)));
-  const cast=seqOverlay(u,S,Math.round(S.cw*((SEQ_IDLE[u.id]||{}).h||130)/I.ch));
+  const cast=seqOverlay(u,S,Math.round(S.cw*((SEQ_IDLE[u.id]||{}).h||130)/S.ch));
   const n=Math.max(1,Math.floor(STINH_HITS)), per=u.atk*(u.sk||1)/n;
   const mod=(t,k,p,kind,tag)=>{const old=(t.mods||[]).find(m=>m.k===k&&m.tag===tag);if(old){t[k]-=old.d;t.mods.splice(t.mods.indexOf(old),1);}pctMod(t,k,p,STINH_TURNS,kind,tag);};
   const impact=760, lastHit=1180, end=1510;

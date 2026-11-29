@@ -942,12 +942,30 @@
   75%{background-position:66.6666666667% 100%}
   87.5%,100%{background-position:100% 100%}
 }
+@keyframes seqGridThreeRows{
+  0%{background-position:0 0}
+  8.333333%{background-position:33.333333% 0}
+  16.666667%{background-position:66.666667% 0}
+  25%{background-position:100% 0}
+  33.333333%{background-position:0 50%}
+  41.666667%{background-position:33.333333% 50%}
+  50%{background-position:66.666667% 50%}
+  58.333333%{background-position:100% 50%}
+  66.666667%{background-position:0 100%}
+  75%{background-position:33.333333% 100%}
+  83.333333%{background-position:66.666667% 100%}
+  91.666667%,100%{background-position:100% 100%}
+}
 .bf-ltp-cast{
   mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 91%,transparent);
   mask-composite:intersect;
 }
 .bf-ltp-phoenix{
   mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
+  mask-composite:intersect;
+}
+.bf-ttp-cast{
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
   mask-composite:intersect;
 }
 #battle-overlay #bf-units :is(.hero-seq,img.hero-img,img.hero-body,.bf-seq-fx img,.bf-dc-sword img,.bf-tuyet-snow img),
