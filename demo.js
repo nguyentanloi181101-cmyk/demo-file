@@ -135,6 +135,7 @@
 
   function buildBeast(skillRow) {
     const name = beastNames[D.idx];
+    if (name === 'Báo Tuyết') startBaoTuyetWeather(battleToken, D.enemySide ? -1 : 1);
     const ownSide = D.enemySide ? 'enemy' : 'hero';
     const targetSide = D.enemySide ? 'hero' : 'enemy';
     D.hero = makeBeastUnit(ownSide, name, false, D.enemySide ? 76 : 24, 50, 20000, 3000);

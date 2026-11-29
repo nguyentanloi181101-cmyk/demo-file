@@ -10617,6 +10617,7 @@ function loadBossWave() {
   u.el.insertAdjacentHTML('beforeend', '<div class="bf-imm">🛡️ MIỄN NHIỄM</div>');
   bbtBossBar();
   B.unit = u; waveUnits.enemies = [u]; waveRound = 1;
+  if (b[0] === 'Báo Tuyết') startBaoTuyetWeather(tok);
   waveUnits.heroes.forEach(h => {
     h.acted = false; h.stun = 0; h.bleed = 0; h.bleedPct = 0; h.burn = 0; h.burnPct = 0; clearDebuffs(h); clearMods(h); grantStart(h);
     h.el.classList.remove('stunned'); h.el.querySelectorAll('.bf-stun, .bf-bleed').forEach(ic => ic.remove());
@@ -11129,6 +11130,220 @@ async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
 
 /* === BÁO TUYẾT (BOSS BANG): 4 KỸ NĂNG RIÊNG + ÂM THANH — Băng Trảo • Tuyết Bão • Tàn Ảnh • Tất Sát ===
    Băng Trảo: lao tới vuốt 3 đường băng • Tuyết Bão: bão tuyết xoáy trúng 3 nhịp • Tàn Ảnh: 4 cú lao liên tiếp từ 4 hướng (mỗi cú 1/4 sát thương) • Tất Sát: nhảy cao tụ băng rồi đáp xuống, gai băng trồi lên. */
+function playBaoTuyetBlizzard(layer, width, height, x, y, direction, tok) {
+  if (!width || !height) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'bf-bao-tuyet-weather';
+  canvas.dataset.battleToken = String(tok);
+  canvas.width = 320;
+  canvas.height = Math.round(320 * height / width);
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  layer.appendChild(canvas);
+  const w = canvas.width, h = canvas.height;
+  const tx = x * w / width, ty = y * h / height;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flakes = Array.from({length:reduced ? 36 : 105}, () => ({
+    x:Math.random()*w, y:Math.random()*h, depth:.25+Math.random()*.75, phase:Math.random()*Math.PI*2
+  }));
+  const streaks = Array.from({length:reduced ? 8 : 22}, () => ({
+    x:Math.random()*w, y:Math.random()*h, depth:.35+Math.random()*.65
+  }));
+  const cold = ctx.createLinearGradient(0,0,0,h);
+  cold.addColorStop(0,'rgba(6,16,36,.26)');
+  cold.addColorStop(1,'rgba(125,211,252,.14)');
+  const ground = ctx.createRadialGradient(tx,ty+10,3,tx,ty+10,115);
+  ground.addColorStop(0,'rgba(186,230,253,.38)');
+  ground.addColorStop(1,'transparent');
+
+  const start = performance.now();
+  const fps = reduced ? 15 : 30;
+  let previousFrame = -1, previousTime = 0;
+  const wrap = (value, length) => ((value + 24) % (length + 48) + length + 48) % (length + 48) - 24;
+
+  function render(time, opacity) {
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    ctx.globalAlpha=opacity;
+    ctx.fillStyle=cold;
+    ctx.fillRect(0,0,w,h);
+    const dt=Math.min(.05,time-previousTime);
+    previousTime=time;
+    const gust=(.5+.5*Math.cos((time-.3)*Math.PI*2/.3))*.55;
+    const wind=direction*(185+gust*165);
+    for (const f of flakes) {
+      f.x=wrap(f.x+(wind*(.4+f.depth*.85)+Math.sin(time*3+f.phase)*17)*dt,w);
+      f.y=wrap(f.y+(42+f.depth*95)*(1+gust*.35)*dt,h);
+    }
+    const snow = (near,color) => {
+      ctx.fillStyle=color;
+      ctx.beginPath();
+      for (const {x,y,depth} of flakes) {
+        if ((depth>=.6)!==near) continue;
+        const radius=.45+depth*(near ? 1.85 : 1.1);
+        ctx.moveTo(x+radius,y);
+        ctx.arc(x,y,radius,0,Math.PI*2);
+      }
+      ctx.fill();
+    };
+    snow(false,'rgba(186,230,253,.58)');
+    ctx.fillStyle=ground;
+    ctx.beginPath();
+    ctx.ellipse(tx,ty+10,110,38,0,0,Math.PI*2);
+    ctx.fill();
+    for (const [offset,color,alpha] of [[-4,'#1e3a5f',.28],[5,'#38bdf8',.30],[11,'#e0f2fe',.42]]) {
+      ctx.globalAlpha=opacity*alpha;
+      ctx.strokeStyle=color;
+      ctx.lineWidth=offset===11 ? 2 : 5;
+      ctx.beginPath();
+      for (let i=0;i<=16;i++) {
+        const px=tx-100+i*12.5, py=ty+offset+Math.sin(i*.57+time*3)*4+Math.abs(i-8)*.9;
+        if (i===0) ctx.moveTo(px,py);
+        else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha=opacity;
+    ctx.strokeStyle='rgba(224,242,254,.35)';
+    ctx.lineWidth=1.1;
+    ctx.beginPath();
+    for (const streak of streaks) {
+      const vx=wind*(1+streak.depth);
+      streak.x=wrap(streak.x+vx*dt,w);
+      streak.y=wrap(streak.y+(24+streak.depth*30)*dt,h);
+      const length=(15+streak.depth*38)*(1+gust*.5);
+      ctx.moveTo(streak.x,streak.y);
+      ctx.lineTo(streak.x+direction*length,streak.y+length*.24);
+    }
+    ctx.stroke();
+    snow(true,'rgba(248,250,252,.94)');
+    ctx.restore();
+  }
+
+  function draw(now) {
+    if (tok!==battleToken || !canvas.isConnected || canvas.parentElement.offsetWidth===0) {
+      canvas.remove();
+      return;
+    }
+    const frame=Math.floor((now-start)*fps/1000);
+    if (frame!==previousFrame) {
+      previousFrame=frame;
+      const time=(now-start)/1000;
+      render(time,Math.min(reduced ? .43 : .7,time*2.5));
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+function startBaoTuyetWeather(tok, direction = -1) {
+  const arena = document.getElementById('battle-arena');
+  if (!arena?.clientWidth || !arena.clientHeight) return;
+  const existing = arena.querySelector('.bf-bao-tuyet-weather');
+  if (existing?.dataset.battleToken === String(tok)) return;
+  existing?.remove();
+  playBaoTuyetBlizzard(arena, arena.clientWidth, arena.clientHeight,
+    arena.clientWidth * .5, arena.clientHeight * .68, direction, tok);
+}
+
+function playBaoTuyetVortex(layer, x, y, tok) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'bf-bao-tuyet-vortex';
+  canvas.width = 240;
+  canvas.height = 280;
+  canvas.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:clamp(144px,50%,244px);height:auto;transform:translate(-50%,-88%);pointer-events:none`;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  layer.appendChild(canvas);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const duration = Math.max(1,seqT(1230)), start = performance.now();
+  const tau = 2*Math.PI, centerX = 120, ground = 244;
+  const snow = Array.from({length:reduced ? 48 : 140}, (_,i) => ({
+    angle:Math.random()*tau, rise:Math.random(), radius:.65+Math.random()*.58,
+    speed:.75+Math.random()*.75, crystal:i%9===0
+  }));
+  const glow = ctx.createRadialGradient(centerX,ground-96,4,centerX,ground-96,117);
+  glow.addColorStop(0,'rgba(56,189,248,.29)');
+  glow.addColorStop(1,'transparent');
+  let lastFrame = -1;
+
+  function render(time, opacity) {
+    ctx.clearRect(0,0,240,280);
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = glow;
+    ctx.fillRect(0,0,240,280);
+
+    // Project rising particles around a 3D funnel onto the battle canvas.
+    const projected = snow.map(p => {
+      const h = (p.rise + time*.44*p.speed)%1;
+      const angle = p.angle + time*(3.2+(1-h)*2.6)*p.speed;
+      const radius = (13 + 71*h)*p.radius;
+      const z = Math.sin(angle)*radius;
+      const perspective = 390/(390-z);
+      return { x:centerX+Math.cos(angle)*radius*perspective,
+        y:ground-h*218*perspective+z*.29, z, perspective, crystal:p.crystal, angle, h };
+    }).sort((a,b)=>a.z-b.z);
+    const drawSnow = front => {
+      for (const p of projected) {
+        if ((p.z >= 0)!==front) continue;
+        ctx.globalAlpha = opacity * (front ? .92 : .42) * Math.min(1,(1-p.h)*6);
+        const r = (p.crystal ? 3.7 : 1.35)*p.perspective;
+        if (p.crystal) {
+          ctx.save();
+          ctx.translate(p.x,p.y);
+          ctx.rotate(p.angle);
+          ctx.beginPath();
+          ctx.moveTo(0,-r*1.6);
+          ctx.lineTo(r,0);
+          ctx.lineTo(0,r*1.6);
+          ctx.lineTo(-r,0);
+          ctx.closePath();
+          ctx.fillStyle='#7dd3fc';
+          ctx.fill();
+          ctx.strokeStyle='#e0f2fe';
+          ctx.lineWidth=.65;
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.fillStyle='#f8fafc';
+          ctx.fillRect(p.x-r/2,p.y-r/2,r,r);
+        }
+      }
+    };
+    drawSnow(false);
+    for (let i=0;i<16;i++) {
+      const h=(i/16+time*.26)%1, radius=16+h*72;
+      ctx.globalAlpha=opacity*(1-h)*.68;
+      ctx.strokeStyle=i%2?'#e0f2fe':'#38bdf8';
+      ctx.lineWidth=1.1+(1-h)*1.5;
+      ctx.beginPath();
+      ctx.ellipse(centerX+Math.sin(time*4+h*4)*5*h,ground-h*206,radius,radius*.29,0,
+        time*4+i*.5,time*4+i*.5+Math.PI*1.55);
+      ctx.stroke();
+    }
+    drawSnow(true);
+    ctx.restore();
+  }
+
+  function draw(now) {
+    const progress=(now-start)/duration;
+    if (tok!==battleToken || !canvas.isConnected || progress>=1) {
+      canvas.remove();
+      return;
+    }
+    const frame=Math.floor((now-start)*(reduced?15:30)/1000);
+    if (frame!==lastFrame) {
+      lastFrame=frame;
+      render(progress*1.23,Math.min(1,progress*9,(1-progress)*6));
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
 const BT_SKILLS = GD_BOSS.find(boss => boss[0] === 'Báo Tuyết')[5];
 async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
@@ -11151,10 +11366,7 @@ async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
       await wait(1150);
     } else if (idx === 1) {   // ===== TUYẾT BÃO =====
       glow(IW, 1400, 16); snd.growl(); dim(1700, .35); at(250, () => snd.wind(1.2));
-      at(350, () => {
-        for (let k = 0; k < 4; k++) { const r = 34 + k * 24, d = document.createElement('div'); d.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:${r * 2}px;height:${r * 1.1}px;margin:${-r * .55}px 0 0 ${-r}px;border-radius:50%;border:3px solid ${k % 2 ? IC : IW};border-bottom-color:transparent;opacity:.8;box-shadow:0 0 10px ${IC}`; layer.appendChild(d); animate(d, [{ transform: 'rotate(0deg)', opacity: 0 }, { opacity: .85, offset: .15 }, { transform: `rotate(${k % 2 ? -720 : 720}deg)`, opacity: .85, offset: .85 }, { opacity: 0 }], { duration: 1100 }).onfinish = () => d.remove(); }
-        for (let i = 0; i < 36; i++) { const f = document.createElement('div'), s = 4 + Math.random() * 5, a0 = Math.random() * 6.283, r0 = 40 + Math.random() * 110; f.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;box-shadow:0 0 6px ${IC}`; layer.appendChild(f); const pts = []; for (let q = 0; q <= 8; q++) { const a = a0 + q * .9, r = r0 * (1 - q / 11); pts.push({ transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r * .55}px)`, opacity: q === 8 ? 0 : 1 }); } animate(f, pts, { duration: 1000 + Math.random() * 200, easing: 'linear' }).onfinish = () => f.remove(); }
-      });
+      at(350, () => playBaoTuyetVortex(layer, tx, ty+12, tok));
       [650, 950, 1250].forEach(ms => at(ms, () => { g.shake(); sparks(tx, ty, IW, 8, 70); g.ring(target.x, target.y, IC); snd.ice(); snd.chime(); dealHit(raw / 3); }));
       await wait(1700);
     } else if (idx === 2) {   // ===== TÀN ẢNH: 4 cú lao liên tiếp =====
