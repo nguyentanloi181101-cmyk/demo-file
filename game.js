@@ -1588,7 +1588,6 @@ function ghTowerFinish(m, win, timeout) {   // pvp-battle.js gọi khi trận T�
 
 /* Kích thước ảnh gốc mặc định (px). Mỗi trang có thể khai báo riêng w,h = "hệ toạ độ" của x,y.
    Nếu không khai báo thì lấy kích thước thật của ảnh. */
-<<<<<<< HEAD
 const SM_W = 1199, SM_H = 1312;
 
 /* Cách lấp khung khi màn hình có tỉ lệ khác ảnh:
@@ -1605,24 +1604,6 @@ const SM_DRAW_LABEL = true;
    Không có direct = kiểu cũ (x,y là tâm bảng số, cổng nằm trên SM_ORB_UP px).
    nodeW = bề rộng vùng bấm (% bề rộng ảnh). back = vị trí nút "Trở về".
    CĂN TAY: mở màn chọn Ải, nhấn F2, kéo từng cổng cho đúng, bấm "Sao chép" rồi dán đè lên trang tương ứng. */
-=======
-const SM_W = 1199, SM_H = 1312;
-
-/* Cách lấp khung khi màn hình có tỉ lệ khác ảnh:
-   'blur'    = giữ nguyên ảnh, phần thừa 2 bên/trên dưới được lấp bằng chính ảnh đó làm mờ (đẹp, không méo)
-   'stretch' = kéo giãn ảnh cho tràn hết khung (tràn 100% nhưng ảnh bị méo)
-   'contain' = như cũ (có viền tối)  */
-const SM_FIT = 'blur';
-
-/* Bật = vẽ thêm số Ải bằng code (dùng khi ảnh KHÔNG có sẵn chữ "Ải N"). */
-const SM_DRAW_LABEL = true;
-
-/* Mỗi trang = 1 ảnh = 9 Ải liên tiếp.
-   x,y = tâm CỔNG của Ải (khi direct:true) tính theo hệ toạ độ w×h của trang.
-   Không có direct = kiểu cũ (x,y là tâm bảng số, cổng nằm trên SM_ORB_UP px).
-   nodeW = bề rộng vùng bấm (% bề rộng ảnh). back = vị trí nút "Trở về".
-   CĂN TAY: mở màn chọn Ải, nhấn F2, kéo từng cổng cho đúng, bấm "Sao chép" rồi dán đè lên trang tương ứng. */
->>>>>>> 4198396f12faa160e919d1cd616e61ad9787884e
 const STAGE_PAGES = [
   { from: 1, img: 'giang-ho/ban-do/than-dan.png', w: 938, h: 1677, direct: true, nodeW: 21,
     back: { x: 108, y: 143 }, nodes: [
@@ -1667,7 +1648,6 @@ const STAGE_PAGES = [
     { n: 61, x: 735, y: 475 }, { n: 62, x: 337, y: 369 }, { n: 63, x: 686, y: 248 }
   ]}
 ];
-<<<<<<< HEAD
 const SM_MAX_STAGE = 100;
 const SM_ORB_UP = 105; /* cổng nằm phía trên bảng số bấy nhiêu px */
 
@@ -1839,179 +1819,6 @@ function stageMapRender(host) {
   if (nx) nx.onclick = () => { smPage++; stageMapRender(host); };
 }
 
-=======
-const SM_MAX_STAGE = 100;
-const SM_ORB_UP = 105; /* cổng nằm phía trên bảng số bấy nhiêu px */
-
-let smPage = -1;
-/* kích thước THẬT của từng ảnh. Khai báo sẵn để lần vẽ đầu (ảnh chưa tải xong, nhất là mạng chậm) đã đúng tỉ lệ, không bị nhảy vị trí cổng Ải khi ảnh về; vẫn tự đo lại khi ảnh tải xong.
-   Thay ảnh bản đồ bằng ảnh khác kích thước thì sửa số ở đây (toạ độ cổng trong STAGE_PAGES vẫn theo w×h riêng của từng trang). */
-const smDims = Object.fromEntries(STAGE_PAGES.map(({img,w,h})=>[img,{w,h}]));
-
-/* Kích thước hệ toạ độ của trang: ưu tiên pg.w/pg.h (nếu khai báo), rồi kích thước thật của ảnh, cuối cùng SM_W×SM_H */
-function smSize(pg) {
-  const d = smDims[pg.img] || {};
-  return { W: pg.w || d.w || SM_W, H: pg.h || d.h || SM_H, R: (d.w && d.h) ? d.w / d.h : (pg.w || SM_W) / (pg.h || SM_H) };
-}
-
-function smProgress() {
-  try {
-    const p = JSON.parse(localStorage.getItem('pve_progress') || '{}');
-    return { maxStage: Math.max(1, +p.maxStage || 1), maxBattle: +p.maxBattle || 0 };
-  } catch (e) { return { maxStage: 1, maxBattle: 0 }; }
-}
-
-/* Trạng thái: locked (chưa mở) | current (đang đánh) | cleared (đã qua) */
-function smState(n, prog) {
-  if (n > Math.min(prog.maxStage, SM_MAX_STAGE)) return 'locked';
-  if (n === prog.maxStage) return 'current';
-  return 'cleared';
-}
-
-/* Chọn Ải: đổi tên hàm này cho khớp với hàm mở danh sách Bàn hiện có
-   trong pve-stages.js (nơi vòng for i<=100 đang gắn onclick). */
-function smPick(n) {
-  if (typeof selectStage === 'function') return selectStage(n);
-  if (typeof openStage === 'function') return openStage(n);
-  if (typeof renderBattles === 'function') return renderBattles(n);
-  console.warn('[stage-map] chưa nối hàm mở Bàn cho Ải', n);
-}
-
-function smPageOf(stage) {
-  for (let i = 0; i < STAGE_PAGES.length; i++) {
-    const p = STAGE_PAGES[i];
-    if (stage >= p.from && stage < p.from + p.nodes.length) return i;
-  }
-  return STAGE_PAGES.length - 1;
-}
-
-let smEditOn = false;
-
-function smOut(pg, W, H) {
-  const rows = [];
-  for (let i = 0; i < pg.nodes.length; i += 3)
-    rows.push('    ' + pg.nodes.slice(i, i + 3).map(n => `{ n: ${n.n}, x: ${n.x}, y: ${n.y} }`).join(', '));
-  return `{ from: ${pg.from}, img: '${pg.img}', w: ${W}, h: ${H}, direct: true, nodeW: ${pg.nodeW || 24},\n  back: { x: ${pg.back.x}, y: ${pg.back.y} }, nodes: [\n${rows.join(',\n')}\n  ]},`;
-}
-
-/* Chế độ CĂN TAY (phím F2): kéo cổng + nút Trở về, chỉnh cỡ vùng bấm, rồi sao chép kết quả */
-function smPanel(pg, W, H) {
-  let p = document.getElementById('sm-panel');
-  if (!p) {
-    p = document.createElement('div'); p.id = 'sm-panel';
-    p.innerHTML = `<b>CĂN TAY — Trang Ải ${pg.from}</b>
-      <div>Kéo từng vòng tròn đặt đúng giữa cổng. Vòng "↩" là nút Trở về.</div>
-      <label>Cỡ vùng bấm: <input type="range" min="8" max="40" step="0.5" id="sm-nw"> <span id="sm-nwv"></span>%</label>
-      <textarea id="sm-out" readonly></textarea>
-      <button id="sm-copy">Sao chép</button> <button id="sm-done">Xong</button>`;
-    document.body.appendChild(p);
-  }
-  p.querySelector('b').textContent = 'CĂN TAY — trang Ải ' + pg.from + '–' + (pg.from + 8);
-  const nw = p.querySelector('#sm-nw'), nv = p.querySelector('#sm-nwv'), out = p.querySelector('#sm-out');
-  nw.value = pg.nodeW; nv.textContent = pg.nodeW;
-  out.value = smOut(pg, W, H);
-  nw.oninput = () => {
-    pg.nodeW = +nw.value; nv.textContent = nw.value; out.value = smOut(pg, W, H);
-    document.querySelectorAll('.sm-node').forEach(e => { e.style.width = pg.nodeW + '%'; });
-  };
-  p.querySelector('#sm-copy').onclick = () => { out.select(); try { document.execCommand('copy'); } catch (e) {} console.log(out.value); };
-  p.querySelector('#sm-done').onclick = () => smEdit(false);
-  return () => { out.value = smOut(pg, W, H); };
-}
-
-function smDrag(el, obj, stg, W, H, onMove) {
-  el.style.touchAction = 'none';
-  el.onpointerdown = e => {
-    e.preventDefault(); el.setPointerCapture(e.pointerId);
-    const mv = ev => {
-      const r = stg.getBoundingClientRect();
-      obj.x = Math.max(0, Math.min(W, Math.round((ev.clientX - r.left) / r.width * W)));
-      obj.y = Math.max(0, Math.min(H, Math.round((ev.clientY - r.top) / r.height * H)));
-      el.style.left = (obj.x / W * 100) + '%'; el.style.top = (obj.y / H * 100) + '%';
-      onMove();
-    };
-    const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); };
-    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
-  };
-}
-
-function stageMapRender(host) {
-  host = host || document.getElementById('stage-list-container');
-  if (!host) return;
-  const prog = smProgress();
-  if (smPage < 0) smPage = smPageOf(prog.maxStage);
-  smPage = Math.max(0, Math.min(STAGE_PAGES.length - 1, smPage));
-  const pg = STAGE_PAGES[smPage];
-  const sz = smSize(pg), W = sz.W, H = sz.H;
-
-  /* vào chế độ căn tay: quy về kiểu "x,y = tâm cổng" để kéo cho dễ */
-  if (smEditOn) {
-    if (!pg.direct) { pg.nodes.forEach(n => { n.y -= SM_ORB_UP; }); pg.direct = true; }
-    if (!pg.back) pg.back = { x: Math.round(.096 * W), y: Math.round(.105 * H) };
-    if (!pg.nodeW) pg.nodeW = 24;
-    pg.w = W; pg.h = H;
-  }
-  const up = pg.direct ? 0 : SM_ORB_UP;
-  const nw = pg.nodeW || 24;
-  const bk = pg.back || { x: Math.round(.096 * W), y: Math.round(.105 * H) };
-
-  const nodes = pg.nodes.map(nd => {
-    const st = smState(nd.n, prog);
-    const cx = (nd.x / W) * 100, cy = ((nd.y - up) / H) * 100;
-    const label = (SM_DRAW_LABEL || smEditOn) ? `<span class="sm-lbl">${smEditOn ? nd.n : 'Ải ' + nd.n}</span>` : '';
-    return `<button class="sm-node ${smEditOn ? 'sm-editing' : 'sm-' + st}" style="left:${cx}%;top:${cy}%;width:${nw}%"
-      data-n="${nd.n}" ${st === 'locked' && !smEditOn ? 'aria-disabled="true"' : ''}
-      aria-label="Ải ${nd.n}${st === 'locked' ? ' (chưa mở)' : ''}">${label}</button>`;
-  }).join('');
-
-  host.innerHTML = `
-    <div class="sm-wrap sm-platforms sm-fit-${SM_FIT}" style="--bg:url('${pg.img}')">
-      <div class="sm-bgfill"></div>
-      <div class="sm-stage" style="--r:${sz.R};background-image:url('${pg.img}')">
-        ${nodes}
-        <button class="sm-back ${smEditOn ? 'sm-editing' : ''}" style="left:${(bk.x / W) * 100}%;top:${(bk.y / H) * 100}%" aria-label="Trở về">${smEditOn ? '↩' : 'Trở về'}</button>
-        ${smPage > 0 ? '<button class="sm-arrow sm-prev" aria-label="Trang trước">‹</button>' : ''}
-        ${smPage < STAGE_PAGES.length - 1 ? '<button class="sm-arrow sm-next" aria-label="Trang sau">›</button>' : ''}
-      </div>
-    </div>`;
-
-  const stg = host.querySelector('.sm-stage');
-  const backBtn = host.querySelector('.sm-back');
-  if (smEditOn) {
-    const upd = smPanel(pg, W, H);
-    host.querySelectorAll('.sm-node').forEach(b => smDrag(b, pg.nodes.find(n => n.n === +b.dataset.n), stg, W, H, upd));
-    smDrag(backBtn, pg.back, stg, W, H, upd);
-  } else {
-    const pnl = document.getElementById('sm-panel'); if (pnl) pnl.remove();
-    host.querySelectorAll('.sm-node').forEach(b => {
-      b.onclick = () => {
-        const n = +b.dataset.n;
-        if (b.classList.contains('sm-locked')) {
-          if (typeof toast === 'function') toast('Hãy vượt Ải ' + (n - 1) + ' trước');
-          return;
-        }
-        smPick(n);
-      };
-    });
-    if (backBtn) backBtn.onclick = () => switchScreen(window.pveFrom || 'home');
-  }
-
-  const probe = new Image();
-  probe.onload = () => {   /* đo kích thước thật của ảnh; khác lần trước thì vẽ lại cho đúng tỉ lệ */
-    const w = probe.naturalWidth, h = probe.naturalHeight, d = smDims[pg.img];
-    if (!d || d.w !== w || d.h !== h) { smDims[pg.img] = { w, h }; if (STAGE_PAGES[smPage] === pg && !smEditOn) stageMapRender(host); }
-  };
-  probe.onerror = () => console.error('[stage-map] KHÔNG TÌM THẤY ẢNH:', pg.img, '— kiểm tra file có nằm đúng thư mục không');
-  if (host.offsetParent !== null) probe.src = pg.img;   // màn PVE đang ẩn (render lúc khởi động) thì khoan đo/tải bản đồ ~700 KB — vào màn mới tải
-
-  const scr = document.getElementById('pve-stage-screen');
-  if (scr) scr.classList.add('sm-fullart');
-  const pv = host.querySelector('.sm-prev'), nx = host.querySelector('.sm-next');
-  if (pv) pv.onclick = () => { smPage--; stageMapRender(host); };
-  if (nx) nx.onclick = () => { smPage++; stageMapRender(host); };
-}
-
->>>>>>> 4198396f12faa160e919d1cd616e61ad9787884e
 function smEdit(on) { smEditOn = (on === undefined) ? !smEditOn : !!on; stageMapRender(); }
 window.smEdit = smEdit;
 document.addEventListener('keydown', e => {   /* F2 = bật/tắt chế độ căn tay (chỉ khi đang ở màn chọn Ải) */
