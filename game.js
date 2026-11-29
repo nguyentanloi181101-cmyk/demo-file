@@ -126,7 +126,6 @@ window.GP = (function () {
     slug: 'thiet-phien',
     name: 'Thiết Phiến',
     emoji: '🪭',
-    img: 'thiet-phien.webp?v=1',
     body: 'thiet-phien-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 700, spd: 120 },
@@ -152,7 +151,6 @@ window.GP = (function () {
     slug: 'duong-tien',
     name: 'Dương Tiễn',
     emoji: '🔱',
-    img: 'duong-tien.webp?v=1',
     body: 'duong-tien-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 800, spd: 125 },
@@ -176,7 +174,6 @@ window.GP = (function () {
     slug: 'quan-am',
     name: 'Quan Âm',
     emoji: '🪷',
-    img: 'quan-am.webp?v=1',
     body: 'quan-am-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 500, spd: 1000 },
@@ -203,7 +200,6 @@ window.GP = (function () {
     slug: 'duong-tang',
     name: 'Đường Tăng',
     emoji: '📿',
-    img: 'duong-tang.webp?v=1',
     body: 'duong-tang-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 500, spd: 110 },
@@ -228,7 +224,6 @@ window.GP = (function () {
     slug: 'linh-lung',
     name: 'Linh Lung',
     emoji: '🏯',
-    img: 'linh-lung.webp?v=1',
     body: 'linh-lung-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 500, spd: 115 },
@@ -253,7 +248,6 @@ window.GP = (function () {
     slug: 'ngo-khong',
     name: 'Tôn Ngộ Không',
     emoji: '🐵',
-    img: 'ton-ngo-khong.webp?v=1',
     body: 'ton-ngo-khong-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6500, atk: 750, spd: 125 },
@@ -277,7 +271,6 @@ window.GP = (function () {
     slug: 'na-tra',
     name: 'Na Tra',
     emoji: '🔥',
-    img: 'na-tra.webp?v=1',
     body: 'na-tra-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 800, spd: 125 },
@@ -302,7 +295,6 @@ window.GP = (function () {
     slug: 'sa-tang',
     name: 'Sa Tăng',
     emoji: '🪓',
-    img: 'sa-tang.webp?v=1',
     body: 'sa-tang-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6500, atk: 780, spd: 118 },
@@ -326,7 +318,6 @@ window.GP = (function () {
     slug: 'bat-gioi',
     name: 'Bát Giới',
     emoji: '🐷',
-    img: 'bat-gioi.webp?v=1',
     body: 'bat-gioi-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 8500, atk: 600, spd: 105 },
@@ -351,7 +342,6 @@ window.GP = (function () {
     slug: 'bach-cot-tinh',
     name: 'Bạch Cốt Tinh',
     emoji: '💀',
-    img: 'bach-cot-tinh.webp?v=1',
     body: 'bach-cot-tinh-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6000, atk: 820, spd: 122 },
@@ -375,7 +365,6 @@ window.GP = (function () {
     slug: 'thai-thuong-lao-quan',
     name: 'Thái Thượng Lão Quân',
     emoji: '☯️',
-    img: 'thai-thuong-lao-quan.webp?v=1',
     body: 'thai-thuong-lao-quan-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 7500, atk: 700, spd: 112 },
@@ -399,7 +388,6 @@ window.GP = (function () {
     slug: 'diem-la-vuong',
     name: 'Diêm La Vương',
     emoji: '👹',
-    img: 'diem-la-vuong.webp?v=1',
     body: 'diem-la-vuong-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6500, atk: 850, spd: 118 },
@@ -426,7 +414,6 @@ window.GP = (function () {
     slug: 'linda',
     name: 'Linda',
     emoji: '🧱',
-    img: 'linda.webp?v=1',
     body: 'linda-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6200, atk: 830, spd: 120 },
@@ -451,7 +438,6 @@ window.GP = (function () {
     slug: 'linh-danh-thue',
     name: 'Lính Đánh Thuê',
     emoji: '🪖',
-    img: 'linh-danh-thue.webp?v=1',
     body: 'linh-danh-thue-body.webp?v=1',
     bodyH: 96,
     stats: { hp: 6400, atk: 840, spd: 120 },
@@ -472,7 +458,7 @@ window.GP = (function () {
   // === THỦY TINH (id 59787, hỗ trợ) ===
   if (!window.HERO_DATA.heroes.some(h => h.id === 59787)) window.HERO_DATA.heroes.push({
     id: 59787, key: 'thuytinh', slug: 'thuy-tinh', name: 'Thủy Tinh', emoji: '🌊',
-    img: 'thuy-tinh.webp?v=20261129body2', body: 'thuy-tinh.webp?v=20261129body2', bodyH: 96,
+    body: 'thuy-tinh.webp?v=20261129body2', bodyH: 96,
     stats: { hp: 6500, atk: 700, spd: 130 },
     combat: { def: 320, dodge: 60, acc: 300, crit: 0, critDmg: 0, tough: 0, pierce: 0, block: 0 },
     tia: 1, role: 'sup', startRage: 100,
@@ -484,7 +470,7 @@ window.GP = (function () {
   });
 
   if (!window.HERO_DATA.heroes.some(h => h.id === 84621)) window.HERO_DATA.heroes.push({
-    id: 84621, key: 'sontinh', slug: 'son-tinh', name: 'Sơn Tinh', emoji: '⛰️', img: 'son-tinh.webp?v=20261129body1', body: 'son-tinh.webp?v=20261129body1', bodyH: 96,
+    id: 84621, key: 'sontinh', slug: 'son-tinh', name: 'Sơn Tinh', emoji: '⛰️', body: 'son-tinh.webp?v=20261129body1', bodyH: 96,
     stats: {hp:10000, atk:600, spd:110}, combat: {def:500,dodge:40,acc:300,crit:0,critDmg:0,tough:50,pierce:0,block:30},
     tia:1, role:'tank', startRage:100, constants:{lv:1,star:1,border:'orange',ultName:'Vạn Sơn Trấn Địa'},
     idle:{sheet:'stinhIdle',h:130,ms:1600}, ultFn:'sonTinhUlt', audio:'son-tinh-ult.mp3?v=2',
@@ -492,13 +478,13 @@ window.GP = (function () {
     skillConfig:{STINH_HITS:3,STINH_TURNS:2,STINH_DEF:.3,STINH_ATK:.3,STINH_BLOCK:.7,STINH_HP:.1}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 61813)) window.HERO_DATA.heroes.push({
-    id:61813,key:'haicongchua',slug:'hai-cong-chua',name:'Hải Công Chúa',emoji:'🧜‍♀️',img:'hai-cong-chua.webp',body:'hai-cong-chua-body.webp',bodyH:96,
+    id:61813,key:'haicongchua',slug:'hai-cong-chua',name:'Hải Công Chúa',emoji:'🧜‍♀️',body:'hai-cong-chua-body.webp',bodyH:96,
     stats:{hp:5500,atk:1000,spd:150},combat:{def:200,dodge:50,acc:350,crit:20,critDmg:50,tough:0,pierce:0,block:0},tia:1,role:'skill',startRage:100,alwaysUlt:false,
     constants:{lv:1,star:1,border:'orange',ultName:'Trấn Hải Thần Khúc'},idle:{sheet:'hccIdle',h:130,ms:1200},ultFn:'haiCongChuaUlt',audio:'hai-cong-chua-ult.mp3',
     sprites:{hccIdle:{src:'hai-cong-chua-idle.webp',cw:256,ch:460,n:8,face:'R'},hccUlt:{src:'hai-cong-chua-ult.webp?v=23',cw:240,ch:300,n:20,face:'R'}},skillConfig:{HCC_HITS:6,HCC_SILENCE:1,HCC_NOBUFF:2,HCC_HP:.1,HCC_BLAST:50000}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 67926)) window.HERO_DATA.heroes.push({
-    id:67926, key:'tuyetde', slug:'tuyet-de', name:'Tuyết Đế', emoji:'❄️', img:'tuyet-de.webp?v=20261129body1', body:'tuyet-de.webp?v=20261129body1', bodyH:96,
+    id:67926, key:'tuyetde', slug:'tuyet-de', name:'Tuyết Đế', emoji:'❄️', body:'tuyet-de.webp?v=20261129body1', bodyH:96,
     stats:{hp:6500,atk:700,spd:1600}, combat:{def:320,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'sup', tia:1, constants:{lv:1,star:1,border:'purple',ultName:'Vĩnh Đông Chi Vực'},
     idle:{sheet:'tuyetDeIdle',h:130,ms:1900}, ultFn:'tuyetDeUlt', audio:'tuyet-de-ult.mp3',
@@ -506,7 +492,7 @@ window.GP = (function () {
     skillConfig:{TDE_HITS:4,TDE_FREEZE:2}
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 58271)) window.HERO_DATA.heroes.push({
-    id:58271,key:'hoade',slug:'hoa-de',name:'Hỏa Đế',emoji:'🔥',img:'hoa-de.webp',body:'hoa-de-body.webp',bodyH:96,
+    id:58271,key:'hoade',slug:'hoa-de',name:'Hỏa Đế',emoji:'🔥',body:'hoa-de-body.webp',bodyH:96,
     stats:{hp:6000,atk:800,spd:1600},combat:{def:300,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'atk',tia:1,constants:{lv:1,star:1,border:'orange',ultName:'Hỏa Diệm Pháo'},
     idle:{sheet:'hdeIdle',h:130,ms:1900},ultFn:'hoaDeUlt',audio:'hoa-de-ult.mp3',
@@ -520,12 +506,12 @@ window.GP = (function () {
   // Tướng CŨ (id 0-34): id cũ vẫn là khóa lưu tiến trình / cấu hình admin nên KHÔNG đổi; cặp ID mới khai ở bảng HERO_UID dưới đây (admin.html có bảng y hệt).
   // Tướng MỚI: id = ID số 5 chữ số + trường key = ID chữ. Sai 1 trong 2 (hoặc trùng) → bộ nạp BỎ tướng đó và báo lỗi trong Console.
   const joinName = s => String(s || '').replace(/Đ/g, 'D').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","img":"luc-tieu-phung.png?v=20261129ltp1","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2},"LTPFx":{"src":"luc-tieu-phung-fx.png?v=20261129ltp3","cw":362,"ch":362,"n":12,"grid":true,"cols":6,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "img": "tay-mon-xuy-tuyet.webp", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTFx": {"src":"tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1","cw":341.3333333333333,"ch":341,"n":12,"grid":true,"cols":6,"rows":2}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "img":"phong-thanh-duong.webp?v=20261129body2","body":"phong-thanh-duong.webp?v=20261129body2", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src":"phong-thanh-duong-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}, "PTDCast": {"src":"phong-thanh-duong-ult.webp?v=20261129body2","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "img": "tieu-long-nu.webp", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "img": "dong-phuong-bat-bai.webp", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 73649)) window.HERO_DATA.heroes.push({"id": 73649, "audio": "duong-qua-ult.mp3", "key": "duongqua", "slug": "duong-qua", "name": "Dương Quá", "emoji": "🦅", "role": "atk", "img": "duong-qua.webp", "body": "duong-qua-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ám Nhiên Tiêu Hồn Chưởng"}, "sprites": {"DQIdle": {"src": "duong-qua-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQAtk": {"src": "duong-qua-atk.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQCast": {"src": "duong-qua-ult.webp", "cw": 512, "ch": 512, "n": 16, "face": "R"}, "DQTornado": {"src": "duong-qua-tornado.webp?v=20261128dq", "cw": 320, "ch": 320, "n": 20}}, "idle": {"sheet": "DQIdle", "h": 120, "ms": 1760}, "ultFn": "duongQuaUlt", "skillConfig": {"DQ_HITS": 5, "DQ_TARGETS": 3, "DQ_ACC": 300, "DQ_DODGE": 300, "DQ_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2},"LTPFx":{"src":"luc-tieu-phung-fx.png?v=20261129ltp3","cw":362,"ch":362,"n":12,"grid":true,"cols":6,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTFx": {"src":"tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1","cw":341.3333333333333,"ch":341,"n":12,"grid":true,"cols":6,"rows":2}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "body":"phong-thanh-duong.webp?v=20261129body2", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src":"phong-thanh-duong-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}, "PTDCast": {"src":"phong-thanh-duong-ult.webp?v=20261129body2","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 73649)) window.HERO_DATA.heroes.push({"id": 73649, "audio": "duong-qua-ult.mp3", "key": "duongqua", "slug": "duong-qua", "name": "Dương Quá", "emoji": "🦅", "role": "atk", "body": "duong-qua-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ám Nhiên Tiêu Hồn Chưởng"}, "sprites": {"DQIdle": {"src": "duong-qua-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQAtk": {"src": "duong-qua-atk.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQCast": {"src": "duong-qua-ult.webp", "cw": 512, "ch": 512, "n": 16, "face": "R"}, "DQTornado": {"src": "duong-qua-tornado.webp?v=20261128dq", "cw": 320, "ch": 320, "n": 20}}, "idle": {"sheet": "DQIdle", "h": 120, "ms": 1760}, "ultFn": "duongQuaUlt", "skillConfig": {"DQ_HITS": 5, "DQ_TARGETS": 3, "DQ_ACC": 300, "DQ_DODGE": 300, "DQ_TURNS": 2}});
   const HERO_UID = {
     63917: [63917, 'linhdanhthue'],
     58316: [58316, 'linda'],
@@ -620,7 +606,8 @@ window.GP = (function () {
 
   // HEROES: đúng các trường như bản cũ (roster.js)
   T.heroes = META.map(m => {
-    const h = { id: m.id, name: m.name, emoji: m.emoji, img: fix(m.slug, m.img), body: fix(m.slug, m.body) };
+    const body = fix(m.slug, m.body);
+    const h = { id: m.id, name: m.name, emoji: m.emoji, img: body, body };
     if (m.bodyH) h.bodyH = m.bodyH;
     Object.assign(h, m.stats);
     const c = m.combat; h.def = c.def; h.dodge = c.dodge; h.acc = c.acc; h.crit = c.crit; h.critDmg = c.critDmg; h.tough = c.tough; h.pierce = c.pierce; h.block = c.block;
@@ -5317,7 +5304,7 @@ async function duCoUlt(u, tok) {
 /* === pham-dao === */
 /* PHẠM DAO (id 7): tuyệt kỹ kiếm huyết — thay thế Kiều Phong
    Gồm: (1) đứng yên cố định, hòa ảnh mượt không lặp  (2) ulti dịch chuyển + kiếm xoay 5 vòng
-   Tên file ảnh: pham-dao.webp, pham-dao-body.webp, pham-dao-idle.webp, pham-dao-ult.webp, pham-dao-sword.webp, 07-pham-dao.mp3 */
+   Tên file ảnh: pham-dao-body.webp, pham-dao-idle.webp, pham-dao-ult.webp, pham-dao-sword.webp, 07-pham-dao.mp3 */
 
 // ===== Đường dẫn ảnh: tự lấy theo vị trí file JS này =====
 const PD_BASE = new URL('heros/pham-dao/', document.baseURI).href;   // (gộp file nên không còn dùng document.currentScript)
