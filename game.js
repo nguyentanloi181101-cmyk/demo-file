@@ -10634,7 +10634,7 @@ function bossProof(u) {
   Object.defineProperty(u, 'dn', { get: () => dn, set() {}, configurable: true });
 }
 function bbtBossBar() { }   // đã bỏ thanh nộ của boss (giữ hàm rỗng vì battle-panel.js còn gọi)
-function bossFxKit(e, tok, target) {
+function bossFxKit(e, tok, target, theme) {
   const g = nt(e), W = g.W, H = g.H, px = x => x * W / 100, py = y => y * H / 100;
   const timers = [], anims = [], base = 'translate(-50%,-50%)';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10650,40 +10650,87 @@ function bossFxKit(e, tok, target) {
   g.box.appendChild(layer); g.made.push(layer);
   const raw = e.atk * (Number(BOSS_CFG.ultMult) || 1), spr = e.el.querySelector('.bf-sprite');
   const ex = px(e.x), ey = py(e.y), tx = px(target.x), ty = py(target.y);
+  const toward = Math.sign(tx - ex) || 1;
+  const angle = Math.atan2(ty - ey, tx - ex) * 180 / Math.PI;
+  const impactArt = {
+    lightning: ['#8edaff', 'M-48 15L-26 -11L-18 -3L7 -29L2 -8L42 -24L19 1L31 -1L-4 25L2 8Z'],
+    feather: ['#c8b8ff', 'M-54 18Q-12 -2 48 -23Q21 5 -54 18Z M-45 31Q-5 14 33 -8Q14 17 -45 31Z'],
+    ice: ['#a2eaff', 'M-46 19L-21 -5L-14 -29L-6 -13L9 -32L12 -14L39 -20L25 -3L47 0L6 24L13 10L-19 23Z'],
+    leaf: ['#c9ee9d', 'M-45 20Q-9 -28 42 -15Q22 18 -45 20Z M-34 28Q4 8 29 14Q8 31 -34 28Z']
+  };
+  const [impactColor, impactPath] = impactArt[theme];
   let cur = base;
   const moveTo = (dx, dy, ms, ease, extra) => {   // dịch chuyển boss (so với chỗ đứng gốc) bằng animation, hủy hết ở finally
     const to = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))${extra ? ' ' + extra : ''}`;
-    animate(e.el, [{ transform: cur }, { transform: to }], { duration: ms, easing: ease || 'ease-out', fill: 'forwards' }); cur = to;
+    const frames = [{ transform: cur }, { transform: to }];
+    if (!reducedMotion && dx * toward > 45 && ms <= 240 && spr) {
+      animate(spr, [{ scale: '1 1' }, { scale: '1.09 .95', offset: .65 }, { scale: '1 1' }], { duration: ms + 85 });
+    }
+    animate(e.el, frames, { duration: ms, easing: ease || 'ease-out', fill: 'forwards' }); cur = to;
   };
   const glow = (c, ms, peak) => { if (spr) animate(spr, [{ filter: 'none' }, { filter: `drop-shadow(0 0 ${peak || 14}px ${c}) brightness(1.35)` }, { filter: 'none' }], { duration: ms, easing: 'ease-in-out' }); };
-  const flash = (col, peak, ms) => { if (reducedMotion) return; peak = Math.min(peak, .35); const d = document.createElement('div'); d.style.cssText = `position:absolute;inset:0;background:${col}`; layer.appendChild(d); animate(d, [{ opacity: 0 }, { opacity: peak }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }).onfinish = () => d.remove(); };
+  const flash = (col, peak, ms) => {
+    if (reducedMotion) return;
+    const light = document.createElement('div');
+    light.style.cssText = `position:absolute;inset:0;background:radial-gradient(ellipse 90px 62px at ${tx}px ${ty}px,${col},transparent)`;
+    layer.appendChild(light);
+    animate(light, [{ opacity: Math.min(peak, .38) }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }).onfinish = () => light.remove();
+  };
   const dim = (ms, peak) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;inset:0;background:#050a1e'; layer.appendChild(d); animate(d, [{ opacity: 0 }, { opacity: peak, offset: .18 }, { opacity: peak, offset: .82 }, { opacity: 0 }], { duration: ms }).onfinish = () => d.remove(); };
-  const sparks = (x, y, col, n, r) => { for (let i = 0; i < n; i++) { const d = document.createElement('div'), a = Math.random() * 6.283, dist = r * (.5 + Math.random() * .7); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:6px;height:6px;margin:-3px;border-radius:50%;background:${col};box-shadow:0 0 8px ${col}`; layer.appendChild(d); animate(d, [{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist}px) scale(.2)`, opacity: 0 }], { duration: 420, easing: 'ease-out' }).onfinish = () => d.remove(); } };
+  const sparks = (x, y, col, n, r) => {
+    if (reducedMotion) return;
+    for (let i = 0; i < Math.min(n, 10); i++) {
+      const shard = document.createElement('div');
+      const a = Math.random() * Math.PI * 2, dist = r * (.32 + Math.random() * .55);
+      const dx = Math.round(Math.cos(a) * dist), dy = Math.round(Math.sin(a) * dist);
+      const rot = a * 180 / Math.PI;
+      shard.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${5 + Math.random() * 8}px;height:3px;clip-path:polygon(0 50%,65% 0,100% 50%,65% 100%);background:linear-gradient(90deg,transparent,${col} 64%,#fff)`;
+      layer.appendChild(shard);
+      animate(shard, [
+        { transform: `rotate(${rot}deg) scale(.5)`, opacity: .9 },
+        { transform: `translate(${dx * .62}px,${dy * .7}px) rotate(${rot}deg)`, opacity: .85, offset: .34 },
+        { transform: `translate(${dx}px,${dy + 13}px) rotate(${rot + 24}deg) scale(.3)`, opacity: 0 }
+      ], { duration: 260 + Math.random() * 150, easing: 'ease-out' }).onfinish = () => shard.remove();
+    }
+  };
   const bolt = (x0, y0, x1, y1, w, col) => {   // tia sét gấp khúc (SVG)
     const n = 9, pts = []; for (let i = 0; i <= n; i++) { const k = i / n, j = (i === 0 || i === n) ? 0 : (Math.random() - .5) * 52; pts.push((x0 + (x1 - x0) * k + j).toFixed(0) + ',' + (y0 + (y1 - y0) * k).toFixed(0)); }
     const p = pts.join(' '), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('width', W); s.setAttribute('height', H); s.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
-    s.innerHTML = `<polyline points="${p}" fill="none" stroke="${col}" stroke-width="${w * 3.2}" stroke-linejoin="round" opacity=".5" style="filter:blur(3px)"/><polyline points="${p}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round"/>`;
-    layer.appendChild(s); animate(s, [{ opacity: 1 }, { opacity: .25 }, { opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = () => s.remove();
+    s.innerHTML = `<polyline points="${p}" fill="none" stroke="${col}" stroke-width="${w * 2}" stroke-linejoin="round" opacity=".36"/><polyline points="${p}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round"/>`;
+    layer.appendChild(s); animate(s, [{ opacity: 1 }, { opacity: .64, offset: .18 }, { opacity: 0 }], { duration: 240 }).onfinish = () => s.remove();
   };
   const ghost = tint => {   // bóng mờ để lại khi phi nước đại
     const img = e.el.querySelector('img.tt-img'); if (!img) return;
     const r = e.el.getBoundingClientRect(), L = layer.getBoundingClientRect(), d = document.createElement('div');
-    d.style.cssText = `position:absolute;left:${r.left - L.left}px;top:${r.top - L.top}px;width:${r.width}px;height:${r.height}px;padding:14px 0 9px;box-sizing:border-box;opacity:.55;filter:drop-shadow(0 0 10px ${tint}) brightness(1.4)`;
+    d.style.cssText = `position:absolute;left:${r.left - L.left}px;top:${r.top - L.top}px;width:${r.width}px;height:${r.height}px;padding:14px 0 9px;box-sizing:border-box;opacity:.32;filter:drop-shadow(0 0 4px ${tint})`;
     d.innerHTML = `<img src="${img.currentSrc || img.src}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;${e.el.classList.contains('flip') ? 'transform:scaleX(-1)' : ''}">`;
-    layer.appendChild(d); animate(d, [{ opacity: .55 }, { opacity: 0 }], { duration: 320 }).onfinish = () => d.remove();
+    layer.appendChild(d); animate(d, [{ opacity: .32 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).onfinish = () => d.remove();
   };
   const dealHit = d => {
     if (!e.alive || !target.alive) return false;
     const landed = strike(e, target, d);
-    if (landed) rageOnHit(e); else floatText(target, 'NÉ');
+    if (landed) {
+      rageOnHit(e);
+      const impact = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      impact.setAttribute('viewBox', '-60 -40 120 80');
+      impact.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:108px;height:72px;translate:-50% -50%;rotate:${angle}deg;overflow:visible`;
+      impact.innerHTML = `<path d="${impactPath}" fill="${impactColor}" fill-opacity=".68" stroke="${impactColor}" stroke-width="1.2" stroke-linejoin="round"/><path d="M-34 12Q-7 -1 29 -12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`;
+      layer.appendChild(impact);
+      const size = d >= raw * .75 ? 1.12 : .72;
+      animate(impact, [{ opacity: .9, scale: size * .65 }, { opacity: .8, scale: size, offset: .22 }, { opacity: 0, scale: size * 1.28 }], { duration: 240 }).onfinish = () => impact.remove();
+      const hitSprite = target.el.querySelector('.bf-sprite');
+      if (hitSprite && target.alive && !reducedMotion) {
+        animate(hitSprite, [{ translate: '0 0' }, { translate: `${toward * 7}px -3px`, offset: .25 }, { translate: '0 0' }], { duration: 165, easing: 'ease-out' });
+      }
+    } else floatText(target, 'NÉ');
     refreshPanel();
     return landed;
   };
   const dashDx = (tx - ex) - Math.sign(tx - ex) * 60, dashDy = ty - ey;
   const feather = (x, y, ang, len, c1, c2) => {   // lông vũ (hình thoi dẹt, chuyển màu), xoay theo hướng bay
     const d = document.createElement('div');
-    d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${len}px;height:${Math.round(len / 4)}px;margin:${-Math.round(len / 8)}px 0 0 ${-len / 2}px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:linear-gradient(90deg,${c1},${c2});box-shadow:0 0 10px ${c2};transform:rotate(${ang}deg)`;
+    d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${len}px;height:${Math.round(len / 4)}px;margin:${-Math.round(len / 8)}px 0 0 ${-len / 2}px;clip-path:polygon(0 52%,26% 14%,61% 5%,100% 44%,72% 57%,63% 76%,35% 91%);background:linear-gradient(170deg,${c1},${c2});box-shadow:0 0 10px ${c2};transform:rotate(${ang}deg)`;
     layer.appendChild(d); return d;
   };
   let soundGain;
@@ -10745,7 +10792,7 @@ function bossFxKit(e, tok, target) {
 const KL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Kỳ Lân')[5];
 async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
+  const K = bossFxKit(e, tok, target, 'lightning'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
   try {
     floatText(e, '⚡ ' + KL_SKILLS[idx]);
     if (idx === 0) {   // ===== DẪN LÔI: mây giông + sét đánh trúng mục tiêu + choáng 1 hiệp =====
@@ -10777,7 +10824,7 @@ async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
       for (let i = 0; i < N; i++) {
         at(520 + i * 150, () => {
           const jx = (Math.random() - .5) * 36, jy = (Math.random() - .5) * 36, a = document.createElement('div');
-          a.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:30px;height:30px;margin:-15px;box-sizing:border-box;border:6px solid #fde047;border-bottom-color:transparent;border-radius:50%;box-shadow:0 0 14px #60a5fa,0 0 6px #fff;transform:rotate(${ang + 90}deg)`;
+          a.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:30px;height:30px;margin:-15px;box-sizing:border-box;clip-path:polygon(50% 0,65% 24%,82% 42%,91% 72%,100% 100%,57% 77%,50% 49%,43% 77%,0 100%,9% 72%,18% 42%,35% 24%);background:linear-gradient(105deg,#9a651f,#ffd978 35%,#fff4c7 53%,#f8b945 70%,#9a651f);transform:rotate(${ang + 90}deg)`;
           layer.appendChild(a); snd.twang(); snd.whoosh();
           const an = animate(a, [{ transform: `translate(0,0) rotate(${ang + 90}deg) scale(.6)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - ey + jy}px) rotate(${ang + 90}deg) scale(1.15)`, opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' });
           an.onfinish = () => { a.remove(); };
@@ -10811,7 +10858,7 @@ async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
 const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
 async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, feather, layer, animate } = K;
+  const K = bossFxKit(e, tok, target, 'feather'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, feather, layer, animate } = K;
   const PU = '#a78bfa', DK = '#1e1b4b';
   try {
     floatText(e, '🦅 ' + HD_SKILLS[idx]);
@@ -10875,10 +10922,10 @@ async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
 const BT_SKILLS = GD_BOSS.find(boss => boss[0] === 'Báo Tuyết')[5];
 async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
+  const K = bossFxKit(e, tok, target, 'ice'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
   const IC = '#7dd3fc', IW = '#e0f2fe';
   const claw = (dy, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + dy}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,${IC},transparent);box-shadow:0 0 12px ${IC};transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .4 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 360, delay }).onfinish = () => s.remove(); };
-  const spike = (x, y, h, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${Math.round(h * .38)}px;height:${h}px;margin:${-h}px 0 0 ${-Math.round(h * .19)}px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,#fff,${IC} 60%,#0369a1);filter:drop-shadow(0 0 8px ${IC});transform-origin:50% 100%;transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .3 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .75 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 0 }], { duration: 700, delay }).onfinish = () => s.remove(); };
+  const spike = (x, y, h, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${Math.round(h * .38)}px;height:${h}px;margin:${-h}px 0 0 ${-Math.round(h * .19)}px;clip-path:polygon(48% 0,77% 32%,100% 96%,55% 100%,0 91%,23% 48%);background:linear-gradient(101deg,#1c608d 8%,#9ce8fc 38%,#effcff 47%,#69b5df 49%,#d4f8ff 72%,#24618e 92%);transform-origin:50% 100%;transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .3 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .75 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 0 }], { duration: 700, delay }).onfinish = () => s.remove(); };
   try {
     floatText(e, '🐆 ' + BT_SKILLS[idx]);
     if (idx === 0) {   // ===== BĂNG TRẢO =====
@@ -10939,11 +10986,11 @@ async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
 const TL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Tiên Lộc')[5];
 async function tienLocSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
+  const K = bossFxKit(e, tok, target, 'leaf'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
   const GR = '#4ade80', GL = '#bbf7d0', GD = '#15803d', GO = '#fde047', BL = '#7dd3fc';
   const rand = (a, b) => a + Math.random() * (b - a);
   const orb = (x, y, s, col) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px;border-radius:50%;background:radial-gradient(circle,#fff,${col} 55%,transparent 75%);box-shadow:0 0 12px ${col}`; layer.appendChild(d); return d; };
-  const leaf = (x, y, ang, len, c1, c2) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${len}px;height:${Math.round(len / 2.6)}px;margin:${-Math.round(len / 5)}px 0 0 ${-len / 2}px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,${c1},${c2});box-shadow:0 0 10px ${c2};transform:rotate(${ang}deg)`; layer.appendChild(d); return d; };
+  const leaf = (x, y, ang, len, c1, c2) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${len}px;height:${Math.round(len / 2.6)}px;margin:${-Math.round(len / 5)}px 0 0 ${-len / 2}px;clip-path:polygon(0 53%,19% 23%,54% 7%,78% 15%,100% 43%,81% 65%,58% 87%,27% 84%);background:linear-gradient(172deg,${c2} 10%,${c1} 45%,#fffad4 49%,${c2} 56%,${c1} 100%);transform:rotate(${ang}deg)`; layer.appendChild(d); return d; };
   const pine = (x, y, h, rot, delay) => {   // cành thông: thân + 3 tầng lá tam giác
     const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${Math.round(h * .5)}px;height:${h}px;margin:${-h}px 0 0 ${-Math.round(h * .25)}px;transform-origin:50% 100%;transform:rotate(${rot}deg);filter:drop-shadow(0 0 8px ${GR})`;
     s.innerHTML = [0, 1, 2].map(i => `<div style="position:absolute;left:${i * 6}%;right:${i * 6}%;top:${i * 26}%;height:46%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,${GL},${GR} 55%,${GD})"></div>`).join('') + `<div style="position:absolute;left:44%;width:12%;bottom:0;height:18%;background:#78350f"></div>`;
