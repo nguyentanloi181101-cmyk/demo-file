@@ -1444,9 +1444,9 @@
 .ds-news{margin:8px;color:#fff;font-size:13px}.ds-news div{padding:6px;border-bottom:1px dashed #fff4}.ds-news small{color:#fde047;margin-right:6px}
 .bb-ico.img+.bb-hp{left:190px}
 
-img.gi{width:100%;height:100%;object-fit:contain;display:block}.tt-sk i img.gi{width:34px;height:34px;margin:0 auto}.bm-ico img.gi{width:36px;height:36px}.bs-ico img.gi{width:42px;height:42px}.bz-pic{display:block;width:78%;max-width:300px;margin:6px auto;animation:ttIdle 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0008)}
+:is(img,tu-tien-icon).gi{width:100%;height:100%;object-fit:contain;display:block}.tt-sk i :is(img,tu-tien-icon).gi{width:34px;height:34px;margin:0 auto}.bm-ico :is(img,tu-tien-icon).gi{width:36px;height:36px}.bs-ico :is(img,tu-tien-icon).gi{width:42px;height:42px}.bz-pic{display:block;width:78%;max-width:300px;margin:6px auto;animation:ttIdle 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0008)}
 
-img.gi-g{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block}.bm-ico img.gi-g{height:30px}.gs-act img.gi-g,.bs-row img.gi-g{height:1.1em}
+:is(img,tu-tien-icon).gi-g{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block}.bm-ico :is(img,tu-tien-icon).gi-g{height:30px}.gs-act :is(img,tu-tien-icon).gi-g,.bs-row :is(img,tu-tien-icon).gi-g{height:1.1em}
 .tt-img.ct{filter:sepia(.45) saturate(1.7) hue-rotate(-8deg) brightness(1.08) drop-shadow(0 0 6px #fde047) drop-shadow(0 0 6px #f59e0b)}
 .ct-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;height:100%;max-width:100%}.ct-wrap .tt-img{position:relative;z-index:1;max-height:100%}
 .ct-wrap::before{content:'';position:absolute;left:50%;top:52%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fde04788 0,#f59e0b44 45%,transparent 70%);animation:ctAura 2.4s ease-in-out infinite}
@@ -1458,18 +1458,18 @@ img.gi-g{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block}.bm-
 .bg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:46vh;overflow-y:auto;padding:2px}
 .bg-cell{position:relative;aspect-ratio:1;background:linear-gradient(180deg,#5b4636,#3a2c22);border:2px solid #7a6048;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .bg-cell.sel{border-color:#fff;box-shadow:0 0 10px #fff,inset 0 0 8px #fde04788}.bg-cell.empty{opacity:.35;cursor:default}
-.bg-i{font-size:30px;width:70%;height:70%;display:flex;align-items:center;justify-content:center}.bg-i img.gi{width:100%;height:100%}
+.bg-i{font-size:30px;width:70%;height:70%;display:flex;align-items:center;justify-content:center}.bg-i :is(img,tu-tien-icon).gi{width:100%;height:100%}
 .bg-cell em{position:absolute;top:1px;right:4px;font-style:normal;font-size:12px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .bg-info{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center;margin-top:8px;background:linear-gradient(180deg,#3d2a16,#22150a);border:2px solid #fde047;border-radius:10px;padding:8px;color:#fde68a;font-size:13px}
-.bg-l b{color:#fff}.bg-m{text-align:center;font-size:11px;color:#fff}.bg-big{font-size:34px;line-height:1;height:38px;display:flex;justify-content:center}.bg-big img.gi{height:38px;width:auto}
+.bg-l b{color:#fff}.bg-m{text-align:center;font-size:11px;color:#fff}.bg-big{font-size:34px;line-height:1;height:38px;display:flex;justify-content:center}.bg-big :is(img,tu-tien-icon).gi{height:38px;width:auto}
 .bg-r{display:flex;flex-direction:column;gap:4px}.bg-r button,.bg-q button{background:linear-gradient(180deg,#22c55e,#15803d);border:2px solid #bbf7d0;color:#fff;font-weight:900;border-radius:8px;padding:5px 10px;cursor:pointer}
 .bg-r .bg-sell{background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fde68a}.bg-r button:disabled{opacity:.4}
 .bg-q{display:flex;align-items:center;gap:4px;margin-top:4px}.bg-q button{padding:2px 8px;font-size:12px}.bg-q span{min-width:28px;text-align:center;color:#fff;font-weight:900}
 .bg-d{grid-column:1/-1;color:#e2e8f0;font-size:12px;border-top:1px dashed #fde04755;padding-top:5px}
 .bg-pass{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border-radius:8px;border:2px solid #fde047;background:#111827;color:#fff;font-size:18px;text-align:center;letter-spacing:6px}
-.bm-drops div img.gi{width:36px;height:36px;object-fit:contain;display:block}
+.bm-drops div :is(img,tu-tien-icon).gi{width:36px;height:36px;object-fit:contain;display:block}
 .ds-qbox{display:flex;align-items:center;gap:6px;margin-left:auto}.ds-q{width:84px;padding:6px 8px;border-radius:8px;border:2px solid #fde047;background:#111827;color:#fff;font-size:15px;text-align:center}.ds-qmax{padding:6px 8px;border-radius:8px;border:1px solid #9ca3af;background:#374151;color:#fde047;font-size:12px;cursor:pointer}
-#tt-body{padding-bottom:96px}.gs-act img.gi{width:22px;height:22px;vertical-align:middle;display:inline-block}
+#tt-body{padding-bottom:96px}.gs-act :is(img,tu-tien-icon).gi{width:22px;height:22px;vertical-align:middle;display:inline-block}
 .tt-hist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 8px}.tt-hist>div{position:relative;text-align:center;font-size:10px;color:#fff;border:2px solid;border-radius:8px;padding:4px 0;background:#1e3a5f;cursor:pointer}.tt-hist i{display:block;font-style:normal;font-size:24px}.tt-hist small{display:block;color:#fde047}.tt-hist>div.sel{outline:3px solid #fde047;background:#3b2f6b}.tt-hist>div.new::after{content:"Mới";position:absolute;top:-6px;right:-4px;background:#ef4444;color:#fff;font-size:9px;border-radius:6px;padding:0 4px}.tt-hist .tt-hist-empty{grid-column:1/-1;border:0;background:none;color:#cbd5e1;cursor:default}
 .tt-save{padding:8px 28px;border:2px solid #86efac;border-radius:10px;background:linear-gradient(#22c55e,#15803d);color:#fff;font-weight:900;font-size:16px}.tt-save:disabled{opacity:.4}
 
@@ -1767,10 +1767,10 @@ img.gi-g{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block}.bm-
 .up-stage.phamchat{background:radial-gradient(ellipse at 50% 80%,#b4530988,#1c1208 70%)}
 .up-cost.ql{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;margin:6px 6px 4px}.up-cost.ql .up-it{min-width:0}
 .up-cost.ql .up-it .e{height:46px;width:46px;font-size:26px}.up-cost.ql .up-it b{font-size:11px}.up-cost.ql .up-it small{font-size:10px;display:block;line-height:1.15}
-.up-it .e img.gi-g{width:auto;max-width:100%;height:100%;object-fit:contain}
+.up-it .e :is(img,tu-tien-icon).gi-g{width:auto;max-width:100%;height:100%;object-fit:contain}
 /* icon vật phẩm trong thư / quà / sự kiện */
-.bm-info img.gi,#mail-note img.gi{width:auto;height:1.3em;vertical-align:-.25em}
-.qs-gifts img.gi,.qs-gifts img.gi-g{width:auto;height:30px;vertical-align:middle}
+.bm-info :is(img,tu-tien-icon).gi,#mail-note :is(img,tu-tien-icon).gi{width:auto;height:1.3em;vertical-align:-.25em}
+.qs-gifts :is(img,tu-tien-icon).gi,.qs-gifts :is(img,tu-tien-icon).gi-g{width:auto;height:30px;vertical-align:middle}
 
 
 /* === 2.5D BATTLE VIEW (thêm mới) ===
