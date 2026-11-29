@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261129gift4">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
+  <link rel="stylesheet" href="game.css?v=20261129giangho1">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
   <style id="bf-icon-size">
     /* Icon trạng thái trên đầu tướng trong trận (choáng, độc, chảy máu, buff/debuff...). Muốn to/nhỏ hơn: đổi 2 số --bf-ic và --bf-ic-n */
     :root { --bf-ic: 26px; --bf-ic-n: 15px; --bf-lift: -22px; }  /* --bf-lift: số âm càng lớn thì icon càng cao hơn đầu tướng */
@@ -125,7 +125,7 @@
         <div class="gh-list">
           <button class="gh-banner" style="min-height:70px;background:linear-gradient(135deg,#312e81,#172554);color:#fde68a;border:2px solid #d4af37;border-radius:12px;font-size:19px;font-weight:bold" onclick="mhChallengeUI('tower')">⚔ Thí Luyện Thiên Tháp · 1000 tầng</button>
           <button class="gh-banner" style="min-height:70px;background:linear-gradient(135deg,#14532d,#172554);color:#fde68a;border:2px solid #d4af37;border-radius:12px;font-size:19px;font-weight:bold" onclick="mhChallengeUI('secret')">✦ Thượng Cổ Bí Cảnh</button>
-          <img class="gh-banner" alt="Thần Đàn" src="giang-ho/than-dan.webp" onclick="ghSoon('Thần Đàn')" loading="lazy" decoding="async" width="886" height="190">
+          <img class="gh-banner" alt="Thần Đàn" src="giang-ho/than-dan.webp" onclick="openThanDan()" loading="lazy" decoding="async" width="886" height="190">
           <img class="gh-banner" alt="Luận Kiếm" src="giang-ho/luan-kiem.webp" onclick="openLuanKiem()" loading="lazy" decoding="async" width="877" height="178">
           <img class="gh-banner" alt="Danh Tướng Lầu" src="giang-ho/danh-tuong-lau.webp" onclick="openTower()" loading="lazy" decoding="async" width="880" height="179">
           <img class="gh-banner" alt="Hang Tụ Linh" src="giang-ho/hang-tu-linh.webp" onclick="openHang()" loading="lazy" decoding="async" width="883" height="181">
@@ -167,7 +167,7 @@
       <!-- DANH TƯỚNG LẦU -->
       <div class="screen" id="screen-tower">
         <div class="pve-header"><button class="btn-back" onclick="switchScreen('giangho')">Trở về</button><h2 class="pve-title" style="flex:1">Danh Tướng Lầu</h2><span class="tw-count" id="tw-count"></span></div>
-        <div class="tw-scroll" id="tw-scroll"><div class="tw-img"><div class="tw-floors" id="tw-floors"></div></div></div>
+        <div class="tw-scroll" id="tw-scroll"><div id="tw-floors"></div></div>
       </div>
 
       <div class="screen" id="screen-pve">
@@ -445,7 +445,7 @@
   <script src="battle-quality.js?v=20261128d30"></script>
   <script src="hero-perf.js?v=20261128d33"></script>
   <script src="functions/rewards.js?v=20261129gift2"></script>
-  <script src="game.js?v=20261129gift4"></script>
+  <script src="game.js?v=20261129giangho1"></script>
   <script src="demo.js?v=20261128bg2"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>
