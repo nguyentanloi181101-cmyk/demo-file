@@ -9373,39 +9373,91 @@ function gcGrant(r) {
   return '';
 }
 
-// Hỏi máy chủ: kiểm tra + ghi nhận lượt dùng trong CÙNG 1 transaction (không thể vượt lượt hoặc nhập 2 lần dù bấm nhanh)
+// Lưu quà và lượt đổi cùng lúc trong một giao dịch Firestore.
 let gcBusy = false;
 async function gcRedeem() {
   if(gcBusy) return;
   const inp=document.getElementById('gc-input'); if(!inp) return;
+  const status=document.getElementById('gc-status'), submit=document.getElementById('gc-submit');
   const code=gcNorm(inp.value);
-  if(!/^[A-Z0-9_-]{4,32}$/.test(code)) return scToast('Gift Code không hợp lệ');
-  if(!clUser || !clDb) return scToast('Hãy đăng nhập để nhập Gift Code');
-  gcBusy=true; const uid=clUser.uid;
+  if(!/^[A-Z0-9_-]{4,32}$/.test(code)) {
+    status.textContent='Mã cần 4–32 ký tự, gồm chữ, số, dấu gạch ngang hoặc gạch dưới.';
+    inp.focus();
+    return;
+  }
+  if(!clUser || !clDb || clReady!==clUser.uid) { status.textContent='Hãy đăng nhập và chờ đồng bộ tài khoản.'; return; }
+  if(mhClaimFlight || mailInboxBusy) { status.textContent='Đang nhận quà khác. Vui lòng thử lại.'; return; }
+  gcBusy=true;
+  const uid=clUser.uid;
+  submit.disabled=true;
+  status.textContent='Đang kiểm tra mã…';
+  let holdingSave=false;
   try {
-    await mh12Functions();
-    const result=await firebase.app().functions('us-central1').httpsCallable('redeemGiftCode')({code,sid:clSidGet()});
-    if(!clUser || clUser.uid!==uid) return;
-    inp.value=''; closeGiftCode(); await mailInboxFetch();
-    scToast(result.data.already ? 'Mã đã đổi trước đó. Kiểm tra Hộp Thư.' : 'Đổi mã thành công. Quà đã gửi vào Hộp Thư!');
+    if(!await clPush() || clDirty || clUser?.uid!==uid) throw new Error('Chưa lưu được tiến trình. Hãy chờ đồng bộ rồi thử lại.');
+    mhClaimFlight=true;
+    holdingSave=true;
+    clearTimeout(clTimer);clTimer=null;
+    const expected=mh12Base(uid), gift=clDb.collection('gift_codes').doc(code);
+    const receipt=gift.collection('redeemed').doc(uid), save=clDb.collection('saves').doc(uid);
+    const starter=clDb.collection('gift_starter').doc(uid);
+    const updated=await clDb.runTransaction(async tx=>{
+      const [g,r,s]=await Promise.all([tx.get(gift),tx.get(receipt),tx.get(save)]);
+      if(r.exists) throw new Error('Tài khoản này đã dùng mã.');
+      if(!g.exists) throw new Error('Mã không tồn tại.');
+      const d=g.data(), current=s.data(), now=Date.now();
+      const used=d.used??0, max=d.max??0;
+      if(d.targetUid && d.targetUid!==uid) throw new Error('Mã không dành cho tài khoản này.');
+      if(d.enabled!==true || (d.exp && d.exp<=now) || !Number.isSafeInteger(used) || used<0 ||
+         used>=Number.MAX_SAFE_INTEGER || !Number.isSafeInteger(max) || max<0 || (max>0 && used>=max)) {
+        throw new Error('Mã đã tắt, hết hạn hoặc hết lượt.');
+      }
+      if(d.kind==='starter' && (await tx.get(starter)).exists) throw new Error('Tài khoản đã dùng mã tân thủ.');
+      if(!current || !expected || current.t!==expected.t || (current.ep??0)!==expected.ep) {
+        throw new Error('Bản lưu đã thay đổi. Hãy tải lại game rồi thử lại.');
+      }
+      const data=window.GiftRewards.applyRewards(current.data,d.rewards,GAME_CFG,now);
+      const next={...current,ep:current.ep??0,t:Math.max(now,current.t+1),data};
+      const t=firebase.firestore.FieldValue.serverTimestamp();
+      tx.update(gift,{used:used+1});
+      tx.set(receipt,{t});
+      if(d.kind==='starter') tx.set(starter,{t,code});
+      tx.set(save,next);
+      return next;
+    });
+    if(clUser?.uid!==uid) return;
+    inp.value='';
+    closeGiftCode();
+    scToast('Đổi mã thành công. Quà đã vào tài khoản!');
+    clApplyCloud(updated,uid);
   } catch(e) {
-    const messages={'functions/not-found':'Mã không tồn tại','functions/failed-precondition':'Mã bị khóa, hết hạn hoặc hết lượt','functions/permission-denied':'Mã không dành cho tài khoản này hoặc tài khoản bị khóa','functions/unauthenticated':'Hãy đăng nhập lại','functions/resource-exhausted':'Thử quá nhiều mã. Hãy đợi một phút.'};
-    scToast(messages[e.code] || 'Chưa kết nối được máy chủ đổi mã. Vui lòng thử lại.');
-  } finally {gcBusy=false;}
+    status.textContent=e.code==='permission-denied' ? 'Firestore chưa cấp quyền đổi mã cho tài khoản này. Mã chưa được đổi.' : (e.message || 'Chưa đổi được mã.');
+  } finally {
+    if(holdingSave)mhClaimFlight=false;
+    gcBusy=false;submit.disabled=false;
+  }
 }
 
 function openGiftCode() {
   const m = document.getElementById('gc-modal');
-  m.innerHTML = `<div class="md-box" style="max-width:320px"><button class="md-x" onclick="closeGiftCode()">✕</button>
-    <div class="hd-name" style="text-align:center;color:#fde047">🎁 Gift Code</div>
-    <div class="set-note" style="text-align:center">Nhập mã để nhận quà qua Hộp Thư. Mỗi tài khoản chỉ đổi một lần cho mỗi mã.</div>
-    <input id="gc-input" type="text" maxlength="32" placeholder="Nhập Gift Code" class="gc-input" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')gcRedeem()">
-    <div class="gs-act" style="justify-content:center;gap:10px;margin:8px 0 0"><button onclick="closeGiftCode()">Hủy</button><button onclick="gcRedeem()">Nhận Quà</button></div></div>`;
-  m.style.display = 'flex'; setTimeout(() => { const i = document.getElementById('gc-input'); if (i) i.focus(); }, 50);
+  if(!gcBusy) document.getElementById('gc-status').textContent='';
+  m.style.display='flex';
+  document.getElementById('gc-input').focus();
 }
 function closeGiftCode() { document.getElementById('gc-modal').style.display = 'none'; }
 
-(function () { const d = document.createElement('div'); d.id = 'gc-modal'; d.className = 'md-wrap'; d.style.zIndex = 400; d.onclick = e => { if (e.target === d) d.style.display = 'none'; }; document.body.appendChild(d); })();
+(function () {
+  const m=document.createElement('div');
+  m.id='gc-modal';m.className='md-wrap';
+  m.innerHTML = `<form class="md-box" style="max-width:320px"><button type="button" class="md-x" onclick="closeGiftCode()">✕</button>
+    <div class="hd-name" style="text-align:center;color:#fde047">🎁 Gift Code</div>
+    <div class="set-note" style="text-align:center">Nhập mã để nhận quà trực tiếp vào tài khoản. Mỗi tài khoản chỉ đổi một lần cho mỗi mã.</div>
+    <input id="gc-input" type="text" maxlength="32" placeholder="Nhập Gift Code" aria-label="Gift Code" class="gc-input" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div id="gc-status" class="set-note" role="status"></div>
+    <div class="gs-act" style="justify-content:center;gap:10px;margin:8px 0 0"><button type="button" onclick="closeGiftCode()">Hủy</button><button id="gc-submit" type="submit">Nhận Quà</button></div></form>`;
+  m.querySelector('form').addEventListener('submit',e=>{e.preventDefault();gcRedeem();});
+  m.onclick=e=>{if(e.target===m)closeGiftCode();};
+  document.body.appendChild(m);
+})();
 
 ;
 /* === js/core/backup.js === */

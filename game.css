@@ -1388,6 +1388,8 @@ img.gi-g{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block}.bm-
 
 .bg-gift{margin-top:10px;text-align:center}.bg-gift button{padding:9px 26px;border-radius:10px;border:2px solid #fde68a;background:linear-gradient(180deg,#f59e0b,#b45309);color:#fff;font-size:14px;font-weight:900;cursor:pointer}.bg-gift button:active{transform:scale(.97)}
 .gc-input{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border-radius:8px;border:2px solid #fde047;background:#111827;color:#fff;font-size:18px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+#gc-modal{z-index:9999}
+#gc-status{text-align:center}
 
 .qs-row{cursor:pointer}
 .qs-row:active{transform:scale(.98)}
