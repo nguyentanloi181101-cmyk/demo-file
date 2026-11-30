@@ -10199,7 +10199,10 @@ cfgOnApply(() => {
       const idle = SEQ_IDLE[h.id], sheet = SEQ[idle?.sheet];
       if (sheet) {
         const height = Math.min(144, Math.round(idle.h * 1.05));
-        return seqAvatarHTML(h.id, Math.round(height * sheet.cw / sheet.ch), 'margin:0 auto -' + Math.round((sheet.drop || 0) * height) + 'px');
+        const art = heroRigOf(h.id) || sheet;
+        const facesRight = h.id === 4 || art.face === 'R';
+        const style = 'margin:0 auto -' + Math.round((sheet.drop || 0) * height) + 'px;' + (facesRight ? '' : 'scale:-1 1;');
+        return seqAvatarHTML(h.id, Math.round(height * sheet.cw / sheet.ch), style);
       }
       const src = h.body || h.img;
       const height = Math.min(144, Math.round((h.bodyH || 76) * 1.05));
@@ -17110,7 +17113,6 @@ const LinhPhu25D = (() => {
   css.textContent = `
 #screen-shop{overflow-y:auto;background:#1a0f2e}
 .sh-wrap{position:relative;width:100%;aspect-ratio:941/1671;background:#1a0f2e url(giao-dien/icon-home/cua-tiem-1.png) center/100% 100% no-repeat;container-type:inline-size;overflow:hidden;flex:0 0 auto}
-.sh-back{position:absolute;left:2%;top:1%;z-index:5;padding:1.2cqw 3cqw;font-size:3.4cqw;font-weight:900;color:#fff;background:rgba(0,0,0,.55);border:.4cqw solid #fde047;border-radius:3cqw;cursor:pointer}
 .sh-tm{position:absolute;left:.8%;width:18.6%;top:34%;text-align:center;color:#fde68a;font-weight:800;font-size:2.6cqw;line-height:1.5;text-shadow:0 1px 3px #000}
 .sh-tm b{display:block;color:#fff;font-size:3.1cqw}
 .sh-c{position:absolute;width:22.9%;height:17.4%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:1.2cqw 1cqw .8cqw;cursor:pointer;color:#5b2c06}
@@ -17136,7 +17138,7 @@ const LinhPhu25D = (() => {
       const inf = rwInfo(o.r), sold = !!(st.bought || [])[i], can = gold >= o.price;
       return `<div class="sh-c ${sold ? 'sold' : ''}" style="left:${LEFT[i % 3]}%;top:${TOP[Math.floor(i / 3)]}%" onclick="shBuy(${i})">${itemSlotHTML(inf.ico, 'sh-ic')}${itemQuantityHTML(inf.n)}<div class="sh-n">${inf.name}</div><div class="sh-p ${!sold && !can ? 'no' : ''}">${sold ? 'Đã mua' : goldIco() + fm(o.price)}</div></div>`;
     }).join('');
-    sc.innerHTML = `<div class="sh-wrap"><button class="sh-back" onclick="switchScreen('home')">Trở về</button><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
+    sc.innerHTML = `<button class="sh-back" onclick="switchScreen('home')">Trở về</button><div class="sh-wrap"><div class="sh-tm">Làm mới sau<b id="sh-clk">${clk((st.h + 1) * HOUR - Date.now())}</b></div>${cells}</div>`;
   }
   window.shBuy = function (i) {
     const o = offers[i]; if (!o || (st.bought || [])[i]) return;
