@@ -1,4 +1,4 @@
-/* 35 icon tĩnh Canvas 2D
+/* Icon tĩnh Canvas 2D
    Không ảnh ngoài, không animation.
    Tốc = tia sét, Né = tàn ảnh.
 */
@@ -26,6 +26,7 @@ const StatusIcons = (() => {
     ['haste','Chạy Nhanh','haste','#75e9ff'],
     ['stun','Choáng','stun','#f9d267'],
     ['guard','Đỡ Đòn','block','#87c7ff'],
+    ['moon','Khiên Trăng Khuyết','shield','#f6d47c'],
     ['resist','Kháng','resist','#b3a5ff'],
     ['buffLock','Khóa Tăng Phúc','buffLock','#eb99f2'],
     ['charm','Mê Hoặc','charm','#ff9bd5'],

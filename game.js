@@ -3904,18 +3904,21 @@ function addAccExp(n) {
         }
       } catch (e) {}
     }
-    function removeMoon(u) { u.moon = 0; u.el.classList.remove('moon-on'); const ic = u.el.querySelector('.bf-moonshield'); if (ic) ic.remove(); }
+    function removeMoon(u) {
+      u.moon = 0;
+      syncProtectionShield(u);
+      window.siRender?.(u);
+    }
     const noBuff = u => !!(u.dn && (u.dn.nobuff > 0 || u.dn.hccLock > 0));          // Độc Cô Cầu Bại: đang bị khóa tăng phúc
     function applyMoon(u, caster) {
       if (noBuff(u)) { floatText(u, '🚫 KHÓA TĂNG PHÚC'); return; }
       u.moon = MOON_TURNS; u.moonReflect = caster ? cpParam(caster,'MOON_REFLECT',MOON_REFLECT) : MOON_REFLECT; u.moonTake = caster ? cpParam(caster,'MOON_TAKE',MOON_TAKE) : MOON_TAKE;
-      let ic = u.el.querySelector('.bf-moonshield');
-      if (!ic) { ic = document.createElement('div'); ic.className = 'bf-moonshield'; u.el.appendChild(ic); }
-      ic.innerHTML = '<b>🌙' + u.moon + '</b>';
+      syncProtectionShield(u);
+      window.siRender?.(u);
     }
     function tickMoon(units) {
       units.forEach(u => { if (!(u.moon > 0)) return; u.moon--;
-        if (u.moon <= 0) removeMoon(u); else { const b = u.el.querySelector('.bf-moonshield b'); if (b) b.textContent = '🌙' + u.moon; } });
+        if (u.moon <= 0) removeMoon(u); else window.siRender?.(u); });
     }
     // Giải TẤT CẢ hiệu ứng bất lợi (chảy máu, choáng) của phe
     function cleanse(units) {
@@ -3978,7 +3981,8 @@ function addAccExp(n) {
       let refl = 0;
       if (u.moon > 0 && !noRage && !noRefl) {      // Khiên Trăng Khuyết: nhận 30%, phản 50% về địch
         refl = Math.round(dmg * (u.moonReflect ?? MOON_REFLECT)); dmg = Math.max(1, Math.round(dmg * (u.moonTake ?? MOON_TAKE)));
-        const ic = u.el.querySelector('.bf-moonshield'); if (ic) ic.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 260 });
+        const front = u.el.querySelector('.bf-qa-shield.bf-qa-front');
+        front?.animate([{ opacity: .58 }, { opacity: 1 }], { duration: 260 });
       }
       if (!(ray && ray.hccTrue) && u.dn && u.dn.immortal > 0 && dmg >= u.hp) {   // Thanh Y: không thể chết — TRỪ khi người đánh có cờ ignoreImmortal (Tà Đế đang ulti)
         if (src && src.ignoreImmortal) floatText(u, '💀 XUYÊN BẤT TỬ');
@@ -4319,6 +4323,7 @@ function addAccExp(n) {
     if (u.burn > 0) add('burn', u.burn);
     if (u.charm) add('charm');
     if (u.stun > 0) add('stun', u.stun);
+    if (u.moon > 0) add('moon', u.moon);
     return icons;
   }
 
@@ -4340,7 +4345,7 @@ function addAccExp(n) {
       const label = labels.get(id);
       const turns = icons[id];
       const text = label + (turns ? ' · ' + turns + ' hiệp' : '');
-      const counter = id === 'stun' && turns ? '<b aria-hidden="true">' + turns + '</b>' : '';
+      const counter = (id === 'stun' || id === 'moon') && turns ? '<b aria-hidden="true">' + turns + '</b>' : '';
       return '<span class="bf-st-i"><img src="' + StatusIcons.src(id) + '" alt="' + text + '" draggable="false">' + counter + '</span>';
     }).join('');
   }
@@ -4357,10 +4362,7 @@ function addAccExp(n) {
     for (const u of units()) {
       try { render(u); } catch (e) {}
       if (u.el?.parentElement !== box) continue;
-      const shield = u.el.querySelector('.bf-qa-shield');
-      const covered = u.alive && u.mods?.some(m => m.k === 'block' && m.tag === 'qa:blk' && m.t > 0 && m.d > 0);
-      if (covered && !shield) mountQuanAmCircle(u, true);
-      if (!covered && shield) u.el.querySelectorAll('.bf-qa-shield').forEach(e => e.remove());
+      syncProtectionShield(u);
     }
   }
   setInterval(tick, 120);
@@ -9445,10 +9447,16 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
       } finally { timers.forEach(clearTimeout); made.forEach(d => d.remove()); hid.forEach(b => { b.style.visibility = ''; }); u.el.getAnimations().forEach(a => a.cancel()); u.el.style.zIndex = oldZ; }
     }
 /* === quan-am (tuyệt kỹ Quan Âm) === */
-    function mountQuanAmCircle(unit, shield) {
-      if (!shield) { healAoeTeam([unit], { min: 190 }); return; }   // hồi HP mỗi hiệp: HealAOE3D thay vòng pháp trận cũ
-      // Lồng bảo hộ 3D (DivineShield3D) bao trùm từng tướng đang có buff Đỡ đòn của Quan Âm: nửa sau nằm sau tướng, nửa trước nằm trên tướng
-      unit.el.querySelectorAll('.bf-qa-shield').forEach(e => e.remove());
+    function syncProtectionShield(unit) {
+      const layers = unit.el.querySelectorAll('.bf-qa-shield');
+      const guard = unit.mods?.some(mod => mod.k === 'block' && mod.tag === 'qa:blk' && mod.t > 0 && mod.d > 0);
+      const covered = unit.alive && (unit.moon > 0 || guard);
+      if (covered && !layers.length) mountProtectionShield(unit);
+      if (!covered) layers.forEach(layer => layer.remove());
+    }
+
+    // Hai lớp Canvas bao quanh tướng, dùng chung cho Đỡ Đòn và Khiên Trăng Khuyết.
+    function mountProtectionShield(unit) {
       const h = (SEQ_IDLE[unit.id] && SEQ_IDLE[unit.id].h) || 130, size = Math.round(h * 1.08), DPR = Math.min(1.5, window.devicePixelRatio || 1);
       const CW = Math.round(size * 1.6), CH = Math.round(size * 1.35), AX = CW / 2, AY = CH - size * .12;
       const layer = front => {
@@ -9527,7 +9535,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
         if (!unit.alive || !amount) continue;
         const before = unit.hp;
         heal(unit, amount, !!quanAm);
-        if (quanAm && unit.hp > before) mountQuanAmCircle(unit, false);
+        if (quanAm && unit.hp > before) healAoeTeam([unit], { min: 190 });
       }
     }
 /* === duong-tang (tuyệt kỹ Đường Tăng) === */
