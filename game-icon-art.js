@@ -1396,6 +1396,69 @@
     ctx.fillText(advanced ? 'CAO CẤP' : 'SƠ CẤP', width / 2, height * .86);
   }
 
+  const statusPaths = {
+    arrow: new Path2D('M0 -6 L5 0 H2 V6 H-2 V0 H-5 Z'),
+    bolt: new Path2D('M-4 -10 H4 L-1 -1 H5 L-5 11 L-1 2 H-7 Z'),
+    heart: new Path2D('M-2 9 C-15 0 -15 -11 -6 -11 C-2 -11 -2 -7 -2 -6 C-2 -7 -2 -11 2 -11 C11 -11 11 0 -2 9 Z'),
+    shield: new Path2D('M0 -11 L10 -7 L8 3 L0 11 L-8 3 L-10 -7 Z'),
+    shieldShine: new Path2D('M-4 -5 L0 -7 V6'),
+    blade: new Path2D('M14 0 L-4 -5 L-2 0 L-4 5 Z'),
+    impact: new Path2D('M9 -8 L15 -4 L10 0 L16 4 L8 7 Z')
+  };
+
+  function drawStatusShape(ctx, path, color) {
+    ctx.fillStyle = color;
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.8;
+    ctx.fill(path);
+    ctx.stroke(path);
+  }
+
+  function drawStatusArrow(ctx, x, y, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    drawStatusShape(ctx, statusPaths.arrow, color);
+    ctx.restore();
+  }
+
+  function drawStatusBolt(ctx, fill, arrow, tilt) {
+    ctx.rotate(tilt);
+    drawStatusShape(ctx, statusPaths.bolt, fill);
+    drawStatusArrow(ctx, 11, -1, arrow);
+  }
+
+  const statusSigns = {
+    statusSpeed: ctx => drawStatusBolt(ctx, '#22c55e', '#facc15', 0),
+    statusDodge: ctx => drawStatusBolt(ctx, '#38bdf8', '#e2e8f0', .25),
+    statusHp(ctx) {
+      drawStatusShape(ctx, statusPaths.heart, '#ef4444');
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(8, -5, 8, 3);
+      ctx.fillRect(10.5, -7.5, 3, 8);
+    },
+    statusDef(ctx) {
+      drawStatusShape(ctx, statusPaths.shield, '#38bdf8');
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 2;
+      ctx.stroke(statusPaths.shieldShine);
+      drawStatusArrow(ctx, 13, 0, '#7dd3fc');
+    },
+    statusAtk(ctx) {
+      ctx.rotate(-.45);
+      drawStatusShape(ctx, statusPaths.blade, '#fb923c');
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-10, -2, 6, 4);
+    },
+    statusBlock(ctx) {
+      ctx.save();
+      ctx.translate(-2, 0);
+      drawStatusShape(ctx, statusPaths.shield, '#facc15');
+      ctx.restore();
+      ctx.fillStyle = '#fef08a';
+      ctx.fill(statusPaths.impact);
+    }
+  };
+
   const drawers = {
     recruitPrimary: (ctx, time) => drawRecruitCard(ctx, time, false),
     recruitAdvanced: (ctx, time) => drawRecruitCard(ctx, time, true),
@@ -1412,6 +1475,13 @@
 
   for (const [type, [method, size, offsetY]] of Object.entries(equipmentArt)) {
     drawers[type] = (ctx, time) => equipment[method](ctx, 0, offsetY, size, time);
+  }
+  for (const [type, draw] of Object.entries(statusSigns)) {
+    drawers[type] = (ctx, time) => {
+      ctx.scale(8.2, 8.2);
+      ctx.translate(type === 'statusAtk' ? 0 : -2, Math.sin(time * 6) * 3.5);
+      draw(ctx);
+    };
   }
   window.GameIconArt = {
     has: type => Object.hasOwn(drawers, type),

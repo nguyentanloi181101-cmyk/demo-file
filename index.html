@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261130-equip-recruit-stun">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
+  <link rel="stylesheet" href="game.css?v=20261130-recruit-buffs">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
   <style id="bf-icon-size">
     /* Icon trạng thái trên đầu tướng trong trận (choáng, độc, chảy máu, buff/debuff...). Muốn to/nhỏ hơn: đổi 2 số --bf-ic và --bf-ic-n */
     :root { --bf-ic: 26px; --bf-ic-n: 15px; --bf-lift: -22px; }  /* --bf-lift: số âm càng lớn thì icon càng cao hơn đầu tướng */
@@ -15,7 +15,7 @@
     *:has(> .bf-st-i:nth-child(7)) { --bf-ic: 17px; }
     *:has(> .bf-st-i:nth-child(9)) { --bf-ic: 14px; }
     .bf-st-i { position: relative !important; display: inline-flex !important; align-items: center !important; gap: 2px !important; margin: 0 !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; transform: none !important; flex: 0 0 auto !important; overflow: visible !important; }
-    .bf-st-i img { width: var(--bf-ic) !important; height: var(--bf-ic) !important; max-width: none !important; flex: 0 0 auto !important; }
+    .bf-st-i :is(img,tu-tien-icon) { width: var(--bf-ic) !important; height: var(--bf-ic) !important; max-width: none !important; flex: 0 0 auto !important; }
     /* Ẩn số hiệp */
     .bf-st-i b { display: none !important; }
     .bf-bleed { font-size: 26px !important; }
@@ -454,10 +454,10 @@
   <script src="hero-perf.js?v=20261129body3"></script>
   <script src="functions/rewards.js?v=20261129gift2"></script>
   <script src="item-icons.js?v=1"></script>
-  <script src="game-icon-art.js?v=1"></script>
-  <script src="tu-tien-items.js?v=6-equip-recruit-stun"></script>
+  <script src="game-icon-art.js?v=2"></script>
+  <script src="tu-tien-items.js?v=7-buffs"></script>
   <script src="item-layout.js?v=1"></script>
-  <script src="game.js?v=20261130-equip-recruit-stun"></script>
+  <script src="game.js?v=20261130-recruit-buffs"></script>
   <script src="demo.js?v=20261129roster1-blizzard"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>

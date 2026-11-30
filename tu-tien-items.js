@@ -8,7 +8,9 @@
     'Thú Châu':'beastPearl', 'Công Pháp Hoàng Giai':'cpHoang', 'Công Pháp Huyền Giai':'cpHuyen',
     'Công Pháp Địa Giai':'cpDia', 'Công Pháp Thiên Giai':'cpThien',
     'Mũ':'equipHat', 'Áo':'equipArmor', 'Kiếm':'equipSword', 'Giày':'equipBoots', 'Đai Lưng':'equipBelt',
-    'Thẻ Chiêu Mộ Sơ Cấp':'recruitPrimary', 'Thẻ Chiêu Mộ Cao Cấp':'recruitAdvanced', 'Choáng':'heavyStun'
+    'Thẻ Chiêu Mộ Sơ Cấp':'recruitPrimary', 'Thẻ Chiêu Mộ Cao Cấp':'recruitAdvanced', 'Choáng':'heavyStun',
+    'Tăng Tốc':'statusSpeed', 'Tăng Né':'statusDodge', 'Tăng Máu':'statusHp',
+    'Tăng Thủ':'statusDef', 'Tăng Công':'statusAtk', 'Tăng Đỡ Đòn':'statusBlock'
   }));
   const crystals = {
     linh: ['#10b981','#a7f3d0','#064e3b','#34d399',34,58],

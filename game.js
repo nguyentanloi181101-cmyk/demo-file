@@ -3688,8 +3688,9 @@ function addAccExp(n) {
       updateGold();
       document.getElementById('rc-body').innerHTML =
         `<div class="rc-row">${Object.keys(REC).map(k => { const r = REC[k], h = HEROES[(r.art * 3 + 1) % HEROES.length];
-          const art = r.card ? TuTienItems.html(r.card, 'rc-card-icon') : heroIcon(h);
-          return `<div class="rc-p ${k}"><div class="rc-ttl">${r.name}</div><div class="rc-art">${art}</div><div class="rc-info" id="rc-st-${k}"></div><button class="rc-btn" id="rc-btn-${k}" onclick="doRecruit('${k}')"></button></div>`; }).join('')}</div>
+          const art = heroIcon(h);
+          const stock = r.card ? `<div class="rc-ticket">${TuTienItems.html(r.card, 'rc-card-icon')}<b></b></div>` : '';
+          return `<div class="rc-p ${k}"><div class="rc-ttl">${r.name}</div><div class="rc-art">${art}</div><div class="rc-info" id="rc-st-${k}"><div>+${r.n} tướng</div>${stock}<div class="rc-time"></div></div><button class="rc-btn" id="rc-btn-${k}" onclick="doRecruit('${k}')"></button></div>`; }).join('')}</div>
         <div class="set-note" style="margin-top:8px">🎴 Ưu tiên: lượt miễn phí → Thẻ Chiêu Mộ (trong Túi Đồ) → ${IC_GOLD} vàng. Sơ Cấp = 1 tướng • Cao Cấp = 2 tướng • 10 Lần (vàng) = 10 tướng. Mỗi lần quay ra <b>nguyên tướng</b>; nếu đã có tướng đó thì nhận <b>${DUP_SHARDS} mảnh</b> của tướng ấy. Thẻ có trong Túi Đồ (Kho). Đủ ${MERGE_COST} mảnh của một tướng chưa có thì vào Võ Hiệp → Ghép Mảnh. Tăng sao cần mảnh của chính tướng đó: lên ★N cần N × ${SHARD_PER_STAR} mảnh (★6 = ${starCost(6)} mảnh). Lượt miễn phí không cộng dồn, quay xong mới tính lại thời gian.</div>
         `;
       document.getElementById('rc-body').insertAdjacentHTML('beforeend','<div class="set-note">Bảo hiểm phẩm tím: '+Math.min(mhPityLimit()-1,mhPity())+'/'+mhPityLimit()+' lượt</div>');
@@ -3704,12 +3705,20 @@ function addAccExp(n) {
       Object.keys(REC).forEach(k => {
         const st = document.getElementById('rc-st-' + k), bt = document.getElementById('rc-btn-' + k); if (!st || !bt) return;
         const r = REC[k], left = recLeft(k), free = left <= 0, have = r.card ? skbQty(r.card) : 0;
-        st.innerHTML = `+${r.n} tướng` + (r.card ? `<br><img src="${GD_ICO_FULL[r.card]}" alt="${r.card}" style="height:1.5em;width:auto;max-width:none;vertical-align:middle" onerror="this.outerHTML='🎴'"> <b>${fmtN(have)}</b>` : '') + '<br>' + (free ? '<b>Miễn phí 1 lần</b>' : `<span class="tm">⏳ ${fmtClock(left)}</span>`);
-        bt.disabled = false;
+        const stock = st.querySelector('.rc-ticket b');
+        if (stock) stock.textContent = fmtN(have);
+        const clock = st.querySelector('.rc-time');
+        clock.classList.toggle('tm', !free);
+        clock.textContent = free ? 'Miễn phí 1 lần' : '⏳ ' + fmtClock(left);
+
+        const mode = free ? 'free' : r.card && have >= 1 ? 'ticket' : r.cost ? 'gold:' + r.cost : 'wait';
+        if (bt.dataset.mode === mode) return;
+        bt.dataset.mode = mode;
+        bt.disabled = mode === 'wait';
         if (free) bt.innerHTML = 'Miễn phí<small>Mời</small>';
-        else if (r.card && have >= 1) bt.innerHTML = `🎴 1 thẻ<small>${r.name}</small>`;
+        else if (mode === 'ticket') bt.innerHTML = `<span class="rc-ticket">${TuTienItems.html(r.card, 'rc-card-icon')}<span>1 thẻ<small>${r.name}</small></span></span>`;
         else if (r.cost) bt.innerHTML = `${IC_GOLD} ${fmtN(r.cost)}<small>${r.card ? 'Hết thẻ' : '10 Lần'}</small>`;
-        else { bt.disabled = true; bt.innerHTML = 'Chờ<small>miễn phí</small>'; }
+        else bt.innerHTML = 'Chờ<small>miễn phí</small>';
       });
     }
     setInterval(() => { if (document.getElementById('screen-chieumo').classList.contains('active')) recTick(); }, 1000);
@@ -4073,7 +4082,7 @@ function addAccExp(n) {
         if (u.alive && u.pdRet) {
           const r = Math.round(u.hp * (u.pdPct || ((typeof PD_HP_PCT === 'number') ? PD_HP_PCT : 0.3)));   // 30% của MÁU HIỆN TẠI lúc hết hạn (không trả lại số máu đã bị trừ ban đầu)
           u.pdRet = 0; const m = u.el.querySelector('.pd-mark'); if (m) m.remove();
-          if (r >= 1) { u.hp = Math.min(u.max, u.hp + r); setHpBar(u); floatText(u, '+' + formatNumber(r) + ' HP'); refreshPanel(); }
+          if (r >= 1) { if (u.hp < u.max) showHpGain(u); u.hp = Math.min(u.max, u.hp + r); setHpBar(u); floatText(u, '+' + formatNumber(r) + ' HP'); refreshPanel(); }
         } else if (u.alive && u.pdDot > 0 && --u.pdDot <= 0) { u.pdDot = 0; u.pdRet = 1; }
       });
       return bled;
@@ -4190,23 +4199,12 @@ function addAccExp(n) {
     // ---- Tăng/giảm CHỈ SỐ theo hiệp (Ngũ Tuyệt): u.mods = [{k, d, t, kind}] — hết hạn thì trả lại đúng số đã cộng/trừ ----
     // Bên ta tick đầu hiệp, bên địch tick sau khi ra đòn -> bên ta (và Tỷ Võ) cộng thêm 1 để "N hiệp" đủ N hiệp đầy đủ.
     const MOD_STATS = ['atk', 'def', 'spd', 'dodge', 'acc', 'crit', 'critDmg', 'tough', 'pierce', 'block'];
-    // Icon TĂNG ĐỠ ĐÒN (khiên vàng mũi tên lên): nổi lên trên đầu tướng mỗi khi nhận buff Đỡ đòn (ICO_SRC.blockUp)
-    function blockUpFx(u) {
-      try {
-        const d = document.createElement('img'); d.src = ICO_SRC.blockUp; d.alt = '🛡️'; d.onerror = () => d.remove();
-        d.style.cssText = 'position:absolute;left:50%;top:-6px;height:38px;width:auto;pointer-events:none;z-index:130;filter:drop-shadow(0 0 8px #fbbf24);';
-        u.el.appendChild(d);
-        d.animate([{ transform: 'translate(-50%,14px) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-10px) scale(1.1)', opacity: 1, offset: 0.3 }, { transform: 'translate(-50%,-26px) scale(1)', opacity: 1, offset: 0.7 }, { transform: 'translate(-50%,-44px) scale(1)', opacity: 0 }], { duration: 1300, easing: 'ease-out' });
-        setTimeout(() => d.remove(), 1350);
-      } catch (e) {}
-    }
     function addMod(u, k, delta, turns, kind, tag) {
       if (!delta || (kind === 'buff' && u.dn && u.dn.hccLock > 0)) return;
       if (kind === 'debuff' && bossB && u === bossB.unit) return;   // boss bang miễn nhiễm hiệu ứng bất lợi
       u.mods = u.mods || []; const old = u.mods.findIndex(m => m.k === k && m.tag === tag);
       if (old >= 0) { u[k] -= u.mods[old].d; u.mods.splice(old, 1); }   // cùng nguồn: làm mới, không cộng dồn
       u.mods.push({ k, d: delta, t: turns + ((u.side === 'hero' || pvp) ? 1 : 0), kind, tag }); u[k] = (u[k] || 0) + delta; refreshMods(u);
-      if (k === 'block' && delta > 0 && kind === 'buff') blockUpFx(u);   // hiện icon tăng Đỡ đòn
     }
     function refreshMods(u) {   // gộp nhiều lần cộng/trừ chỉ số liên tiếp của 1 tướng thành 1 lần vẽ lại icon ▲▼
       if (u._rmQ) return; u._rmQ = 1;
@@ -4257,11 +4255,21 @@ function addAccExp(n) {
     atk: ['tang_cong', 'giam_cong'], def: ['tang_thu', 'giam_thu'], spd: ['tang_toc', 'giam_toc'],
     dodge: ['tang_ne', 'giam_ne'], crit: ['tang_bao', 'giam_bao'], critDmg: ['tang_bao_sat', 'giam_bao_sat'],
     pierce: ['tang_pha_giap', 'giam_pha_giap'], acc: ['tang_chinh_xac', 'giam_chinh_xac'],
-    tough: ['khang', 'khang'], block: ['do_don', 'do_don']     // Kháng / Đỡ đòn: chỉ có 1 icon cho cả tăng lẫn giảm
+    tough: ['khang', 'khang'], block: ['tang_do_don', 'do_don'],
+    hp: ['tang_hp', 'giam_hp'], healMul: ['tang_hp', 'giam_hoi']
   };
   // Hiệu ứng bất lợi của bướm/tướng (u.dn[k] = số hiệp còn lại)
   var SI_DN = { hccLock:'khoa_tang_phuc', atk: 'giam_cong', def: 'giam_thu', heal: 'giam_hoi', noheal: 'giam_hoi', silence: 'cam_lang', poison: 'trung_doc', hpcut: 'giam_hp',
                rage: 'giam_no', immortal: 'bat_tu', nobuff: 'khoa_tang_phuc' };
+
+  const statusArt = {
+    tang_toc: 'Tăng Tốc',
+    tang_ne: 'Tăng Né',
+    tang_hp: 'Tăng Máu',
+    tang_thu: 'Tăng Thủ',
+    tang_cong: 'Tăng Công',
+    tang_do_don: 'Tăng Đỡ Đòn'
+  };
 
   function collect(u) {
     var m = {};                                   // icon -> số hiệp (0 = không hiện số)
@@ -4269,6 +4277,7 @@ function addAccExp(n) {
     if (!u || !u.alive) return m;
     (u.mods || []).forEach(function (x) { var p = SI_MOD[x.k]; if (p) add(p[x.kind === 'debuff' ? 1 : 0], x.t); });
     if (u.dn) Object.keys(SI_DN).forEach(function (k) { if (u.dn[k] > 0) add(SI_DN[k], u.dn[k]); });
+    if (u._showHealUntil > performance.now()) add('tang_hp', 0);
     if (u.bleed > 0) add('chay_mau', u.bleed);
     if (u.defBuff > 0) add('tang_thu', 0);        // khiên thủ (cũ: .bf-shield)
     if (u.pdDot > 0) add('giam_hp', u.pdDot); else if (u.pdRet) add('giam_hp', 0);   // dấu giảm HP của Phạm Dao
@@ -4304,7 +4313,8 @@ function addAccExp(n) {
     if (!keys.length) { if (box) box.remove(); return; }
     if (!box) { box = document.createElement('div'); box.className = 'bf-st'; u.el.appendChild(box); }
     box.innerHTML = keys.map(function (k) {
-      return '<span class="bf-st-i"><img src="' + DIR + k + '.webp" alt="" draggable="false">' + (m[k] ? '<b>' + m[k] + '</b>' : '') + '</span>';
+      const art = statusArt[k] ? TuTienItems.html(statusArt[k], 'bf-status-art') : '<img src="' + DIR + k + '.webp" alt="" draggable="false">';
+      return '<span class="bf-st-i">' + art + (m[k] ? '<b>' + m[k] + '</b>' : '') + '</span>';
     }).join('');
   }
 
@@ -4589,6 +4599,11 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       return attack(u, foesOf(u), ULT_HITS, u.atk * (u.sk || 1) / Math.max(1, ULT_HITS), tok, true);   // tổng = Công × HL, chia đều số đòn
     }
 
+    function showHpGain(u) {
+      u._showHealUntil = performance.now() + 1100;
+      window.siRender(u);
+    }
+
     function heal(u, amt) {
       if (!u.alive) return;
       if (pvp?.mhChallenge?.rule === 0 && u.side === "hero") return;
@@ -4597,6 +4612,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       if (u.healMul > 0) amt = Math.round(amt * (1 + u.healMul));   // Thái Thượng Lão Quân: đội ta x2 hiệu quả hồi máu (healMul = +100%)
       const before = u.hp;
       u.hp = Math.min(u.max, u.hp + amt);
+      if (u.hp > before) showHpGain(u);
       mhRecord(u,'healed',Math.max(0,u.hp-before));
       setHpBar(u);
       const d = document.createElement('div'); d.className = 'bf-dmg bf-heal'; d.textContent = '+' + formatNumber(Math.round(u.hp - before));
@@ -10512,7 +10528,7 @@ function bbInfo(k, ct) {
   m.innerHTML = `<div class="md-box"><button class="md-x" onclick="document.getElementById('boss-modal').style.display='none'">✕</button><div class="hd-name" style="text-align:center;color:#fde047">BOSS${ct ? ' CHÍ TÔN' : ''}</div>
   <div class="bm-top"><div class="bm-pic">${ttImg(b[0], ct)}</div><div class="bm-desc">Cách đánh: ${b[3]}<br><br>Đặc điểm: ${b[4]}${ct ? '<br>HP & sát thương x' + BOSS_CFG.ctMult : ''}<br><br>HP ${fmtN(gdBossHp(k, ct))}</div></div>
   <div class="bm-sk">${b[5].map((n, i) => `<span>Kỹ Năng ${i + 1}:${n}</span>`).join('')}<span>Kỹ Năng 5:</span></div>
-  <div class="gs-bar">Vật Phẩm <span>(Chuyển vào Kho)</span></div><div class="bm-drops">${gdDrops(k).map(d => `<div title="${d[0]}">${gdIco(d[0], d[1])}</div>`).join('')}${'<div class="e">+</div>'.repeat(4)}</div>
+  <div class="gs-bar">Vật Phẩm <span>(Chuyển vào Kho)</span></div><div class="bm-drops">${gdDrops(k).map(d => `<span class="item-slot" title="${d[0]}">${gdIco(d[0], d[1])}</span>`).join('')}${'<span class="item-slot e">+</span>'.repeat(4)}</div>
   <div class="gs-act"><div>Hôm nay còn: ${gdSt().left}</div><button onclick="bbFight()">Khiêu chiến</button></div></div>`;
   m.style.display = 'flex';
 }
@@ -10555,7 +10571,7 @@ function renderBangBoss() {
 }
 function renderBossShop(s, body) {
   const t = n => { const x = Math.max(0, Math.floor(n / 1000)); return [x / 3600 | 0, x / 60 % 60 | 0, x % 60].map(v => String(v).padStart(2, '0')).join(':'); };
-  body.innerHTML = `<div class="dv-uy">Điểm BOSS: ${fmtN(s.pts)}</div><div class="bs-list">${s.lots.length ? s.lots.map((l, i) => `<div class="bs-row"><div class="bs-ico">${gdIco(l.name, l.ico)}<em>${l.qty}</em></div><div class="bs-mid"><b>${l.name}</b>
+  body.innerHTML = `<div class="dv-uy">Điểm BOSS: ${fmtN(s.pts)}</div><div class="bs-list">${s.lots.length ? s.lots.map((l, i) => `<div class="bs-row"><div class="bs-ico">${itemSlotHTML(gdIco(l.name, l.ico))}${itemQuantityHTML(fmtN(l.qty))}</div><div class="bs-mid"><b>${l.name}</b>
     <div>Giá cao nhất: ${l.bid ? l.bid + (l.mine ? ' (bạn)' : '') : 'Chưa có'}<br>Mua ${fmtN(l.buy)} ${IC_GOLD} &nbsp; Giá đấu: ${l.bid ? l.bid + 1 : l.bid0}</div></div>
     <div class="bs-t" data-exp="${l.exp}">Còn:${t(l.exp - Date.now())}</div><div class="bs-b"><button class="g" onclick="bsBuy(${i})">Mua</button><button onclick="bsBid(${i})">Đấu Giá</button></div></div>`).join('') : '<div class="ch-empty" style="padding:30px">Chưa có vật phẩm. Hạ Boss để vật phẩm rơi vào đây.</div>'}</div>
     <div class="bs-note">Lưu ý: Vật phẩm trong phó bản Bang Hội sẽ chuyển vào Kho, dùng Điểm BOSS để đấu giá trước 12h00 mỗi ngày. Kho xem trong Túi Đồ.</div>`;
@@ -11982,10 +11998,10 @@ function renderThanThu() {
   if (ttTab === 'thu') body = `<div class="tt-card"><div class="tt-pic">${ttImg(b[0])}<button onclick="ttChange()">Đổi</button></div><div class="tt-info"><div class="tt-nm">${b[0]} <small>${b[1]}</small></div><div>Điểm: <b class="gold">${fmtN(st.pts)}</b></div><div>Sao: ${stars} &nbsp; Cấp: ${o.lv}</div><div>HP: ${fmtN(st.hp)} &nbsp; Hồi: ${fmtN(st.heal)}</div><div>Phá Giáp: ${fmtN(st.pha)} &nbsp; Đỡ Đòn: ${st.dodge}%</div></div></div>`;
   if (ttTab === 'lv') { const need = ttNeed(o.lv), have = Object.keys(TT_FEED).map(k => ttItem(s, k));
     body = `<div class="tt-lv"><div class="tt-pic big">${ttImg(b[0])}</div><div class="tt-info box">Cấp: ${o.lv}<br>Sao: ${stars}<br>Phá Giáp: ${fmtN(st.pha)}<br>Đỡ Đòn: ${st.dodge}%<br>HP: ${fmtN(st.hp)}<br>Hồi: ${fmtN(st.heal)}</div></div><div class="tt-exp">${fmtN(o.exp)}/${fmtN(need)}<i style="width:${Math.min(100, o.exp / need * 100)}%"></i></div>
-    <div class="gs-bar">Vật Liệu <span>Giới hạn cấp ${ttCap(o)} (theo cấp acc)</span></div><div class="tt-row">${['Thú Hồn', 'Thú Linh'].map((k, i) => `<div class="tt-sk"><i>${gdIco(k, ['🟠', '🔥'][i])}</i>${k}<br>×${fmtN(have[i])}<br><small>+${TT_FEED[k]} EXP</small></div>`).join('')}</div><div class="gs-act"><div>Tự động dùng toàn bộ Thú Hồn & Thú Linh</div><button onclick="ttFeed()">Cho Ăn</button></div>`; }
+    <div class="gs-bar">Vật Liệu <span>Giới hạn cấp ${ttCap(o)} (theo cấp acc)</span></div><div class="tt-row">${['Thú Hồn', 'Thú Linh'].map((k, i) => `<div class="tt-sk">${itemSlotHTML(gdIco(k, ['🟠', '🔥'][i]), 'tt-material')}${k}<br>×${fmtN(have[i])}<br><small>+${TT_FEED[k]} EXP</small></div>`).join('')}</div><div class="gs-act"><div>Tự động dùng toàn bộ Thú Hồn & Thú Linh</div><button onclick="ttFeed()">Cho Ăn</button></div>`; }
   if (ttTab === 'star') { const ql = TT_P.starLinh * o.star, da = TT_P.starDa * o.star, hq = ttItem(s, 'Dị Linh'), hd = ttItem(s, 'Đá Nữ Oa');
     body = o.star >= TT_P.maxStar ? `<div class="ch-empty" style="padding:40px">Thần thú đã đạt ${TT_P.maxStar} sao</div>` : `<div class="tt-lv"><div class="tt-pic big">${ttImg(b[0])}</div><div class="tt-info box"><div>HP:</div><div class="cmp">${fmtN(st.hp)} → ${fmtN(nx.hp)}</div><div>Hồi:</div><div class="cmp">${fmtN(st.heal)} → ${fmtN(nx.heal)}</div><div>Phá Giáp:</div><div class="cmp">${st.pha} → ${nx.pha}</div><div>Đỡ Đòn:</div><div class="cmp">${st.dodge}% → ${nx.dodge}%</div><small class="gr">Thăng sao sẽ mở thêm 1 ô Phụ Thể</small></div></div>
-    <div class="gs-bar">Tăng Sao</div><div class="tt-row cost"><div class="tt-sk"><small>Dị Linh</small><i>${gdIco('Dị Linh', '🎭')}</i>${hq}/${ql}</div><div class="tt-sk"><small>Đá Nữ Oa</small><i>${gdIco('Đá Nữ Oa', '🔻')}</i>${hd}/${da}</div></div><div class="gs-act"><div>${ttStarLocked(o) ? '🔒 Cần cấp acc ' + ttStarNeedAcc(o.star + 1) + ' để lên ' + (o.star + 1) + ' sao (acc hiện tại ' + accLevel + ')' : 'Cần Dị Linh & Đá Nữ Oa (rơi từ Boss bang)'}</div><button ${ttStarLocked(o) ? 'disabled' : ''} onclick="ttStarUp()">Tăng</button></div>`; }
+    <div class="gs-bar">Tăng Sao</div><div class="tt-row cost"><div class="tt-sk"><small>Dị Linh</small>${itemSlotHTML(gdIco('Dị Linh', '🎭'), 'tt-material')}${hq}/${ql}</div><div class="tt-sk"><small>Đá Nữ Oa</small>${itemSlotHTML(gdIco('Đá Nữ Oa', '🔻'), 'tt-material')}${hd}/${da}</div></div><div class="gs-act"><div>${ttStarLocked(o) ? '🔒 Cần cấp acc ' + ttStarNeedAcc(o.star + 1) + ' để lên ' + (o.star + 1) + ' sao (acc hiện tại ' + accLevel + ')' : 'Cần Dị Linh & Đá Nữ Oa (rơi từ Boss bang)'}</div><button ${ttStarLocked(o) ? 'disabled' : ''} onclick="ttStarUp()">Tăng</button></div>`; }
   if (ttTab === 'phu') { const sl = arr[t.sel] || null, left = Math.max(0, Math.ceil((t.freeAt - Date.now()) / 1000)), pk = t.hist[t.pick] || null;
     body = `<div class="tt-row" id="tt-slots">${slotRow(10, 0)}</div><div class="gs-bar">Lĩnh Ngộ <button class="tt-ngo" onclick="ttList()">Danh Sách</button></div>
     <div class="tt-ngo2"><div class="c"><h4>Hiện Tại (ô ${t.sel + 1})</h4><div class="cb" style="${sl ? 'border-color:' + TT_QC[sl.q - 1] : ''}"><i>${sl ? ttPtImg(sl.n, sl.q, 2.4) : '＋'}</i><b>${sl ? sl.n : 'Trống'}</b><p>${ttSlotDesc(sl)}</p></div></div>
