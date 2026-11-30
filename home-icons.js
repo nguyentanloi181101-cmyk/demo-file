@@ -50,6 +50,11 @@ class WuxiaFullIconRenderer {constructor() {
     ctx.clearRect(0, 0, size, size);
     const s = size / 512;
     ctx.scale(s, s);
+    if (info.group !== 'modes') {
+      ctx.translate(256, 256);
+      ctx.scale(1.16, 1.16);
+      ctx.translate(-256, -256);
+    }
 
     // Hai icon đặc thù không dùng khung tròn chuẩn (Chat & DEMO)
     if (id === 'chat') {

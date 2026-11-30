@@ -4320,29 +4320,12 @@ function addAccExp(n) {
     if (u.lb > 0) { add('up_dodge', u.lb); add('up_spd', u.lb); }
     if (u.burn > 0) add('burn', u.burn);
     if (u.charm) add('charm');
+    if (u.stun > 0) add('stun', u.stun);
     return icons;
   }
 
   function render(u) {
     if (!u?.el) return;
-    let stunFx = u.el.querySelector('.bf-stun-effect');
-    if (u.alive && u.stun > 0) {
-      if (!stunFx) {
-        stunFx = document.createElement('div');
-        stunFx.className = 'bf-stun bf-stun-effect';
-        stunFx.innerHTML = '<img class="bf-stun-art" src="' + StatusIcons.src('stun') + '" alt="Choáng"><b class="bf-stun-turns"></b>';
-        u.el.appendChild(stunFx);
-      }
-      const count = stunFx.querySelector('.bf-stun-turns');
-      const turns = String(Math.round(u.stun));
-      if (count.textContent !== turns) {
-        count.textContent = turns;
-        count.setAttribute('aria-label', turns + ' hiệp');
-      }
-    } else if (stunFx) {
-      stunFx.remove();
-    }
-
     const icons = collect(u);
     const ids = Object.keys(icons).sort();
     const signature = ids.map(id => id + ':' + icons[id]).join('|');
@@ -4359,7 +4342,8 @@ function addAccExp(n) {
       const label = labels.get(id);
       const turns = icons[id];
       const text = label + (turns ? ' · ' + turns + ' hiệp' : '');
-      return '<span class="bf-st-i"><img src="' + StatusIcons.src(id) + '" alt="' + text + '" draggable="false">' + (turns ? '<b>' + turns + '</b>' : '') + '</span>';
+      const counter = id === 'stun' && turns ? '<b aria-hidden="true">' + turns + '</b>' : '';
+      return '<span class="bf-st-i"><img src="' + StatusIcons.src(id) + '" alt="' + text + '" draggable="false">' + counter + '</span>';
     }).join('');
   }
 
@@ -4657,11 +4641,13 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       try {
         if (!wasCasting && !battleFast && !u.isSoldier && typeof SkillCutIn !== 'undefined') {
           const hero = heroById(u.id);
-          const idle = SEQ_IDLE[u.id];
+          const sheet = SEQ[SEQ_IDLE[u.id]?.sheet];
           await SkillCutIn.play(document.getElementById('battle-arena'), {
-            title: HERO_ULT_NAME[u.id],
-            sheet: idle && SEQ[idle.sheet],
+            title: HERO_ULT_NAME[u.id] || hero?.name,
+            sheet,
+            flip: sheet && seqFlip(sheet, u.side),
             body: hero?.body || hero?.img,
+            icon: hero?.emoji,
             duration: seqT(1500),
             active: () => tok === battleToken && u.alive && !battleFast,
             getAudio: sfxGet,
@@ -10209,9 +10195,17 @@ cfgOnApply(() => {
 
     const SPOTS = [[50, 15], [19, 29], [81, 37], [26, 54], [76, 65]];     // 5 đối thủ, vị trí như cảnh núi mây
     const ME_SPOT = [50, 82];
-    const pvSeq = h => { const c = h && SEQ_IDLE[h.id]; if (!c) return ''; const s = SEQ[c.sheet], ph = Math.round(c.h * 1.55);   // cùng tỉ lệ phóng 1.55 như ảnh thân tĩnh
-      return seqAvatarHTML(h.id, Math.round(ph * s.cw / s.ch), 'margin:0 auto -' + Math.round((s.drop || 0) * ph) + 'px'); };
-    const pvBody = h => !h ? '❔' : pvSeq(h) ? pvSeq(h) : h.body ? `<img class="pv-body" style="height:${Math.round((h.bodyH || 76) * 1.55)}px" src="${h.body}">` : h.img ? `<img class="pv-body" style="height:118px" src="${h.img}">` : h.emoji;   // tướng đứng nguyên hình (không khung tròn)
+    function pvBody(h) {
+      if (!h) return '❔';
+      const idle = SEQ_IDLE[h.id], sheet = SEQ[idle?.sheet];
+      if (sheet) {
+        const height = Math.min(144, Math.round(idle.h * 1.05));
+        return seqAvatarHTML(h.id, Math.round(height * sheet.cw / sheet.ch), 'margin:0 auto -' + Math.round((sheet.drop || 0) * height) + 'px');
+      }
+      const src = h.body || h.img;
+      const height = Math.min(144, Math.round((h.bodyH || 76) * 1.05));
+      return src ? `<img class="pv-body" style="height:${height}px" src="${src}" alt="">` : h.emoji;
+    }
     const pvMainOf = (stats, cap) => { const c = cap != null && stats.find(x => x.h.id === cap); return (c || stats.reduce((b, x) => unitPower(x) > unitPower(b) ? x : b, stats[0])).h; };   // Đội Trưởng làm đại diện (không có thì lấy tướng mạnh nhất)
     function pvClose() { document.getElementById('pv-modal').style.display = 'none'; }
     function pvShow(html, full) { const m = document.getElementById('pv-modal'); m.classList.toggle('pv-full', !!full); document.getElementById('pv-box').innerHTML = html; m.style.display = 'flex'; }
