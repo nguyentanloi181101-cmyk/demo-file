@@ -10816,6 +10816,244 @@ function bossFxKit(e, tok, target, theme) {
   };
 }
 
+/* === Hiệu ứng Thần Thú: lốc xoáy, tinh thể băng, lá và rừng thông === */
+const fxRand = (a, b) => a + Math.random() * (b - a);
+const fxRGBA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+function fxTornado(K, cx, cy, o) {   // (cx,cy) = chân phễu, toạ độ px trong K.layer
+  o = Object.assign({ bands: 'ring', bodyA: 1, wobble: 0, ring: true, ambient: 0, puffs: 70, h: 240, rTop: 80, rBot: 9, dur: 1100, kind: 'wind', cap: true, core: '#ffffff', mid: '#a5b4fc', edge: '#312e81', debris: ['#e0e7ff', '#a5b4fc'] }, o || {});
+  const DPR = Math.min(window.devicePixelRatio || 1, 2), PAD = 70, CW = Math.round(o.rTop * 2.7 + 190), CH = Math.round(o.h + PAD * 1.6);
+  const duration = seqT(o.dur);
+  if (duration <= 0) return;
+  const cv = document.createElement('canvas');
+  cv.className = o.kind === 'snow' ? 'bf-bao-tuyet-vortex' : 'bf-hac-dieu-vortex';
+  cv.width = Math.round(CW * DPR);
+  cv.height = Math.round(CH * DPR);
+  cv.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;width:min(${CW}px,110%);height:auto;transform:translate(-50%,${-100 * (CH - PAD * .5) / CH}%);pointer-events:none`;
+  const c = cv.getContext('2d');
+  if (!c) return;
+  c.setTransform(cv.width / CW, 0, 0, cv.height / CH, 0, 0);
+  K.layer.appendChild(cv);
+  const bx = CW / 2, by = CH - PAD * .5, N = 24;
+  const mk = col => { const sc = document.createElement('canvas'); sc.width = sc.height = 64; const x = sc.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, fxRGBA(col, .9)); g.addColorStop(.45, fxRGBA(col, .4)); g.addColorStop(1, fxRGBA(col, 0)); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return sc; };
+  const SP = [mk(o.core), mk(o.mid), mk(o.edge)];   // sprite mây mềm (vẽ sẵn 1 lần, mỗi khung chỉ drawImage)
+  const Q = Array.from({ length: o.puffs }, () => ({ u: Math.random(), a: Math.random() * 6.283, w: 4 + Math.random() * 3, rf: .8 + Math.random() * .45, s: .6 + Math.random() * .9, c: (Math.random() * 2) | 0, al: .25 + Math.random() * .3 }));
+  const P = Array.from({ length: o.kind === 'wind' ? 30 : 40 }, () => ({ u: Math.random(), a: Math.random() * 6.283, w: 5 + Math.random() * 4, rf: 1.02 + Math.random() * .5, s: 2 + Math.random() * 3.2, rot: Math.random() * 6.283, col: o.debris[(Math.random() * o.debris.length) | 0], rise: .12 + Math.random() * .16, t: Math.random() }));
+  const S = Array.from({ length: 100 }, () => ({ u: .05 + Math.random() * .95, a0: Math.random() * 6.283, w: 5 + Math.random() * 5, len: .5 + Math.random() * 1.8, wd: .7 + Math.random() * 1.6, al: .18 + Math.random() * .34, rf: .85 + Math.random() * .3 }));   // vệt gió
+  const AM = Array.from({ length: o.ambient }, () => ({ x: Math.random() * CW, y: Math.random() * CH, vx: 60 + Math.random() * 120, vy: 30 + Math.random() * 80, s: 1.5 + Math.random() * 3.5, ph: Math.random() * 6.28, al: .4 + Math.random() * .5 }));   // tuyết bay quanh (bão tuyết)
+  const t0 = performance.now();
+  const fps = matchMedia('(prefers-reduced-motion: reduce)').matches ? 15 : 30;
+  let prev = 0, lastFrame = -1;
+  const frame = now => {
+    if (!cv.isConnected) return;
+    const elapsed = now - t0, k = elapsed / duration;
+    if (k >= 1) { cv.remove(); return; }
+    const frameIndex = Math.floor(elapsed * fps / 1000);
+    if (frameIndex === lastFrame) { requestAnimationFrame(frame); return; }
+    lastFrame = frameIndex;
+    const el = k * o.dur, dt = Math.min(.1, (el - prev) / 1000), tt = el / 1000;
+    prev = el;
+    const gE = 1 - Math.pow(1 - Math.min(1, k / .2), 3), fade = k > .78 ? 1 - (k - .78) / .22 : 1, H = o.h * gE;
+    const lay = []; for (let i = 0; i <= N; i++) { const u = i / N, r = (o.rBot + (o.rTop - o.rBot) * Math.pow(u, 1.6)) * (.55 + .45 * gE) * (1 + o.wobble * Math.sin(tt * 7 + i * 1.3)); lay.push({ u, x: bx + Math.sin(tt * 3.1 + u * 4.2) * 11 * u + Math.sin(tt * 1.6) * 9 * u * u, y: by - u * H, r, ry: r * .26 }); }
+    c.clearRect(0, 0, CW, CH);
+    // vị trí mảnh vụn
+    P.forEach(p => { p.u = (p.u + dt * p.rise) % 1; p.a += dt * p.w * (1.7 - p.u * .9); const L = lay[Math.round(p.u * N)], rr = L.r * p.rf; p.x = L.x + Math.cos(p.a) * rr; p.y = L.y + Math.sin(p.a) * rr * .26 - 2; p.d = Math.sin(p.a); p.al = Math.min(1, p.u * 6, (1 - p.u) * 5); p.tg = Math.atan2(Math.cos(p.a) * .26, -Math.sin(p.a)); });
+    Q.forEach(q => { q.a += dt * q.w * (1.5 - q.u * .8); const L = lay[Math.round(q.u * N)], rr = L.r * q.rf; q.x = L.x + Math.cos(q.a) * rr; q.y = L.y + Math.sin(q.a) * rr * .26; q.d = Math.sin(q.a); q.sz = (8 + L.u * 32) * q.s * (.5 + .5 * gE); });
+    const dq = (q, back) => { c.globalAlpha = fade * q.al * (back ? .85 : .45 + .55 * (q.d + 1) / 2); c.drawImage(back ? SP[2] : SP[q.c], q.x - q.sz, q.y - q.sz, q.sz * 2, q.sz * 2); };
+    const drawP = p => {
+      const dep = (p.d + 1) / 2, sc = .7 + .6 * dep; c.save(); c.translate(p.x, p.y); c.globalAlpha = fade * p.al * (.4 + .6 * dep); c.fillStyle = p.col; c.strokeStyle = p.col;
+      if (o.kind === 'snow') {
+        const s = p.s * sc;
+        if (p.t < .62) { const z = s * (dep > .65 ? 3 : 1.7); c.globalAlpha *= dep > .65 ? .7 : 1; c.drawImage(SP[0], -z, -z, z * 2, z * 2); }   // hạt tuyết mềm: gần thì to & mờ, xa thì nhỏ & nét
+        else if (p.t < .9) { c.rotate(p.rot + tt * 2); const r = s * 2.6; c.lineWidth = .9; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.beginPath();   // bông tuyết 6 cánh
+          for (let i = 0; i < 3; i++) { const a = i * 1.0472, ca = Math.cos(a), sa = Math.sin(a); c.moveTo(-ca * r, -sa * r); c.lineTo(ca * r, sa * r);
+            [-1, 1].forEach(sg => { const bx = ca * r * .6 * sg, by = sa * r * .6 * sg; c.moveTo(bx, by); c.lineTo(bx + Math.cos(a + 2.6) * r * .3, by + Math.sin(a + 2.6) * r * .3); c.moveTo(bx, by); c.lineTo(bx + Math.cos(a - 2.6) * r * .3, by + Math.sin(a - 2.6) * r * .3); }); } c.stroke(); }
+        else { c.rotate(p.rot + tt * 3); const z = s * 1.2; c.globalAlpha *= .6; c.beginPath(); c.moveTo(0, -z * 1.5); c.lineTo(z * .6, 0); c.lineTo(0, z * 1.5); c.lineTo(-z * .6, 0); c.closePath(); c.fill(); }
+      }
+      else if (o.kind === 'feather') {
+        if (p.t > .55) { c.rotate(p.rot + tt * 6); const s = p.s * sc * 1.1; c.beginPath(); c.moveTo(-s, -s * .5); c.lineTo(s * .9, -s * .7); c.lineTo(s * .6, s * .8); c.lineTo(-s * .8, s * .5); c.closePath(); c.fill(); }   // mảnh đất đá
+        else { c.rotate(p.tg + Math.sin(tt * 9 + p.rot) * .5); const s = p.s * sc * 2.6; c.beginPath(); c.ellipse(0, 0, s, s * .28, 0, 0, 6.283); c.fill(); c.globalAlpha *= .7; c.strokeStyle = o.core; c.lineWidth = .8; c.beginPath(); c.moveTo(-s, 0); c.lineTo(s, 0); c.stroke(); }
+      }
+      else if (o.kind === 'leaf') { c.rotate(p.rot + tt * 5); const s = p.s * sc * 2.4; c.beginPath(); c.moveTo(-s, 0); c.quadraticCurveTo(0, -s * .8, s, 0); c.quadraticCurveTo(0, s * .8, -s, 0); c.fill(); }
+      else { c.rotate(p.tg); c.lineWidth = p.s * .45 * sc; c.lineCap = 'round'; c.beginPath(); c.moveTo(-p.s * 3, 0); c.lineTo(p.s * 3, 0); c.stroke(); }
+      c.restore();
+    };
+    Q.filter(q => q.d <= 0).forEach(q => dq(q, true));                        // mây bụi phía sau
+    P.filter(p => p.d <= 0).forEach(drawP);                                   // mảnh vụn phía sau phễu
+    // thân phễu
+    const gr = c.createLinearGradient(bx - o.rTop, 0, bx + o.rTop, 0);
+    gr.addColorStop(0, fxRGBA(o.edge, .22)); gr.addColorStop(.22, fxRGBA(o.mid, .62)); gr.addColorStop(.5, fxRGBA(o.core, .78)); gr.addColorStop(.78, fxRGBA(o.mid, .62)); gr.addColorStop(1, fxRGBA(o.edge, .22));
+    c.globalAlpha = fade * .85 * o.bodyA; c.fillStyle = gr; c.beginPath(); c.moveTo(lay[0].x - lay[0].r, lay[0].y);
+    lay.forEach(L => c.lineTo(L.x - L.r, L.y)); for (let i = N; i >= 0; i--) c.lineTo(lay[i].x + lay[i].r, lay[i].y); c.closePath(); c.fill();
+    if (o.bands === 'streak') {   // vệt gió thon dần (đầu đậm, đuôi nhạt), dài ngắn không đều — thay cho vòng đều tăm tắp
+      c.lineCap = 'round';
+      S.forEach(st => {
+        const L = lay[Math.max(1, Math.round(st.u * N))], a = st.a0 + tt * st.w * (1.6 - st.u * .8), rx = L.r * st.rf, ry = rx * .26, front = Math.sin(a + st.len * .5) > 0;
+        [[.6, 1, 1, 1], [.3, .6, .6, .7], [0, .3, .3, .4]].forEach(([s0, s1, am, wm]) => {
+          c.globalAlpha = fade * st.al * am * (front ? 1 : .35); c.strokeStyle = front ? o.core : o.edge; c.lineWidth = st.wd * wm * (.7 + L.u);
+          c.beginPath(); c.ellipse(L.x, L.y, rx, ry, 0, a + st.len * s0, a + st.len * s1); c.stroke();
+        });
+      });
+    } else {
+    // các vòng xoáy (xoắn ốc): nét sáng ở mặt trước, nét tối ở mặt sau
+    for (let i = 1; i <= N; i++) {
+      const L = lay[i], ph = tt * (10 - L.u * 4) + i * .55;
+      for (let s = 0; s < 3; s++) {
+        const a0 = ph + s * 2.094, a1 = a0 + 1.15, front = Math.sin(a0 + .575) > 0;
+        c.lineCap = 'round'; c.beginPath(); c.ellipse(L.x, L.y, L.r, L.ry, 0, a0, a1);
+        if (front) { c.globalAlpha = fade * .22; c.strokeStyle = o.mid; c.lineWidth = 6 + L.u * 5; c.stroke(); c.globalAlpha = fade * .6; c.strokeStyle = o.core; c.lineWidth = 1.5 + L.u * 2; c.stroke(); }
+        else { c.globalAlpha = fade * .38; c.strokeStyle = o.edge; c.lineWidth = 1.6 + L.u * 1.5; c.stroke(); }
+      }
+    }
+    }
+    Q.filter(q => q.d > 0).forEach(q => dq(q, false));                        // mây bụi phía trước (mềm, che bớt nét xoáy cứng)
+    // mây xoáy trên đỉnh
+    if (o.cap) { const T = lay[N]; for (let j = 0; j < 9; j++) { const ox = (j - 4) * o.rTop * .26, oy = Math.sin(j * 1.7 + tt * 2.2) * 4 + (j % 2) * 3, sz = o.rTop * (.5 + .15 * (j % 3)) * (.4 + .6 * gE);   // mây đỉnh: các cụm mềm chồng nhau, không còn đĩa elip cứng
+      c.globalAlpha = fade * .55; c.drawImage(SP[2], T.x + ox - sz, T.y + oy - sz * .55, sz * 2, sz * 1.1); c.globalAlpha = fade * .4; c.drawImage(SP[1], T.x + ox - sz * .7, T.y + oy - sz * .7, sz * 1.4, sz * .8); } }
+    P.filter(p => p.d > 0).forEach(drawP);                                    // mảnh vụn phía trước phễu
+    AM.forEach(f => { f.x += dt * f.vx; f.y += dt * f.vy; f.ph += dt * 3; if (f.x > CW + 10) f.x = -10; if (f.y > CH + 10) f.y = -10;
+      c.globalAlpha = fade * f.al * Math.max(0, Math.min(1, f.x / 50, (CW - f.x) / 50, f.y / 30, (CH - f.y) / 30)); const px = f.x + Math.sin(f.ph) * 6; c.drawImage(SP[0], px - f.s, f.y - f.s, f.s * 2, f.s * 2); });
+    // bụi chân phễu + vòng bụi tỏa
+    const dg = c.createRadialGradient(bx, by + 3, 2, bx, by + 3, o.rBot * 5 + 26); dg.addColorStop(0, fxRGBA(o.mid, .55)); dg.addColorStop(1, fxRGBA(o.mid, 0));
+    c.save(); c.translate(0, by + 3); c.scale(1, .3); c.translate(0, -(by + 3)); c.globalAlpha = fade; c.fillStyle = dg; c.beginPath(); c.arc(bx, by + 3, o.rBot * 5 + 26, 0, 6.283); c.fill(); c.restore();
+    for (let i = 0; i < 9; i++) { const f = Math.min(1, k * 1.6), sz = 16 + f * 46 + (i % 3) * 8; c.globalAlpha = fade * (1 - k * .8) * .5; c.drawImage(SP[i % 2], bx + (i - 4) * (o.rBot * 2 + f * 16) + Math.sin(tt * 4 + i) * 5 - sz, by + 4 - sz * .55 - f * 6, sz * 2, sz * 1.1); }   // bụi cuộn dưới chân
+    if (o.ring) { c.globalAlpha = fade * (1 - k) * .8; c.strokeStyle = o.core; c.lineWidth = 2; c.beginPath(); c.ellipse(bx, by + 3, 14 + k * o.rTop * 1.3, (14 + k * o.rTop * 1.3) * .26, 0, 0, 6.283); c.stroke(); }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ---------- BĂNG ---------- */
+let beastFxSvgId = 0;
+function fxIceCrystal({ layer, animate }, x, y, h, rot, delay, dur) {   // lăng trụ lục giác: 3 mặt thân + 3 mặt chóp, gradient trong suốt, bọt khí, vết nứt, viền lệch màu như thủy tinh
+  const w = Math.round(h * fxRand(.36, .5)), id = 'ic' + (++beastFxSvgId), d = document.createElement('div'), ns = 'vector-effect="non-scaling-stroke"';
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;margin:${-h}px 0 0 ${-w / 2}px;transform-origin:50% 100%;transform:rotate(${rot}deg);filter:drop-shadow(0 0 7px #38bdf8) drop-shadow(0 0 2px #fff)`;
+  const G = (n, a, b) => `<linearGradient id="${id}${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  d.className = 'bf-bao-tuyet-crystal';
+  d.innerHTML = `<svg viewBox="0 0 40 100" preserveAspectRatio="none" width="100%" height="100%" style="overflow:visible"><defs>${G('l', '#ffffff', '#9bdcfb')}${G('c', '#e0f2fe', '#38bdf8')}${G('r', '#7dd3fc', '#0369a1')}<linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
+    + `<polygon points="7,22 15,24 15,100 7,100" fill="url(#${id}l)" opacity=".9"/><polygon points="15,24 25,24 25,100 15,100" fill="url(#${id}c)" opacity=".62"/><polygon points="25,24 33,22 33,100 25,100" fill="url(#${id}r)" opacity=".85"/>`
+    + `<polygon points="7,22 15,24 20,0" fill="#fff" opacity=".95"/><polygon points="15,24 25,24 20,0" fill="#e0f2fe" opacity=".8"/><polygon points="25,24 33,22 20,0" fill="#38bdf8" opacity=".75"/>`
+    + `<polygon points="17,30 23,30 23,92 17,92" fill="#fff" opacity=".16"/>`
+    + `<polyline ${ns} points="16,40 22,52 17,63 24,76 19,90" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><polyline ${ns} points="22,35 18,47" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>`
+    + `<circle cx="19" cy="58" r=".9" fill="#fff" opacity=".8"/><circle cx="22" cy="72" r=".7" fill="#fff" opacity=".7"/><circle cx="18" cy="82" r="1" fill="#fff" opacity=".6"/>`
+    + `<rect x="8.6" y="26" width="1.6" height="66" fill="url(#${id}s)" opacity=".9"/>`
+    + `<path ${ns} d="M15,24V100M25,24V100M7,22L15,24L20,0M15,24L25,24L20,0M25,24L33,22L20,0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1"/>`
+    + `<path ${ns} transform="translate(.9,0)" d="M7,22L20,0L33,22V100H7Z" fill="none" stroke="#f0abfc" stroke-opacity=".35" stroke-width="1"/>`
+    + `<path ${ns} d="M7,22L20,0L33,22V100H7Z" fill="none" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  layer.appendChild(d);
+  if (h > 100) for (let g = 0; g < 2; g++) {   // lấp lánh
+    const st = document.createElement('div'), sz = fxRand(10, 16);
+    st.style.cssText = `position:absolute;left:${fxRand(20, 70)}%;top:${fxRand(12, 55)}%;width:${sz}px;height:${sz}px;margin:${-sz / 2}px;pointer-events:none`;
+    st.innerHTML = '<svg viewBox="0 0 14 14" width="100%" height="100%"><path d="M7,0L8.4,5.6L14,7L8.4,8.4L7,14L5.6,8.4L0,7L5.6,5.6Z" fill="#fff"/></svg>'; d.appendChild(st);
+    animate(st, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.2) rotate(45deg)', opacity: 1, offset: .5 }, { transform: 'scale(0)', opacity: 0 }], { duration: 520, delay: delay + dur * .25 + g * 180, iterations: 2, fill: 'backwards' });
+  }
+  const R = `rotate(${rot}deg)`;
+  animate(d, [{ transform: `${R} scaleY(0)`, opacity: 1 }, { transform: `${R} scaleY(1.1)`, opacity: 1, offset: .22 }, { transform: `${R} scaleY(1)`, opacity: 1, offset: .34 }, { transform: `${R} scaleY(1)`, opacity: 1, offset: .74 }, { transform: `${R} scale(1.06,1.02)`, opacity: 0 }], { duration: dur, delay, fill: 'backwards', easing: 'ease-out' }).onfinish = () => d.remove();
+  return d;
+}
+function fxIceShards({ layer, animate }, x, y, n, r) {   // mảnh băng vỡ bắn tung
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI * (.08 + Math.random() * .84), sp = r * (.45 + Math.random() * .7), s = 7 + Math.random() * 11, d = document.createElement('div'), dx = Math.cos(a) * sp, dy = Math.sin(a) * sp, rt = (Math.random() - .5) * 720;
+    d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s * 1.5}px;margin:${-s * .75}px 0 0 ${-s / 2}px;clip-path:polygon(50% 0,100% 85%,0 100%);background:linear-gradient(160deg,#fff,#7dd3fc 60%,#0284c7);filter:drop-shadow(0 0 4px #7dd3fc)`;
+    layer.appendChild(d);
+    animate(d, [{ transform: 'translate(0,0) rotate(0deg)', opacity: 1 }, { transform: `translate(${dx * .6}px,${dy}px) rotate(${rt * .5}deg)`, opacity: 1, offset: .45 }, { transform: `translate(${dx}px,${dy + sp * .9}px) rotate(${rt}deg)`, opacity: 0 }], { duration: 560 + Math.random() * 260, easing: 'ease-out' }).onfinish = () => d.remove();
+  }
+}
+function fxFrost({ layer, animate }, x, y, R) {   // sương giá + vết nứt băng lan trên mặt đất
+  const W = R * 2, Ht = R * .8, d = document.createElement('div');
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${W}px;height:${Ht}px;margin:${-Ht / 2}px 0 0 ${-R}px;pointer-events:none`;
+  let cr = ''; for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283 + fxRand(-.15, .15), l = R * fxRand(.55, 1), m = l * .5, j = fxRand(-8, 8);
+    cr += `<polyline points="${R},${Ht / 2} ${R + Math.cos(a) * m + j},${Ht / 2 + Math.sin(a) * m * .32} ${R + Math.cos(a) * l},${Ht / 2 + Math.sin(a) * l * .32}" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>`; }
+  d.innerHTML = `<svg width="${W}" height="${Ht}" style="overflow:visible"><defs><radialGradient id="fg${++beastFxSvgId}"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#bae6fd" stop-opacity=".5"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient></defs><ellipse cx="${R}" cy="${Ht / 2}" rx="${R}" ry="${Ht / 2}" fill="url(#fg${beastFxSvgId})"/>${cr}</svg>`;
+  layer.appendChild(d);
+  animate(d, [{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .22 }, { transform: 'scale(1)', opacity: 1, offset: .75 }, { transform: 'scale(1.05)', opacity: 0 }], { duration: 820, easing: 'ease-out' }).onfinish = () => d.remove();
+}
+function fxIceBurst(K, x, y) {   // cụm tinh thể: cao nhất ở giữa, thấp dần ra hai bên; xong thì vỡ vụn
+  const { layer, animate } = K;
+  fxFrost(K, x, y + 6, 150);
+  for (let i = 0; i < 9; i++) { const m = document.createElement('div'), sz = fxRand(50, 90), dir = (i - 4) / 4;   // khí lạnh tỏa ra ở chân
+    m.style.cssText = `position:absolute;left:${x + dir * 70}px;top:${y + 4}px;width:${sz}px;height:${sz * .5}px;margin:${-sz * .25}px 0 0 ${-sz / 2}px;border-radius:50%;background:radial-gradient(ellipse,rgba(224,242,254,.55),rgba(224,242,254,0) 70%);pointer-events:none`; layer.appendChild(m);
+    animate(m, [{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${dir * 60}px,${-fxRand(10, 40)}px) scale(1.5)`, opacity: 0 }], { duration: fxRand(800, 1100), delay: i * 30, fill: 'backwards' }).onfinish = () => m.remove(); }
+  for (let i = 0; i < 4; i++) fxIceCrystal(K, x + (i - 1.5) * 44 + fxRand(-8, 8), y - 8, fxRand(55, 80), (i - 1.5) * 10, 20 + i * 30, 700);   // hàng sau, nhỏ
+  for (let i = 0; i < 9; i++) {
+    const o = Math.abs(i - 4), h = 150 - o * 17 + fxRand(-10, 10), cx = x + (i - 4) * 21 + fxRand(-4, 4), cy = y + 12 + o * 1.5, dl = o * 28;
+    fxIceCrystal(K, cx, cy, h, (i - 4) * 7 + fxRand(-5, 5), dl, 700);
+    K.at(dl + 540, () => fxIceShards(K, cx, cy - h * .45, 4, 95));
+  }
+  K.at(560, () => K.snd.ice()); K.at(680, () => K.snd.ice());
+}
+
+/* ---------- LÁ ---------- */
+function fxLeaf({ layer, animate }, x, y, ang, len, c1, c2) {
+  const w = len, h = Math.max(7, Math.round(len / 2.2)), d = document.createElement('div'), id = 'lf' + (++beastFxSvgId);
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;transform:rotate(${ang}deg);filter:drop-shadow(0 0 3px ${c2})`;
+  const body = 'M2,21 C14,3 58,-3 98,19 C66,46 20,44 2,21Z';
+  d.innerHTML = `<svg viewBox="0 0 100 40" width="100%" height="100%" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c2}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c1}"/></linearGradient><linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>`
+    + `<path d="${body}" fill="url(#${id})"/><path d="${body}" fill="url(#${id}v)"/>`
+    + `<path d="M-8,26 L3,21 Q50,15 98,19" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.8" stroke-linecap="round"/>`
+    + `<path d="M22,18.5 L36,5 M42,17.5 L58,3.5 M62,17.5 L80,8 M24,19 L38,35 M44,18.5 L60,38 M64,18.5 L82,28" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1" stroke-linecap="round"/>`
+    + `<path d="M98,19 C70,-1 40,2 14,11" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/></svg>`;
+  layer.appendChild(d);
+  animate(d.firstChild, [{ transform: 'perspective(140px) rotateX(0deg)', filter: 'brightness(1)' }, { transform: 'perspective(140px) rotateX(78deg)', filter: 'brightness(.55)' }, { transform: 'perspective(140px) rotateX(0deg)', filter: 'brightness(1)' }], { duration: fxRand(300, 520), delay: -fxRand(0, 300), iterations: Infinity, easing: 'ease-in-out' });   // lật 3D, mặt nghiêng thì tối đi
+  return d;
+}
+function fxPetals(K, x, y, n, cols, r, edge) {   // lá rụng: bắn ra, trôi lắc lư rồi rơi xuống
+  const { animate } = K;
+  for (let i = 0; i < n; i++) {
+    const a = fxRand(0, 360), f = fxLeaf(K, x, y, a, fxRand(14, 24), cols[i % cols.length], edge), d = fxRand(.5, 1) * r, ca = Math.cos(a * .01745), sa = Math.sin(a * .01745), kf = [];
+    for (let q = 0; q <= 7; q++) { const t = q / 7, e = 1 - Math.pow(1 - t, 2); kf.push({ transform: `translate(${ca * d * e + Math.sin(t * 9 + i) * 9 * t}px,${sa * d * e - 24 * e + 80 * t * t}px) rotate(${a + 300 * t}deg)`, opacity: t > .75 ? 1 - (t - .75) * 4 : 1 }); }
+    animate(f, kf, { duration: fxRand(650, 950), easing: 'linear' }).onfinish = () => f.remove();
+  }
+}
+
+/* ---------- CÂY THÔNG ---------- */
+function fxTreeSVG(C, id) {   // 6 tầng tán rủ, mép răng cưa lệch ngẫu nhiên, gradient sáng trái → tối phải, bóng đổ dưới mỗi tầng, kim thông, thân có vân
+  const gid = 'tg' + id, f = n => n.toFixed(1);
+  let s = `<defs><linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.GL}"/><stop offset=".38" stop-color="${C.GR}"/><stop offset="1" stop-color="${C.GD}"/></linearGradient><linearGradient id="${gid}b" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#a16207"/><stop offset=".5" stop-color="#78350f"/><stop offset="1" stop-color="#451a03"/></linearGradient></defs>`;
+  s += `<g><polygon points="44,160 56,160 53.5,60 46.5,60" fill="url(#${gid}b)"/><path d="M47.5,150V70M51,150V80M54,150V95" stroke="#2a1205" stroke-opacity=".35" stroke-width=".9" fill="none"/><ellipse cx="50" cy="159" rx="20" ry="4" fill="#3b1d08" opacity=".7"/></g>`;
+  for (let k = 5; k >= 0; k--) {
+    const top = 4 + k * 18, bot = top + 40, hw = 11 + k * 6.5, n = 8, Lp = [], Rp = [];
+    for (let j = 0; j <= n; j++) { const t = j / n, notch = (j % 2 && j < n) ? hw * .14 + fxRand(0, 3) : 0, droop = j === n ? 6 : 0, yy = top + (bot - top) * t + fxRand(-1.5, 1.5) + droop;
+      Lp.push([50 - hw * t + notch, yy]); Rp.push([50 + hw * t - notch + fxRand(-1.5, 1.5), yy + fxRand(-1.5, 1.5)]); }
+    const bm = [[50 - hw * .6, bot - 4], [50 - hw * .3, bot + 1], [50, bot - 4], [50 + hw * .3, bot + 1], [50 + hw * .6, bot - 4]];
+    const all = [...Lp, ...bm, ...Rp.slice().reverse()].map(p => f(p[0]) + ',' + f(p[1])).join(' ');
+    const sh = [Lp[n], ...bm, Rp[n], [50 + hw * .5, bot - 14], [50, bot - 18], [50 - hw * .5, bot - 14]].map(p => f(p[0]) + ',' + f(p[1])).join(' ');
+    let nd = '', nd2 = ''; for (let j = 1; j <= n; j++) for (let q = 0; q < 2; q++) { nd += `M${f(Lp[j][0])},${f(Lp[j][1])} l${-fxRand(3, 6)},${fxRand(3, 6)} `; nd2 += `M${f(Rp[j][0])},${f(Rp[j][1])} l${fxRand(3, 6)},${fxRand(3, 6)} `; }
+    let hl = ''; for (let j = 1; j < n; j++) hl += `M${f(Lp[j][0] + 3)},${f(Lp[j][1] + 1)} l${f(hw * .25)},${f(2.5)} `;
+    s += `<g><polygon points="${all}" fill="url(#${gid})"/><polygon points="${sh}" fill="${C.GD}" opacity=".5"/><path d="${hl}" stroke="#fff" stroke-opacity=".28" stroke-width="1" fill="none" stroke-linecap="round"/><path d="${nd}" stroke="${C.GL}" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/><path d="${nd2}" stroke="${C.GR}" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".9"/></g>`;
+  }
+  return `<svg viewBox="0 0 100 160" width="100%" height="100%" style="overflow:visible">${s}</svg>`;
+}
+function fxDirt({ layer, animate }, x, y, n, delay) {   // đất văng + bụi khi cây trồi lên
+  const dd = document.createElement('div'); dd.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:90px;height:26px;margin:-13px 0 0 -45px;border-radius:50%;background:radial-gradient(ellipse,rgba(146,100,60,.65),rgba(146,100,60,0) 70%)`; layer.appendChild(dd);
+  animate(dd, [{ opacity: 0, transform: 'scale(.3)', offset: 0 }, { opacity: 1, transform: 'scale(1)', offset: .25 }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 640, delay, fill: 'backwards' }).onfinish = () => dd.remove();
+  for (let i = 0; i < n; i++) {
+    const s = fxRand(3, 7), a = -Math.PI * fxRand(.1, .9), sp = fxRand(26, 62), d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px;border-radius:30%;background:${i % 2 ? '#78350f' : '#a16207'}`; layer.appendChild(d);
+    animate(d, [{ transform: 'translate(0,0)', opacity: 0, offset: 0 }, { transform: 'translate(0,0)', opacity: 1, offset: .001 }, { transform: `translate(${Math.cos(a) * sp * .6}px,${Math.sin(a) * sp}px)`, opacity: 1, offset: .45 }, { transform: `translate(${Math.cos(a) * sp}px,${Math.sin(a) * sp + sp * .8}px)`, opacity: 0 }], { duration: fxRand(420, 620), delay, easing: 'ease-out', fill: 'backwards' }).onfinish = () => d.remove();
+  }
+}
+function fxPine(K, x, y, h, rot, delay, C) {
+  const { layer, animate } = K;
+  h = Math.round(h * 1.15); rot *= .4;
+  const w = Math.round(h * .62), d = document.createElement('div');
+  d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;margin:${-h}px 0 0 ${-w / 2}px;transform-origin:50% 100%;transform:rotate(${rot}deg);filter:drop-shadow(0 0 3px ${C.GR})`;
+  d.className = 'bf-tien-loc-pine';
+  d.innerHTML = fxTreeSVG(C, ++beastFxSvgId); layer.appendChild(d);
+  [...d.querySelectorAll('svg > g')].forEach((g, i) => {   // thân mọc lên trước, rồi từng tầng tán bung ra từ dưới lên
+    g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%';
+    animate(g, i === 0 ? [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }] : [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], { duration: i === 0 ? 220 : 300, delay: delay + (i === 0 ? 0 : 60 + i * 55), fill: 'backwards', easing: 'ease-out' });
+  });
+  const R = a => `rotate(${rot + a}deg)`;
+  animate(d, [{ transform: R(0), opacity: 1 }, { transform: R(2), opacity: 1, offset: .5 }, { transform: R(-1.5), opacity: 1, offset: .7 }, { transform: R(0), opacity: 1, offset: .82 }, { transform: `${R(0)} scale(1.03)`, opacity: 0 }], { duration: 900, delay }).onfinish = () => d.remove();
+  fxDirt(K, x, y, 5, delay);
+}
+
+/* ---------- SÓNG XUNG KÍCH MỀM (dùng cho Phong Cuồng, Tuyết Bão) ---------- */
+function fxShock({ layer, animate }, x, y, col) {   // sóng xung kích mềm (thay vòng viền cứng)
+  const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:120px;height:36px;margin:-18px 0 0 -60px;border-radius:50%;background:radial-gradient(ellipse,${fxRGBA(col, 0)} 40%,${fxRGBA(col, .5)} 65%,${fxRGBA(col, 0)} 100%);pointer-events:none`; layer.appendChild(d);
+  animate(d, [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => d.remove();
+}
+
 /* === KỲ LÂN (BOSS BANG): 4 KỸ NĂNG RIÊNG — Dẫn Lôi • Thiết Mã • Mã Đề Tiễn • Tất Sát ===
    Sát thương mỗi kỹ năng = Công boss × BOSS_CFG.ultMult, đơn mục tiêu, qua skillHit() như mọi chiêu. Hoạt ảnh vẽ bằng DOM/SVG + Web Animations (không cần ảnh thêm).
    Dẫn Lôi: sét + choáng 1 hiệp • Thiết Mã: phi nước đại húc • Mã Đề Tiễn: 5 mũi tiễn móng ngựa • Tất Sát: tụ lực lao tới chém chữ X. */
@@ -10984,122 +11222,6 @@ async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
 
 /* === HẮC ĐIÊU (BOSS BANG): 4 KỸ NĂNG RIÊNG — Hắc Vũ Tiễn • Phong Cuồng • Ưng Trảo • Tất Sát ===
    Hắc Vũ Tiễn: loạt 6 lông vũ đen • Phong Cuồng: lốc xoáy trúng 3 nhịp • Ưng Trảo: bay vút lên rồi bổ xuống vuốt 3 đường • Tất Sát: tụ hắc khí trên cao rồi lao xuống nổ tung. */
-function playHacDieuVortex(layer, x, y, tok) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'bf-hac-dieu-vortex';
-  canvas.width = 220;
-  canvas.height = 240;
-  canvas.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:clamp(132px,46%,220px);height:auto;transform:translate(-50%,-82%);pointer-events:none`;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  layer.appendChild(canvas);
-
-  const tau = 2 * Math.PI, cx = 110, cy = 197;
-  const colors = { rim:'#e879f9', hot:'#fdf4ff', mid:'#9333ea', deep:'#4c1d95' };
-  const duration = Math.max(1, seqT(1100)), start = performance.now();
-  const fps = matchMedia('(prefers-reduced-motion: reduce)').matches ? 15 : 30;
-  let lastFrame = -1;
-
-  function render(time, opacity) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.save();
-    ctx.globalAlpha = opacity;
-    const phase = time * 6.8;
-    const radius = 40, height = 174;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(1,.56);
-    const pool = ctx.createRadialGradient(0,0,3,0,0,76);
-    pool.addColorStop(0,'rgba(168,85,247,.5)');
-    pool.addColorStop(1,'transparent');
-    ctx.fillStyle = pool;
-    ctx.fillRect(-76,-76,152,152);
-    for (let i = 0; i < 4; i++) {
-      const life = (time * 1.3 + i / 4) % 1;
-      ctx.globalAlpha = opacity * (1-life) * .65;
-      ctx.strokeStyle = colors.rim;
-      ctx.lineWidth = 2-life;
-      ctx.beginPath();
-      ctx.arc(0,0,18+51*life,0,tau);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    const segments = [];
-    for (let band = 0; band < 5; band++) {
-      const offset = band * tau / 5;
-      let previous;
-      for (let i = 0; i <= 22; i++) {
-        const f = i / 22;
-        const r = radius * (.58 + Math.pow(f,.85) * .92);
-        const angle = f * 5.2 + phase + offset;
-        const z = Math.sin(angle);
-        const point = { x:cx+Math.cos(angle)*r+Math.sin(f*4.5+time*2.2)*9*f, y:cy-f*height+z*r*.12, z };
-        if (previous) segments.push({ previous, point, z:(previous.z+z)/2, f });
-        previous = point;
-      }
-    }
-    segments.sort((a,b) => a.z-b.z);
-    const stroke = ({ previous, point, f }, front) => {
-      ctx.globalAlpha = opacity * (1-f*.55) * (front ? .9 : .56);
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = front ? colors.mid : colors.deep;
-      ctx.lineWidth = (11+Math.sin(f*Math.PI)*9)*(1-f*.35);
-      ctx.beginPath();
-      ctx.moveTo(previous.x,previous.y);
-      ctx.lineTo(point.x,point.y);
-      ctx.stroke();
-      if (front && f < .82) {
-        ctx.strokeStyle = f < .42 ? colors.rim : colors.mid;
-        ctx.lineWidth *= .45;
-        ctx.stroke();
-      }
-    };
-    let firstFront = segments.findIndex(segment => segment.z >= .08);
-    if (firstFront < 0) firstFront = segments.length;
-    for (const segment of segments.slice(0,firstFront)) stroke(segment,false);
-    ctx.globalAlpha = opacity * .88;
-    const core = ctx.createLinearGradient(cx,cy,cx,cy-height*.88);
-    core.addColorStop(0,colors.hot);
-    core.addColorStop(.28,colors.rim);
-    core.addColorStop(.68,colors.mid);
-    core.addColorStop(1,'rgba(147,51,234,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath();
-    ctx.moveTo(cx-14,cy);
-    ctx.quadraticCurveTo(cx-18+Math.sin(phase)*6,cy-height*.45,cx-36,cy-height*.88);
-    ctx.lineTo(cx+36,cy-height*.88);
-    ctx.quadraticCurveTo(cx+18+Math.sin(phase)*6,cy-height*.45,cx+14,cy);
-    ctx.closePath();
-    ctx.fill();
-    for (const segment of segments.slice(firstFront)) stroke(segment,true);
-    for (let i = 0; i < 32; i++) {
-      const f = (i * .137 + time * (.35 + i % 7 * .07)) % 1;
-      const angle = i * .91 + time * (3 + i % 5 * .3);
-      const x = cx + Math.cos(angle) * radius * (.35 + f);
-      ctx.globalAlpha = opacity * Math.sin(f*Math.PI) * .9;
-      ctx.fillStyle = i % 3 ? colors.rim : colors.hot;
-      ctx.fillRect(x,cy-f*height*1.08,2+i%2,2);
-    }
-    ctx.restore();
-  }
-
-  function draw(now) {
-    const progress = (now-start)/duration;
-    if (tok !== battleToken || !canvas.isConnected || progress >= 1) {
-      canvas.remove();
-      return;
-    }
-    const frame = Math.floor((now-start)*fps/1000);
-    if (frame !== lastFrame) {
-      lastFrame = frame;
-      render(progress*1.1,Math.min(1,progress*10,(1-progress)*6));
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-}
-
 const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
 async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
@@ -11121,9 +11243,9 @@ async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
       dim(1500, .3);
       at(350, () => {
         snd.gust(1.1); snd.wind(1);
-        playHacDieuVortex(layer, tx, ty + 10, tok);
+        fxTornado(K, tx, ty + 34, { kind: 'feather', bands: 'streak', bodyA: .55, wobble: .07, ring: false, puffs: 120, h: 250, rTop: 90, rBot: 9, dur: 1150, core: '#e4e0f0', mid: '#8f84b8', edge: '#2a2447', debris: ['#14102b', '#4c3f86', '#cfc8e8'] });
       });
-      [450, 750, 1050].forEach((ms, i) => at(ms, () => { snd.gust(.35); snd.thud(); snd.ping(1300 - i * 200); g.shake(); sparks(tx, ty, '#ddd6fe', 8, 70); g.ring(target.x, target.y, '#c4b5fd'); dealHit(raw / 3); }));
+      [450, 750, 1050].forEach((ms, i) => at(ms, () => { snd.gust(.35); snd.thud(); snd.ping(1300 - i * 200); g.shake(); sparks(tx, ty, '#ddd6fe', 8, 70); fxShock(K, tx, ty + 30, '#a78bfa'); dealHit(raw / 3); }));
       at(600, () => moveTo(0, 0, 400, 'ease-in-out'));
       await wait(1500);
     } else if (idx === 2) {   // ===== ƯNG TRẢO: bay vút lên rồi bổ xuống, vuốt 3 đường =====
@@ -11277,110 +11399,12 @@ function startBaoTuyetWeather(tok, direction = -1) {
     arena.clientWidth * .5, arena.clientHeight * .68, direction, tok);
 }
 
-function playBaoTuyetVortex(layer, x, y, tok) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'bf-bao-tuyet-vortex';
-  canvas.width = 240;
-  canvas.height = 280;
-  canvas.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:clamp(144px,50%,244px);height:auto;transform:translate(-50%,-88%);pointer-events:none`;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  layer.appendChild(canvas);
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duration = Math.max(1,seqT(1230)), start = performance.now();
-  const tau = 2*Math.PI, centerX = 120, ground = 244;
-  const snow = Array.from({length:reduced ? 48 : 140}, (_,i) => ({
-    angle:Math.random()*tau, rise:Math.random(), radius:.65+Math.random()*.58,
-    speed:.75+Math.random()*.75, crystal:i%9===0
-  }));
-  const glow = ctx.createRadialGradient(centerX,ground-96,4,centerX,ground-96,117);
-  glow.addColorStop(0,'rgba(56,189,248,.29)');
-  glow.addColorStop(1,'transparent');
-  let lastFrame = -1;
-
-  function render(time, opacity) {
-    ctx.clearRect(0,0,240,280);
-    ctx.save();
-    ctx.globalAlpha = opacity;
-    ctx.fillStyle = glow;
-    ctx.fillRect(0,0,240,280);
-
-    // Project rising particles around a 3D funnel onto the battle canvas.
-    const projected = snow.map(p => {
-      const h = (p.rise + time*.44*p.speed)%1;
-      const angle = p.angle + time*(3.2+(1-h)*2.6)*p.speed;
-      const radius = (13 + 71*h)*p.radius;
-      const z = Math.sin(angle)*radius;
-      const perspective = 390/(390-z);
-      return { x:centerX+Math.cos(angle)*radius*perspective,
-        y:ground-h*218*perspective+z*.29, z, perspective, crystal:p.crystal, angle, h };
-    }).sort((a,b)=>a.z-b.z);
-    const drawSnow = front => {
-      for (const p of projected) {
-        if ((p.z >= 0)!==front) continue;
-        ctx.globalAlpha = opacity * (front ? .92 : .42) * Math.min(1,(1-p.h)*6);
-        const r = (p.crystal ? 3.7 : 1.35)*p.perspective;
-        if (p.crystal) {
-          ctx.save();
-          ctx.translate(p.x,p.y);
-          ctx.rotate(p.angle);
-          ctx.beginPath();
-          ctx.moveTo(0,-r*1.6);
-          ctx.lineTo(r,0);
-          ctx.lineTo(0,r*1.6);
-          ctx.lineTo(-r,0);
-          ctx.closePath();
-          ctx.fillStyle='#7dd3fc';
-          ctx.fill();
-          ctx.strokeStyle='#e0f2fe';
-          ctx.lineWidth=.65;
-          ctx.stroke();
-          ctx.restore();
-        } else {
-          ctx.fillStyle='#f8fafc';
-          ctx.fillRect(p.x-r/2,p.y-r/2,r,r);
-        }
-      }
-    };
-    drawSnow(false);
-    for (let i=0;i<16;i++) {
-      const h=(i/16+time*.26)%1, radius=16+h*72;
-      ctx.globalAlpha=opacity*(1-h)*.68;
-      ctx.strokeStyle=i%2?'#e0f2fe':'#38bdf8';
-      ctx.lineWidth=1.1+(1-h)*1.5;
-      ctx.beginPath();
-      ctx.ellipse(centerX+Math.sin(time*4+h*4)*5*h,ground-h*206,radius,radius*.29,0,
-        time*4+i*.5,time*4+i*.5+Math.PI*1.55);
-      ctx.stroke();
-    }
-    drawSnow(true);
-    ctx.restore();
-  }
-
-  function draw(now) {
-    const progress=(now-start)/duration;
-    if (tok!==battleToken || !canvas.isConnected || progress>=1) {
-      canvas.remove();
-      return;
-    }
-    const frame=Math.floor((now-start)*(reduced?15:30)/1000);
-    if (frame!==lastFrame) {
-      lastFrame=frame;
-      render(progress*1.23,Math.min(1,progress*9,(1-progress)*6));
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-}
-
 const BT_SKILLS = GD_BOSS.find(boss => boss[0] === 'Báo Tuyết')[5];
 async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
   const K = bossFxKit(e, tok, target, 'ice'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
   const IC = '#7dd3fc', IW = '#e0f2fe';
   const claw = (dy, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + dy}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,${IC},transparent);box-shadow:0 0 12px ${IC};transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .4 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 360, delay }).onfinish = () => s.remove(); };
-  const spike = (x, y, h, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${Math.round(h * .38)}px;height:${h}px;margin:${-h}px 0 0 ${-Math.round(h * .19)}px;clip-path:polygon(48% 0,77% 32%,100% 96%,55% 100%,0 91%,23% 48%);background:linear-gradient(101deg,#1c608d 8%,#9ce8fc 38%,#effcff 47%,#69b5df 49%,#d4f8ff 72%,#24618e 92%);transform-origin:50% 100%;transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .3 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .75 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 0 }], { duration: 700, delay }).onfinish = () => s.remove(); };
   try {
     floatText(e, '🐆 ' + BT_SKILLS[idx]);
     if (idx === 0) {   // ===== BĂNG TRẢO =====
@@ -11396,8 +11420,8 @@ async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
       await wait(1150);
     } else if (idx === 1) {   // ===== TUYẾT BÃO =====
       glow(IW, 1400, 16); snd.growl(); dim(1700, .35); at(250, () => snd.wind(1.2));
-      at(350, () => playBaoTuyetVortex(layer, tx, ty+12, tok));
-      [650, 950, 1250].forEach(ms => at(ms, () => { g.shake(); sparks(tx, ty, IW, 8, 70); g.ring(target.x, target.y, IC); snd.ice(); snd.chime(); dealHit(raw / 3); }));
+      at(350, () => fxTornado(K, tx, ty + 34, { kind: 'snow', bands: 'streak', bodyA: .5, wobble: .05, ring: false, ambient: 50, puffs: 90, h: 250, rTop: 88, rBot: 9, dur: 1250, core: '#ffffff', mid: '#9fd8f5', edge: '#3a6f9a', debris: ['#ffffff', '#f0f9ff', '#dbeafe'] }));
+      [650, 950, 1250].forEach(ms => at(ms, () => { g.shake(); sparks(tx, ty, IW, 8, 70); fxShock(K, tx, ty + 30, IC); snd.ice(); snd.chime(); dealHit(raw / 3); }));
       await wait(1700);
     } else if (idx === 2) {   // ===== TÀN ẢNH: 4 cú lao liên tiếp =====
       glow(IC, 1500, 12); snd.growl();
@@ -11419,8 +11443,8 @@ async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
       at(1150, () => { moveTo(dashDx, dashDy, 180, 'cubic-bezier(.6,0,.9,.5)'); snd.whoosh(); });
       for (let k = 0; k < 5; k++) at(1160 + k * 30, () => ghost(IW));
       at(1330, () => {
-        flash('#ffffff', .85, 420); g.shake(); g.ring(target.x, target.y, IC); g.ring(target.x, target.y, IW); g.ring(target.x, target.y, '#0369a1'); snd.thud(); snd.ice(); at(90, () => snd.ice());
-        for (let i = 0; i < 9; i++) spike(tx + (i - 4) * 22, ty + 26, 70 + Math.random() * 60, (i - 4) * 9 + (Math.random() - .5) * 10, i * 25);
+        flash('#ffffff', .85, 420); g.shake(); at(170, () => g.shake()); g.ring(target.x, target.y, IC); g.ring(target.x, target.y, IW); g.ring(target.x, target.y, '#0369a1'); snd.thud(); snd.ice(); at(90, () => snd.ice());
+        fxIceBurst(K, tx, ty + 26);
         sparks(tx, ty, IW, 16, 110); sparks(tx, ty, IC, 10, 80); dealHit(raw);
       });
       at(1600, () => moveTo(0, 0, 420, 'ease-in-out'));
@@ -11442,13 +11466,9 @@ async function tienLocSkill(e, tok, idx, foes = waveUnits.heroes) {
   const GR = '#4ade80', GL = '#bbf7d0', GD = '#15803d', GO = '#fde047', BL = '#7dd3fc';
   const rand = (a, b) => a + Math.random() * (b - a);
   const orb = (x, y, s, col) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px;border-radius:50%;background:radial-gradient(circle,#fff,${col} 55%,transparent 75%);box-shadow:0 0 12px ${col}`; layer.appendChild(d); return d; };
-  const leaf = (x, y, ang, len, c1, c2) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${len}px;height:${Math.round(len / 2.6)}px;margin:${-Math.round(len / 5)}px 0 0 ${-len / 2}px;clip-path:polygon(0 53%,19% 23%,54% 7%,78% 15%,100% 43%,81% 65%,58% 87%,27% 84%);background:linear-gradient(172deg,${c2} 10%,${c1} 45%,#fffad4 49%,${c2} 56%,${c1} 100%);transform:rotate(${ang}deg)`; layer.appendChild(d); return d; };
-  const pine = (x, y, h, rot, delay) => {   // cành thông: thân + 3 tầng lá tam giác
-    const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${Math.round(h * .5)}px;height:${h}px;margin:${-h}px 0 0 ${-Math.round(h * .25)}px;transform-origin:50% 100%;transform:rotate(${rot}deg);filter:drop-shadow(0 0 8px ${GR})`;
-    s.innerHTML = [0, 1, 2].map(i => `<div style="position:absolute;left:${i * 6}%;right:${i * 6}%;top:${i * 26}%;height:46%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,${GL},${GR} 55%,${GD})"></div>`).join('') + `<div style="position:absolute;left:44%;width:12%;bottom:0;height:18%;background:#78350f"></div>`;
-    layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleY(1.08)`, opacity: 1, offset: .28 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 1, offset: .75 }, { transform: `rotate(${rot}deg) scaleY(1)`, opacity: 0 }], { duration: 760, delay }).onfinish = () => s.remove();
-  };
-  const petals = (x, y, n, cols, r) => { for (let i = 0; i < n; i++) { const a = rand(0, 360), f = leaf(x, y, a, rand(14, 24), cols[i % cols.length], GR), d = rand(.5, 1) * r; animate(f, [{ transform: `translate(0,0) rotate(${a}deg)`, opacity: 1 }, { transform: `translate(${Math.cos(a * .01745) * d}px,${Math.sin(a * .01745) * d - 20}px) rotate(${a + 260}deg)`, opacity: 0 }], { duration: rand(500, 800), easing: 'ease-out' }).onfinish = () => f.remove(); } };
+  const leaf = (x, y, ang, len, c1, c2) => fxLeaf(K, x, y, ang, len, c1, c2);
+  const pine = (x, y, h, rot, delay) => fxPine(K, x, y, h, rot, delay, { GR, GL, GD });
+  const petals = (x, y, n, cols, r) => fxPetals(K, x, y, n, cols, r, GR);
   try {
     floatText(e, '🦌 ' + TL_SKILLS[idx]);
     if (idx === 0) {   // ===== TÙNG LÂM: cúi gạc, rừng thông trồi dưới chân mục tiêu, 3 nhịp =====
@@ -11473,8 +11493,11 @@ async function tienLocSkill(e, tok, idx, foes = waveUnits.heroes) {
         animate(c, [{ transform: 'scale(1.6)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .5 }, { transform: 'scale(.5)', opacity: 0 }], { duration: 650, easing: 'ease-in' }).onfinish = () => c.remove();
       });
       for (let i = 0; i < 14; i++) at(600 + i * 55, () => {   // dòng hồn xoắn bay về boss
-        const o = orb(tx + rand(-20, 20), ty + rand(-30, 20), rand(10, 18), i % 2 ? BL : GL), mx = (tx + ex) / 2 + rand(-40, 40), my = Math.min(ty, ey) - rand(30, 90);
-        animate(o, [{ transform: 'translate(0,0) scale(1)', opacity: 0 }, { transform: `translate(${mx - tx}px,${my - ty}px) scale(1.2)`, opacity: 1, offset: .5 }, { transform: `translate(${ex - tx}px,${ey - ty}px) scale(.3)`, opacity: 0 }], { duration: 620, easing: 'ease-in-out' }).onfinish = () => { o.remove(); if (i % 4 === 0) snd.ping(1000 + i * 40); };
+        const sx = tx + rand(-20, 20), sy = ty + rand(-30, 20);
+        const o = orb(sx, sy, rand(10, 18), i % 2 ? BL : GL);
+        o.className = 'bf-tien-loc-soul';
+        const mx = (tx + ex) / 2 + rand(-40, 40), my = Math.min(ty, ey) - rand(30, 90);
+        animate(o, [{ transform: 'translate(0,0) scale(1)', opacity: 0 }, { transform: `translate(${mx - sx}px,${my - sy}px) scale(1.2)`, opacity: 1, offset: .5 }, { transform: `translate(${ex - sx}px,${ey - sy}px) scale(.3)`, opacity: 0 }], { duration: 620, easing: 'ease-in-out' }).onfinish = () => { o.remove(); if (i % 4 === 0) snd.ping(1000 + i * 40); };
         if (i % 3 === 0) snd.whisper(.3);
       });
       at(700, () => { g.shake(); sparks(tx, ty, BL, 10, 80); snd.thud(); dealHit(raw / 2); });
