@@ -157,8 +157,6 @@ button{background:#26364a;border-color:#40516a;border-radius:7px;padding:9px 13p
             <label class="chk"><input type="checkbox" id="gcf-shard" checked onchange="gcFullInfo()"> Mảnh toàn bộ tướng</label>
             <label class="chk"><input type="checkbox" id="gcf-ts" checked onchange="gcFullInfo()"> Toàn bộ Bảo Vật (×1)</label>
             <label class="chk"><input type="checkbox" id="gcf-tss" checked onchange="gcFullInfo()"> Mảnh toàn bộ Bảo Vật</label>
-            <label class="chk"><input type="checkbox" id="gcf-beast" checked onchange="gcFullInfo()"> Toàn bộ Thần thú (×1)</label>
-            <label class="chk"><input type="checkbox" id="gcf-tsh" checked onchange="gcFullInfo()"> Mảnh toàn bộ Thần thú (Châu)</label>
             <label class="chk"><input type="checkbox" id="gcf-lt" checked onchange="gcFullInfo()"> Toàn bộ Linh Thú (×1)</label>
             <label class="chk"><input type="checkbox" id="gcf-lts" checked onchange="gcFullInfo()"> Mảnh toàn bộ Linh Thú</label>
           </div>
@@ -489,7 +487,7 @@ ITEMS['Đai Lưng'] = '🎁';
 ITEMS['Thẻ Chiêu Mộ Sơ Cấp'] = '🎴'; ITEMS['Thẻ Chiêu Mộ Cao Cấp'] = '🎴';   // thẻ nằm trong Túi Đồ, game nhận qua { t:'item', name:'Thẻ Chiêu Mộ ...' }   // quà tặng được Đá Tụ Linh / sách kỹ năng
 const CUSTOM = '__custom';
 const LINH_THU_REWARDS = [[1,"Bạch Hổ"],[2,"Thanh Long"],[3,"Chu Tước"],[4,"Huyền Vũ"],[5,"Cửu Vĩ Hồ"],[6,"Thiên Lộc"]];
-const RW_TYPES = [['linhthu','🐾 Linh Thú (tặng con)'],['ltshard','🧩 Mảnh Linh Thú'],['silver','Bạc'],['rice','Gạo'],['gold','Vàng'],['than','Thần Đan'],['tien','Tiên Đan'],['pill','Viên Thể Lực'],['hammer','Búa'],['exp','✨ EXP tài khoản'],['shard','🧩 Mảnh tướng'],['treasure','🏺 Bảo Vật (bản mới Lv0 ★0)'],['tsshard','🧩 Mảnh Bảo Vật'],['beast','🦄 Thần thú (tặng luôn con)'],['tshard','🧩 Mảnh thần thú (Châu)'],...Object.keys(ITEMS).sort((a, b) => (b.indexOf('Thẻ') === 0) - (a.indexOf('Thẻ') === 0)).map(k => ['item:' + k, (TuTienItems.has(k) || giSrc(k) ? '' : ITEMS[k] + ' ') + k]), ['item', '✏️ Vật phẩm khác (nhập tên)']];
+const RW_TYPES = [['linhthu','🐾 Linh Thú (tặng con)'],['ltshard','🧩 Mảnh Linh Thú'],['silver','Bạc'],['rice','Gạo'],['gold','Vàng'],['than','Thần Đan'],['tien','Tiên Đan'],['pill','Viên Thể Lực'],['hammer','Búa'],['exp','✨ EXP tài khoản'],['shard','🧩 Mảnh tướng'],['treasure','🏺 Bảo Vật (bản mới Lv0 ★0)'],['tsshard','🧩 Mảnh Bảo Vật'],...Object.keys(ITEMS).sort((a, b) => (b.indexOf('Thẻ') === 0) - (a.indexOf('Thẻ') === 0)).map(k => ['item:' + k, (TuTienItems.has(k) || giSrc(k) ? '' : ITEMS[k] + ' ') + k]), ['item', '✏️ Vật phẩm khác (nhập tên)']];
 const opts = (list, cur) => list.map(x => `<option value="${esc(x[0])}" ${String(x[0]) === String(cur) ? 'selected' : ''}>${esc(x[1])}</option>`).join('');
 function rwText(r) {
   const n = fmt(r.n);
@@ -1352,10 +1350,8 @@ function gcBuildFull() {
   if (gcChk('gcf-shard')) HEROES.forEach(h => L.push({ t: 'shard', id: h[0], n: ns }));
   if (gcChk('gcf-ts')) TREASURES.forEach(h => L.push({ t: 'treasure', id: h[0], n: 1 }));
   if (gcChk('gcf-tss')) TREASURES.forEach(h => L.push({ t: 'tsshard', id: h[0], n: ns }));
-  if (gcChk('gcf-beast')) BEASTS.forEach(b => L.push({ t: 'beast', name: b[0], n: 1 }));
   if (gcChk('gcf-lt')) LINH_THU_REWARDS.forEach(b=>L.push({t:'linhthu',id:b[0],n:1}));
   if (gcChk('gcf-lts')) LINH_THU_REWARDS.forEach(b=>L.push({t:'ltshard',id:b[0],n:ns}));
-  if (gcChk('gcf-tsh')) BEASTS.forEach(b => L.push({ t: 'tshard', name: b[0], n: ns }));
   return L;
 }
 function gcFullInfo() { const e = $('gcf-info'); if (e) e.textContent = 'Sẽ tặng tổng cộng ' + fmt(gcBuildFull().length) + ' dòng phần thưởng.'; }
