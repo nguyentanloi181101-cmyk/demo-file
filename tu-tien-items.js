@@ -6,7 +6,9 @@
     'Đá Xanh Lá':'daxanhla', 'Đá Xanh Dương':'daxanhduong', 'Đá Vàng':'davang', 'Đá Cam':'dacam',
     'Đá Trắng':'datrang', 'Đá Đen':'daden', 'Đá Tím':'datim',
     'Thú Châu':'beastPearl', 'Công Pháp Hoàng Giai':'cpHoang', 'Công Pháp Huyền Giai':'cpHuyen',
-    'Công Pháp Địa Giai':'cpDia', 'Công Pháp Thiên Giai':'cpThien'
+    'Công Pháp Địa Giai':'cpDia', 'Công Pháp Thiên Giai':'cpThien',
+    'Mũ':'equipHat', 'Áo':'equipArmor', 'Kiếm':'equipSword', 'Giày':'equipBoots', 'Đai Lưng':'equipBelt',
+    'Thẻ Chiêu Mộ Sơ Cấp':'recruitPrimary', 'Thẻ Chiêu Mộ Cao Cấp':'recruitAdvanced', 'Choáng':'heavyStun'
   }));
   const crystals = {
     linh: ['#10b981','#a7f3d0','#064e3b','#34d399',34,58],
@@ -60,7 +62,7 @@
     dilinh: { draw:'spiritSkull', glow:'rgba(175,45,225,.38)', mid:'rgba(120,15,75,.16)', phase:3.1, fit:1.65, offset:14 }
   };
   const typeFor = name => types.get(name) || (typeof name === 'string' && name.startsWith('Châu ') ? 'beastPearl' : '');
-  const isType = type => Object.hasOwn(colors,type) || Object.hasOwn(crystals,type) || Object.hasOwn(books,type) || Object.hasOwn(relics,type);
+  const isType = type => GameIconArt.has(type) || Object.hasOwn(colors,type) || Object.hasOwn(crystals,type) || Object.hasOwn(books,type) || Object.hasOwn(relics,type);
   const tau = Math.PI * 2;
   function circle(ctx, x, y, r, color, width = 0) {
     ctx.beginPath();
@@ -95,7 +97,7 @@
     constructor(type, { x = 0, y = 0, scale = 1, fov = 420, yawOffset = 0, pitchOffset = .22 } = {}) {
       if (!isType(type)) throw new RangeError('Loại vật phẩm không hợp lệ');
       Object.assign(this, { type, x, y, scale, fov, yawOffset, pitchOffset, time: Math.random() * 12, surge: 0, tribulation: 0 });
-      this.particles = Array.from({ length: 36 }, () => this.particle(true));
+      this.particles = Array.from({ length: GameIconArt.has(type) ? 0 : 36 }, () => this.particle(true));
       this.runes = type === 'thienthu' ? Array.from({ length: 14 }, () => this.rune(true)) : [];
     }
     particle(initial) {
@@ -147,6 +149,14 @@
       }
     }
     render(ctx, fitted = false) {
+      if (GameIconArt.has(this.type)) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.scale(this.scale, this.scale);
+        GameIconArt.draw(this.type, ctx, this.time);
+        ctx.restore();
+        return;
+      }
       if (Object.hasOwn(relics,this.type)) {
         ctx.save();
         ctx.translate(this.x,this.y);

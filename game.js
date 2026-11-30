@@ -2798,10 +2798,10 @@ progCfgSync();   // áp thông số admin (sau khi các biến ở trên đã kh
     const FRAMES = 5;
     let EQUIP_MAX = cfgNum('equip.maxLv', cfgSnap('eqMax', 1000));
     var EQUIP = [
-      { k:'hat',   name:'Mũ',   icon:'<img class="eq-img" src="giao-dien/vat-pham-game/trang-bi/equipment-hat.webp?v=24">', stat:'hp',  per:1000, label:'HP'   },
-      { k:'armor', name:'Áo',   icon:'<img class="eq-img" src="giao-dien/vat-pham-game/trang-bi/equipment-armor.webp?v=24">', stat:'def', per:50,   label:'Thủ'  },
-      { k:'sword', name:'Kiếm', icon:'<img class="eq-img" src="giao-dien/vat-pham-game/trang-bi/equipment-sword.webp?v=24">', stat:'atk', per:300,  label:'Công' },
-      { k:'boots', name:'Giày', icon:'<img class="eq-img" src="giao-dien/vat-pham-game/trang-bi/equipment-boots.webp?v=24">', stat:'spd', per:1,    label:'Tốc'  }
+      { k:'hat',   name:'Mũ',   icon:TuTienItems.html('Mũ', 'eq-img'), stat:'hp',  per:1000, label:'HP'   },
+      { k:'armor', name:'Áo',   icon:TuTienItems.html('Áo', 'eq-img'), stat:'def', per:50,   label:'Thủ'  },
+      { k:'sword', name:'Kiếm', icon:TuTienItems.html('Kiếm', 'eq-img'), stat:'atk', per:300,  label:'Công' },
+      { k:'boots', name:'Giày', icon:TuTienItems.html('Giày', 'eq-img'), stat:'spd', per:1,    label:'Tốc'  }
     ];
     // Phần thưởng: đánh thắng Ải 1 - Bàn 5 nhận mỗi loại 4 món vào Túi đồ (once = chỉ nhận lần đầu thắng)
     const EQ_REWARD = cfgSnap('eqReward', { stage:1, battle:5, each:4, startLv:1, once:true });
@@ -3688,7 +3688,7 @@ function addAccExp(n) {
       updateGold();
       document.getElementById('rc-body').innerHTML =
         `<div class="rc-row">${Object.keys(REC).map(k => { const r = REC[k], h = HEROES[(r.art * 3 + 1) % HEROES.length];
-          const art = heroIcon(h);
+          const art = r.card ? TuTienItems.html(r.card, 'rc-card-icon') : heroIcon(h);
           return `<div class="rc-p ${k}"><div class="rc-ttl">${r.name}</div><div class="rc-art">${art}</div><div class="rc-info" id="rc-st-${k}"></div><button class="rc-btn" id="rc-btn-${k}" onclick="doRecruit('${k}')"></button></div>`; }).join('')}</div>
         <div class="set-note" style="margin-top:8px">🎴 Ưu tiên: lượt miễn phí → Thẻ Chiêu Mộ (trong Túi Đồ) → ${IC_GOLD} vàng. Sơ Cấp = 1 tướng • Cao Cấp = 2 tướng • 10 Lần (vàng) = 10 tướng. Mỗi lần quay ra <b>nguyên tướng</b>; nếu đã có tướng đó thì nhận <b>${DUP_SHARDS} mảnh</b> của tướng ấy. Thẻ có trong Túi Đồ (Kho). Đủ ${MERGE_COST} mảnh của một tướng chưa có thì vào Võ Hiệp → Ghép Mảnh. Tăng sao cần mảnh của chính tướng đó: lên ★N cần N × ${SHARD_PER_STAR} mảnh (★6 = ${starCost(6)} mảnh). Lượt miễn phí không cộng dồn, quay xong mới tính lại thời gian.</div>
         `;
@@ -4240,9 +4240,7 @@ function addAccExp(n) {
       if (e.dn && e.dn.stinhCC > 0) { floatText(e, '🛡️ MIỄN KHỐNG CHẾ'); return; }
       e.stun = turns;
       e.el.classList.add('stunned');
-      if (!e.el.querySelector('.bf-stun')) {
-        const d = document.createElement('div'); d.className = 'bf-stun'; d.textContent = '💫'; e.el.appendChild(d);
-      }
+      window.siRender(e);
     }
 
 ;
@@ -4272,7 +4270,6 @@ function addAccExp(n) {
     (u.mods || []).forEach(function (x) { var p = SI_MOD[x.k]; if (p) add(p[x.kind === 'debuff' ? 1 : 0], x.t); });
     if (u.dn) Object.keys(SI_DN).forEach(function (k) { if (u.dn[k] > 0) add(SI_DN[k], u.dn[k]); });
     if (u.bleed > 0) add('chay_mau', u.bleed);
-    if (u.stun > 0) add('choang', u.stun);
     if (u.defBuff > 0) add('tang_thu', 0);        // khiên thủ (cũ: .bf-shield)
     if (u.pdDot > 0) add('giam_hp', u.pdDot); else if (u.pdRet) add('giam_hp', 0);   // dấu giảm HP của Phạm Dao
     if (u.lb > 0) { add('tang_ne', u.lb); add('tang_toc', u.lb); }   // Đoàn Dự - Lăng Ba Vi Bộ: +Né +Tốc (cũ: .bf-lb 💨)
@@ -4282,6 +4279,23 @@ function addAccExp(n) {
 
   function render(u) {
     if (!u || !u.el) return;
+    let stunFx = u.el.querySelector('.bf-stun-effect');
+    if (u.alive && u.stun > 0) {
+      if (!stunFx) {
+        stunFx = document.createElement('div');
+        stunFx.className = 'bf-stun bf-stun-effect';
+        stunFx.innerHTML = TuTienItems.html('Choáng', 'bf-stun-art') + '<b class="bf-stun-turns"></b>';
+        u.el.appendChild(stunFx);
+      }
+      const count = stunFx.querySelector('.bf-stun-turns');
+      const turns = String(Math.round(u.stun));
+      if (count.textContent !== turns) {
+        count.textContent = turns;
+        count.setAttribute('aria-label', turns + ' hiệp');
+      }
+    } else if (stunFx) {
+      stunFx.remove();
+    }
     var m = collect(u), keys = Object.keys(m).sort();
     var sig = keys.map(function (k) { return k + ':' + m[k]; }).join('|');
     if (u._siSig === sig) return;

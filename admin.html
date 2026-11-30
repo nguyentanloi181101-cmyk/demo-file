@@ -252,7 +252,8 @@ button{background:#26364a;border-color:#40516a;border-radius:7px;padding:9px 13p
 </style>
 <script src="cong-phap-data.js?v=2"></script>
 <script src="item-icons.js?v=1"></script>
-<script src="tu-tien-items.js?v=5-linh-bao"></script>
+<script src="game-icon-art.js?v=1"></script>
+<script src="tu-tien-items.js?v=6-equip-recruit-stun"></script>
 <script>
 /* ===== ICON ẢNH giống trong game (ảnh lỗi/chưa có thì tự về emoji) =====
    Nếu admin.html KHÔNG nằm cùng thư mục với index.html của game, đặt IMG_BASE = '../' (hoặc đường dẫn gốc game). */
@@ -466,6 +467,7 @@ Object.assign(ITEMS, { 'Đá Xanh Lá':'💚','Đá Tím':'💜','Đá Đen':'�
 Object.assign(ITEMS, { 'Ngọc HP':'❤️','Ngọc Công':'⚔️','Ngọc Thủ':'🛡️','Ngọc Tốc':'👟','Tiên Phù':'📜','Tôn Phù':'📜','Vương Phù':'📜','Ma Phù':'📜','Thánh Phù':'📜','Hoàng Phù':'📜','Đế Phù':'📜' });   // Ngọc + Linh Phù (game: js/items/gem-phu.js) — thưởng loại "Vật phẩm" đúng tên này
 window.CP_BOOKS.slice(1).forEach(b=>{ITEMS[b.name]='📜';});
 Object.assign(ITEMS,{'Bảo Đan':'💊','Huyền Đan':'💊','Kim Đan':'💊','Đế Đan':'💊'});
+ITEMS['Đai Lưng'] = '🎁';
 ITEMS['Thẻ Chiêu Mộ Sơ Cấp'] = '🎴'; ITEMS['Thẻ Chiêu Mộ Cao Cấp'] = '🎴';   // thẻ nằm trong Túi Đồ, game nhận qua { t:'item', name:'Thẻ Chiêu Mộ ...' }   // quà tặng được Đá Tụ Linh / sách kỹ năng
 const CUSTOM = '__custom';
 const LINH_THU_REWARDS = [[1,"Bạch Hổ"],[2,"Thanh Long"],[3,"Chu Tước"],[4,"Huyền Vũ"],[5,"Cửu Vĩ Hồ"],[6,"Thiên Lộc"]];
