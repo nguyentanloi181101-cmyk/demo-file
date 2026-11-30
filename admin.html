@@ -210,6 +210,21 @@ button{background:#26364a;border-color:#40516a;border-radius:7px;padding:9px 13p
           <div id="pl-d-msg" class="msg"></div>
         </div>
         <div class="card">
+          <h2>Cấm Địa và Bang Hội</h2>
+          <div class="note">Boss và Điểm BOSS thuộc tài khoản đang chọn. Trừ cấp hoặc EXP Bang áp dụng cho cả Bang Hội. Khi hạ cấp, EXP vượt ngưỡng cấp mới cũng sẽ bị trừ.</div>
+          <div id="pl-boss-summary" class="sub"></div>
+          <form id="pl-boss-form">
+            <div class="grid">
+              <label>Boss đã hạ<select name="boss" id="pl-boss-choice"></select></label>
+              <label>Trừ Điểm BOSS<input name="points" type="number" min="0" step="1" value="0"></label>
+              <label>Trừ cấp Bang<input name="levels" type="number" min="0" max="9" step="1" value="0"></label>
+              <label>Trừ EXP Bang<input name="exp" type="number" min="0" step="1" value="0"></label>
+            </div>
+            <button class="dng" type="submit">Áp dụng</button>
+          </form>
+          <div id="pl-boss-msg" class="msg" role="status"></div>
+        </div>
+        <div class="card">
           <h2>🕒 Khôi phục về khung giờ trước</h2>
           <div class="note">Chọn mốc rồi bấm Khôi phục — tài khoản trở về đúng trạng thái lúc đó. Trạng thái hiện tại được lưu thành mốc "trước khi admin chỉnh" để hoàn tác.</div>
           <button onclick="plLoadSnaps()">Tải các mốc giờ</button>
@@ -1453,6 +1468,7 @@ function plOpen(uid) {
   $('pl-detail').classList.remove('hide');
   $('pl-d-name').textContent = pName(p); $('pl-d-uid').textContent = uid;
   $('pl-snaps').innerHTML = ''; say('pl-d-msg', ''); say('pl-sn-msg', ''); say('pl-e-msg', '');
+  say('pl-boss-msg', '');
   plState(); plEdit();
   $('pl-detail').scrollIntoView({ behavior: 'smooth' });
 }
@@ -1462,6 +1478,7 @@ function plState() {
 }
 function plEdit() {
   const d = curData;
+  plBossRender();
   $('pl-e-res').innerHTML = PL_RES.map(([k, l]) => `<div><label>${l}</label><input data-res="${k}" type="number" min="0" value="${pnum(d[k], 0)}"></div>`).join('') +
     `<div><label>💊 Viên thể lực</label><input data-res="pills" type="number" min="0" value="${Math.max(0, Math.floor(pj(d.sta_state, {}).pills) || 0)}"></div>`;
   const kho = (pj(d.guild_state, {}).kho) || {};
@@ -1598,6 +1615,109 @@ async function plResetAll() {
   } catch (e) { say('pl-ra-msg', 'Lỗi giữa chừng: ' + (e.code || e.message), false); }
 }
 
+const PL_BOSS_NAMES = {
+  boss: ['Kỳ Lân', 'Xích Vũ', 'Tiên Lộc', 'Long Quy', 'Báo Tuyết', 'Hắc Điêu', 'Cuồng Ngưu'],
+  bossCt: ['Thiên Lân', 'Xích Tinh', 'Chí Tôn Tiên Lộc', 'Kim Quy', 'Chí Tôn Báo Tuyết', 'Chí Tôn Hắc Điêu', 'Chí Tôn Cuồng Ngưu']
+};
+const plBossDead = hp => hp === 0 || hp === '0';
+
+function plBossRender() {
+  const state = pj(curData.guild_state, {});
+  $('pl-boss-form').reset();
+  $('pl-boss-summary').textContent = 'Điểm BOSS hiện có: ' + fmt(Number(state.pts) || 0);
+  $('pl-boss-choice').innerHTML = '<option value="">Không chọn Boss</option>' +
+    Object.entries(PL_BOSS_NAMES).flatMap(([key, names]) => names.map((name, id) =>
+      plBossDead(state[key]?.[id]) ? `<option value="${key}:${id}">${key === 'bossCt' ? 'Chí Tôn · ' : 'Thường · '}${name}</option>` : '')).join('');
+}
+
+async function plBossWrite(uid, { key, id, points, levels, exp }) {
+  const saveRef = db.collection('saves').doc(uid);
+  const ctlRef = db.collection('account_ctl').doc(uid);
+  const backupRef = db.collection('save_history').doc(uid).collection('snaps').doc('pre-' + Date.now());
+  const now = Date.now();
+  return db.runTransaction(async tx => {
+    const save = await tx.get(saveRef);
+    const ctlDoc = await tx.get(ctlRef);
+    if (!save.exists) throw new Error('Tài khoản chưa có bản lưu');
+    const old = save.data();
+    const control = ctlDoc.data() || {};
+    const state = pj(old.data?.guild_state, {});
+    const guildRef = (levels || exp) && state.bangId ? db.collection('guilds').doc(state.bangId) : null;
+    const guildDoc = guildRef ? await tx.get(guildRef) : null;
+    const guild = guildDoc?.data();
+    if ((levels || exp) && !guild?.mem?.[uid]) throw new Error('Người chơi hiện không thuộc Bang Hội');
+    if (key && !plBossDead(state[key]?.[id])) throw new Error('Boss đã được khôi phục hoặc chưa bị hạ');
+
+    const pointsBefore = Math.max(0, Number(state.pts) || 0);
+    const pointsAfter = Math.max(0, pointsBefore - points);
+    if (points) state.pts = pointsAfter;
+    if (key) delete state[key][id];  // Ô chưa có giá trị dùng HP tối đa theo cấu hình game.
+    let levelCut = 0, expCut = 0;
+    if (guild) {
+      const oldLevel = Math.max(1, Math.min(10, Math.floor(guild.lv) || 1));
+      const newLevel = Math.max(1, oldLevel - levels);
+      const oldExp = Math.max(0, Number(guild.exp) || 0);
+      let newExp = Math.max(0, oldExp - exp);
+      if (newLevel < oldLevel) {
+        const cfgDoc = await tx.get(db.collection('game_config').doc('main'));
+        const guildCfg = pj(cfgDoc.data()?.json, {}).guild2 || {};
+        const threshold = Number(guildCfg.expBase ?? 5000) * Math.pow(Number(guildCfg.expMult ?? 2), newLevel - 1);
+        if (Number.isFinite(threshold) && threshold > 0) newExp = Math.min(newExp, Math.ceil(threshold) - 1);
+      }
+      state.bangLv = newLevel;
+      levelCut = oldLevel - newLevel;
+      expCut = oldExp - newExp;
+      tx.update(guildRef, { lv: newLevel, exp: newExp });
+    }
+
+    const nowEpoch = Math.max(Number(control.epoch) || 0, Number(old.ep) || 0);
+    const next = { ...control, epoch: nowEpoch + 1 };
+    const data = { ...old.data, guild_state: JSON.stringify(state) };
+    tx.set(backupRef, { t: now, data: old.data || {}, tag: 'trước chỉnh Cấm Địa và Bang Hội', ep: nowEpoch, pw: 0 });
+    tx.set(ctlRef, { epoch: next.epoch }, { merge: true });
+    tx.set(saveRef, { data, t: now, ep: next.epoch }, { merge: true });
+    mh9Audit(tx, 'account.guildBossAdjust', uid, { boss: key ? key + ':' + id : '', guild: guildRef?.id || '', pointsCut: pointsBefore - pointsAfter, levelCut, expCut });
+    return { data, next, now, pointsCut: pointsBefore - pointsAfter, levelCut, expCut };
+  });
+}
+
+$('pl-boss-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const uid = cur;
+  if (!uid) return;
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type=submit]');
+  if (button.disabled) return;
+  const [key, index] = form.elements.boss.value.split(':');
+  const id = Number(index);
+  const boss = key && Object.hasOwn(PL_BOSS_NAMES, key) ? PL_BOSS_NAMES[key][id] : '';
+  const [points, levels, exp] = ['points', 'levels', 'exp'].map(k => Number(form.elements[k].value));
+  if ((key && !boss) || [points, levels, exp].some(n => !Number.isSafeInteger(n) || n < 0) || levels > 9) {
+    return say('pl-boss-msg', 'Giá trị không hợp lệ.', false);
+  }
+  if (!boss && !points && !levels && !exp) return say('pl-boss-msg', 'Chọn Boss hoặc nhập số cần trừ.', false);
+  const changes = [boss && 'Hồi đầy HP ' + boss, points && 'trừ ' + fmt(points) + ' Điểm BOSS', levels && 'trừ ' + levels + ' cấp của cả bang và cắt EXP vượt ngưỡng cấp mới', exp && 'trừ ' + fmt(exp) + ' EXP của cả bang'].filter(Boolean);
+  if (!confirm('Áp dụng cho ' + $('pl-d-name').textContent + '?\n' + changes.join('\n'))) return;
+
+  button.disabled = true;
+  say('pl-boss-msg', 'Đang lưu…');
+  try {
+    const { data, next, now, pointsCut, levelCut, expCut } = await plBossWrite(uid, { key, id, points, levels, exp });
+    ctl[uid] = next;
+    const player = players.find(x => x.uid === uid);
+    if (player) Object.assign(player, { data, t: now });
+    plRender();
+    if (cur === uid) {
+      curData = Object.assign({}, data);
+      plState(); plEdit();
+      const result = [boss && 'đã hồi đầy HP ' + boss, points && 'trừ ' + fmt(pointsCut) + ' Điểm BOSS', levels && 'trừ ' + levelCut + ' cấp Bang', (levels || exp) && 'trừ ' + fmt(expCut) + ' EXP Bang'];
+      say('pl-boss-msg', 'Đã lưu. ' + result.filter(Boolean).join(' · '));
+    }
+  } catch (e) {
+    if (cur === uid) say('pl-boss-msg', 'Lỗi: ' + (e.code || e.message), false);
+  } finally { button.disabled = false; }
+});
+
 /* Reset BANG riêng: bang mới tinh = cấp 1, Uy Tín 0; phần còn lại để trống cho game tự khởi tạo mặc định */
 const GUILD_BLANK = () => JSON.stringify({ bangLv: 1, uytin: 0 });
 async function plResetGuildOne() {
@@ -1662,7 +1782,7 @@ async function plRestore(i) {
 </script>
 <dialog id="mh9-dialog" style="width:min(680px,94vw);max-height:85vh;overflow:auto;background:#182231;color:#fff;border:1px solid #ad945d;border-radius:12px;padding:20px"><button onclick="this.closest('dialog').close()" style="float:right">Đóng</button><h2>Vận hành server TEST</h2><label><input type="checkbox" id="mh9-maint"> Bảo trì</label><br><label>Thông báo <input id="mh9-msg" maxlength="200" value="Máy chủ đang bảo trì"></label><button onclick="mh9Save()">Lưu trạng thái</button><p>Chặn giao diện chơi và các API đổi mã, nhận thư, đăng ký sự kiện. Không chặn lưu game đang dở.</p><h3>Thống kê Gift Code</h3><button onclick="mh9Stats()">Tải thống kê</button><pre id="mh9-stats" style="white-space:pre-wrap"></pre><h3>Nhật ký quản trị (100 mục gần nhất)</h3><button onclick="mh9Logs()">Tải nhật ký</button><pre id="mh9-logs" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><p id="mh9-status"></p></dialog>
 <script>
-function mh9Audit(batch,action,target){batch.set(db.collection('admin_audit').doc(),{uid:auth.currentUser.uid,action,target,t:firebase.firestore.FieldValue.serverTimestamp()});}
+function mh9Audit(batch,action,target,details){batch.set(db.collection('admin_audit').doc(),{uid:auth.currentUser.uid,action,target,...(details && {details}),t:firebase.firestore.FieldValue.serverTimestamp()});}
 async function mh9GiftChange(id,key){const r=db.collection('gift_codes').doc(id);await db.runTransaction(async tx=>{const s=await tx.get(r);if(!s.exists)throw Error('Mã không tồn tại');const value=!s.data()[key];tx.update(r,{[key]:value,...(key==='sold'?{soldAt:value?firebase.firestore.FieldValue.serverTimestamp():null}:{})});mh9Audit(tx,'gift.'+key+'.'+value,id);});}
 async function mh9Open(){const d=$('mh9-dialog');d.showModal();try{const s=await db.collection('game_config').doc('operations').get({source:'server'}),v=s.data()||{};$('mh9-maint').checked=v.maintenance===true;$('mh9-msg').value=v.message||'Máy chủ đang bảo trì';$('mh9-status').textContent='Đã tải trạng thái';}catch(e){$('mh9-status').textContent=e.message;}}
 async function mh9Save(){if(!confirm('Áp dụng trạng thái bảo trì?'))return;try{const b=db.batch(),v=$('mh9-maint').checked;b.set(db.collection('game_config').doc('operations'),{maintenance:v,message:$('mh9-msg').value.trim(),t:firebase.firestore.FieldValue.serverTimestamp(),by:auth.currentUser.uid});mh9Audit(b,'maintenance.'+v,'operations');await b.commit();$('mh9-status').textContent='Đã lưu';}catch(e){$('mh9-status').textContent=e.message;}}

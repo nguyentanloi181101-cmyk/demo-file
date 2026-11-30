@@ -4325,7 +4325,68 @@ function addAccExp(n) {
     return a;
   }
 
-  function tick() { units().forEach(function (u) { try { render(u); } catch (e) {} }); }
+  const shields = new Map();
+
+  function syncQuanAmShields(active) {
+    const arena = document.getElementById('battle-arena');
+    const box = document.getElementById('bf-units');
+    const sides = new Map();
+    const width = arena?.clientWidth || 0, height = arena?.clientHeight || 0;
+    if (width && height) {
+      for (const u of active) {
+        if (!u.alive || u.el?.parentElement !== box || !u.mods?.some(m => m.k === 'block' && m.tag === 'qa:blk' && m.t > 0 && m.d > 0)) continue;
+        if (!sides.has(u.side)) sides.set(u.side, []);
+        sides.get(u.side).push(u);
+      }
+    }
+    for (const [side, shield] of shields) {
+      if (!shield.isConnected || !sides.has(side)) {
+        shield.remove();
+        shields.delete(side);
+      }
+    }
+    for (const [side, team] of sides) {
+      let shield = shields.get(side);
+      if (!shield) {
+        shield = document.createElement('div');
+        shield.className = 'bf-qa-shield';
+        shield.setAttribute('aria-hidden', 'true');
+        shield.innerHTML = `<div class="bf-qa-plane"><i></i><i></i>
+          <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" stroke-dasharray="14 8 3 8"/><circle cx="200" cy="200" r="172"/>
+            <path d="M200 18 329 71 382 200 329 329 200 382 71 329 18 200 71 71Z"/><path d="M200 18 329 71 382 200 329 329 200 382 71 329 18 200 71 71Z" transform="rotate(22.5 200 200)" opacity=".7"/></svg>
+          <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="132" stroke-dasharray="28 14"/><circle cx="200" cy="200" r="95" stroke-dasharray="6 10"/></svg>
+          </div><div class="bf-qa-dome"></div><div class="bf-qa-rays"></div>`;
+        const rays = shield.lastElementChild;
+        for (let i = 0; i < 18; i++) {
+          const angle = i * 2 * Math.PI / 18;
+          const ray = document.createElement('i');
+          ray.style.cssText = `left:${50 + Math.cos(angle) * 45}%;bottom:${10 + Math.sin(angle) * 9}%;height:${12 + i % 4 * 5}px;animation-delay:-${i * .17}s;animation-duration:${1.8 + i % 5 * .35}s`;
+          rays.appendChild(ray);
+        }
+        box.prepend(shield);
+        shields.set(side, shield);
+      }
+      let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+      for (const u of team) {
+        const x = u.x * width / 100, y = u.y * height / 100;
+        const halfWidth = u.el.offsetWidth / 2, halfHeight = u.el.offsetHeight / 2;
+        left = Math.min(left, x - halfWidth);
+        right = Math.max(right, x + halfWidth);
+        top = Math.min(top, y - halfHeight);
+        bottom = Math.max(bottom, y + halfHeight);
+      }
+      shield.style.left = (left + right) / 2 + 'px';
+      shield.style.top = bottom + 10 + 'px';
+      shield.style.width = Math.max(100, right - left + 24) + 'px';
+      shield.style.height = Math.max(104, bottom - top + 24) + 'px';
+    }
+  }
+
+  function tick() {
+    const active = units();
+    active.forEach(u => { try { render(u); } catch (e) {} });
+    if (shields.size || active.some(u => u.alive && u.mods?.some(m => m.tag === 'qa:blk'))) syncQuanAmShields(active);
+  }
   setInterval(tick, 120);
   window.siRender = render;                       // gọi tay nếu cần cập nhật ngay
 })();
@@ -4928,7 +4989,11 @@ async function taDeUlt(u, tok) {
     }
     // Đổi ĐỠ ĐÒN theo ĐIỂM % (Đỡ đòn vốn đã là %: +100% = +100 điểm, tối đa 100). KHÔNG dùng pctMod cho Đỡ đòn: pctMod nhân với giá trị hiện có, mà đa số tướng Đỡ đòn = 0 → +0 (không buff, không hiện icon).
     function blockMod(t, frac, turns, kind, tag) {
-      let d = Math.round(frac * 100); if (d > 0) d = Math.min(d, 100 - (t.block || 0));
+      let d = Math.round(frac * 100);
+      if (d > 0) {
+        const current = t.mods?.find(m => m.k === 'block' && m.tag === tag)?.d || 0;
+        d = Math.max(0, Math.min(d, 100 - ((t.block || 0) - current)));
+      }
       if (d) addMod(t, 'block', d, turns, kind, tag); return d;
     }
     const sayLater = (t, txt, ms) => setTimeout(() => { if (t.el.isConnected) floatText(t, txt); }, ms || 300);
@@ -9079,7 +9144,7 @@ async function startPreparedWave(tok, versus) {
           if ((e.alwaysUlt || e.rage >= 100) && !ultBlocked(e)) { e.rage = e.alwaysUlt ? 100 : 0; await ultimate(e, tok); }
           else { gainRage(e, RAGE_ATK); await normalAttack(e, waveUnits.heroes, tok); }
         } else if (bossB && e === bossB.unit) {
-          await bossAct(e, tok);   // boss bang: đủ nộ thì tung ulti ngẫu nhiên của 1 tướng bất kỳ
+          await bossAct(e, tok);
         } else {
           await attack(e, waveUnits.heroes, 1, e.atk, tok);
         }
@@ -10527,7 +10592,7 @@ function bbInfo(k, ct) {
   bbCur = [k, ct]; const b = GD_BOSS[k], m = document.getElementById('boss-modal');
   m.innerHTML = `<div class="md-box"><button class="md-x" onclick="document.getElementById('boss-modal').style.display='none'">✕</button><div class="hd-name" style="text-align:center;color:#fde047">BOSS${ct ? ' CHÍ TÔN' : ''}</div>
   <div class="bm-top"><div class="bm-pic">${ttImg(b[0], ct)}</div><div class="bm-desc">Cách đánh: ${b[3]}<br><br>Đặc điểm: ${b[4]}${ct ? '<br>HP & sát thương x' + BOSS_CFG.ctMult : ''}<br><br>HP ${fmtN(gdBossHp(k, ct))}</div></div>
-  <div class="bm-sk">${b[5].map((n, i) => `<span>Kỹ Năng ${i + 1}:${n}</span>`).join('')}<span>Kỹ Năng 5:</span></div>
+  <div class="bm-sk">${b[5].map((n, i) => `<span>Kỹ Năng ${i + 1}: ${n}</span>`).join('')}</div>
   <div class="gs-bar">Vật Phẩm <span>(Chuyển vào Kho)</span></div><div class="bm-drops">${gdDrops(k).map(d => `<span class="item-slot" title="${d[0]}">${gdIco(d[0], d[1])}</span>`).join('')}${'<span class="item-slot e">+</span>'.repeat(4)}</div>
   <div class="gs-act"><div>Hôm nay còn: ${gdSt().left}</div><button onclick="bbFight()">Khiêu chiến</button></div></div>`;
   m.style.display = 'flex';
@@ -10598,7 +10663,7 @@ setInterval(() => { document.querySelectorAll('.bs-t').forEach(e => { const x = 
    Các móc vào engine (bossB != null): engine.js (hit / stunEnemy), pve-battle.js (loadWave, enemyTurn, nextWave, loseBattle, closeBattle).
    - Boss = 1 "địch" cỡ lớn bên phải; HP = HP còn lại của boss; sát thương lên boss ×BOSS_CFG.heroDmgMult; boss miễn choáng, mỗi nhát tối đa 3% HP.
    - Thần thú CỦA ĐỘI MÌNH đứng bệ góc trên trái chỉ để trang trí (không thanh nộ, không tung skill), đứng ngoài trận.
-   BOSS BANG (chính là 1 thần thú) là bên MIỄN NHIỄM mọi hiệu ứng bất lợi, không có thanh nộ: mỗi lượt ngẫu nhiên đánh thường hoặc tung ulti NGẪU NHIÊN của 1 tướng bất kỳ (tối đa 2 lần giống nhau liên tiếp). */
+   Boss Bang miễn hiệu ứng bất lợi và dùng một chiêu riêng mỗi lượt. */
 let BBT_BEAST_RAGE = 20;   // admin chỉnh: misc.bossBeastRage
 cfgOnApply(() => { BBT_BEAST_RAGE = Math.max(0, cfgNum('misc.bossBeastRage', 20)); });   // nộ thần thú nhận mỗi hiệp
 
@@ -10814,6 +10879,96 @@ function bossFxKit(e, tok, target, theme) {
       g.made.forEach(d => { try { d.remove(); } catch (x) {} });
     }
   };
+}
+
+/* === Pháp trận 2.5D và linh khí === */
+function fxPhapTran(K, x, y, o) {
+  const layer = K.layer || K;
+  o = Object.assign({ R: 90, tilt: .32, h: 150, n: 26, dur: 2600, col: '#4ade80', core: '#f0fdf4', loop: false, speed: 1 }, o || {});
+  const R = o.R, DPR = Math.min(window.devicePixelRatio || 1, 2), CW = Math.round(R * 2.4 + 40), mb = Math.round(R * o.tilt * 1.2 + 30), CH = Math.round(o.h + mb + 40);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.createElement('canvas');
+  cv.className = 'bf-phap-tran';
+  cv.width = Math.round(CW * DPR);
+  cv.height = Math.round(CH * DPR);
+  const bx = CW / 2, by = CH - mb;
+  cv.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:var(--phap-tran-width,${CW}px);height:auto;transform:translate(-50%,${-100 * by / CH}%);pointer-events:none`;
+  const c = cv.getContext('2d');
+  if (!c) return;
+  c.setTransform(cv.width / CW, 0, 0, cv.height / CH, 0, 0);
+  layer.appendChild(cv);
+  const rnd = Math.random, TAU = 6.2832;
+  const mk = col => { const s = document.createElement('canvas'); s.width = s.height = 64; const x2 = s.getContext('2d'), g = x2.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, fxRGBA(col, 1)); g.addColorStop(.3, fxRGBA(col, .5)); g.addColorStop(1, fxRGBA(col, 0)); x2.fillStyle = g; x2.fillRect(0, 0, 64, 64); return s; };
+  const S1 = mk(o.col), S2 = mk(o.core);
+  const GP = [0, 3, 6], GQ = [0, 4, 8];   // phù văn tự vẽ (nét thẳng trên lưới 3x3), không phụ thuộc font
+  const glyphs = Array.from({ length: 18 }, () => { const sg = []; for (let i = 0, k = 3 + ((rnd() * 2) | 0); i < k; i++) { const a = [GP[(rnd() * 3) | 0], GQ[(rnd() * 3) | 0]], b = [GP[(rnd() * 3) | 0], GQ[(rnd() * 3) | 0]]; if (a[0] !== b[0] || a[1] !== b[1]) sg.push([a[0] - 3, a[1] - 4, b[0] - 3, b[1] - 4]); } return sg; });
+  const t0 = performance.now();
+  let previous = -Infinity, stopAt = null;
+  const spawn = (p, now, first) => { p.t0 = first ? t0 - rnd() * 1300 : now; p.life = 1300 + rnd() * 1000; p.r = R * .85 * Math.sqrt(rnd()); p.th = rnd() * TAU; p.hh = o.h * (.45 + .55 * rnd()); p.s = 1.6 + rnd() * 3.2; p.ph = rnd() * TAU; p.al = .6 + rnd() * .4; return p; };
+  const P = Array.from({ length: reducedMotion ? 0 : o.n }, () => spawn({}, t0, true));
+  const ring = (r, lw, a, col) => { c.beginPath(); c.arc(0, 0, r, 0, TAU); c.lineWidth = lw; c.strokeStyle = col; c.globalAlpha = a; c.stroke(); };
+  const glow = (r, lw, a) => { ring(r, lw * 3.5, a * .16, o.col); ring(r, lw, a, o.col); };
+  const frame = now => {
+    if (!cv.isConnected) return;
+    const elapsed = now - t0;
+    const fadeStart = stopAt ?? (o.loop ? Infinity : t0 + o.dur);
+    if (now >= fadeStart + 700) { cv.remove(); return; }
+    if (!reducedMotion && now - previous < 1000 / 30 - 1) { requestAnimationFrame(frame); return; }
+    previous = now;
+    const tt = reducedMotion ? 0 : elapsed / 1000 * o.speed;
+    const ein = reducedMotion ? 1 : Math.min(1, elapsed / 500), eo = 1 - Math.pow(1 - ein, 3);
+    const out = 1 - Math.max(0, now - fadeStart) / 700;
+    const env = ein * out, sc = .75 + .25 * eo, pulse = .85 + .15 * Math.sin(tt * 3);
+    c.clearRect(0, 0, CW, CH); c.globalCompositeOperation = 'lighter';
+    c.save(); c.translate(bx, by); c.scale(sc, sc * o.tilt); c.lineCap = 'round';   // ← nén chiều dọc = nhìn nghiêng 2.5D
+    const gg = c.createRadialGradient(0, 0, 0, 0, 0, R * 1.1); gg.addColorStop(0, fxRGBA(o.col, .32)); gg.addColorStop(.7, fxRGBA(o.col, .12)); gg.addColorStop(1, fxRGBA(o.col, 0));
+    c.globalAlpha = env; c.fillStyle = gg; c.beginPath(); c.arc(0, 0, R * 1.1, 0, TAU); c.fill();
+    // ===== VÒNG NGOÀI (xoay thuận) =====
+    c.save(); c.rotate(tt * .35); const A = env * pulse;
+    glow(R, 2.4, .9 * A); ring(R * .9, 1.2, .65 * A, o.col);
+    c.strokeStyle = o.col; c.lineWidth = .9; c.globalAlpha = .6 * A; c.beginPath();
+    for (let i = 0; i < 72; i++) { const a = i * TAU / 72, cs = Math.cos(a), sn = Math.sin(a), l = i % 6 ? 1.03 : 1.06; c.moveTo(cs * R * 1.005, sn * R * 1.005); c.lineTo(cs * R * l, sn * R * l); } c.stroke();
+    c.strokeStyle = o.core; c.lineWidth = 1.3; c.globalAlpha = .85 * A; const gs = R * .0085;
+    glyphs.forEach((sg, i) => { c.save(); c.rotate(i * TAU / 18); c.translate(0, -R * .95); c.beginPath(); sg.forEach(s => { c.moveTo(s[0] * gs, s[1] * gs); c.lineTo(s[2] * gs, s[3] * gs); }); c.stroke(); c.restore(); });
+    c.beginPath(); c.arc(0, 0, R, 0, 1.0); c.strokeStyle = o.core; c.lineWidth = 3; c.globalAlpha = .9 * A; c.stroke();
+    c.restore();
+    // ===== VÒNG GIỮA (xoay NGƯỢC) =====
+    c.save(); c.rotate(-tt * .6);
+    glow(R * .74, 2.2, .9 * A); ring(R * .66, 1, .6 * A, o.col);
+    c.setLineDash([R * .07, R * .05]); ring(R * .58, 1, .55 * A, o.col); c.setLineDash([]);
+    c.fillStyle = o.core; c.globalAlpha = .85 * A;
+    for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * TAU / 12); c.translate(0, -R * .70); const d = R * .026; c.beginPath(); c.moveTo(0, -d * 1.4); c.lineTo(d, 0); c.lineTo(0, d * 1.4); c.lineTo(-d, 0); c.closePath(); c.fill(); c.restore(); }
+    c.beginPath(); c.arc(0, 0, R * .74, 0, 1.5); c.strokeStyle = o.core; c.lineWidth = 3; c.globalAlpha = .9 * A; c.stroke();
+    c.restore();
+    // ===== VÒNG TRONG (xoay thuận, nhanh) =====
+    c.save(); c.rotate(tt * .9);
+    glow(R * .44, 2.2, .9 * A); ring(R * .3, .9, .5 * A, o.col);
+    c.strokeStyle = o.col; c.lineWidth = 1.4; c.globalAlpha = .85 * A;
+    for (let k = 0; k < 2; k++) { c.beginPath(); for (let i = 0; i < 3; i++) { const a = k * Math.PI / 3 + i * TAU / 3 - Math.PI / 2; i ? c.lineTo(Math.cos(a) * R * .44, Math.sin(a) * R * .44) : c.moveTo(Math.cos(a) * R * .44, Math.sin(a) * R * .44); } c.closePath(); c.stroke(); }
+    c.fillStyle = o.core; c.globalAlpha = .95 * A; for (let i = 0; i < 6; i++) { const a = i * TAU / 6; c.beginPath(); c.arc(Math.cos(a) * R * .44, Math.sin(a) * R * .44, R * .018, 0, TAU); c.fill(); }
+    ring(R * .12, 1.2, .8 * A, o.core);
+    c.restore();
+    c.globalAlpha = .7 * A; c.drawImage(S2, -R * .22, -R * .22, R * .44, R * .44);
+    c.restore();
+    // ===== ĐỐM SÁNG LINH KHÍ BAY LÊN =====
+    const spawning = now < fadeStart;
+    P.forEach(p => {
+      let a = (now - p.t0) / p.life; if (a < 0) return;
+      if (a > 1) { if (spawning) { spawn(p, now, false); a = 0; } else return; }
+      const e = 1 - Math.pow(1 - a, 1.3), px = bx + Math.cos(p.th) * p.r * sc + Math.sin(a * 5 + p.ph) * 7 * a, py = by + Math.sin(p.th) * p.r * sc * o.tilt - p.hh * e;
+      const tw = .65 + .35 * Math.sin(tt * 9 + p.ph), r = p.s * (1 - .4 * a) * 2.6;
+      c.globalAlpha = Math.sin(Math.PI * Math.min(1, a)) * p.al * tw * env; c.drawImage(S1, px - r, py - r, r * 2, r * 2);
+      c.globalAlpha *= .9; c.drawImage(S2, px - r * .35, py - r * .35, r * .7, r * .7);
+    });
+    c.globalCompositeOperation = 'source-over';
+    if (!reducedMotion) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  if (reducedMotion && !o.loop) setTimeout(() => cv.remove(), o.dur);
+  return { stop() {
+    if (reducedMotion) cv.remove();
+    else if (stopAt === null) stopAt = performance.now();
+  } };
 }
 
 /* === Hiệu ứng Thần Thú: lốc xoáy, tinh thể băng, lá và rừng thông === */
@@ -11156,11 +11311,11 @@ function playKyLanLightning(layer, width, height, x, y, tok) {
 }
 
 const KL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Kỳ Lân')[5];
-async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes) {
+async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes, icon = '⚡') {
   const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
   const K = bossFxKit(e, tok, target, 'lightning'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
   try {
-    floatText(e, '⚡ ' + KL_SKILLS[idx]);
+    floatText(e, icon + ' ' + KL_SKILLS[idx]);
     if (idx === 0) {   // ===== DẪN LÔI: mây giông + sét đánh trúng mục tiêu + choáng 1 hiệp =====
       glow('#93c5fd', 900, 18); moveTo(0, -14, 280, 'ease-out'); snd.neigh(); snd.charge(.7); at(200, () => snd.gust(.8));
       dim(1300, .5);
@@ -11507,7 +11662,11 @@ async function tienLocSkill(e, tok, idx, foes = waveUnits.heroes) {
       await wait(2150);
     } else if (idx === 2) {   // ===== TRƯỜNG XUÂN: sinh khí cuộn quanh boss → 3 đợt lưỡi lá bắn tới =====
       glow(GR, 1700, 20); moveTo(0, -12, 300, 'ease-out', 'scale(1.05)'); snd.heal(); snd.rustle(.9);
-      at(200, () => { for (let k = 0; k < 3; k++) at(k * 140, () => g.ring(e.x, e.y, k % 2 ? GR : GL)); });
+      at(200, () => {
+        if (seqT(1) > 0) fxPhapTran(K, ex, ey + 35, { R: 56, h: 90, n: 12, col: GR, core: GL, dur: seqT(900) });
+        heal(e, Math.round(e.max * .01));
+        for (let k = 0; k < 3; k++) at(k * 140, () => g.ring(e.x, e.y, k % 2 ? GR : GL));
+      });
       for (let i = 0; i < 16; i++) at(i * 45, () => {   // dấu cộng + bông lá bay lên quanh boss (chỉ hiệu ứng, không đổi máu)
         const p = document.createElement('div'), x = ex + rand(-70, 70), y = ey + rand(-20, 50);
         p.textContent = i % 3 ? '✦' : '+'; p.style.cssText = `position:absolute;left:${x}px;top:${y}px;font:bold ${rand(14, 22)}px sans-serif;color:${i % 2 ? GL : GR};text-shadow:0 0 8px ${GR}`; layer.appendChild(p);
@@ -11551,35 +11710,120 @@ async function tienLocSkill(e, tok, idx, foes = waveUnits.heroes) {
   } finally { K.done(); }
 }
 
-// Bảng kỹ năng theo tên boss (chỉ boss thường, không áp dụng Chí Tôn). Thêm thần thú mới: viết hàm xxxSkill(e,tok,idx) rồi thêm 1 dòng vào đây.
-const BOSS_SKILLS = { 'Kỳ Lân': { names: KL_SKILLS, fn: kyLanSkill }, 'Hắc Điêu': { names: HD_SKILLS, fn: hacDieuSkill }, 'Báo Tuyết': { names: BT_SKILLS, fn: baoTuyetSkill }, 'Tiên Lộc': { names: TL_SKILLS, fn: tienLocSkill } };
+const XV_SKILLS = GD_BOSS.find(boss => boss[0] === 'Xích Vũ')[5];
+const LQ_SKILLS = GD_BOSS.find(boss => boss[0] === 'Long Quy')[5];
+const CN_SKILLS = GD_BOSS.find(boss => boss[0] === 'Cuồng Ngưu')[5];
 
-// Lượt của boss: NGẪU NHIÊN 1 đòn đánh thường hoặc 1 ulti của 1 tướng bất kỳ (mượn id/skill của tướng đó). Được 2 lần liên tiếp giống nhau, KHÔNG được 3 lần liên tiếp.
-async function bossAct(e, tok) {
-  const hist = e.acts || (e.acts = []), canUlt = !ultBlocked(e);
-  let doUlt = canUlt && Math.random() < 0.5;
-  if (hist.length >= 2 && hist[0] === hist[1]) doUlt = hist[1] === 'atk' && canUlt;   // đã 2 lần liền giống nhau -> lần này bắt buộc đổi kiểu
-  hist.push(doUlt ? 'ult' : 'atk'); if (hist.length > 2) hist.shift();
-  if (doUlt) {
-    const skills = bossB && !bossB.ct && BOSS_SKILLS[GD_BOSS[bossB.k][0]];
-    if (skills) {
-      const choices = skills.names.map((_, i) => i).filter(i => i !== e.skLast);
-      e.skLast = rand(choices);
-      try { await skills.fn(e, tok, e.skLast); } catch (err) { console.warn("Boss skill", err); }
-      if (tok === battleToken) refreshPanel();
-      return;
+async function wingSkill(e, tok, idx, foes = waveUnits.heroes, icon = '🦅') {
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, 'feather');
+  const { at, wait, snd, g, raw, ex, ey, tx, ty, glow, sparks, moveTo, dashDx, dashDy, dealHit } = K;
+  const color = '#fda4af';
+
+  try {
+    floatText(e, icon + ' ' + XV_SKILLS[idx]);
+    glow(color, 800, 16);
+    snd.flap(3);
+    if (idx === 1) {   // Nhàn Vân: né tránh trong các lượt tướng đánh kế tiếp
+      at(280, () => {
+        addMod(e, 'dodge', 20, 2, 'buff', 'xich-vu:nhan-van');
+        g.ring(e.x, e.y, color);
+        sparks(ex, ey, '#fce7f3', 10, 70);
+        snd.gust(.55);
+      });
+    } else if (idx === 0) {   // Hạc Minh: hai luồng sóng âm
+      snd.screech();
+      [380, 680].forEach(ms => at(ms, () => {
+        fxShock(K, tx, ty, color);
+        snd.thud();
+        dealHit(raw * .45);
+      }));
+    } else {   // Hạc Sí / Tất Sát: bổ nhào xuống mục tiêu
+      moveTo(0, -55, 260, 'ease-out');
+      at(300, () => { moveTo(dashDx, dashDy, 200, 'ease-in'); snd.dive(); });
+      at(520, () => {
+        g.shake();
+        sparks(tx, ty, '#fef3c7', idx === 3 ? 18 : 10, 100);
+        snd.slash();
+        dealHit(raw * (idx === 3 ? 1.3 : 1));
+      });
+      at(740, () => moveTo(0, 0, 260, 'ease-out'));
     }
-    const id = rand(HEROES.map(h => h.id).filter(i => i !== 1));   // Thanh Y (hồi sinh đồng đội) vô nghĩa với boss đơn
-    floatText(e, '💥 ' + ((typeof HERO_ULT_NAME !== 'undefined' && HERO_ULT_NAME[id]) || 'Tuyệt kỹ'));
-    refreshPanel();
-    // Người tung chiêu là 1 "bóng" VÔ HÌNH đứng đúng chỗ boss: chỉ hiện hoạt ảnh/skill của tướng, KHÔNG hiện hình tướng, boss đứng yên (không nhảy/bay theo chiêu)
-    const g = makeUnit('enemy', '', e.x, e.y, 1e15, e.atk, false, '');
-    g.el.classList.add('bb-cast');
-    Object.assign(g, { id, isHero: true, star: 5, def: e.def || 0, spd: e.spd || 0, acc: 99999, crit: e.crit || 0, critDmg: e.critDmg || 0, pierce: e.pierce || 0, tia: 1, rage: 0, sk: skillMultOf(getProg(id).sk,id,undefined,0) * (Number(BOSS_CFG.ultMult) || 1) });
-    try { await ultimate(g, tok); } catch (err) { console.warn('boss ult', err); }
-    finally { g.alive = false; try { g.el.remove(); } catch (x) {} }
-  } else { await attack(e, waveUnits.heroes, 1, e.atk, tok); }
-  refreshPanel();
+    await wait(1120);
+    if (tok === battleToken) dropDeadEffects(foes);
+  } finally { K.done(); }
+}
+
+async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, 'ice');
+  const { at, wait, snd, g, raw, ex, ey, tx, ty, glow, sparks, dealHit } = K;
+  const color = '#67e8f9';
+
+  try {
+    floatText(e, '🐢 ' + LQ_SKILLS[idx]);
+    glow(color, 900, 16);
+    if (idx === 0) {   // Quy Giáp: tăng Thủ và Đỡ Đòn
+      at(270, () => {
+        addMod(e, 'def', Math.max(1, Math.round(e.atk * .12)), 2, 'buff', 'long-quy:quy-giap');
+        addMod(e, 'block', 20, 2, 'buff', 'long-quy:quy-giap');
+        g.ring(e.x, e.y, color);
+        sparks(ex, ey, '#e0f2fe', 12, 65);
+        snd.chime();
+      });
+    } else {
+      const impact = () => { g.shake(); fxShock(K, tx, ty + 20, color); snd.thud(); };
+      if (idx === 1) {   // Phong Vân: hai đợt sóng
+        [380, 680].forEach(ms => at(ms, () => { impact(); dealHit(raw / 2); }));
+      } else {
+        at(560, () => {
+          const before = target.hp;
+          impact();
+          if (idx === 2) {   // Thôn Phệ: hồi nửa lượng HP thực tế mục tiêu mất
+            if (dealHit(raw * .85) && target.hp < before) heal(e, Math.round((before - target.hp) * .5));
+          } else {
+            fxIceBurst(K, tx, ty + 26);
+            dealHit(raw * 1.25);
+          }
+        });
+      }
+    }
+    await wait(idx === 3 ? 1650 : 1100);
+    if (tok === battleToken) dropDeadEffects(foes);
+  } finally { K.done(); }
+}
+
+function cuongNguuSkill(e, tok, idx, foes) {
+  if (idx === 1) return wingSkill(e, tok, 0, foes, '🐂');
+  return kyLanSkill(e, tok, [1, 0, 3, 2][idx], foes, '🐂');
+}
+
+const BOSS_SKILLS = {
+  'Kỳ Lân': { names: KL_SKILLS, fn: kyLanSkill },
+  'Hắc Điêu': { names: HD_SKILLS, fn: hacDieuSkill },
+  'Báo Tuyết': { names: BT_SKILLS, fn: baoTuyetSkill },
+  'Tiên Lộc': { names: TL_SKILLS, fn: tienLocSkill },
+  'Xích Vũ': { names: XV_SKILLS, fn: wingSkill },
+  'Long Quy': { names: LQ_SKILLS, fn: longQuySkill },
+  'Cuồng Ngưu': { names: CN_SKILLS, fn: cuongNguuSkill }
+};
+
+// Mỗi lượt Boss Bang chỉ dùng một chiêu. Mỗi bộ bốn chiêu xuất hiện đủ trước khi xáo lại.
+async function bossAct(e, tok) {
+  if (tok !== battleToken || !bossB || e !== bossB.unit || !e.alive) return;
+  const foes = waveUnits.heroes;
+  if (!foes.some(h => h.alive)) return;
+  const skills = BOSS_SKILLS[GD_BOSS[bossB.k][0]];
+  if (!e.bossSkillQueue?.length) {
+    const order = shuffled(skills.names.map((_, i) => i));
+    if (order[0] === e.skLast) [order[0], order[1]] = [order[1], order[0]];
+    e.bossSkillQueue = order;
+  }
+  e.skLast = e.bossSkillQueue.shift();
+  try { await skills.fn(e, tok, e.skLast, foes); } catch (err) { console.warn('Boss skill', err); }
+  if (tok === battleToken) refreshPanel();
 }
 
 function bbtBeastBar() { }   // đã bỏ thanh nộ của thần thú
@@ -13895,11 +14139,8 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 .gp-tab.on{border-color:#fde047;opacity:1;box-shadow:0 0 8px rgba(253,224,71,.5)}
 .gp-card.cur{border-color:#fde047;box-shadow:0 0 0 1px #fde047}
 .gp-det{margin-top:10px;background:rgba(0,0,0,.35);border:2px solid #a16207;border-radius:10px;padding:8px;font-size:13px;line-height:1.6}
-/* Pháp trận nằm trên mặt đất, các lớp quay trong mặt phẳng trước khi nén theo góc nhìn. */
-.bf-phu{position:absolute;left:50%;top:50%;width:calc(var(--dep,.85)*168px);height:calc(var(--dep,.85)*168px);transform:translate(-50%,-50%) scaleY(.43);pointer-events:none;z-index:0}
-.bf-phu-ring{position:absolute;inset:0;width:100%;height:100%;animation:phuRingSpin var(--period) linear infinite var(--direction,normal)}
-@keyframes phuRingSpin{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.bf-phu-ring{animation:none}}
+.bf-phu{--phap-tran-width:145%;position:absolute;left:50%;top:calc(100% - 10px);width:calc(var(--dep,.85)*168px);height:0;pointer-events:none;z-index:0}
+.bf-unit.dead .bf-phu{visibility:hidden}
 `;
     document.head.appendChild(st);
   }
@@ -14067,8 +14308,8 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
         else if (h.img) sp = `<img src="${h.img}" style="position:absolute;left:0;top:0;height:90px;transform:translateX(-50%);border-radius:14px">`;
       }
     } catch (e) {}
-    st.innerHTML = auraHtml(k) + `<div style="position:absolute;z-index:2;left:50%;top:36%;width:0;height:0;transform:scale(1.5);transform-origin:50% 0;pointer-events:none">${sp}</div>`;
-    const g = st.querySelector('.bf-phu'); if (g) { g.style.top = '79%'; g.style.width = g.style.height = '170px'; }
+    st.innerHTML = `<div style="position:absolute;z-index:2;left:50%;top:36%;width:0;height:0;transform:scale(1.5);transform-origin:50% 0;pointer-events:none">${sp}</div>`;
+    const g = mountPhu(st, k); g.style.top = '79%'; g.style.width = '170px';
     { const sp1 = st.querySelector('.hero-seq'); let tries = 0; const run = () => { if (window._epK !== k || !g || !g.isConnected) return; if (!phuAlign(g, sp1, 1.5) && tries++ < 12) setTimeout(run, 250); }; if (sp1) run(); }   // căn tâm phù vào chân tướng (khung phóng 1.5×)
     PHU_TYPES.forEach(x => { const c = $('ep-d-' + x.k); if (c) c.classList.toggle('sel', x.k === k); });
     const f = $('ep-fx'); if (f) f.innerHTML = `<b style="color:${p.col}">${p.name}</b>: ${p.fx}<br><small>${phuStatsTxt(k)}</small>`;
@@ -14108,67 +14349,17 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
   build();
 
   /* ===== hào quang phù trong trận (tự gắn / gỡ theo trang bị của khung tướng đang đứng) ===== */
-  function phuHost(el) {   // chỗ gắn hào quang: bóng dưới chân tướng (.bf-shadow); không có thì gắn vào đơn vị
-    const sh = el.querySelector('.bf-shadow');
-    if (sh) { try { if (getComputedStyle(sh).position === 'static') sh.style.position = 'relative'; sh.style.overflow = 'visible'; } catch (e) {} return sh; }
-    return el;
-  }
-  const phuRingImages = new Map();
-  const phuRings = [
-    { radius: 149, runes: 48, sides: 12, speed: .35 },
-    { radius: 107, runes: 32, sides: 4, speed: -.65 },
-    { radius: 60, runes: 18, sides: 3, speed: 1.15 }
-  ];
-  function drawPhuRing(color, { radius, runes, sides }) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 320;
-    const ctx = canvas.getContext('2d');
-    ctx.translate(160, 160);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-    for (const r of [radius, radius - 9]) {
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, 2 * Math.PI);
-      ctx.stroke();
-    }
-    ctx.beginPath();
-    for (let i = 0; i < runes; i++) {
-      ctx.save();
-      ctx.rotate(i * 2 * Math.PI / runes);
-      ctx.translate(0, -radius + 4.5);
-      ctx.moveTo(-4, 0);
-      ctx.lineTo(0, -3);
-      ctx.lineTo(4, 0);
-      ctx.lineTo(0, 3);
-      ctx.closePath();
-      ctx.restore();
-    }
-    ctx.stroke();
-    for (let j = 0; j < 2; j++) {
-      ctx.beginPath();
-      for (let i = 0; i < sides; i++) {
-        const angle = (2 * i + j) * Math.PI / sides;
-        const x = Math.cos(angle) * (radius - 13), y = Math.sin(angle) * (radius - 13);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.stroke();
-    }
-    return canvas.toDataURL();
-  }
-  function auraHtml(k) {
+  function mountPhu(host, k, demo = false) {
     const type = pT(k);
-    if (!type) return '';
-    if (!phuRingImages.has(k)) {
-      const layers = phuRings.map(ring => {
-        const period = 2 * Math.PI / Math.abs(ring.speed);
-        const direction = ring.speed < 0 ? 'reverse' : 'normal';
-        return `<img class="bf-phu-ring" alt="" style="--period:${period}s;--direction:${direction}" src="${drawPhuRing(type.col, ring)}">`;
-      });
-      phuRingImages.set(k, layers.join(''));
-    }
-    return `<div class="bf-phu" data-p="${k}" aria-hidden="true">${phuRingImages.get(k)}</div>`;
+    if (!type) return null;
+    const aura = document.createElement('div');
+    aura.className = 'bf-phu';
+    aura.dataset.p = k;
+    aura.setAttribute('aria-hidden', 'true');
+    if (demo) aura.dataset.demo = '1';
+    host.prepend(aura);
+    fxPhapTran(aura, 0, 0, { R: 72, h: 117, n: 16, col: type.col, core: '#ffffff', loop: true });
+    return aura;
   }
   /* ----- CĂN TÂM HÀO QUANG VÀO CHÂN TƯỚNG: người trong khung ảnh thường lệch khỏi giữa khung → đo vị trí chân (tâm các điểm ảnh thấp nhất) rồi dịch hào quang theo ----- */
   const FOOT = {};   // 'url|n' → tỉ lệ vị trí chân trong khung (0..1, ảnh chưa lật); null = đang tải
@@ -14252,11 +14443,12 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
   function demoAura(ov) {   // gắn hào quang demo lên mọi đơn vị là TƯỚNG (có chuỗi khung / thân / ảnh tướng), bỏ qua cọc gỗ, người nộm
     const k = window._phuDemo; if (!k) return;
     ov.querySelectorAll('.bf-unit').forEach(el => {
-      if (!el.querySelector('.bf-sprite .hero-seq, .bf-sprite .hero-body, .bf-sprite .hero-img')) return;
+      if (el.classList.contains('dead') || !el.querySelector('.bf-sprite .hero-seq, .bf-sprite .hero-body, .bf-sprite .hero-img')) return;
       const cur = el.querySelector('.bf-phu');
       if (cur && cur.dataset.p === k && cur.dataset.demo) return;
       if (cur) cur.remove();
-      phuHost(el).insertAdjacentHTML('afterbegin', auraHtml(k).replace('class="bf-phu', 'data-demo="1" class="bf-phu'));
+      mountPhu(el, k, true);
+      alignUnit(el);
     });
   }
   setInterval(function () {
@@ -14269,7 +14461,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
         const cur = u.el.querySelector('.bf-phu'); if (cur && cur.dataset.demo) return;
         const k = (u.alive === false) ? null : phuAuraOf(frameOf(u.id));
         if (cur && (!k || cur.dataset.p !== k)) cur.remove();
-        if (k && !u.el.querySelector('.bf-phu')) phuHost(u.el).insertAdjacentHTML('afterbegin', auraHtml(k));
+        if (k && !u.el.querySelector('.bf-phu')) mountPhu(u.el, k);
       });
       ov.querySelectorAll('.bf-unit').forEach(alignUnit);   // căn tâm phù vào chân từng tướng (kể cả khi tướng đổi hướng)
     } catch (e) {}
