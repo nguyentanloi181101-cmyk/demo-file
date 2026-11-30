@@ -2138,7 +2138,7 @@ class WuxiaFullIconRenderer {constructor() {
     'nhiem-vu': 'quest', 'hop-thu': 'mail', 'su-kien': 'event', 'the-thang': 'chat', 'tui-do': 'bag', 'de-mo': 'demo', 'linh-thu': 'pet', 'gift-code': 'giftcode'
   };
   const renderer = new WuxiaFullIconRenderer();
-  const SIZE = Math.round(256 * Math.min(2, window.devicePixelRatio || 1));
+  const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
   const live = new Set();
 
   function paint(cv, id, time) { renderer.draw(cv.getContext('2d'), id, cv.width, time, { badge: 0 }); }   // chấm đỏ do .badge / .badge-nav của game vẽ
@@ -2149,7 +2149,8 @@ class WuxiaFullIconRenderer {constructor() {
     const id = m && BY_FILE[m[1]]; if (!id) return;
     const cv = document.createElement('canvas');
     if (!cv.getContext('2d')) return;
-    cv.className = 'hi wx-ico'; cv.width = cv.height = SIZE; cv.dataset.wxDone = '1'; cv.dataset.wxIcon = id;
+    const size = renderer.meta[id].group === 'modes' ? 160 : 96;
+    cv.className = 'hi wx-ico'; cv.width = cv.height = Math.round(size * pixelRatio); cv.dataset.wxDone = '1'; cv.dataset.wxIcon = id;
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt || id);
     cv.style.cssText = 'display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1;margin:0 auto;pointer-events:none;-webkit-user-drag:none';
     paint(cv, id, .65); img.replaceWith(cv); live.add(cv);

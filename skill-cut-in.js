@@ -1,7 +1,7 @@
 /* Hiện chân dung và tên tuyệt kỹ trên sân trước khi bắt đầu chiêu. */
 const SkillCutIn = (() => {
   const images = new Map();
-  const portraits = new WeakMap();
+  let portraits = new WeakMap();
   const clamp = x => Math.max(0, Math.min(1, x));
   const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
   const random = seed => {
@@ -14,7 +14,10 @@ const SkillCutIn = (() => {
     if (!images.has(url)) {
       const image = new Image();
       image.decoding = 'async';
-      image.addEventListener('error', () => images.delete(url), { once: true });
+      image.addEventListener('error', () => {
+        if (images.get(url) === image) images.delete(url);
+      }, { once: true });
+      if (images.size >= 4) images.delete(images.keys().next().value);
       images.set(url, image);
       image.src = url;
     }
@@ -22,8 +25,8 @@ const SkillCutIn = (() => {
   }
 
   function sheetPortrait(sheet, image) {
-    if (!image?.naturalWidth || !(sheet.cw > 0 && sheet.ch > 0)) return null;
     if (portraits.has(sheet)) return portraits.get(sheet);
+    if (!image?.naturalWidth || !(sheet.cw > 0 && sheet.ch > 0)) return null;
     const { cw, ch } = sheet;
     const cols = sheet.grid ? sheet.cols : sheet.n;
     const canvas = document.createElement('canvas');
@@ -226,7 +229,7 @@ const SkillCutIn = (() => {
     const width = arena.clientWidth, height = arena.clientHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sheetImage = getImage(sheet?.src);
+    const sheetImage = portraits.has(sheet) ? null : getImage(sheet?.src);
     const still = getImage(body);
     canvas.width = Math.ceil(width * dpr); canvas.height = Math.ceil(height * dpr);
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:180;pointer-events:none';
@@ -273,5 +276,10 @@ const SkillCutIn = (() => {
     });
   }
 
-  return { play };
+  function release() {
+    images.clear();
+    portraits = new WeakMap();
+  }
+
+  return { play, release };
 })();
