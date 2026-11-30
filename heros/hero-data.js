@@ -77,13 +77,7 @@ window.HERO_DATA = {
     "audio": "00-ta-de.mp3?v=1",
     "sprites": {
       "tdeIdle": { "src": "ta-de-idle.webp?v=2", "cw": 298, "ch": 280, "n": 16, "face": "R" },
-      "tdeTele": { "src": "ta-de-tele.webp?v=1", "cw": 296, "ch": 296, "n": 18, "drop": 0.05 },
-      "tdeSlash1": { "src": "ta-de-slash1.webp?v=1", "cw": 264, "ch": 150, "n": 7 },
-      "tdeSlash2": { "src": "ta-de-slash2.webp?v=1", "cw": 256, "ch": 230, "n": 7 },
-      "tdeSlash3": { "src": "ta-de-slash3.webp?v=1", "cw": 238, "ch": 148, "n": 7 },
-      "tdeSlash4": { "src": "ta-de-slash4.webp?v=1", "cw": 248, "ch": 146, "n": 7 },
-      "tdeSlash5": { "src": "ta-de-slash5.webp?v=1", "cw": 244, "ch": 160, "n": 7 },
-      "tdeSlash6": { "src": "ta-de-slash6.webp?v=1", "cw": 240, "ch": 190, "n": 7 }
+      "tdeTele": { "src": "ta-de-tele.webp?v=1", "cw": 296, "ch": 296, "n": 18, "drop": 0.05 }
     },
     "idle": { "sheet": "tdeIdle", "h": 120, "ms": 3300 },
     "ultFn": "taDeUlt",
@@ -211,18 +205,6 @@ window.HERO_DATA = {
         "ch": 336,
         "n": 16,
         "face": "R"
-      },
-      "ttpStorm": {
-        "src": "truong-tam-phong-storm.webp?v=32",
-        "cw": 128,
-        "ch": 128,
-        "n": 16
-      },
-      "ttpBagua": {
-        "src": "truong-tam-phong-bagua.webp?v=32",
-        "cw": 128,
-        "ch": 126,
-        "n": 16
       }
     },
     "idle": {
@@ -365,12 +347,6 @@ window.HERO_DATA = {
         "ch": 220,
         "n": 25,
         "face": "R"
-      },
-      "tlDragon": {
-        "src": "rong-bay-idle.webp?v=1",
-        "cw": 307,
-        "ch": 204,
-        "n": 25
       }
     }
   },
@@ -392,8 +368,7 @@ window.HERO_DATA = {
     "sprites": {
       "dpIdle": { "src": "dong-phuong-idle.webp?v=51", "cw": 334, "ch": 225, "n": 20, "drop": 0.03, "face": "R" },
       "dpCast": { "src": "dong-phuong-ult.webp?v=51", "cw": 334, "ch": 225, "n": 16, "drop": 0.03 },
-      "dpClone": { "src": "dong-phuong-clone.webp?v=51", "cw": 366, "ch": 217, "n": 18 },
-      "dpFire": { "src": "dong-phuong-fire.webp?v=51", "cw": 260, "ch": 206, "n": 20 }
+      "dpClone": { "src": "dong-phuong-clone.webp?v=51", "cw": 366, "ch": 217, "n": 18 }
     },
     "idle": { "sheet": "dpIdle", "h": 138, "ms": 1800 },
     "ultFn": "fireWebUlt",
@@ -416,8 +391,7 @@ window.HERO_DATA = {
     "audio": "10-tieu-yeu.mp3?v=2",
     "sprites": {
       "tyCast": { "src": "tieu-yeu-ult.webp?v=50", "cw": 269, "ch": 202, "n": 20, "drop": 0.03 },
-      "tyIdle": { "src": "tieu-yeu-idle.webp?v=51", "cw": 269, "ch": 202, "n": 10, "drop": 0.03, "face": "R" },
-      "tyOrb": { "src": "tieu-yeu-orb.webp?v=52", "cw": 342, "ch": 300, "n": 20 }
+      "tyIdle": { "src": "tieu-yeu-idle.webp?v=51", "cw": 269, "ch": 202, "n": 10, "drop": 0.03, "face": "R" }
     },
     "idle": { "sheet": "tyIdle", "h": 124, "ms": 1800 },
     "ultFn": "tieuYeuUlt",
@@ -608,9 +582,7 @@ window.HERO_DATA = {
     "tia": 1,
     "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Cửu U Ma Thủ" },
     "sprites": {
-      "maIdle": { "src": "ma-ton-idle.webp?v=1", "cw": 307, "ch": 256, "n": 20, "face": "R" },
-      "maHand": { "src": "ma-ton-ult.webp?v=1", "cw": 219, "ch": 256, "n": 28 },
-      "maPortal": { "src": "cong-chieu-mo-idle.webp?v=1", "cw": 256, "ch": 256, "n": 24 }
+      "maIdle": { "src": "ma-ton-idle.webp?v=1", "cw": 307, "ch": 256, "n": 20, "face": "R" }
     },
     "idle": { "sheet": "maIdle", "h": 125, "ms": 1700 },
     "ultFn": "maTonUlt",
@@ -766,15 +738,6 @@ window.HERO_DATA = {
       "grid": true,
       "cols": 3,
       "rows": 2
-    },
-    "LTPFx": {
-      "src": "luc-tieu-phung-fx.png?v=20261129ltp3",
-      "cw": 362,
-      "ch": 362,
-      "n": 12,
-      "grid": true,
-      "cols": 6,
-      "rows": 2
     }
   },
   "idle": {
@@ -835,15 +798,6 @@ window.HERO_DATA = {
       "ch": 320,
       "n": 16,
       "face": "R"
-    },
-    "TMXTFx": {
-      "src": "tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1",
-      "cw": 341.3333333333333,
-      "ch": 341,
-      "n": 12,
-      "grid": true,
-      "cols": 6,
-      "rows": 2
     }
   },
   "idle": {

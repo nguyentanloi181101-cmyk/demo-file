@@ -210,7 +210,6 @@ window.GP = (function () {
     sprites: {
       dtgIdle: { src: 'duong-tang-idle.webp?v=1',     cw: 339, ch: 300, n: 20, drop: 0.15 },   // 6780×300 = 20 khung đứng yên
       dtgUlt:  { src: 'duong-tang-ult.webp?v=1',      cw: 307, ch: 256, n: 20 },               // 6140×256 = 20 khung: 0-3 lao tới • 4-10 giơ tích trượng • 11-14 nện xuống • 15-19 thu thế
-      dtgForm: { src: 'duong-tang-phaptran.webp?v=1', cw: 307, ch: 256, n: 20 }                // 6140×256 = 20 khung pháp trận vàng
     },
     skillConfig: { DTA_MULT: 1.8, DTA_HITS: 3, DTA_ACC_DOWN: 0.5, DTA_DODGE_DOWN: 0.3, DTA_TURNS: 2 }
   });
@@ -461,8 +460,7 @@ window.GP = (function () {
     tia: 1, role: 'sup', startRage: 100,
     constants: { lv: 1, star: 1, border: 'purple', ultName: 'Thủy Triều Cuồng Nộ' },
     idle: { sheet: 'ttinhIdle', h: 130, ms: 1440 }, ultFn: 'thuyTinhUlt', audio: 'thuy-tinh-ult.mp3?v=2',
-    sprites: { ttinhIdle: {"src":"thuy-tinh-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
-      ttinhWave: { src: 'thuy-tinh-ult.webp?v=1', cw: 385, ch: 369, n: 13, face: 'R' } },
+    sprites: { ttinhIdle: {"src":"thuy-tinh-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"} },
     skillConfig: { TTINH_HITS: 3, TTINH_STUN: 1 }
   });
 
@@ -493,7 +491,7 @@ window.GP = (function () {
     stats:{hp:6000,atk:800,spd:1600},combat:{def:300,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'atk',tia:1,constants:{lv:1,star:1,border:'orange',ultName:'Hỏa Diệm Pháo'},
     idle:{sheet:'hdeIdle',h:130,ms:1900},ultFn:'hoaDeUlt',audio:'hoa-de-ult.mp3',
-    sprites:{hdeIdle:{src:'hoa-de-idle.webp',cw:300,ch:256,n:20,face:'R'},hdeUlt:{src:'hoa-de-ult.webp',cw:300,ch:256,n:20,face:'R'},hdeFx:{src:'hoa-de-fx.webp',cw:512,ch:512,n:20,face:'R'}},
+    sprites:{hdeIdle:{src:'hoa-de-idle.webp',cw:300,ch:256,n:20,face:'R'},hdeUlt:{src:'hoa-de-ult.webp',cw:300,ch:256,n:20,face:'R'}},
     skillConfig:{HDE_HITS:4,HDE_BURN_TURNS:2,HDE_BURN_PCT:.15}
   });
   // === ĐÃ XOÁ THANH Y (id 1) khỏi danh sách tướng: không còn trong kho tướng, chiêu mộ, đội hình ===
@@ -503,8 +501,8 @@ window.GP = (function () {
   // Tướng CŨ (id 0-34): id cũ vẫn là khóa lưu tiến trình / cấu hình admin nên KHÔNG đổi; cặp ID mới khai ở bảng HERO_UID dưới đây (admin.html có bảng y hệt).
   // Tướng MỚI: id = ID số 5 chữ số + trường key = ID chữ. Sai 1 trong 2 (hoặc trùng) → bộ nạp BỎ tướng đó và báo lỗi trong Console.
   const joinName = s => String(s || '').replace(/Đ/g, 'D').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2},"LTPFx":{"src":"luc-tieu-phung-fx.png?v=20261129ltp3","cw":362,"ch":362,"n":12,"grid":true,"cols":6,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTFx": {"src":"tay-mon-xuy-tuyet-fx.png?v=20261129tmxt1","cw":341.3333333333333,"ch":341,"n":12,"grid":true,"cols":6,"rows":2}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "body":"phong-thanh-duong.webp?v=20261129body2", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src":"phong-thanh-duong-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}, "PTDCast": {"src":"phong-thanh-duong-ult.webp?v=20261129body2","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
@@ -4766,7 +4764,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
 
 /* === ta-de === */
 /* TÀ ĐẾ (id 0): tuyệt kỹ Tử Kiếm Hoa Vũ
-   Chuỗi khung: SEQ.tdeIdle (đứng yên) • 18 bước tan biến/hiện ra từ sprite idle hiện có (không cần ảnh dịch chuyển riêng) • SEQ.tdeSlash1..6 (6 kiểu chém tím, mỗi kiểu 7 khung)
+   Chuỗi khung: SEQ.tdeIdle (đứng yên) • 18 bước tan biến/hiện ra từ sprite idle hiện có (không cần ảnh dịch chuyển riêng) • nhát chém tím vẽ bằng Canvas
    Trình tự (ms tính từ lúc bắt đầu tiếng, khớp heros/ta-de/00-ta-de.mp3): tan thành sương tím → hiện ra sau đội hình địch → đội ta +TADE_PIERCE Phá giáp
    → TADE_HITS nhát chém từ nhiều hướng (mỗi nhát: toàn địch -TADE_SLOW Tốc, BỎ QUA bất tử) → dịch chuyển về chỗ cũ.
    Tham số chỉnh ở admin.html → tab "Chiêu thức & chiến đấu" → Tà Đế. */
@@ -5926,7 +5924,7 @@ async function phamDaoUlt(u, tok) {
 var dragonUlt = phamDaoUlt;   // giữ tên cũ để index.html gọi dragonUlt() vẫn chạy; nên đổi sang phamDaoUlt()
 
 /* === LAM LONG (rồng của THỦY LONG): rồng 3D lượn trên bầu trời, vẽ bằng canvas (~20 000 hạt) ===
-   Thay cho chuỗi ảnh SEQ.tlDragon cũ. mount(parent, flip) trả về { el, stop }. */
+   mount(parent, flip) trả về { el, stop }. */
 const LamLong = (() => {
   const T = Math.PI * 2;
   const R = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -6174,11 +6172,11 @@ const LamLong = (() => {
 
 /* === dong-phuong-co-nuong === */
 /* ĐÔNG PHƯƠNG CÔ NƯƠNG (id 9): tuyệt kỹ phân thân + lốc lửa
-   Toàn bộ hình ảnh là chuỗi khung (SEQ.dpIdle / dpCast / dpClone / dpFire trong js/heroes/hero-seq.js).
+   Dáng đứng, tung chiêu và phân thân dùng chuỗi khung. Hiệu ứng lụa đỏ dùng Canvas.
    Đã xóa mạng lửa 3D bằng canvas và ngọn lửa/đốm lửa trên đầu cũ. */
 
     // Đứng TẠI CHỖ tung chiêu (SEQ.dpCast, 16 khung) -> PHÂN THÂN (SEQ.dpClone, 18 khung) lao sang đội địch
-    // -> phân thân tới nơi, lốc lửa (SEQ.dpFire, 20 khung) bùng lên trên MỖI địch.
+    // -> phân thân tới nơi, lụa đỏ bùng lên trên MỖI địch.
     // Thứ tự: KHI BẮT ĐẦU ULTI toàn bộ địch dính hiệu ứng "giảm máu" (đánh dấu 🔥↓) -> các tia gây sát thương
     // (mỗi địch chịu HTT_FLAT + Công bản thân, chuẩn, bỏ qua giáp, mỗi tia 1 lần) -> HẾT LƯỢT ĐÁNH mới trừ HTT_HP_PCT (50%) HP hiện tại.
     // 50% HP là hiệu ứng CỘNG THÊM, không nằm trong sát thương của tia.
@@ -6270,7 +6268,7 @@ const LamLong = (() => {
       }
     }
 
-/* Procedural 3D implosion projected onto Canvas 2D; no dependencies. (Hiệu ứng tuyệt kỹ Tiểu Yêu, thay cho chuỗi ảnh SEQ.tyOrb) */
+/* Procedural 3D implosion projected onto Canvas 2D; no dependencies. (Hiệu ứng tuyệt kỹ Tiểu Yêu) */
 const Implosion3D = (() => {
   const TAU = Math.PI*2, duration = 2.8;
   const sat = x => Math.max(0,Math.min(1,x));
@@ -8114,7 +8112,7 @@ async function luctieuphungUlt(u, tok) {
   const LTP_DODGE=cpParam(u,'LTP_DODGE',window.LTP_DODGE), LTP_ATK=cpParam(u,'LTP_ATK',window.LTP_ATK);
 
   const g=nt(u), targets=g.es(); if (!targets.length) return;
-  const S=SEQ.LTPCast,F=SEQ.LTPFx, cast=seqOverlay(u,S,174), oldZ=u.el.style.zIndex;
+  const S=SEQ.LTPCast, cast=seqOverlay(u,S,174), oldZ=u.el.style.zIndex;
   cast.el.classList.add('bf-ltp-cast');
   const wait=ms=>new Promise(r=>setTimeout(r,seqT(ms))), n=Math.max(1,Math.floor(LTP_HITS));
   const castWindup=[145,165];
@@ -8132,8 +8130,9 @@ async function luctieuphungUlt(u, tok) {
     const b=g.box0(targets);
     ltpFireFx(g,tok,b);
     let hits=0;
+    const fireSteps = 12;
     const ST=1.8;   // kéo dài nhịp ulti để mưa lửa và phượng hoàng kịp thể hiện
-    for(let i=0;i<F.n;i++){
+    for(let i=0;i<fireSteps;i++){
       if(i===3) cast.show(3);
       if(i===5) cast.show(4);
       if(i===9) cast.show(5);
@@ -9532,7 +9531,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
       }
     }
 /* === duong-tang (tuyệt kỹ Đường Tăng) === */
-/* ĐƯỜNG TĂNG (id 26, hỗ trợ): CHẠY QUA đội địch (SEQ.dtgUlt khung 0-3), đứng GIỮA đội hình, giơ tích trượng (4-10) rồi NỆN XUỐNG (11-14): pháp trận vàng (SEQ.dtgForm, 20 khung)
+/* ĐƯỜNG TĂNG (id 26, hỗ trợ): CHẠY QUA đội địch (SEQ.dtgUlt khung 0-3), đứng GIỮA đội hình, giơ tích trượng (4-10) rồi NỆN XUỐNG (11-14): pháp trận vàng (Canvas)
    hiện 1 cái DƯỚI ĐẤT + 1 cái TRÊN TRỜI úp ngược xuống, bao tròn toàn địch → DTA_HITS lần sát thương lên TOÀN địch (tổng HL × Công)
    + toàn địch -DTA_ACC_DOWN Chuẩn, -DTA_DODGE_DOWN Né (DTA_TURNS hiệp) → thu thế chạy về (15-19). Tham số: skillConfig (DTA_*) hoặc admin → tab Chiêu thức. Âm thanh: heros/duong-tang/duong-tang-ult.mp3 */
     async function duongTangUlt(u, tok) {
@@ -9540,7 +9539,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
   const DTA_ACC_DOWN=cpParam(u,'DTA_ACC_DOWN',window.DTA_ACC_DOWN), DTA_DODGE_DOWN=cpParam(u,'DTA_DODGE_DOWN',window.DTA_DODGE_DOWN);
 
       const g = nt(u), { W, H, base, made } = g, es0 = g.es(); if (!es0.length) return;
-      const S = SEQ.dtgUlt, I = SEQ.dtgIdle, SF = SEQ.dtgForm, timers = [], oldZ = u.el.style.zIndex;
+      const S = SEQ.dtgUlt, I = SEQ.dtgIdle, timers = [], oldZ = u.el.style.zIndex;
       const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
       const nHit = Math.max(1, Math.floor(DTA_HITS)), per = u.atk * (u.sk || 1) / nHit;
       const idleH = (SEQ_IDLE[u.id] && SEQ_IDLE[u.id].h) || 130, castW = Math.round(S.cw * idleH / I.ch);

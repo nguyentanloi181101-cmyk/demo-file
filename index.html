@@ -19,7 +19,7 @@
 </head>
 <body>
   <div id="local-asset-notice" hidden style="position:fixed;inset:0 0 auto;z-index:2147483647;padding:12px;background:#271a12;color:#fff3d8;text-align:center;font:16px system-ui">
-    Để tải đầy đủ ảnh và âm thanh, hãy chạy <strong>tools\mo-game-local.cmd</strong> trong thư mục game.
+    Để tải đầy đủ ảnh và âm thanh, hãy chạy <strong>node tools/mo-game-local.cjs</strong> hoặc <strong>py -3 tools/mo-game-local.py</strong> trong thư mục game.
     Nếu máy chủ đã chạy, <a href="http://127.0.0.1:8765/index.html" style="color:#ffdc8a">mở game trên localhost</a>.
   </div>
   <script>
@@ -440,11 +440,11 @@
   </div></div>
 
   <!-- ===== SCRIPT: nạp theo đúng thứ tự (các file dùng chung biến toàn cục, KHÔNG đổi thứ tự) ===== -->
-  <script src="heros/hero-data.js?v=20261130-lac-long-ta-de"></script>   <!-- dữ liệu 18 tướng -->
+  <script src="heros/hero-data.js?v=20261130-skill-sheet-cleanup"></script>   <!-- dữ liệu 18 tướng -->
   <script src="cong-phap-data.js?v=20261130-vtd"></script>
   <script src="battle-quality.js?v=20261128d30"></script>
   <script src="bamboo-countdown.js?v=4"></script>
-  <script src="hero-perf.js?v=20261130-direct-assets"></script>
+  <script src="hero-perf.js?v=20261130-skill-sheet-cleanup"></script>
   <script src="functions/rewards.js?v=20261130-beast-roster"></script>
   <script src="item-icons.js?v=2"></script>
   <script src="game-icon-art.js?v=4"></script>
@@ -459,7 +459,7 @@
   <script src="nhat-kiem-tay-lai.js?v=1"></script>
   <script src="hoa-vu-lien-chau.js?v=2"></script>
   <script src="mountain-river-ult.js?v=2"></script>
-  <script src="game.js?v=20261130-mobile-ui-beast-roster"></script>
+  <script src="game.js?v=20261130-skill-sheet-cleanup"></script>
 <script src="home-icons.js?v=3"></script>
   <script src="demo.js?v=20261130-floor75"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
