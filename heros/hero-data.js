@@ -73,7 +73,7 @@ window.HERO_DATA = {
     "stats": { "hp": 2800, "atk": 340, "spd": 60 },
     "combat": { "def": 30, "dodge": 10, "acc": 300, "crit": 40, "critDmg": 4, "tough": 5, "pierce": 30, "block": 0 },
     "tia": 1,
-    "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Tà Đế Ngũ Trảm" },
+    "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Tử Kiếm Hoa Vũ" },
     "audio": "00-ta-de.mp3?v=1",
     "sprites": {
       "tdeIdle": { "src": "ta-de-idle.webp?v=2", "cw": 298, "ch": 280, "n": 16, "face": "R" },

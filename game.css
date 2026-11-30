@@ -871,11 +871,7 @@
 /* ---- Chuỗi ảnh dịch chuyển ---- */
 .pd-fx{position:absolute;pointer-events:none;z-index:95;background-image:var(--pd-ult);background-repeat:no-repeat;background-size:500% 400%;transform:translate(-50%,-50%)}
 
-/* ---- Kiếm xoay + tàn ảnh ---- */
-.pd-pivot{position:absolute;width:0;height:0;pointer-events:none;z-index:125;will-change:transform}
-.pd-sword{position:absolute;background-image:var(--pd-sword);background-repeat:no-repeat;background-size:100% 100%;filter:drop-shadow(0 0 8px #ef4444) drop-shadow(0 0 7px #b91c1c)}
-.pd-trail{position:absolute;pointer-events:none;z-index:92;border-radius:50%;transform:translate(-50%,-50%);
-  -webkit-mask-image:radial-gradient(circle,transparent 4%,#000 22%,#000 92%,transparent 100%);mask-image:radial-gradient(circle,transparent 4%,#000 22%,#000 92%,transparent 100%)}
+.pd-spin{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:125}
 
 /* ---- Dấu giảm HP (vết chém đỏ, không dùng emoji) ---- */
 .pd-mark{position:absolute;right:-4px;top:-6px;width:20px;height:20px;pointer-events:none;z-index:80}
@@ -1471,6 +1467,8 @@
 /* BOSS BANG trên sàn PVE: boss cỡ lớn + thanh nộ thần thú. (Phần còn lại dùng css/battle/battle.css) */
 .bf-unit.bossu{width:210px;height:180px}
 .bf-unit.bossu .bf-sprite{top:14px;bottom:9px;font-size:0}
+.bf-unit.bossu.bf-hac-dieu{--hac-dieu-lift:76px}
+.bf-unit.bossu.bf-hac-dieu .bf-sprite{translate:0 calc(-1 * var(--hac-dieu-lift))}
 .bf-unit.bossu .bf-sprite .tt-img,.bf-unit.bossu .bf-sprite .ct-wrap{display:block;width:100%;height:100%}
 .bf-unit.bossu .bf-sprite .tt-img{object-fit:contain;object-position:center bottom}
 .bf-unit.bossu.flip .bf-sprite .tt-img{scale:-1 1}
