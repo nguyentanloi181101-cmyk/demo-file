@@ -9991,7 +9991,7 @@ cfgOnApply(() => {
         return { h, hp: Math.round(num(m.hp)), atk: Math.round(num(m.atk)), def: Math.round(num(m.def)), spd: num(m.spd) || h.spd, dodge: num(m.dodge), acc: num(m.acc), crit: num(m.crit), critDmg: num(m.critDmg), tough: num(m.tough), pierce: num(m.pierce), tia: Math.max(1, Math.floor(num(m.tia)) || h.tia || 1), block: num(m.block), heal: Math.max(0, Math.round(num(m.heal))), sk: Math.max(1, num(m.sk)), star: Math.max(1, num(m.star)), cpTier: cpClamp(m.cpTier) };
       }).filter(Boolean);
       if (!stats.length) return null;
-      return { real: true, beast: (TT_SLUG[x.beast] ? x.beast : ''), pt: Array.isArray(x.pt) ? x.pt.slice(0, 20).filter(p => p && TT_PT.includes(p.n)).map(p => ({ n: p.n, v: num(p.v), pts: !!p.pts })) : [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
+      return { real: true, beast: '', pt: [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
                name: pvCleanName(x.name) || 'Người chơi', lvl: Math.max(1, Math.floor(num(x.lvl)) || 1), power: stats.reduce((a, s) => a + unitPower(s), 0) };
     }
     const pvpKeyOf = d => { const v = d.data().rank; return (typeof v === 'number' && isFinite(v)) ? v : 1e9; };
@@ -10036,7 +10036,7 @@ cfgOnApply(() => {
         const k = Math.max(0.02, (T - F) / Math.max(1, V));
         return { h, hp: Math.max(1, Math.round(s.hp * k)), atk: Math.max(1, Math.round(s.atk * k)), def: Math.max(0, Math.round(s.def * k)), spd: s.spd || h.spd, dodge: s.dodge || 0, acc: s.acc || 0, crit: s.crit || 0, critDmg: s.critDmg || 0, tough: s.tough || 0, pierce: s.pierce || 0, tia: Math.max(1, Math.floor(s.tia || h.tia || 1)), block: s.block || 0, heal: Math.max(0, Math.round((s.heal || 0) * k)), sk: Math.max(1, (typeof skillMult === 'function' ? skillMultOf(getProg(h.id).sk,h.id,undefined,0) : 1) || 1), star: 5 };
       });
-      const beasts = Object.keys(TT_SLUG), beast = r() < 0.7 ? beasts[Math.floor(r() * beasts.length)] : '';
+      const beast = '';
       return { real: false, bot: true, beast, pt: [], uid: 'bot_' + i, rank, steps: 0, heroes: stats.map(s => s.h), stats, name: pvpBotName(i), lvl: Math.max(5, Math.round(accLevel * Math.min(1.4, Math.max(0.6, f)) + Math.floor(r() * 5) - 2)), power: stats.reduce((a, s) => a + unitPower(s), 0) };
     }
     // Bảng xếp hạng: [{ id, key, doc }] đã sắp (khóa tăng dần; trùng khóa thì theo uid để ổn định)
@@ -10241,7 +10241,7 @@ cfgOnApply(() => {
       return `<div class="pi-c" style="--rc:${ROLE_COLOR[rl] || '#b45309'}" onclick="scToast('${tip}')"><div class="pi-p">${heroIcon(h)}</div><div class="pi-st">${pvStars(star)}</div>${piRole(h.id)}</div>`;
     }
     const piEmpty = add => `<div class="pi-c empty${add ? ' add' : ''}"${add ? ' onclick="pvClose();openTeam()"' : ''}>${add ? '<span>+</span>' : ''}</div>`;
-    const piBeast = name => name && TT_SLUG[name] ? `<div class="pi-c beast" style="--rc:#7c3aed" onclick="scToast('Thần thú ${name}')"><div class="pi-p">${ttImg(name)}</div></div>` : piEmpty(false);
+    const piBeast = name => !TT_BEASTS.length ? '' : name && TT_SLUG[name] ? `<div class="pi-c beast" style="--rc:#7c3aed" onclick="scToast('Thần thú ${name}')"><div class="pi-p">${ttImg(name)}</div></div>` : piEmpty(false);
     const piSlots = (cells, beast) => { while (cells.length < 5) cells.push(piEmpty(false)); return `<div class="pi-row">${cells.slice(0, 5).join('')}${beast}</div>`; };
     const piTip = (h, hp, atk, def) => `${h.name}: HP ${fmtN(hp)} • Công ${fmtN(atk)} • Thủ ${fmtN(def)}`;
     const piShell = body => `<div class="pi-wrap"><div class="pi-head"><button class="pi-back" onclick="pvClose()">Trở về</button><div class="pi-title">Thông Tin Thi Đấu</div></div>${body}</div>`;
@@ -12241,7 +12241,7 @@ cfgOnApply(() => {
 });
 const gdBossHp = (k, ct) => BOSS_CFG.baseHp * Math.pow(BOSS_CFG.hpMult, k) * (ct ? BOSS_CFG.ctMult : 1);
 const gdBossAtk = (k, ct) => Math.round(gdBossHp(k, 0) / BOSS_CFG.atkDiv) * (ct ? BOSS_CFG.ctMult : 1);   // sát thương 1 đòn lên 1 tướng
-const gdDrops = k => { const b = GD_BOSS[k][0]; return (k < 4 ? GD_DROPS_LOW : GD_DROPS_HIGH).map(n => n.indexOf('{boss}') >= 0 ? [n.replace('{boss}', b), '🔮'] : [n, GD_DROP_ICO[n] || '🎁']); };
+const gdDrops = k => { const b = GD_BOSS[k][0]; return (k < 4 ? GD_DROPS_LOW : GD_DROPS_HIGH).map(n => n.indexOf('{boss}') >= 0 ? [n.replace('{boss}', b), '🔮'] : [n, GD_DROP_ICO[n] || '🎁']).filter(([name]) => !name.startsWith('Châu ') || ttBeast(name.slice(5))); };
 let bbTab = 'thuong', bbCur = null;
 const bbDaily = () => { const v = Math.floor(Number(BOSS_CFG.daily)); return isFinite(v) && v >= 0 ? v : 2; };   // số lượt đánh boss/ngày (admin chỉnh)
 function gdTick() {   // đổi ngày: +lượt; thứ 2 & thứ 5 3h: boss hồi đầy; 12h: kết thúc đấu giá
@@ -12348,7 +12348,7 @@ function bbFight() {
   if (s.left < 1) return scToast('Hết lượt hôm nay'); if (cur <= 0) return scToast('Boss đã bị hạ');
   if (!team.length) return scToast('Chưa có tướng trong đội');
   battleToken++; battleFast = false; busy = false; currentWave = 1; currentStage = 1; currentBattle = 1;
-  bossB = { k, ct, key, mx, cur, gb: gdBonus(), unit: null, tt: (typeof ttSt === 'function') ? ttSt().tt.cur : null, ttRage: 0, fin: false };
+  bossB = { k, ct, key, mx, cur, gb: gdBonus(), unit: null, tt: ttMine()?.beast ?? null, ttRage: 0, fin: false };
   document.getElementById('bf-units').innerHTML = '';
   const sel = teamSel(), pos = HERO_POS[Math.min(5, Math.max(1, sel.length))].map(p => [p[0], p[1] + HERO_DY]);
   const _tm = ttMine(); ttSetupUI(_tm, null);   // chỉ thần thú của mình (bệ trái); không dựng bệ thần thú địch
@@ -13755,17 +13755,7 @@ function bossFinish(title) {
 ;
 /* === js/social/thanthu.js === */
 /* THẦN THÚ (Bang Hội): 18 thần thú, cấp / sao / phụ thể (Lĩnh Ngộ), Cấm Địa (nhận mảnh) */
-const TT_BEASTS = [   // [tên, hạng, mảnh cần, icon, [hiệu quả phụ thể: tên, giá trị, là điểm?]]
-  ['Kỳ Lân', 'A+', 0, '🦄', [['Bạo Tức', 10], ['Cường Công', 5]]], ['Xích Vũ', 'A+', 30, '🦅', [['Kích Phá', 2000, 1], ['Cường Công', 8], ['Đẩy Lui', 10]]],
-  ['Tiên Lộc', 'A+', 40, '🦌', [['Kích Sát', 10], ['Bạo Tức', 10], ['Cấp Tốc', 5]]], ['Long Quy', 'A+', 50, '🐢', [['Chiến Thuẫn', 15], ['Thần Thuẫn', 15], ['Kích Phá', 3000, 1]]],
-  ['Báo Tuyết', 'A+', 100, '🐆', [['Thần Tốc', 4], ['Cấp Tốc', 8], ['Bạo Tức', 12], ['Tinh Chuẩn', 15]]], ['Hắc Điêu', 'A+', 150, '🦅', [['Thần Tốc', 8], ['Sát Lục', 12], ['Ẩn Thân', 12], ['Tàn Ảnh', 10]]],
-  ['Cuồng Ngưu', 'A+', 150, '🐂', [['Trợ Tốc', 8], ['Cường Công', 12], ['Thần Thuẫn', 10], ['Kích Phá', 5000, 1]]], ['Lân Sư', 'A+', 200, '🦁', [['Thần Tốc', 11], ['Trợ Tốc', 11], ['Cấp Tốc', 11], ['Gia Tốc', 11]]],
-  ['Thiên Lân', 'S', 250, '🦄', [['Tàn Ảnh', 25], ['Cường Công', 10], ['Bạo Tức', 15], ['Trợ Tốc', 5]]], ['Xích Tinh', 'S', 250, '🦩', [['Kích Phá', 10000, 1], ['Cường Công', 12], ['Đẩy Lui', 20], ['Trợ Tốc', 5]]],
-  ['Kim Quy', 'S', 250, '🐢', [['Thần Thuẫn', 25], ['Chiến Thuẫn', 25], ['Tàn Ảnh', 25], ['Ngự Thuẫn', 20]]], ['Thiên Lộc', 'S', 250, '🦌', [['Kích Sát', 20], ['Bạo Tức', 30], ['Kích Phá', 20000, 1], ['Cấp Tốc', 10]]],
-  ['Mai Hoa Báo', 'S', 250, '🐆', [['Thần Tốc', 10], ['Cấp Tốc', 12], ['Bạo Tức', 22], ['Tinh Chuẩn', 30]]], ['Tử Sắc Điêu', 'S', 250, '🦅', [['Cấp Tốc', 14], ['Kích Phá', 40000, 1], ['Bạo Tức', 24], ['Tàn Ảnh', 30]]],
-  ['Nham Ngưu', 'S', 250, '🐂', [['Chiến Thuẫn', 30], ['Thần Tốc', 12], ['Bạo Tức', 25], ['Kích Sát', 25]]], ['Thiên Niên Thú', 'S', 250, '🦁', [['Thần Tốc', 13], ['Cấp Tốc', 13], ['Bạo Tức', 20], ['Cường Công', 25]]],
-  ['Địa Niên Thú', 'S', 250, '👹', [['Trợ Tốc', 13], ['Gia Tốc', 13], ['Kích Phá', 20000, 1], ['Tàn Ảnh', 22]]], ['Kim Sư', 'S', 250, '🦁', [['Trợ Tốc', 12], ['Tàn Ảnh', 25], ['Kích Phá', 40000, 1], ['Cường Công', 20]]], ['Tản Viên Thần', 'S', 250, '🗿', [['Thần Thuẫn', 20], ['Thần Tốc', 11], ['Ngự Thuẫn', 25], ['Kỳ Thuẫn', 25]]], ['Giáp Thìn', 'S', 250, '🐉', [['Cấp Tốc', 12], ['Kích Sát', 25], ['Bạo Tức', 23], ['Cường Công', 23]]],
-  ['Cửu Vỹ Hồ', 'S', 250, '🦊', [['Thần Tốc', 12], ['Tàn Ảnh', 24], ['Kỳ Thuẫn', 25], ['Cường Công', 20]]], ['Hỏa Kỳ Lân', 'S', 250, '🔥', []], ['Khổng Tước', 'S', 250, '🦚', [['Thần Tốc', 17], ['Cấp Tốc', 17], ['Trợ Tốc', 14], ['Cường Công', 30]]]];
+const TT_BEASTS = [];
 /* ===== Admin chỉnh được (admin.html → tab "Thần Thú"): tt.beasts.<tên> = { rank, shards, fx: [{n,v,p}] } và tt.<tham số công thức> ===== */
 const TT_BEASTS_DEF = JSON.parse(JSON.stringify(TT_BEASTS));
 const TT_P_DEF = { capBase: 20, capPer: 20, needMul: 2.7, needAdd: 100, hpPer: 963.5, starGrow: 0.15, sMul: 1.5, ptsMul: 0.4008, healDiv: 5, phaPer: 800, dodgePer: 10, maxStar: 15, sSlots: 5, starLinh: 10, starDa: 400, freeMin: 2, rerollCost: 500, histMax: 30, pct1: 5, pct2: 10, pct3: 15, pct4: 20, pct5: 25, pct6: 30, pct7: 35, rate7: 1, rate6: 3, rate5: 5, rate4: 10, rate3: 50, rate2: 90, rate1: 100, hpct1: 30, hpct2: 50, hpct3: 100, hpct4: 150, hpct5: 200, hpct6: 250, hpct7: 300 };
@@ -13823,7 +13813,6 @@ const TT_VER = { 'long-quy': 28, 'cuong-nguu': 29, 'cuu-vi-ho': 30, 'khong-tuoc'
 const ttFrame = (sl, i) => { i %= ttN(sl); const g = TT_GAP[sl]; while (g && i > 0 && g.includes(i)) i--; return `giao-dien/bang-hoi/thanthu/seq/${sl}-${String(i).padStart(2, '0')}.webp?v=${TT_VER[sl] || 27}`; };
 const ttWarm = sl => { if (ttWarm.d[sl]) return; ttWarm.d[sl] = 1; const a = []; for (let i = 0; i < ttN(sl); i++) a.push(ttFrame(sl, i)); GP.add(a, 0); };   // nạp 16 khung của loài đang hiển thị
 ttWarm.d = {};
-TT_SEQ.forEach(sl => GP.add((() => { const a = []; for (let i = 0; i < ttN(sl); i++) a.push(ttFrame(sl, i)); return a; })(), 2));   // nạp ngầm; loài đang xem được nâng lên prio 0 qua ttWarm
 let ttSeqI = 0;
 setInterval(() => { const l = document.querySelectorAll('img[data-seq]'); if (!l.length) return; ttSeqI = (ttSeqI + 1) % 400; l.forEach(im => { im.src = ttFrame(im.dataset.seq, ttSeqI); }); }, TT_SEQ_MS);
 /* === THẦN THÚ: HOẠT HÌNH BẰNG RIG XƯƠNG (JSON) thay cho chuỗi ảnh — dùng cho MỌI thần thú ===
@@ -14046,7 +14035,10 @@ const ttItem = (s, n) => (s.kho[n] && s.kho[n].qty) || 0;
 const ttTake = (s, n, q) => { s.kho[n].qty -= q; };
 let ttTab = 'thu', ttTimerOn = false;
 const ttHome = () => { const d = document.getElementById('tt-body'); return d; };
-function openThanThu() { ttSt(); renderThanThu(); switchScreen('thanthu'); }
+function openThanThu() {
+  if (!TT_BEASTS.length) return scToast('Hiện chưa có Thần Thú');
+  ttSt(); renderThanThu(); switchScreen('thanthu');
+}
 function ttTabSet(t) { ttTab = t; renderThanThu(); }
 function ttSlotDesc(sl) { if (!sl) return 'Trống'; const m = TT_PT_META[sl.n]; return `Hiệu quả ${sl.n} +${ttPct(sl.n, sl.q)}% ${ttStatLabel(sl.n)}` + (m ? ` cho ${ttRoleLabel(m.role)}` : ''); }
 function ttRoll(max) {   // Tẩy ngẫu nhiên: xét từ bậc 7 xuống bậc 1, mỗi bậc có tỉ lệ % riêng (rate7..rate1, bậc 1 = 100 là mức chốt); loại ngẫu nhiên trong 8 loại
@@ -14155,10 +14147,11 @@ function ttChange() {
     ${own ? `<button ${cur ? 'disabled' : ''} onclick="ttUse('${b[0]}')">${cur ? 'Đang dùng' : 'Dùng'}</button>` : `<button class="g" ${sh < b[2] ? 'disabled' : ''} onclick="ttGet('${b[0]}')">Nhận</button>`}</div>`; };
   document.getElementById('tt-modal').innerHTML = `<div class="md-box"><button class="md-x" onclick="ttClose()">✕</button><div class="hd-name" style="text-align:center;color:#fde047">Thần Thú</div><div class="tt-bgrid">${TT_BEASTS.map(bx).join('')}</div><div style="text-align:center;color:#4ade80;margin-top:6px;font-weight:700">Mảnh Thần Thú nhận từ Cấm Địa</div></div>`; document.getElementById('tt-modal').style.display = 'flex';
 }
-function ttUse(n) { const s = ttSt(); s.tt.cur = n; s.tt.sel = 0; s.tt.prev = null; gdSave(s); ttClose(); renderThanThu(); }
+function ttUse(n) { if (!ttBeast(n)) return; const s = ttSt(); if (!s.tt.own[n]) return; s.tt.cur = n; s.tt.sel = 0; s.tt.prev = null; gdSave(s); ttClose(); renderThanThu(); }
 /* own[n] chỉ đánh dấu ĐÃ SỞ HỮU thần thú; cấp/sao/exp dùng chung ở t.prog (gán theo ô) */
-function ttGet(n) { const s = ttSt(), b = ttBeast(n); if ((s.tt.sh[n] || 0) < b[2]) return; s.tt.sh[n] -= b[2]; s.tt.own[n] = { lv: 1, star: 1, exp: 0 }; gdSave(s); ttChange(); scToast('Đã nhận ' + n); }
+function ttGet(n) { const b = ttBeast(n); if (!b) return; const s = ttSt(); if ((s.tt.sh[n] || 0) < b[2]) return; s.tt.sh[n] -= b[2]; s.tt.own[n] = { lv: 1, star: 1, exp: 0 }; gdSave(s); ttChange(); scToast('Đã nhận ' + n); }
 function renderThanThu() {
+  if (!TT_BEASTS.length) return;
   const s = ttSt(), t = s.tt, o = ttCur(s), b = ttBeast(t.cur), st = ttStat(b, o), nx = o.star < TT_P.maxStar ? ttStat(b, Object.assign({}, o, { star: o.star + 1 })) : null;
   document.getElementById('tt-tabs').innerHTML = [['thu', 'Thần Thú'], ['lv', 'Cấp'], ['star', 'Sao'], ['phu', 'Phụ Thể']].map(([k, n]) => `<button class="${ttTab === k ? 'on' : ''}" onclick="ttTabSet('${k}')">${n}</button>`).join('');
   const stars = `<span class="gold">${'★'.repeat(o.star)}${'☆'.repeat(Math.max(0, TT_P.maxStar - o.star))}</span>`, arr = t.pts || [];
@@ -14209,7 +14202,8 @@ function ttPtList(cur, slotsArr, star) {
   return out;
 }
 function ttMine() {
-  try { const s = ttSt(), c = ttCur(s); if (!c) return null; return { beast: s.tt.cur, pt: ttPtList(s.tt.cur, s.tt.pts, c.star) }; } catch (e) { return null; }
+  if (!TT_BEASTS.length) return null;
+  try { const s = ttSt(), c = ttCur(s); if (!c || !ttBeast(s.tt.cur)) return null; return { beast: s.tt.cur, pt: ttPtList(s.tt.cur, s.tt.pts, c.star) }; } catch (e) { return null; }
 }
 // cộng dồn theo chỉ số: % hoặc điểm (Kích Phá). Phụ thể theo chất tướng gom riêng: bonus.<chỉ số>.role = { skill, tank, atk, sup, heal }
 function ttBonus(pt) {
@@ -14448,7 +14442,7 @@ function ttSetupUI(my, foe) {
   const ar = document.getElementById('battle-arena'); if (!ar) return;
   ar.querySelectorAll('.bf-bst, .bf-ptrow').forEach(e => e.remove());
   [[my, 'l'], [foe, 'r']].forEach(([x, side]) => {
-    if (!x) return;
+    if (!x || !ttBeast(x.beast)) return;
     const faceL = TT_FACE_LEFT.includes(x.beast), flip = side === 'l' ? faceL : !faceL;   // trái phải nhìn sang phải, phe địch nhìn sang trái
     const st = document.createElement('div'); st.className = 'bf-bst ' + side + (flip ? ' flip' : '');
     st.innerHTML = `<div class="bf-bst-sp">${ttImg(x.beast)}</div><img class="bf-bst-cloud" src="giao-dien/buc-may.webp" alt="">`;
@@ -14467,7 +14461,7 @@ function ttSetupUI(my, foe) {
   });
 }
 // đối thủ giả (bot / PVE): thần thú ngẫu nhiên cố định theo tên, chỉ để trang trí
-function ttFake(seed) { let h = 0; String(seed || '').split('').forEach(c => h = (h * 31 + c.charCodeAt(0)) | 0); const b = TT_BEASTS[Math.abs(h) % 8]; return { beast: b[0], pt: [], deco: true }; }
+function ttFake(seed) { let h = 0; String(seed || '').split('').forEach(c => h = (h * 31 + c.charCodeAt(0)) | 0); const b = TT_BEASTS[Math.abs(h) % Math.min(8, TT_BEASTS.length)]; return b ? { beast: b[0], pt: [], deco: true } : null; }
 
 ;
 /* === js/social/daisanh.js === */
