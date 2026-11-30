@@ -4,24 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261130-pham-dao-sword">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
-  <style id="bf-icon-size">
-    /* Icon trạng thái trên đầu tướng trong trận (choáng, độc, chảy máu, buff/debuff...). Muốn to/nhỏ hơn: đổi 2 số --bf-ic và --bf-ic-n */
-    :root { --bf-ic: 26px; --bf-ic-n: 15px; --bf-lift: -22px; }  /* --bf-lift: số âm càng lớn thì icon càng cao hơn đầu tướng */
-    /* Hàng icon: xếp ngang, tự xuống dòng, có khoảng cách -> không chồng/che nhau */
-    *:has(> .bf-st-i) { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important; gap: 0 2px !important; overflow: visible !important; white-space: nowrap !important; translate: 0 var(--bf-lift) !important; z-index: 30 !important; pointer-events: none; }
-    /* Nhiều icon thì tự thu nhỏ để vẫn nằm 1 hàng ngang gọn */
-    *:has(> .bf-st-i:nth-child(5)) { --bf-ic: 21px; }
-    *:has(> .bf-st-i:nth-child(7)) { --bf-ic: 17px; }
-    *:has(> .bf-st-i:nth-child(9)) { --bf-ic: 14px; }
-    .bf-st-i { position: relative !important; display: inline-flex !important; align-items: center !important; gap: 2px !important; margin: 0 !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; transform: none !important; flex: 0 0 auto !important; overflow: visible !important; }
-    .bf-st-i :is(img,tu-tien-icon) { width: var(--bf-ic) !important; height: var(--bf-ic) !important; max-width: none !important; flex: 0 0 auto !important; }
-    /* Ẩn số hiệp */
-    .bf-st-i b { display: none !important; }
-    .bf-bleed { font-size: 26px !important; }
-    .bf-shield, .bf-moonshield { font-size: 26px !important; }
-    .bf-dbf, .bf-mods, .bf-lb { font-size: 22px !important; }
-  </style>
+  <link rel="stylesheet" href="game.css?v=20261130-mobile-ui">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
 <script>/* HBN1: claim the page before subsequent asset requests. */
 (function(){if(location.hostname==='appassets.androidplatform.net'||!('serviceWorker' in navigator)||!window.isSecureContext)return;
  const sw=navigator.serviceWorker;let reloaded=false;
@@ -469,13 +452,13 @@
   <script src="time-stop-vfx.js?v=1"></script>
   <script src="kiem-rong-vfx.js?v=2"></script>
   <script src="lac-long-ta-de-vfx.js?v=4"></script>
-  <script src="skill-cut-in.js?v=3"></script>
+  <script src="skill-cut-in.js?v=4"></script>
   <script src="battle-musical-notes.js?v=1"></script>
   <script src="nhat-kiem-tay-lai.js?v=1"></script>
   <script src="hoa-vu-lien-chau.js?v=2"></script>
   <script src="mountain-river-ult.js?v=2"></script>
-  <script src="game.js?v=20261130-mountain-river"></script>
-<script src="home-icons.js?v=2"></script>
+  <script src="game.js?v=20261130-mobile-ui"></script>
+<script src="home-icons.js?v=3"></script>
   <script src="demo.js?v=20261130-floor75"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Hiện chân dung và tên tuyệt kỹ trên sân trước khi bắt đầu chiêu. */
 const SkillCutIn = (() => {
   const images = new Map();
+  const portraits = new WeakMap();
   const clamp = x => Math.max(0, Math.min(1, x));
   const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
   const random = seed => {
@@ -13,10 +14,40 @@ const SkillCutIn = (() => {
     if (!images.has(url)) {
       const image = new Image();
       image.decoding = 'async';
-      image.src = url;
+      image.addEventListener('error', () => images.delete(url), { once: true });
       images.set(url, image);
+      image.src = url;
     }
     return images.get(url);
+  }
+
+  function sheetPortrait(sheet, image) {
+    if (!image?.naturalWidth || !(sheet.cw > 0 && sheet.ch > 0)) return null;
+    if (portraits.has(sheet)) return portraits.get(sheet);
+    const { cw, ch } = sheet;
+    const cols = sheet.grid ? sheet.cols : sheet.n;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(cw);
+    canvas.height = Math.ceil(ch);
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let portrait = null;
+    if (ctx && cols > 0) {
+      try {
+        for (let i = 0; i < sheet.n; i++) {
+          const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+          if (x + cw > image.naturalWidth + .01 || y + ch > image.naturalHeight + .01) break;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, x, y, cw, ch, 0, 0, canvas.width, canvas.height);
+          const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          if (pixels.some((value, index) => index % 4 === 3 && value > 32)) {
+            portrait = canvas;
+            break;
+          }
+        }
+      } catch (_) { /* Dùng ảnh thân nếu trình duyệt không đọc được sprite. */ }
+    }
+    portraits.set(sheet, portrait);
+    return portrait;
   }
 
   function startSound(ctx, duration) {
@@ -81,7 +112,7 @@ const SkillCutIn = (() => {
     return stop;
   }
 
-  function draw(ctx, width, height, progress, title, portrait, still, reduced) {
+  function draw(ctx, width, height, progress, title, portrait, flip, icon, reduced) {
     const p = clamp(progress);
     const fade = smooth(p / .20) * (1 - smooth((p - .82) / .18));
     const band = height * .73;
@@ -110,20 +141,25 @@ const SkillCutIn = (() => {
       }
     }
 
-    const source = portrait?.image?.naturalWidth ? portrait : still?.naturalWidth ? { image: still } : null;
-    if (source) {
-      const { image } = source;
-      const sw = source.cw || image.naturalWidth;
-      const sh = source.ch || image.naturalHeight;
+    ctx.globalAlpha = smooth(p / .21) * (1 - smooth((p - .81) / .19));
+    ctx.shadowColor = '#db9b4e'; ctx.shadowBlur = 17;
+    if (portrait) {
+      const sw = portrait.naturalWidth || portrait.width;
+      const sh = portrait.naturalHeight || portrait.height;
       const zoom = reduced ? 1 : .75 + .35 * smooth(p / .31) - .1 * smooth((p - .44) / .31);
       const scale = Math.min(width * .86 / sw, height * .65 / sh) * zoom;
-      const dx = (width - sw * scale) / 2;
       const dy = height * .69 - sh * scale;
-      ctx.globalAlpha = smooth(p / .21) * (1 - smooth((p - .81) / .19));
-      ctx.shadowColor = '#db9b4e'; ctx.shadowBlur = 17;
-      ctx.drawImage(image, 0, 0, sw, sh, dx, dy, sw * scale, sh * scale);
-      ctx.shadowBlur = 0;
+      ctx.save();
+      ctx.translate(width / 2, 0);
+      if (flip) ctx.scale(-1, 1);
+      ctx.drawImage(portrait, -sw * scale / 2, dy, sw * scale, sh * scale);
+      ctx.restore();
+    } else if (icon) {
+      ctx.font = Math.round(Math.min(width, height) * .23) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(icon, width / 2, height * .44);
     }
+    ctx.shadowBlur = 0;
 
     for (let i = 0; i < 7; i++) {
       const drift = reduced ? 0 : (p - .5) * (i % 2 ? 64 : -64);
@@ -182,7 +218,7 @@ const SkillCutIn = (() => {
     ctx.restore();
   }
 
-  function play(arena, { title, sheet, body, duration, active, getAudio, soundEnabled }) {
+  function play(arena, { title, sheet, flip, body, icon, duration, active, getAudio, soundEnabled }) {
     if (!arena?.clientWidth || !arena.clientHeight || !title || !(duration > 0)) return Promise.resolve();
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -190,7 +226,7 @@ const SkillCutIn = (() => {
     const width = arena.clientWidth, height = arena.clientHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const portrait = sheet?.src ? { image: getImage(sheet.src), cw: sheet.cw, ch: sheet.ch } : null;
+    const sheetImage = getImage(sheet?.src);
     const still = getImage(body);
     canvas.width = Math.ceil(width * dpr); canvas.height = Math.ceil(height * dpr);
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:180;pointer-events:none';
@@ -224,7 +260,9 @@ const SkillCutIn = (() => {
         try {
           ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
           ctx.clearRect(0, 0, width, height);
-          draw(ctx, width, height, progress, title, portrait, still, reduced);
+          const framePortrait = sheetPortrait(sheet, sheetImage);
+          const portrait = framePortrait || (still?.naturalWidth ? still : null);
+          draw(ctx, width, height, progress, title, portrait, !!framePortrait && flip, icon, reduced);
         } catch (_) {
           end();
           return;

@@ -420,7 +420,6 @@
     .bf-taichi{position:absolute;font-size:64px;line-height:1;transform:translate(-50%,-50%);color:#fff;filter:drop-shadow(0 0 10px #38bdf8) drop-shadow(0 0 9px #fde047);pointer-events:none}
     .bf-wave{position:absolute;width:60px;height:60px;border-radius:50%;border:4px solid #7dd3fc;box-shadow:0 0 20px #60a5fa,inset 0 0 20px #60a5fa;transform:translate(-50%,-50%);animation:bfWave .6s ease-out forwards;pointer-events:none;z-index:80}
     @keyframes bfWave{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(5)}}
-    .bf-stun{position:absolute;top:-46px;left:50%;font-size:22px;animation:bfSpin 1s linear infinite;z-index:25}
     @keyframes bfSpin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
     .bf-unit.stunned .bf-sprite{filter:drop-shadow(0 4px 3px rgba(0,0,0,.7))}
     .hero-img,.hero-body,.pv-lc img{image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -1054,13 +1053,14 @@
         linear-gradient(180deg,#a8d3cf 0%,#7fb3af 38%,#5f9895 68%,#3f7270 100%)}
     #pvp-body::before{content:'';position:absolute;left:0;right:0;top:6%;height:48%;background:linear-gradient(180deg,#5d8f8c,#7fb3af);opacity:.55;
       clip-path:polygon(0 100%,0 58%,10% 34%,22% 62%,36% 16%,50% 56%,64% 24%,78% 60%,91% 32%,100% 54%,100% 100%)}
-    .pv-spot{position:absolute;transform:translate(-50%,-50%);width:132px;text-align:center;cursor:pointer;z-index:2}
+    .pv-spot{position:absolute;transform:translate(-50%,-50%);width:min(42%, 144px);text-align:center;cursor:pointer;z-index:2}
     .pv-hero{position:relative;z-index:2;width:84px;height:84px;margin:0 auto -30px;border-radius:50%;border:3px solid #fde047;background:#2a1450;display:flex;align-items:center;justify-content:center;font-size:54px;
       box-shadow:0 10px 16px rgba(0,0,0,.35),0 0 14px rgba(253,224,71,.5);animation:pvFloat 3.2s ease-in-out infinite}
     @keyframes pvFloat{50%{transform:translateY(-6px)}}
-    .pv-hero.full{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;margin:0 auto -22px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
+    .pv-hero.full{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;margin:0 auto -8px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
     .pv-spot.me .pv-hero.full{box-shadow:none;border:0}
-    .pv-hero.full .pv-body{display:block;width:auto;max-width:none;margin:0 auto}
+    .pv-hero.full .pv-body{display:block;width:auto;max-width:100%;object-fit:contain;object-position:center bottom;margin:0 auto}
+    .pv-hero.full .seq-av{max-width:100%}
     .pv-hero.full{position:relative;z-index:1}
     .pv-name{position:relative;z-index:2;margin-top:2px;font-size:14px;font-weight:800;line-height:1.15;color:#fff;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 4px rgba(0,0,0,.6)}
     .pv-spot.me .pv-hero{border-color:#7dd3fc;box-shadow:0 10px 16px rgba(0,0,0,.35),0 0 18px #38bdf8}
@@ -1644,32 +1644,23 @@
 /* KÝ HIỆU HIỆU ỨNG MỚI — nạp SAU css/cascade-fixes.css */
 
 /* 1) Ẩn TOÀN BỘ ký hiệu cũ (vẫn giữ trong DOM để engine chạy bình thường) */
-.bf-unit .bf-mods, .bf-unit .bf-dbf, .bf-unit .bf-bleed, .bf-unit .bf-stun:not(.bf-stun-effect),
+.bf-unit .bf-mods, .bf-unit .bf-dbf, .bf-unit .bf-bleed, .bf-unit .bf-stun,
 .bf-unit .bf-shield, .bf-unit .bf-atkup, .bf-unit .pd-mark, .bf-unit .bf-lb { display: none !important; }
 
-.bf-unit .bf-stun-effect {
-  top: 0; transform: translate(-50%, -50%); width: 32px; height: 32px;
-  animation: none; pointer-events: none;
-}
-.bf-unit.big .bf-stun-effect { width: 42px; height: 42px; }
-.bf-stun-effect .bf-stun-art { display: block; width: 100%; height: 100%; }
-.bf-stun-turns {
-  position: absolute; top: 30%; right: 7%; font-size: 10px; line-height: 1; color: #fff;
-  text-shadow: 0 1px 2px #000, 0 0 3px #000;
-}
-
-/* 2) Hàng icon mới: nằm trên đầu tướng; nhiều icon thì xuống thêm hàng phía TRÊN */
-.bf-unit { --si-size: 16px; --si-gap: 6px; }
+/* Giữ choáng và các trạng thái khác trong cùng hàng. */
+.bf-unit { --si-size: 28px; --si-gap: 22px; }
 .bf-unit .bf-st {
   position: absolute; left: 50%; bottom: calc(100% + var(--si-gap)); transform: translateX(-50%);
-  width: calc(var(--si-size) * 4 + 8px); display: flex; flex-wrap: wrap-reverse; justify-content: center;
-  gap: 2px; z-index: 40; pointer-events: none;
+  width: max-content; display: flex; align-items: center; gap: 2px;
+  z-index: 40; pointer-events: none;
 }
-.bf-unit.big .bf-st { --si-gap: 10px; width: calc(var(--si-size) * 5 + 10px); }
+.bf-unit .bf-st:has(> :nth-child(5)) { --si-size: 22px; }
+.bf-unit .bf-st:has(> :nth-child(7)) { --si-size: 18px; }
+.bf-unit .bf-st:has(> :nth-child(9)) { --si-size: 15px; }
 
 /* Địch có thanh máu (PVE, không phải Tỷ Võ): thanh máu ở top:-34px cao 8px -> icon nằm trên thanh máu */
-#battle-overlay:not(.pvp-mode) .bf-unit.enemy .bf-st { --si-gap: 38px; }
-#battle-overlay:not(.pvp-mode) .bf-unit.big.enemy .bf-st { --si-gap: 40px; }
+#battle-overlay:not(.pvp-mode) .bf-unit.enemy .bf-st { --si-gap: 47px; }
+#battle-overlay:not(.pvp-mode) .bf-unit.big.enemy .bf-st { --si-gap: 49px; }
 
 .bf-qa-circle {
   position:absolute;left:50%;top:calc(100% - 9px);height:0;
