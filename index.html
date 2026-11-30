@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261130-qa-shield">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
+  <link rel="stylesheet" href="game.css?v=20261130-status-canvas">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
   <style id="bf-icon-size">
     /* Icon trạng thái trên đầu tướng trong trận (choáng, độc, chảy máu, buff/debuff...). Muốn to/nhỏ hơn: đổi 2 số --bf-ic và --bf-ic-n */
     :root { --bf-ic: 26px; --bf-ic-n: 15px; --bf-lift: -22px; }  /* --bf-lift: số âm càng lớn thì icon càng cao hơn đầu tướng */
@@ -26,11 +26,18 @@
 (function(){if(location.hostname==='appassets.androidplatform.net'||!('serviceWorker' in navigator)||!window.isSecureContext)return;
  const sw=navigator.serviceWorker;let reloaded=false;
  sw.addEventListener('controllerchange',function(){if(!reloaded){reloaded=true;location.reload();}});
- sw.register('./hero-binary-sw.js?v=20261129roster1-items21',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('HBN1 fallback:',e);});
+ sw.register('./hero-binary-sw.js?v=20261130-status-canvas',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('HBN1 fallback:',e);});
 })();</script>
   <link rel="stylesheet" href="battle-quality.css?v=20261129ltp3">
 </head>
 <body>
+  <div id="local-asset-notice" hidden style="position:fixed;inset:0 0 auto;z-index:2147483647;padding:12px;background:#271a12;color:#fff3d8;text-align:center;font:16px system-ui">
+    Để tải đầy đủ ảnh và âm thanh, hãy chạy <strong>tools\mo-game-local.cmd</strong> trong thư mục game.
+    Nếu máy chủ đã chạy, <a href="http://127.0.0.1:8765/index.html" style="color:#ffdc8a">mở game trên localhost</a>.
+  </div>
+  <script>
+    if (location.protocol === 'file:') document.getElementById('local-asset-notice').hidden = false;
+  </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
       <filter id="sprite-sharpen" color-interpolation-filters="sRGB">
@@ -352,7 +359,7 @@
     </div>
     <div class="bf-field" id="battle-arena">
       <button id="pv-skip" onclick="pvpSkip()">Bỏ<br>Qua</button>
-      <div class="bf-mount"></div><div class="bf-mount b"></div><div class="bf-ground"></div>
+      <div class="bf-floor-view" aria-hidden="true"><div class="bf-ground"></div></div>
       <div class="bf-title" id="ui-enemy-name"></div>
       <div id="bf-units"></div>
     </div>
@@ -453,11 +460,12 @@
   <script src="battle-quality.js?v=20261128d30"></script>
   <script src="hero-perf.js?v=20261129body3"></script>
   <script src="functions/rewards.js?v=20261129gift2"></script>
-  <script src="item-icons.js?v=1"></script>
-  <script src="game-icon-art.js?v=2"></script>
-  <script src="tu-tien-items.js?v=7-buffs"></script>
+  <script src="item-icons.js?v=2"></script>
+  <script src="game-icon-art.js?v=4"></script>
+  <script src="tu-tien-items.js?v=8"></script>
+  <script src="status-icons.js?v=1"></script>
   <script src="item-layout.js?v=1"></script>
-  <script src="game.js?v=20261130-phu-qa-boss"></script>
-  <script src="demo.js?v=20261130-boss-roster"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
+  <script src="game.js?v=20261130-status-canvas"></script>
+  <script src="demo.js?v=20261130-floor75"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>

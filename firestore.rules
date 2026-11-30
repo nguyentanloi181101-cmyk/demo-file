@@ -29,10 +29,10 @@ service cloud.firestore {
     }
     match /sessions/{uid} {
       allow get: if own(uid) || admin(); allow list: if admin();
-      allow create, update: if own(uid) && tester() && request.resource.data.keys().hasOnly(['sid','t','ua'])
+      allow create, update: if own(uid) && unlocked(uid) && request.resource.data.keys().hasOnly(['sid','t','ua'])
         && request.resource.data.sid is string && request.resource.data.sid.size() <= 100
         && request.resource.data.t is number && request.resource.data.ua is string && request.resource.data.ua.size() <= 140;
-      allow delete: if admin() || (own(uid) && tester());
+      allow delete: if admin() || (own(uid) && unlocked(uid));
     }
     match /save_history/{uid}/snaps/{id} {
       function validSnap() {

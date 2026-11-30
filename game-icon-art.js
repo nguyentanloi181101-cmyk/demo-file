@@ -1265,98 +1265,6 @@
     }
   }
 
-  class HeavyStun25D {
-      /**
-       * Tính toán tọa độ 2.5D cho từng vật thể xoay quanh đầu
-       * @param {number} angle - Góc xoay hiện tại (radian)
-       * @param {number} radiusX - Bán kính ngang
-       * @param {number} radiusZ - Độ sâu 3D
-       * @param {number} tilt - Góc nghiêng mặt phẳng quỹ đạo (radian)
-       */
-      projectOrbit(angle, radiusX, radiusZ, tilt) {
-        const x3d = Math.cos(angle) * radiusX;
-        const z3d = Math.sin(angle) * radiusZ;
-
-        // Xoay nghiêng mặt phẳng 2.5D để tạo quỹ đạo đan chéo chữ X
-        const screenX = x3d * Math.cos(tilt) - z3d * 0.25 * Math.sin(tilt);
-        const screenY = x3d * Math.sin(tilt) + z3d * 0.35 * Math.cos(tilt);
-
-        // Hệ số phối cảnh: gần camera (z > 0) phóng to, xa camera (z < 0) thu nhỏ
-        const depthNorm = z3d / radiusZ; // [-1, 1]
-        const scale = 1 + depthNorm * 0.38;
-
-        return { x: screenX, y: screenY, z: z3d, depthNorm, scale };
-      }
-
-      // Tạo danh sách hạt từ 2 vòng quỹ đạo đan chéo
-      getParticles() {
-        const items = [];
-        const speed = 5.2;
-
-        // 1. Vòng 5 ngôi sao vàng nghiêng -16 độ
-        for (let i = 0; i < 5; i++) {
-          const angle = this.time * speed + (i * Math.PI * 2) / 5;
-          const p = this.projectOrbit(angle, 48, 34, -0.28);
-          items.push({ ...p, type: 'star', rot: this.time * 4 + i });
-        }
-
-        // 2. Vòng 4 cầu năng lượng tím xoay ngược chiều, nghiêng +16 độ
-        for (let i = 0; i < 4; i++) {
-          const angle = -this.time * (speed * 1.25) + (i * Math.PI * 2) / 4;
-          const p = this.projectOrbit(angle, 42, 30, 0.28);
-          items.push({ ...p, type: 'orb', rot: 0 });
-        }
-
-        // Sắp xếp từ xa tới gần (Painter's Algorithm)
-        return items.sort((a, b) => a.z - b.z);
-      }
-
-      drawParticle(ctx, px, py, p) {
-        ctx.save();
-        ctx.translate(px, py);
-        ctx.scale(p.scale, p.scale);
-        // Làm tối nhẹ hạt ở phía sau để tăng chiều sâu 2.5D
-        ctx.globalAlpha = p.z < 0 ? 0.65 : 1.0;
-
-        if (p.type === 'star') {
-          ctx.rotate(p.rot);
-          ctx.fillStyle = '#fde047';
-          ctx.strokeStyle = '#ca8a04';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          for (let i = 0; i < 10; i++) {
-            const r = i % 2 === 0 ? 9 : 4;
-            const a = (i * Math.PI) / 5;
-            i === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-          }
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else {
-          // Quả cầu năng lượng tím choáng nặng
-          ctx.fillStyle = '#c084fc';
-          ctx.beginPath();
-          ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(-1.5, -1.5, 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-  }
-
-  const equipment = new WuxiaEquipment25DRenderer();
-  const equipmentArt = {
-    equipHat: ['drawHelmet', 292, 8],
-    equipArmor: ['drawArmor', 310, -4],
-    equipSword: ['drawSword', 274, -3],
-    equipBoots: ['drawBoots', 337, -5],
-    equipBelt: ['drawBelt', 365, 0]
-  };
-  const stun = new HeavyStun25D();
-
   function drawRecruitCard(ctx, time, advanced) {
     const width = 254;
     const height = 360;
@@ -1396,93 +1304,24 @@
     ctx.fillText(advanced ? 'CAO CẤP' : 'SƠ CẤP', width / 2, height * .86);
   }
 
-  const statusPaths = {
-    arrow: new Path2D('M0 -6 L5 0 H2 V6 H-2 V0 H-5 Z'),
-    bolt: new Path2D('M-4 -10 H4 L-1 -1 H5 L-5 11 L-1 2 H-7 Z'),
-    heart: new Path2D('M-2 9 C-15 0 -15 -11 -6 -11 C-2 -11 -2 -7 -2 -6 C-2 -7 -2 -11 2 -11 C11 -11 11 0 -2 9 Z'),
-    shield: new Path2D('M0 -11 L10 -7 L8 3 L0 11 L-8 3 L-10 -7 Z'),
-    shieldShine: new Path2D('M-4 -5 L0 -7 V6'),
-    blade: new Path2D('M14 0 L-4 -5 L-2 0 L-4 5 Z'),
-    impact: new Path2D('M9 -8 L15 -4 L10 0 L16 4 L8 7 Z')
-  };
-
-  function drawStatusShape(ctx, path, color) {
-    ctx.fillStyle = color;
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1.8;
-    ctx.fill(path);
-    ctx.stroke(path);
-  }
-
-  function drawStatusArrow(ctx, x, y, color) {
-    ctx.save();
-    ctx.translate(x, y);
-    drawStatusShape(ctx, statusPaths.arrow, color);
-    ctx.restore();
-  }
-
-  function drawStatusBolt(ctx, fill, arrow, tilt) {
-    ctx.rotate(tilt);
-    drawStatusShape(ctx, statusPaths.bolt, fill);
-    drawStatusArrow(ctx, 11, -1, arrow);
-  }
-
-  const statusSigns = {
-    statusSpeed: ctx => drawStatusBolt(ctx, '#22c55e', '#facc15', 0),
-    statusDodge: ctx => drawStatusBolt(ctx, '#38bdf8', '#e2e8f0', .25),
-    statusHp(ctx) {
-      drawStatusShape(ctx, statusPaths.heart, '#ef4444');
-      ctx.fillStyle = '#4ade80';
-      ctx.fillRect(8, -5, 8, 3);
-      ctx.fillRect(10.5, -7.5, 3, 8);
-    },
-    statusDef(ctx) {
-      drawStatusShape(ctx, statusPaths.shield, '#38bdf8');
-      ctx.strokeStyle = '#e0f2fe';
-      ctx.lineWidth = 2;
-      ctx.stroke(statusPaths.shieldShine);
-      drawStatusArrow(ctx, 13, 0, '#7dd3fc');
-    },
-    statusAtk(ctx) {
-      ctx.rotate(-.45);
-      drawStatusShape(ctx, statusPaths.blade, '#fb923c');
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(-10, -2, 6, 4);
-    },
-    statusBlock(ctx) {
-      ctx.save();
-      ctx.translate(-2, 0);
-      drawStatusShape(ctx, statusPaths.shield, '#facc15');
-      ctx.restore();
-      ctx.fillStyle = '#fef08a';
-      ctx.fill(statusPaths.impact);
-    }
+  const equipment = new WuxiaEquipment25DRenderer();
+  const equipmentArt = {
+    equipHat: ['drawHelmet', 240, 10],
+    equipArmor: ['drawArmor', 240, 0],
+    equipSword: ['drawSword', 220, 0],
+    equipBoots: ['drawBoots', 250, 0],
+    equipBelt: ['drawBelt', 250, 0],
   };
 
   const drawers = {
     recruitPrimary: (ctx, time) => drawRecruitCard(ctx, time, false),
-    recruitAdvanced: (ctx, time) => drawRecruitCard(ctx, time, true),
-    heavyStun(ctx, time) {
-      stun.time = time;
-      ctx.scale(2.08, 2.08);
-      const wobbleX = Math.sin(time * 11) * 6.9;
-      const wobbleY = Math.abs(Math.cos(time * 11)) * 3;
-      for (const p of stun.getParticles()) {
-        stun.drawParticle(ctx, p.x + wobbleX, p.y + wobbleY, p);
-      }
-    }
+    recruitAdvanced: (ctx, time) => drawRecruitCard(ctx, time, true)
   };
 
   for (const [type, [method, size, offsetY]] of Object.entries(equipmentArt)) {
     drawers[type] = (ctx, time) => equipment[method](ctx, 0, offsetY, size, time);
   }
-  for (const [type, draw] of Object.entries(statusSigns)) {
-    drawers[type] = (ctx, time) => {
-      ctx.scale(8.2, 8.2);
-      ctx.translate(type === 'statusAtk' ? 0 : -2, Math.sin(time * 6) * 3.5);
-      draw(ctx);
-    };
-  }
+
   window.GameIconArt = {
     has: type => Object.hasOwn(drawers, type),
     draw: (type, ctx, time) => drawers[type](ctx, time)

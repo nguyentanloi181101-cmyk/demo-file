@@ -6,6 +6,7 @@
     'Viên Thể Lực': 'stamina', 'Tiên Đan': 'immortal_pill', 'Thần Đan': 'divine_pill',
     'Bí Kíp': 'secret_book', 'Yếu Quyết': 'manual', EXP: 'exp', 'Đào Tiên': 'peach', 'Đào Tiên Vương': 'peach'
   };
+  const gems = { 'Ngọc Công': 'atk', 'Ngọc Thủ': 'def', 'Ngọc Tốc': 'spd', 'Ngọc HP': 'hp' };
   const keys = { than: 'divine_pill', tien: 'immortal_pill', pill: 'stamina' };
   const cache = new Map();
 
@@ -257,16 +258,96 @@
     c.restore();
   }
 
+  // Canvas 2D tĩnh, không thư viện, không ảnh ngoài.
+  // x, y là tâm; size là chiều rộng/cao ô chứa, đơn vị pixel.
+  function drawGem(ctx, type, x, y, size = 128) {
+    const data = {
+      atk: { h: 350, light: '#ffdfbd', points: [[-25,-44],[25,-44],[44,-25],[47,1],[30,31],[0,49],[-30,31],[-47,1],[-44,-25]] },
+      def: { h: 211, light: '#c8f6ff', points: [[-27,-46],[27,-46],[46,-29],[45,14],[27,36],[0,51],[-27,36],[-45,14],[-46,-29]] },
+      spd: { h: 158, light: '#d5ffbe', points: [[0,-52],[31,-33],[45,-8],[33,26],[0,52],[-33,26],[-45,-8],[-31,-33]] },
+      hp:  { h: 306, light: '#ffe2fb', points: [[0,-35],[19,-48],[38,-41],[48,-24],[44,0],[29,24],[0,50],[-29,24],[-44,0],[-48,-24],[-38,-41],[-19,-48]] }
+    };
+    const d=data[type] || data.atk, h=d.h, o=d.points, n=o.length;
+    const c=(l,s=90,delta=0)=>`hsl(${h+delta},${s}%,${l}%)`;
+    const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+    const path=pts=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();};
+    function grad(a,b,stops){const g=ctx.createLinearGradient(...a,...b);stops.forEach(([t,v])=>g.addColorStop(t,v));return g;}
+    function poly(pts,fill,stroke,width=.4){path(pts);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+    function facet(pts,l1,l2,delta=0){poly(pts,grad(pts[0],pts[2],[[0,c(l1,92,delta)],[.43,c((l1+l2)/2,95,delta)],[1,c(l2,88,delta)]]),c(14,85),.35);}
+    function line(pts,color,width){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+    ctx.save();ctx.translate(x,y);ctx.scale(size/116,size/116);ctx.lineJoin='round';ctx.lineCap='round';
+    // Viền đá dày, bóng đổ sát thân, không có ô nền.
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=size*.035;ctx.shadowOffsetY=size*.018;
+    poly(o,grad([-40,-45],[30,55],[[0,c(60)],[.35,c(25)],[1,c(6)]]),c(8),1.6);ctx.restore();
+    const rim=o.map(p=>lerp(p,[0,-2],.06));
+    const mid=o.map(p=>lerp(p,[-4,-5],.30));
+    const table=o.map(p=>lerp(p,[-5,-6],.54));
+    // Vành girdle: cạnh sáng phía nguồn sáng, cạnh tối phía đối diện.
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n, a=o[i],b=o[j], light=Math.max(0,Math.min(1,.56-(a[0]+b[0]+a[1]+b[1])/165));
+      poly([a,b,rim[j],rim[i]],grad(a,b,[[0,c(20+light*66)],[.48,c(14+light*46)],[1,c(9+light*64)]]),c(12),.25);
+    }
+    // Các giác cắt crown dạng tam giác và hình thoi.
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n, a=rim[i],b=rim[j], m=lerp(mid[i],mid[j],.5);
+      const v=Math.max(0,Math.min(1,.56-(a[0]+b[0]+a[1]+b[1])/164));
+      const alt=(i%3===0?1:0);
+      facet([a,b,m],25+v*65,9+v*27,alt*10-5);
+      facet([a,m,table[i]],13+v*35,35+v*54,-10);
+      facet([b,table[j],m],10+(1-v)*28,24+v*55,13);
+      facet([m,table[j],table[i]],32+v*53,12+v*32,alt*9);
+    }
+    // Mặt bàn trong suốt, lõi sáng và phản chiếu nhiều lớp.
+    poly(table,grad([-24,-30],[20,30],[[0,c(83,82)],[.27,c(54)],[.53,c(20)],[.8,c(44)],[1,c(72,95,14)]]),c(77,72),.65);
+    ctx.save();path(table);ctx.clip();
+    const core=ctx.createRadialGradient(-10,-17,1,0,0,40);core.addColorStop(0,c(90,85,8));core.addColorStop(.23,c(57,100));core.addColorStop(.58,c(26,100));core.addColorStop(1,c(12));ctx.fillStyle=core;ctx.fillRect(-60,-60,120,120);
+    poly([[-46,-35],[0,-45],[22,-18],[-6,-4],[-22,13]],grad([-25,-34],[4,9],[[0,'rgba(255,255,255,.77)'],[.4,'rgba(255,255,255,.24)'],[1,'rgba(255,255,255,0)']]));
+    poly([[30,-30],[37,20],[4,40],[-12,22],[11,4]],grad([22,-20],[-7,32],[[0,c(12,95,-12)],[.55,c(24)],[1,c(70,95,18)]]));
+    poly([[-32,14],[-10,8],[14,33],[-26,38]],grad([-20,5],[0,33],[[0,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,.32)']]));
+    line([[-29,-16],[-10,-25],[8,-24]],'rgba(255,255,255,.52)',.8);
+    ctx.restore();
+    // Các cạnh hứng ánh sáng sắc như kính.
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n,a=rim[i],b=rim[j];
+      if((a[0]+b[0]+a[1]+b[1])<-35)line([a,b],d.light,.95);
+      if(i%3===1)line([rim[i],table[i]],c(77,95,10),.48);
+    }
+    // Biểu tượng nhỏ, khắc nổi màu kim loại sáng.
+    ctx.save();ctx.translate(0,-3);ctx.scale(.79,.79);
+    const symbols={
+      atk:[[0,-25],[5,-17],[4,7],[12,7],[12,11],[3,11],[3,24],[-3,24],[-3,11],[-12,11],[-12,7],[-4,7],[-5,-17]],
+      def:[[0,-22],[17,-16],[15,3],[10,13],[0,21],[-10,13],[-15,3],[-17,-16]],
+      spd:[[4,-25],[-16,2],[-2,2],[-8,24],[17,-7],[4,-7],[11,-25]]
+    };
+    function symbolPath(){if(type==='hp'){ctx.beginPath();ctx.moveTo(0,21);ctx.bezierCurveTo(-10,12,-22,2,-21,-8);ctx.bezierCurveTo(-20,-22,-6,-24,0,-12);ctx.bezierCurveTo(6,-24,20,-22,21,-8);ctx.bezierCurveTo(22,2,10,12,0,21);ctx.closePath();}else path(symbols[type]||symbols.atk);}
+    symbolPath();ctx.shadowColor=c(5);ctx.shadowBlur=3;ctx.shadowOffsetY=1.4;
+    ctx.fillStyle=grad([-12,-24],[13,24],[[0,'#fffef0'],[.25,d.light],[.49,'#fffefb'],[.66,c(68,68,8)],[.82,d.light],[1,c(38,76)]]);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.strokeStyle=c(15,75);ctx.lineWidth=1.1;ctx.stroke();
+    ctx.save();symbolPath();ctx.clip();
+    if(type==='atk')line([[0,-21],[0,6]],'#ffffff',1.1);
+    if(type==='def')poly([[0,-17],[12,-12],[10,4],[0,15]],grad([0,-15],[8,10],[[0,c(79,80)],[1,c(44,75)]]));
+    if(type==='hp')line([[-13,-10],[-8,-15],[-3,-13]],'rgba(255,255,255,.9)',1.6);
+    if(type==='spd')line([[4,-20],[-9,-1]],'#ffffff',.9);
+    ctx.restore();ctx.restore();
+    // Hai điểm lóe sáng tĩnh, không hạt động.
+    const q=o.reduce((a,b)=>a[0]+a[1]<b[0]+b[1]?a:b);
+    function sparkle(px,py,r){ctx.save();ctx.translate(px,py);const g=ctx.createRadialGradient(0,0,0,0,0,r*1.8);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(-r*2,-r*2,r*4,r*4);poly([[0,-r],[r*.17,-r*.17],[r*.68,0],[r*.17,r*.17],[0,r],[-r*.17,r*.17],[-r*.68,0],[-r*.17,-r*.17]],'#fffef8');ctx.restore();}
+    sparkle(q[0]+4,q[1]+4,5.4);sparkle(table[1][0],table[1][1],2.4);
+    ctx.restore();
+  }
+
   function src(name) {
     const id = Object.hasOwn(keys, name) ? keys[name] : Object.hasOwn(names, name) ? names[name] : name;
-    if (!itemIds.includes(id)) return '';
-    if (!cache.has(id)) {
+    const gem = Object.hasOwn(gems, name) ? gems[name] : null;
+    const cacheKey = gem ? 'gem:' + gem : id;
+    if (!gem && !itemIds.includes(id)) return '';
+    if (!cache.has(cacheKey)) {
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 200;
-      drawItem(canvas, id);
-      cache.set(id, canvas.toDataURL());
+      if (gem) drawGem(canvas.getContext('2d'), gem, 100, 100, 200);
+      else drawItem(canvas, id);
+      cache.set(cacheKey, canvas.toDataURL());
     }
-    return cache.get(id);
+    return cache.get(cacheKey);
   }
   window.ItemIcons = { drawItem, src };
 })();

@@ -185,11 +185,8 @@ window.GP = (function () {
     ultFn: 'quanAmUlt',
     audio: 'quan-am-ult.mp3?v=1',
     sprites: {
-      qyIdle: { src: 'quan-am-idle.webp?v=1', cw: 330, ch: 330, n: 20 },   // 6600×330 = 20 khung đứng yên
-      qyUlt:  { src: 'quan-am-ult.webp?v=1',  cw: 307, ch: 300, n: 20 },   // 6140×300 = 20 khung đứng lên không trung, rải hoa
-      qyLeaf:  { src: 'quan-am-leaf.webp?v=1',  cw: 334,   ch: 235, n: 20 },   // 6680×235 = mưa cánh sen bay từ trời (lát phủ màn hình)
-      qyLotus: { src: 'quan-am-lotus.webp?v=1', cw: 307.2, ch: 256, n: 20 },   // 6144×256 = hoa sen xanh nở trên đồng đội được tăng phúc
-      qyPond:  { src: 'quan-am-pond.webp?v=1',  cw: 243.2, ch: 201, n: 20 }    // 4864×201 = hoa sen trên mặt nước nở dưới chân Quan Âm
+      qyIdle: { src: 'quan-am-idle.webp?v=1', cw: 330, ch: 330, n: 20 },
+      qyUlt: { src: 'quan-am-ult.webp?v=1', cw: 307, ch: 300, n: 20 }
     },
     skillConfig: { QA_BLOCK_UP: 1, QA_HEAL: 3, QA_PIERCE_DOWN: 0.5, QY_TURNS: 2 }
   });
@@ -585,7 +582,6 @@ window.GP = (function () {
   { const bySlug = s => META.find(m => m.slug === s);
     const tp = bySlug('thiet-phien'); if (tp) { tp.sprites = Object.assign({}, tp.sprites); delete tp.sprites.tpAtk; tp.sprites.tpIdle = { src:'thiet-phien-body.webp?v=1', cw:259, ch:256, n:1, staticFallback:true }; }
     const nk = bySlug('ngo-khong'); if (nk) { nk.sprites = Object.assign({}, nk.sprites); nk.sprites.nkIdle = { src:'ton-ngo-khong-body.webp?v=1', cw:301, ch:300, n:1, staticFallback:true }; nk.sprites.nkUlt = Object.assign({}, nk.sprites.nkUlt, {cw:307,ch:256,n:20}); }
-    const qa = bySlug('quan-am'); if (qa) { qa.sprites = Object.assign({}, qa.sprites); qa.sprites.qyPond = Object.assign({}, qa.sprites.qyLotus, {src:'quan-am-lotus.webp?v=1',cw:307.2,ch:256,n:20}); }
     // Real sheet dimensions measured from HBN1, keep intended frame counts and facing.
     const td = bySlug('ta-de'); if (td && td.sprites?.tdeIdle) Object.assign(td.sprites.tdeIdle,{cw:315,ch:311,n:16});
     const dy = bySlug('duong-tien'); if (dy) { if(dy.sprites?.dyIdle) Object.assign(dy.sprites.dyIdle,{cw:307,ch:256,n:20}); if(dy.sprites?.dyUlt) Object.assign(dy.sprites.dyUlt,{cw:350,ch:300,n:25}); }
@@ -722,9 +718,8 @@ function cfgOnApply(fn) { cfgHooks.push(fn); try { fn(); } catch (e) { console.w
 // ----- Quà (reward): cùng định dạng với Gift Code. Dùng cho Hộp Thư, Nhiệm Vụ, Sự Kiện. -----
 const RW_DAN_ICO = f => ({ 'than-dan': IC_THAN, 'tien-dan': IC_TIEN, 'vien-the-luc': IC_PILL }[f] || '');
 // Icon Canvas dùng chung với admin, các vật phẩm khác giữ đường dẫn riêng.
-const ICO_SRC = { blockUp: 'giao-dien/icon-kihieu/tang-do-don.webp?v=1' };
 const ICO_NAME = { silver: 'Bạc', rice: 'Gạo', gold: 'Vàng', than: 'Thần Đan', tien: 'Tiên Đan', pill: 'Viên Thể Lực', peach: 'Đào Tiên', exp: 'EXP', hammer: 'Búa', blockUp: 'Chặn' };
-const icoImg = (k, h) => (k === 'hammer' && TuTienItems.html('Búa', 'gi-g', h || '1.15em')) || `<img class="gi-g" src="${ItemIcons.src(k) || ICO_SRC[k]}" alt="${ICO_NAME[k]}" style="height:${h || '1.15em'};width:auto;vertical-align:middle" onerror="this.style.display='none'">`;
+const icoImg = (k, h) => (k === 'hammer' && TuTienItems.html('Búa', 'gi-g', h || '1.15em')) || `<img class="gi-g" src="${(k === 'blockUp' ? StatusIcons.src('up_block') : ItemIcons.src(k))}" alt="${ICO_NAME[k]}" style="height:${h || '1.15em'};width:auto;vertical-align:middle" onerror="this.style.display='none'">`;
 const IC_GOLD = icoImg('gold'), IC_SILVER = icoImg('silver'), IC_RICE = icoImg('rice');
 const IC_THAN = icoImg('than'), IC_TIEN = icoImg('tien'), IC_PILL = icoImg('pill'), IC_PEACH = icoImg('peach');   // Thần Đan / Tiên Đan / Viên Thể Lực / Đào Tiên
 const RW_GOLD_ICO = IC_GOLD;
@@ -3126,7 +3121,7 @@ function addAccExp(n) {
 
       else if (id === 23) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. Nhảy lên tung quạt, xoay tròn tạo LỐC XOÁY LỚN giữa đội địch: gây ${TP_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / TP_HITS)}). Toàn địch giảm ${pct(TP_SLOW)}% Tốc trong ${TP_SLOW_TURNS} hiệp; sau khi đánh, ${TP_SILENCE_TARGETS} địch ngẫu nhiên bị CÂM LẶNG ${TP_SILENCE_TURNS} hiệp (không thể dùng tuyệt kỹ).`;
       else if (id === 24) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân +${fmtN(DY_PIERCE)} Phá giáp trong ${DY_PIERCE_TURNS} hiệp, toàn địch giảm ${pct(DY_BLOCK_DOWN)}% Đỡ đòn trong ${DY_TURNS} hiệp. Rồi lao xuyên đội địch, đánh địch có CÔNG CAO NHẤT ${DY_HITS} lần trong 1 lần ulti; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DY_HITS)}).`;
-      else if (id === 25) ult = `Cần đầy 100 nộ. Đứng lên không trung, rải hoa xuống đội ta: TOÀN đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn và hồi máu liên tục mỗi hiệp ${pct(sk)}% Công của Quan Âm (≈ ${fmtN(st.atk * sk)} mỗi hiệp) trong ${QY_TURNS} hiệp; TOÀN địch giảm ${pct(QA_PIERCE_DOWN)}% Phá giáp trong ${QY_TURNS} hiệp.`;
+      else if (id === 25) ult = `Cần đầy 100 nộ. Ban phúc cho đồng đội: TOÀN đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn và hồi máu liên tục mỗi hiệp ${pct(sk)}% Công của Quan Âm (≈ ${fmtN(st.atk * sk)} mỗi hiệp) trong ${QY_TURNS} hiệp; TOÀN địch giảm ${pct(QA_PIERCE_DOWN)}% Phá giáp trong ${QY_TURNS} hiệp.`;
       else if (id === 26) ult = `Cần đầy 100 nộ. Chạy qua đội địch, đứng GIỮA đội hình, nện tích trượng xuống: 1 pháp trận dưới đất và 1 pháp trận trên trời úp ngược xuống bao trọn toàn địch. Gây ${DTA_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DTA_HITS)}); toàn địch giảm ${pct(DTA_ACC_DOWN)}% Chuẩn và ${pct(DTA_DODGE_DOWN)}% Né trong ${DTA_TURNS} hiệp.`;
       else if (id === 27) ult = `Cần đầy 100 nộ. Triệu hồi BẢO THÁP lơ lửng trên đầu đội địch, chiếu ánh sáng lung linh lấp lánh xuống: gây ${LLG_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LLG_HITS)}). CẦM CHÂN: Tốc toàn địch về 0 trong ${LLG_TURNS} hiệp.`;
       else if (id === 28) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. TRƯỚC khi ra đòn: bản thân tăng ${pct(NK_ATK_UP)}% Công trong ${NK_ATK_TURNS} hiệp. Rồi phân thân chạy sang tối đa ${NK_CLONES} địch ngẫu nhiên (ưu tiên tướng kỹ năng, công kích, trị liệu; mỗi địch 1 phân thân, ít địch hơn thì ít phân thân hơn), mỗi phân thân đánh ${NK_HITS} lần; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / NK_HITS)}). Sau đó mỗi địch bị đánh nhận 1 cây gậy khổng lồ từ trời dựng đứng rồi nện ngang xuống (đánh 3 địch = 3 gậy, 2 địch = 2 gậy, 1 địch = 1 gậy), cùng lúc, mỗi cây ${pct(NK_STAFF_MULT * sk)}% Công (≈ ${fmtN(st.atk * NK_STAFF_MULT * sk)}). Mọi sát thương BỎ QUA THỦ của địch, nhưng Đỡ đòn vẫn giảm được.`;
@@ -3197,7 +3192,7 @@ function addAccExp(n) {
 
           case 23: return `Lốc xoáy lớn giữa đội địch, đánh TOÀN địch ${TP_HITS} lần. Toàn địch -${pct(TP_SLOW)}% Tốc ${TP_SLOW_TURNS} hiệp, ${TP_SILENCE_TARGETS} địch ngẫu nhiên bị câm lặng ${TP_SILENCE_TURNS} hiệp.`;
           case 24: return `Lao xuyên địch, đánh địch Công cao nhất ${DY_HITS} lần. Bản thân +${fmtN(DY_PIERCE)} Phá giáp ${DY_PIERCE_TURNS} hiệp, toàn địch -${pct(DY_BLOCK_DOWN)}% Đỡ đòn ${DY_TURNS} hiệp.`;
-          case 25: return `Rải hoa: toàn đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn, hồi máu ${pct(sk)}% Công mỗi hiệp; toàn địch -${pct(QA_PIERCE_DOWN)}% Phá giáp, ${QY_TURNS} hiệp.`;
+          case 25: return `Ban phúc: toàn đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn, hồi máu ${pct(sk)}% Công mỗi hiệp; toàn địch -${pct(QA_PIERCE_DOWN)}% Phá giáp, ${QY_TURNS} hiệp.`;
           case 26: return `Nện tích trượng giữa đội địch, pháp trận trời đất bao trọn: toàn địch ${DTA_HITS} lần sát thương, -${pct(DTA_ACC_DOWN)}% Chuẩn, -${pct(DTA_DODGE_DOWN)}% Né ${DTA_TURNS} hiệp.`;
           case 27: return `Bảo tháp chiếu sáng xuống toàn địch ${LLG_HITS} lần; cầm chân: Tốc toàn địch về 0 trong ${LLG_TURNS} hiệp.`;
           case 28: return `Tăng ${pct(NK_ATK_UP)}% Công ${NK_ATK_TURNS} hiệp, phân thân đánh tối đa ${NK_CLONES} địch (ưu tiên kỹ năng/công kích/trị liệu) ${NK_HITS} lần, rồi mỗi địch bị đánh nhận 1 gậy từ trời nện xuống (3 địch = 3 gậy, 1 địch = 1 gậy). Bỏ qua Thủ.`;
@@ -4072,7 +4067,7 @@ function addAccExp(n) {
           if (d >= 1) { hit(u, d, true); bled = true; }
           u.dn.poison--; refreshDbf(u);
         }
-        // Na Tra: THIÊU ĐỐT — mỗi hiệp mất NT_BURN_PCT (20%) HP hiện tại, u.burn = số hiệp còn lại (icon 'thieu_dot' ở status-icons)
+        // Na Tra: THIÊU ĐỐT — mỗi hiệp mất NT_BURN_PCT (20%) HP hiện tại, u.burn = số hiệp còn lại (icon 'burn' ở status-icons)
         if (u.alive && u.burn > 0) {
           const d = Math.round(u.hp * (u.burnPct || ((typeof NT_BURN_PCT === 'number') ? NT_BURN_PCT : 0.2)));
           if (d >= 1) { hit(u, d, true); bled = true; }
@@ -4088,14 +4083,7 @@ function addAccExp(n) {
       return bled;
     }
     // ---- Hiệu ứng bất lợi của bướm Hoa Mãn Lâu (lưu trong u.dn: số hiệp còn lại theo từng loại) ----
-    const BF_DN_ICON = { hccLock:'🚫✨', stinhCC: '⛰️', atk: '⚔️↓', def: '🛡️↓', heal: '💔', noheal: '🚫💚', rage: '⚡↓', silence: '🤐', poison: '☠️', immortal: '✨', nobuff: '🚫✨', hpcut: '🔥↓' };   // hpcut: Đông Phương đánh dấu "sẽ bị trừ 50% HP"
-    function refreshDbf(u) {
-      let ic = u.el.querySelector('.bf-dbf');
-      const s = u.dn ? Object.keys(BF_DN_ICON).filter(k => u.dn[k] > 0).map(k => BF_DN_ICON[k]).join('') : '';
-      if (!s) { if (ic) ic.remove(); return; }
-      if (!ic) { ic = document.createElement('div'); ic.className = 'bf-dbf'; u.el.appendChild(ic); }
-      ic.textContent = s;
-    }
+    function refreshDbf(u) { window.siRender?.(u); }
     const isSilenced = u => !!(u.dn && u.dn.silence > 0);
     // Thanh Y Tiên Tử: bất tử 3 hiệp đầu mỗi trận (HP không xuống dưới 1)
     // Vai trò (viền): tank = thủ đỏ • sup = hỗ trợ vàng • skill = kỹ năng xanh dương • atk = công kích cam
@@ -4210,13 +4198,7 @@ function addAccExp(n) {
       if (u._rmQ) return; u._rmQ = 1;
       Promise.resolve().then(() => { u._rmQ = 0; try { refreshModsNow(u); } catch (e) {} });
     }
-    function refreshModsNow(u) {
-      let ic = u.el.querySelector('.bf-mods'); const m = u.mods || [];
-      if (!m.length) { if (ic) ic.remove(); return; }
-      if (!ic) { ic = document.createElement('div'); ic.className = 'bf-mods'; u.el.appendChild(ic); }
-      const up = m.filter(x => x.kind === 'buff'), dn = m.filter(x => x.kind === 'debuff');
-      ic.innerHTML = (up.length ? '<b class="up">▲' + Math.max(...up.map(x => x.t)) + '</b>' : '') + (dn.length ? '<b class="dn">▼' + Math.max(...dn.map(x => x.t)) + '</b>' : '');
-    }
+    function refreshModsNow(u) { window.siRender?.(u); }
     function tickMods(u) {
       if (!u.mods || !u.mods.length) return;
       u.mods = u.mods.filter(m => { if (--m.t > 0) return true; u[m.k] -= m.d; return false; }); refreshMods(u);
@@ -4242,58 +4224,53 @@ function addAccExp(n) {
     }
 
 ;
-/* === js/battle/status-icons.js === */
-/* KÝ HIỆU HIỆU ỨNG TRÊN ĐẦU TƯỚNG (thay toàn bộ ký hiệu cũ)
-   - Đọc trạng thái thật của từng đơn vị (u.mods, u.dn, u.bleed, u.stun, u.defBuff, u.pdDot...) rồi vẽ icon trong giao-dien/icon-kihieu/
-   - Có thanh máu (địch ở PVE) -> icon nằm TRÊN thanh máu; không có -> nằm trên đầu tướng (xem css/battle/status-icons.css)
-   - Nạp SAU engine.js. Không sửa engine.js. Muốn thêm/đổi icon: sửa bảng SI_* bên dưới. */
+/* === Ký hiệu trạng thái chiến đấu === */
 (function () {
-  var DIR = 'giao-dien/icon-kihieu/';   // thư mục icon của bạn (cùng cấp index.html)
-
-  // Chỉ số tăng/giảm theo hiệp (u.mods: {k, t, kind:'buff'|'debuff'}) -> tên file [tăng, giảm]
-  var SI_MOD = {
-    atk: ['tang_cong', 'giam_cong'], def: ['tang_thu', 'giam_thu'], spd: ['tang_toc', 'giam_toc'],
-    dodge: ['tang_ne', 'giam_ne'], crit: ['tang_bao', 'giam_bao'], critDmg: ['tang_bao_sat', 'giam_bao_sat'],
-    pierce: ['tang_pha_giap', 'giam_pha_giap'], acc: ['tang_chinh_xac', 'giam_chinh_xac'],
-    tough: ['khang', 'khang'], block: ['tang_do_don', 'do_don'],
-    hp: ['tang_hp', 'giam_hp'], healMul: ['tang_hp', 'giam_hoi']
+  const modIcons = {
+    atk: ['up_atk', 'down_atk'], def: ['up_def', 'down_def'], spd: ['up_spd', 'down_spd'],
+    dodge: ['up_dodge', 'down_dodge'], crit: ['up_crit', 'down_crit'], critDmg: ['up_critDmg', 'down_critDmg'],
+    pierce: ['up_pierce', 'down_pierce'], acc: ['up_accuracy', 'down_accuracy'],
+    tough: ['resist', 'resist'], block: ['up_block', 'guard'],
+    hp: ['up_hp', 'down_hp'], healMul: ['up_heal', 'down_heal'],
   };
-  // Hiệu ứng bất lợi của bướm/tướng (u.dn[k] = số hiệp còn lại)
-  var SI_DN = { hccLock:'khoa_tang_phuc', atk: 'giam_cong', def: 'giam_thu', heal: 'giam_hoi', noheal: 'giam_hoi', silence: 'cam_lang', poison: 'trung_doc', hpcut: 'giam_hp',
-               rage: 'giam_no', immortal: 'bat_tu', nobuff: 'khoa_tang_phuc' };
-
-  const statusArt = {
-    tang_toc: 'Tăng Tốc',
-    tang_ne: 'Tăng Né',
-    tang_hp: 'Tăng Máu',
-    tang_thu: 'Tăng Thủ',
-    tang_cong: 'Tăng Công',
-    tang_do_don: 'Tăng Đỡ Đòn'
+  const debuffIcons = {
+    hccLock: 'buffLock', atk: 'down_atk', def: 'down_def', heal: 'down_heal',
+    noheal: 'down_heal', silence: 'silence', poison: 'poison', hpcut: 'down_hp',
+    rage: 'down_rage', immortal: 'immortal', nobuff: 'buffLock',
   };
+  const labels = new Map(StatusIcons.items.map(item => [item.id, item.name]));
 
   function collect(u) {
-    var m = {};                                   // icon -> số hiệp (0 = không hiện số)
-    function add(ic, t) { t = t > 0 ? Math.round(t) : 0; if (!(ic in m) || t > m[ic]) m[ic] = t; }
-    if (!u || !u.alive) return m;
-    (u.mods || []).forEach(function (x) { var p = SI_MOD[x.k]; if (p) add(p[x.kind === 'debuff' ? 1 : 0], x.t); });
-    if (u.dn) Object.keys(SI_DN).forEach(function (k) { if (u.dn[k] > 0) add(SI_DN[k], u.dn[k]); });
-    if (u._showHealUntil > performance.now()) add('tang_hp', 0);
-    if (u.bleed > 0) add('chay_mau', u.bleed);
-    if (u.defBuff > 0) add('tang_thu', 0);        // khiên thủ (cũ: .bf-shield)
-    if (u.pdDot > 0) add('giam_hp', u.pdDot); else if (u.pdRet) add('giam_hp', 0);   // dấu giảm HP của Phạm Dao
-    if (u.lb > 0) { add('tang_ne', u.lb); add('tang_toc', u.lb); }   // Đoàn Dự - Lăng Ba Vi Bộ: +Né +Tốc (cũ: .bf-lb 💨)
-    if (u.burn > 0) add('thieu_dot', u.burn);     // nếu sau này có hiệu ứng thiêu đốt: đặt u.burn = số hiệp
-    return m;
+    const icons = {};
+    function add(id, turns = 0) {
+      icons[id] = Math.max(icons[id] || 0, Math.round(turns));
+    }
+    if (!u.alive) return icons;
+    for (const mod of u.mods || []) {
+      const pair = modIcons[mod.k];
+      if (pair) add(pair[mod.kind === 'debuff' ? 1 : 0], mod.t);
+    }
+    for (const [key, id] of Object.entries(debuffIcons)) {
+      if (u.dn?.[key] > 0) add(id, u.dn[key]);
+    }
+    if (u._showHealUntil > performance.now()) add('up_hp');
+    if (u.bleed > 0) add('bleed', u.bleed);
+    if (u.defBuff > 0) add('up_def');
+    if (u.pdDot > 0 || u.pdRet) add('down_hp', u.pdDot || 0);
+    if (u.lb > 0) { add('up_dodge', u.lb); add('up_spd', u.lb); }
+    if (u.burn > 0) add('burn', u.burn);
+    if (u.charm) add('charm');
+    return icons;
   }
 
   function render(u) {
-    if (!u || !u.el) return;
+    if (!u?.el) return;
     let stunFx = u.el.querySelector('.bf-stun-effect');
     if (u.alive && u.stun > 0) {
       if (!stunFx) {
         stunFx = document.createElement('div');
         stunFx.className = 'bf-stun bf-stun-effect';
-        stunFx.innerHTML = TuTienItems.html('Choáng', 'bf-stun-art') + '<b class="bf-stun-turns"></b>';
+        stunFx.innerHTML = '<img class="bf-stun-art" src="' + StatusIcons.src('stun') + '" alt="Choáng"><b class="bf-stun-turns"></b>';
         u.el.appendChild(stunFx);
       }
       const count = stunFx.querySelector('.bf-stun-turns');
@@ -4305,16 +4282,24 @@ function addAccExp(n) {
     } else if (stunFx) {
       stunFx.remove();
     }
-    var m = collect(u), keys = Object.keys(m).sort();
-    var sig = keys.map(function (k) { return k + ':' + m[k]; }).join('|');
-    if (u._siSig === sig) return;
-    u._siSig = sig;
-    var box = u.el.querySelector('.bf-st');
-    if (!keys.length) { if (box) box.remove(); return; }
-    if (!box) { box = document.createElement('div'); box.className = 'bf-st'; u.el.appendChild(box); }
-    box.innerHTML = keys.map(function (k) {
-      const art = statusArt[k] ? TuTienItems.html(statusArt[k], 'bf-status-art') : '<img src="' + DIR + k + '.webp" alt="" draggable="false">';
-      return '<span class="bf-st-i">' + art + (m[k] ? '<b>' + m[k] + '</b>' : '') + '</span>';
+
+    const icons = collect(u);
+    const ids = Object.keys(icons).sort();
+    const signature = ids.map(id => id + ':' + icons[id]).join('|');
+    if (u._siSig === signature) return;
+    u._siSig = signature;
+    let box = u.el.querySelector('.bf-st');
+    if (!ids.length) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'bf-st';
+      u.el.appendChild(box);
+    }
+    box.innerHTML = ids.map(id => {
+      const label = labels.get(id);
+      const turns = icons[id];
+      const text = label + (turns ? ' · ' + turns + ' hiệp' : '');
+      return '<span class="bf-st-i"><img src="' + StatusIcons.src(id) + '" alt="' + text + '" draggable="false">' + (turns ? '<b>' + turns + '</b>' : '') + '</span>';
     }).join('');
   }
 
@@ -4325,67 +4310,16 @@ function addAccExp(n) {
     return a;
   }
 
-  const shields = new Map();
-
-  function syncQuanAmShields(active) {
-    const arena = document.getElementById('battle-arena');
-    const box = document.getElementById('bf-units');
-    const sides = new Map();
-    const width = arena?.clientWidth || 0, height = arena?.clientHeight || 0;
-    if (width && height) {
-      for (const u of active) {
-        if (!u.alive || u.el?.parentElement !== box || !u.mods?.some(m => m.k === 'block' && m.tag === 'qa:blk' && m.t > 0 && m.d > 0)) continue;
-        if (!sides.has(u.side)) sides.set(u.side, []);
-        sides.get(u.side).push(u);
-      }
-    }
-    for (const [side, shield] of shields) {
-      if (!shield.isConnected || !sides.has(side)) {
-        shield.remove();
-        shields.delete(side);
-      }
-    }
-    for (const [side, team] of sides) {
-      let shield = shields.get(side);
-      if (!shield) {
-        shield = document.createElement('div');
-        shield.className = 'bf-qa-shield';
-        shield.setAttribute('aria-hidden', 'true');
-        shield.innerHTML = `<div class="bf-qa-plane"><i></i><i></i>
-          <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" stroke-dasharray="14 8 3 8"/><circle cx="200" cy="200" r="172"/>
-            <path d="M200 18 329 71 382 200 329 329 200 382 71 329 18 200 71 71Z"/><path d="M200 18 329 71 382 200 329 329 200 382 71 329 18 200 71 71Z" transform="rotate(22.5 200 200)" opacity=".7"/></svg>
-          <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="132" stroke-dasharray="28 14"/><circle cx="200" cy="200" r="95" stroke-dasharray="6 10"/></svg>
-          </div><div class="bf-qa-dome"></div><div class="bf-qa-rays"></div>`;
-        const rays = shield.lastElementChild;
-        for (let i = 0; i < 18; i++) {
-          const angle = i * 2 * Math.PI / 18;
-          const ray = document.createElement('i');
-          ray.style.cssText = `left:${50 + Math.cos(angle) * 45}%;bottom:${10 + Math.sin(angle) * 9}%;height:${12 + i % 4 * 5}px;animation-delay:-${i * .17}s;animation-duration:${1.8 + i % 5 * .35}s`;
-          rays.appendChild(ray);
-        }
-        box.prepend(shield);
-        shields.set(side, shield);
-      }
-      let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
-      for (const u of team) {
-        const x = u.x * width / 100, y = u.y * height / 100;
-        const halfWidth = u.el.offsetWidth / 2, halfHeight = u.el.offsetHeight / 2;
-        left = Math.min(left, x - halfWidth);
-        right = Math.max(right, x + halfWidth);
-        top = Math.min(top, y - halfHeight);
-        bottom = Math.max(bottom, y + halfHeight);
-      }
-      shield.style.left = (left + right) / 2 + 'px';
-      shield.style.top = bottom + 10 + 'px';
-      shield.style.width = Math.max(100, right - left + 24) + 'px';
-      shield.style.height = Math.max(104, bottom - top + 24) + 'px';
-    }
-  }
-
   function tick() {
-    const active = units();
-    active.forEach(u => { try { render(u); } catch (e) {} });
-    if (shields.size || active.some(u => u.alive && u.mods?.some(m => m.tag === 'qa:blk'))) syncQuanAmShields(active);
+    const box = document.getElementById('bf-units');
+    for (const u of units()) {
+      try { render(u); } catch (e) {}
+      if (u.el?.parentElement !== box) continue;
+      const shield = u.el.querySelector('.bf-qa-shield');
+      const covered = u.alive && u.mods?.some(m => m.k === 'block' && m.tag === 'qa:blk' && m.t > 0 && m.d > 0);
+      if (covered && !shield) mountQuanAmCircle(u, true);
+      if (!covered && shield) shield.remove();
+    }
   }
   setInterval(tick, 120);
   window.siRender = render;                       // gọi tay nếu cần cập nhật ngay
@@ -4665,7 +4599,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       window.siRender(u);
     }
 
-    function heal(u, amt) {
+    function heal(u, amt, quanAmFx = false) {
       if (!u.alive) return;
       if (pvp?.mhChallenge?.rule === 0 && u.side === "hero") return;
       if (u.dn && u.dn.noheal > 0) { floatText(u, '🚫 CẤM HỒI MÁU'); return; }   // Bạch Cầm: bị cấm hồi máu
@@ -4678,8 +4612,10 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       setHpBar(u);
       const d = document.createElement('div'); d.className = 'bf-dmg bf-heal'; d.textContent = '+' + formatNumber(Math.round(u.hp - before));
       u.el.appendChild(d); setTimeout(() => d.remove(), 800);
-      const fx = document.createElement('div'); fx.className = 'bf-fx'; fx.innerHTML = '<img src="heros/au-co/bup-sen.webp?v=3" alt="" style="width:34px;height:auto;display:inline-block;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 0 6px #f0abfc)">';   // búp sen (thay icon 🌸 cũ)
-      u.el.appendChild(fx); setTimeout(() => fx.remove(), 350);
+      if (!quanAmFx) {
+        const fx = document.createElement('div'); fx.className = 'bf-fx'; fx.innerHTML = '<img src="heros/au-co/bup-sen.webp?v=3" alt="" style="width:34px;height:auto;display:inline-block;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 0 6px #f0abfc)">';   // búp sen (thay icon 🌸 cũ)
+        u.el.appendChild(fx); setTimeout(() => fx.remove(), 350);
+      }
       refreshPanel();
     }
 
@@ -7789,64 +7725,72 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
       } finally { timers.forEach(clearTimeout); made.forEach(d => d.remove()); hid.forEach(b => { b.style.visibility = ''; }); u.el.getAnimations().forEach(a => a.cancel()); u.el.style.zIndex = oldZ; }
     }
 /* === quan-am (tuyệt kỹ Quan Âm) === */
-/* QUAN ÂM (id 25, hỗ trợ): ĐỨNG LÊN KHÔNG TRUNG (SEQ.qyUlt, 20 khung; dưới chân nở đài sen SEQ.qyPond) → MƯA CÁNH SEN bay từ trời xuống (SEQ.qyLeaf, lát 2×N phủ màn hình)
-   → HOA SEN XANH NỞ (SEQ.qyLotus) trên từng đồng đội được tăng phúc: TOÀN đội ta +QA_BLOCK_UP Đỡ đòn, hồi máu QA_HEAL × Công Quan Âm mỗi hiệp (QY_TURNS hiệp);
-   TOÀN địch -QA_PIERCE_DOWN Phá giáp (QY_TURNS hiệp). Tham số: heros/hero-data.js → skillConfig (QA_*), hoặc admin → tab Chiêu thức. Âm thanh: heros/quan-am/quan-am-ult.mp3 */
-    async function quanAmUlt(u, tok) {
-  // Công Pháp: chụp tham số của người tung chiêu, an toàn qua await/timer.
-  const QA_BLOCK_UP=cpParam(u,'QA_BLOCK_UP',window.QA_BLOCK_UP), QA_PIERCE_DOWN=cpParam(u,'QA_PIERCE_DOWN',window.QA_PIERCE_DOWN);
-
-      const g = nt(u), { W, H, base, made } = g, as0 = g.as(), es0 = g.es(), f = g.f;
-      const S = SEQ.qyUlt, I = SEQ.qyIdle, SL = SEQ.qyLeaf, SLo = SEQ.qyLotus, SP = SEQ.qyPond, timers = [], oldZ = u.el.style.zIndex;
-      const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
-      const idleH = (SEQ_IDLE[u.id] && SEQ_IDLE[u.id].h) || 142, castW = Math.round(S.cw * idleH / I.ch);
-      const cast = seqOverlay(u, S, castW);
-      const FR = 80, UP = 60, T_LEAF = 300, T_APPLY = 900;                      // ms/khung • bay lên (px) • mưa cánh sen bắt đầu • lúc ban phúc + hoa nở
-      const up = base + ' translateY(-' + UP + 'px)', per = Math.round(u.atk * cpParam(u,'QA_HEAL',u.sk || 1));
-      // Mưa cánh sen: lát 2 cột × N hàng phủ kín màn hình
-      const tw = Math.ceil(W / 2), th = Math.max(1, Math.round(tw * SL.ch / SL.cw)), rows = Math.max(1, Math.ceil(H / th));
-      const leaf = document.createElement('div'); leaf.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:60;opacity:0;transition:opacity .25s;';
-      const tiles = [];
-      for (let r = 0; r < rows; r++) for (let c = 0; c < 2; c++) { const t = seqEl(SL, tw); t.style.position = 'absolute'; t.style.left = (c * tw) + 'px'; t.style.top = (r * th) + 'px'; leaf.appendChild(t); tiles.push(t); }
-      f.appendChild(leaf);
-      // Đài sen nước dưới chân Quan Âm
-      const PW = Math.round(Math.max(110, Math.min(W * 0.28, 170))), pond = g.mk('bf-seq-fx', '', u.x, u.y + 3);
-      pond.style.width = PW + 'px'; pond.style.height = Math.round(PW * SP.ch / SP.cw) + 'px'; pond.style.transform = 'translate(-50%,-70%)'; pond.style.zIndex = 97; pond.style.opacity = '0'; pond.style.transition = 'opacity .25s';
-      const pe = seqEl(SP, PW); pe.style.transform = 'scaleY(.58)'; pe.style.transformOrigin = 'center bottom'; pond.appendChild(pe);
-      // Hoa sen xanh trên từng đồng đội
-      const LW = Math.round(Math.max(110, Math.min(W * 0.24, 165)));
-      const blooms = as0.map(a => {
-        const r = g.mk('bf-seq-fx', '', a.x, a.y); r.style.width = LW + 'px'; r.style.height = Math.round(LW * SLo.ch / SLo.cw) + 'px'; r.style.transform = 'translate(-50%,-55%)'; r.style.zIndex = 104; r.style.opacity = '0'; r.style.transition = 'opacity .25s';
-        const sc = seqEl(SLo, LW); r.appendChild(sc); return { r, sc, a };
+    function mountQuanAmCircle(unit, shield) {
+      if (!shield && battleFast) return;
+      const circle = document.createElement('div');
+      circle.className = 'bf-qa-circle ' + (shield ? 'bf-qa-shield' : 'bf-qa-restore');
+      circle.setAttribute('aria-hidden', 'true');
+      unit.el.querySelector('.' + (shield ? 'bf-qa-shield' : 'bf-qa-restore'))?.remove();
+      unit.el.prepend(circle);
+      const dur = seqT(750);
+      const fx = fxPhapTran(circle, 0, 0, {
+        R: 46, tilt: Math.cos(75 * Math.PI / 180), h: 25, n: shield ? 4 : 10, loop: shield, dur,
+        enter: shield ? 260 : 140,
+        col: shield ? '#fde047' : '#34d399', core: shield ? '#fff7b3' : '#d1fae5',
       });
+      if (!fx) circle.remove();
+      else if (!shield) setTimeout(() => circle.remove(), dur + 750);
+    }
+
+    async function quanAmCast(u, tok) {
+      if (battleFast) return;
+      const sheet = SEQ.qyUlt;
+      const cast = seqOverlay(u, sheet, Math.round(sheet.cw * (SEQ_IDLE[u.id]?.h || 142) / SEQ.qyIdle.ch));
+      const frameMs = 85;
+      const timers = [];
       try {
-        u.el.style.zIndex = 99;
-        // 1. Đứng lên không trung (0 → 500ms), lơ lửng, hạ xuống cuối
-        u.el.animate([{ transform: base }, { transform: up }], { duration: seqT(500) || 1, easing: 'ease-out', fill: 'forwards' });
-        at(1250, () => { u.el.getAnimations().forEach(a => a.cancel()); u.el.animate([{ transform: up }, { transform: base }], { duration: seqT(350) || 1, easing: 'ease-in', fill: 'forwards' }); });
-        for (let i = 0; i < S.n; i++) at(i * FR, () => cast.show(i));
-        at(0, () => { pond.style.opacity = '1'; });
-        for (let i = 0; i < SP.n; i++) at(i * 75, () => pe.show(i));
-        // 2. Mưa cánh sen bay từ trời xuống
-        at(T_LEAF, () => { leaf.style.opacity = '1'; });
-        for (let i = 0; i < SL.n; i++) at(T_LEAF + i * 95, () => tiles.forEach(t => t.show(i)));
-        // 3. Ban phúc: hoa sen nở trên đồng đội được tăng phúc • đội ta +Đỡ đòn, hồi máu liên tục • toàn địch -Phá giáp
-        at(T_APPLY, () => {
-          as0.forEach(a => {
-            if (!a.alive) return;
-            if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; }
-            const bl = blooms.find(o => o.a === a); if (bl) { bl.r.style.opacity = '1'; for (let i = 0; i < SLo.n; i++) at(i * 70, () => bl.sc.show(i)); }
-            blockMod(a, QA_BLOCK_UP, QY_TURNS, 'buff', 'qa:blk');
-            addMod(a, 'regen', per, QY_TURNS, 'buff', 'qa:regen');                  // hồi máu cuối mỗi hiệp: u.regen
-            floatText(a, '🛡️ ĐỠ ĐÒN +' + Math.round(QA_BLOCK_UP * 100) + '%'); sayLater(a, '💚 HỒI MÁU ' + fmtN(per) + '/hiệp', 350);
-          });
-          es0.forEach(e => { if (!e.alive) return; pctMod(e, 'pierce', -QA_PIERCE_DOWN, QY_TURNS, 'debuff', 'qa:pi'); sayLater(e, '🗡️ PHÁ GIÁP -' + Math.round(QA_PIERCE_DOWN * 100) + '%', 300); });
-          refreshPanel();
-        });
-        const T_END = T_APPLY + SLo.n * 70;                                         // hoa nở rộ xong
-        at(T_END - 150, () => { leaf.style.opacity = '0'; blooms.forEach(o => { o.r.style.opacity = '0'; }); pond.style.opacity = '0'; });
-        await sleep(T_END + 300); if (tok !== battleToken) return;
-      } finally { timers.forEach(clearTimeout); cast.end(); made.forEach(d => d.remove()); leaf.remove(); u.el.getAnimations().forEach(a => a.cancel()); u.el.style.zIndex = oldZ; }
+        for (let i = 1; i < sheet.n; i++) {
+          timers.push(setTimeout(() => { if (tok === battleToken) cast.show(i); }, seqT(i * frameMs)));
+        }
+        await sleep(sheet.n * frameMs);
+      } finally {
+        timers.forEach(clearTimeout);
+        cast.end();
+      }
+    }
+
+    async function quanAmUlt(u, tok) {
+      const block = cpParam(u, 'QA_BLOCK_UP', window.QA_BLOCK_UP);
+      const pierce = cpParam(u, 'QA_PIERCE_DOWN', window.QA_PIERCE_DOWN);
+      const per = Math.round(u.atk * cpParam(u, 'QA_HEAL', u.sk || 1));
+      await quanAmCast(u, tok);
+      if (tok !== battleToken) return;
+
+      for (const ally of alliesOf(u)) {
+        if (!ally.alive) continue;
+        if (noBuff(ally)) { floatText(ally, '🚫 KHÓA TĂNG PHÚC'); continue; }
+        blockMod(ally, block, QY_TURNS, 'buff', 'qa:blk');
+        addMod(ally, 'regen', per, QY_TURNS, 'buff', 'qa:regen');
+        floatText(ally, '🛡️ ĐỠ ĐÒN +' + Math.round(block * 100) + '%');
+        sayLater(ally, '💚 HỒI MÁU ' + fmtN(per) + '/hiệp', 350);
+      }
+      for (const enemy of foesOf(u)) {
+        if (!enemy.alive) continue;
+        pctMod(enemy, 'pierce', -pierce, QY_TURNS, 'debuff', 'qa:pi');
+        sayLater(enemy, '🗡️ PHÁ GIÁP -' + Math.round(pierce * 100) + '%', 300);
+      }
+      refreshPanel();
+    }
+
+    function healBattleRound(units, onlyQuanAm = false) {
+      for (const unit of units) {
+        const quanAm = unit.mods?.find(mod => mod.tag === 'qa:regen' && mod.t > 0 && mod.d > 0);
+        const amount = onlyQuanAm ? quanAm?.d : unit.regen;
+        if (!unit.alive || !amount) continue;
+        const before = unit.hp;
+        heal(unit, amount, !!quanAm);
+        if (quanAm && unit.hp > before) mountQuanAmCircle(unit, false);
+      }
     }
 /* === duong-tang (tuyệt kỹ Đường Tăng) === */
 /* ĐƯỜNG TĂNG (id 26, hỗ trợ): CHẠY QUA đội địch (SEQ.dtgUlt khung 0-3), đứng GIỮA đội hình, giơ tích trượng (4-10) rồi NỆN XUỐNG (11-14): pháp trận vàng (SEQ.dtgForm, 20 khung)
@@ -8774,7 +8718,7 @@ cfgOnApply(() => {
           if (tok !== battleToken) return;
         }
         // hết hiệp (2 bên đã ra đòn xong): mọi tướng còn sống hồi máu theo chỉ số hồi máu
-        [...H, ...E].forEach(u => { if (u.alive && u.regen) heal(u, u.regen); });
+        healBattleRound([...H, ...E]);
         mh13Frame('regen');
       }
     }
@@ -9012,17 +8956,6 @@ cfgOnApply(() => {
       }) };
     }
 
-    // ===== Ảnh nền trận đấu: random mỗi trận (ải thường & Tỷ Võ), không lặp liền nhau =====
-    const BATTLE_BGS = Object.freeze(["giao-dien/nen-dau/nen-dau-trang-vang.webp", "giao-dien/nen-dau/nen-dau-trang-lam.webp", "giao-dien/nen-dau/nen-dau-huyet-nguyet.webp", "giao-dien/nen-dau/nen-dau-thanh-nguyet.webp", "giao-dien/nen-dau/nen-dau-kim-long.webp"]); // 5 nen dau moi
-    let lastBgIdx = -1;
-    function setBattleBg(plannedIdx) {
-      try {
-        const f = document.getElementById('battle-arena'); if (!f || !BATTLE_BGS.length) return;
-        let i = plannedIdx; if (!Number.isInteger(i) || i < 0 || i >= BATTLE_BGS.length) { do { i = Math.floor(Math.random() * BATTLE_BGS.length); } while (BATTLE_BGS.length > 1 && i === lastBgIdx); }
-        lastBgIdx = i;
-        f.style.setProperty('--bf-bg', 'url(' + BATTLE_BGS[i] + ')');   // CSS battle-bg.css đọc biến này
-      } catch (e) {}
-    }
 
 ;
 /* === pve/pve-battle.js === */
@@ -9037,7 +8970,7 @@ function hbnPlanWaves() {
   if (pvp || bossB) return null;
   const total = ghB ? ghWaves(ghB) : 4;
   if (total <= 1) return null;
-  const waves = [], pool = enemyPool(); let prevBg = lastBgIdx;
+  const waves = [], pool = enemyPool();
   for (let w = 1; w <= total; w++) {
     let n;
     if (!ghB) n = foeCount((currentStage - 1) * 10 + currentBattle, w);
@@ -9049,8 +8982,7 @@ function hbnPlanWaves() {
       const c = lccCfg(), types = lcPool(); let bag = [];
       if (c.on && types.length) for (let i = 0; i < c.count; i++) { if (!bag.length) bag = lcShuffle(types.slice()); soldiers.push(bag.pop()); }
     }
-    let bg; do { bg = Math.floor(Math.random() * BATTLE_BGS.length); } while (BATTLE_BGS.length > 1 && bg === prevBg); prevBg = bg;
-    waves.push({ picks, soldiers, bg });
+    waves.push({ picks, soldiers });
   }
   return hbnEncounterPlan = { token: battleToken, waves };
 }
@@ -9066,8 +8998,7 @@ async function startPreparedWave(tok, versus) {
       hbnPreparedToken = tok;
       const plan = hbnEncounterPlan?.token === tok ? hbnEncounterPlan : null;
       const futureIds = plan ? plan.waves.flatMap(w => [...w.picks.map(h => h.id), ...w.soldiers]) : [];
-      const futureBgs = plan ? plan.waves.map(w => BATTLE_BGS[w.bg]) : [];
-      if (window.HBNPerf) await HBNPerf.prepareBattle(tok, futureIds, futureBgs);
+      if (window.HBNPerf) await HBNPerf.prepareBattle(tok, futureIds);
       else await new Promise(r => setTimeout(r, 2000));
     } else { window.HBNPerf?.warmRoster(); }
   } catch (e) { console.warn('Battle warmup', e); }
@@ -9081,7 +9012,6 @@ async function startPreparedWave(tok, versus) {
 
     function loadWave() {
       hbnPlanWaves();
-      setBattleBg(hbnWavePlan()?.bg);
       document.getElementById('battle-overlay').classList.toggle('pvp-mode', !!pvp);
       if (pvp) { loadPvpWave(); return; }
       if (bossB) { loadBossWave(); return; }
@@ -9166,12 +9096,13 @@ async function startPreparedWave(tok, versus) {
         document.getElementById('ui-wave-title').innerText = `Hiệp ${Math.min(waveRound, BOSS_CFG.maxRounds)}/${BOSS_CFG.maxRounds}`;
         if (waveRound > BOSS_CFG.maxRounds) { bossFinish('HẾT GIỜ'); return; }
       }
+      healBattleRound(waveUnits.enemies, true);
       tickDebuffs(waveUnits.enemies);                        // hiệu ứng bướm trên địch giảm 1 hiệp (sau khi địch đã ra đòn)
       // Hết 1 hiệp: gỡ buff Thủ của Thủy Long bên ta
       clearDefBuff(waveUnits.heroes);
       tickMoon(waveUnits.heroes);                            // khiên Trăng Khuyết bên ta giảm 1 hiệp
       tickLB(waveUnits.heroes);                              // buff Lăng Ba Vi Bộ giảm 1 hiệp (+ hồi máu)
-      waveUnits.heroes.forEach(h => { if (h.alive && h.regen) heal(h, h.regen); });   // hồi máu (cơ bản + Bảo Vật + kỹ năng bang): hết hiệp 2 bên
+      healBattleRound(waveUnits.heroes);   // hồi máu (cơ bản + Bảo Vật + kỹ năng bang): hết hiệp 2 bên
       if (waveUnits.heroes.every(h => !h.alive)) { loseBattle(); return; }
       if (waveUnits.enemies.every(e => !e.alive)) { await sleep(400); if (tok !== battleToken) return; nextWave(); return; }   // địch gục vì sát thương phản
       // Tướng ta dính chảy máu từ chiêu của địch
@@ -10884,7 +10815,7 @@ function bossFxKit(e, tok, target, theme) {
 /* === Pháp trận 2.5D và linh khí === */
 function fxPhapTran(K, x, y, o) {
   const layer = K.layer || K;
-  o = Object.assign({ R: 90, tilt: .32, h: 150, n: 26, dur: 2600, col: '#4ade80', core: '#f0fdf4', loop: false, speed: 1 }, o || {});
+  o = Object.assign({ R: 90, tilt: .32, h: 150, n: 26, dur: 2600, enter: 500, col: '#4ade80', core: '#f0fdf4', loop: false, speed: 1 }, o || {});
   const R = o.R, DPR = Math.min(window.devicePixelRatio || 1, 2), CW = Math.round(R * 2.4 + 40), mb = Math.round(R * o.tilt * 1.2 + 30), CH = Math.round(o.h + mb + 40);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = document.createElement('canvas');
@@ -10916,7 +10847,7 @@ function fxPhapTran(K, x, y, o) {
     if (!reducedMotion && now - previous < 1000 / 30 - 1) { requestAnimationFrame(frame); return; }
     previous = now;
     const tt = reducedMotion ? 0 : elapsed / 1000 * o.speed;
-    const ein = reducedMotion ? 1 : Math.min(1, elapsed / 500), eo = 1 - Math.pow(1 - ein, 3);
+    const ein = reducedMotion ? 1 : Math.min(1, elapsed / o.enter), eo = 1 - Math.pow(1 - ein, 3);
     const out = 1 - Math.max(0, now - fadeStart) / 700;
     const env = ein * out, sc = .75 + .25 * eo, pulse = .85 + .15 * Math.sin(tt * 3);
     c.clearRect(0, 0, CW, CH); c.globalCompositeOperation = 'lighter';
@@ -13992,10 +13923,10 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
    Trước đây icon/khung chỉ tải khi mở màn → mạng chậm thì chỗ hiện chỗ trống, ảnh nhảy vị trí. Giờ sau khi trang hiện xong, game tải ngầm icon/khung/ảnh tướng
    (tối đa 4 ảnh cùng lúc, lúc rảnh, không chặn trò chơi) để lúc mở màn đã có sẵn trong cache. Ảnh nặng (bản đồ Ải, sprite chiêu) vẫn tải khi cần. === */
 (function () {
-  const LIST = ["giao-dien/icon-home/bang-hoi.webp","giao-dien/icon-home/bao-li-xi.webp","giao-dien/icon-home/bao-vat.webp","giao-dien/icon-home/cai-dat.webp","giao-dien/icon-home/chieu-mo.webp","giao-dien/icon-home/de-mo.webp","giao-dien/icon-home/cua-tiem.webp","giao-dien/icon-home/doi-ngu.webp","giao-dien/icon-home/giang-ho.webp","giao-dien/icon-home/gift-code.webp","giao-dien/icon-home/hop-thu.webp","giao-dien/icon-home/ky-ngo.webp","giao-dien/icon-home/luyen-hoa.webp","giao-dien/icon-home/nhiem-vu.webp","giao-dien/icon-home/pve.webp","giao-dien/icon-home/pvp.webp","giao-dien/icon-home/su-kien.webp","giao-dien/icon-home/tang-cap.webp","giao-dien/icon-home/the-thang.webp","giao-dien/icon-home/trang-bi.webp","giao-dien/icon-home/trang-chu.webp","giao-dien/icon-home/tui-do.webp","giao-dien/icon-home/vo-hiep.webp","giao-dien/icon-kihieu/bat_tu.webp","giao-dien/icon-kihieu/cam_lang.webp","giao-dien/icon-kihieu/chay_mau.webp","giao-dien/icon-kihieu/chay_nhanh.webp","giao-dien/icon-kihieu/choang.webp","giao-dien/icon-kihieu/do_don.webp","giao-dien/icon-kihieu/giam_bao.webp","giao-dien/icon-kihieu/giam_bao_sat.webp","giao-dien/icon-kihieu/giam_chinh_xac.webp","giao-dien/icon-kihieu/giam_cong.webp","giao-dien/icon-kihieu/giam_hoi.webp","giao-dien/icon-kihieu/giam_hp.webp","giao-dien/icon-kihieu/giam_ne.webp","giao-dien/icon-kihieu/giam_no.webp","giao-dien/icon-kihieu/giam_pha_giap.webp","giao-dien/icon-kihieu/giam_thu.webp","giao-dien/icon-kihieu/giam_toc.webp","giao-dien/icon-kihieu/khang.webp","giao-dien/icon-kihieu/khoa_tang_phuc.webp","giao-dien/icon-kihieu/me_hoac.webp","giao-dien/icon-kihieu/phong_an.webp","giao-dien/icon-kihieu/tang_bao.webp","giao-dien/icon-kihieu/tang_bao_sat.webp","giao-dien/icon-kihieu/tang_chinh_xac.webp","giao-dien/icon-kihieu/tang_cong.webp","giao-dien/icon-kihieu/tang_hoi.webp","giao-dien/icon-kihieu/tang_hp.webp","giao-dien/icon-kihieu/tang_ne.webp","giao-dien/icon-kihieu/tang_no.webp","giao-dien/icon-kihieu/tang_pha_giap.webp","giao-dien/icon-kihieu/tang_thu.webp","giao-dien/icon-kihieu/tang_toc.webp","giao-dien/icon-kihieu/thieu_dot.webp","giao-dien/icon-kihieu/trung_doc.webp","giao-dien/icon-home/linh-thu.webp","giao-dien/linh-thu/linh-thu.webp","giao-dien/linh-thu/manh-thu.webp","giao-dien/bao-vat/bao-vat.webp","giao-dien/bao-vat/manh-bao-vat.webp","giao-dien/tuong/boi_duong.webp","giao-dien/tuong/dot_pha.webp","giao-dien/tuong/ghep_manh.webp","giao-dien/tuong/giang_ho_ky.webp","giao-dien/tuong/kinh_mach.webp","giao-dien/tuong/ky_nang.webp","giao-dien/tuong/manh_vo_hiep.webp","giao-dien/tuong/tang_sao.webp","giao-dien/vat-pham-game/trang-bi/equipment-hat.webp?v=24","giao-dien/vat-pham-game/trang-bi/equipment-armor.webp?v=24","giao-dien/vat-pham-game/trang-bi/equipment-sword.webp?v=24","giao-dien/vat-pham-game/trang-bi/equipment-boots.webp?v=24","giao-dien/buc-may.webp","giao-dien/thong-bao/khung-thong-bao.webp?v=5","giao-dien/thong-bao/khung-thua.webp","giao-dien/thong-bao/khung-thang.webp","giao-dien/thong-bao/khung-chat.webp?v=1","giao-dien/icon-phuthe/cap-toc-1.webp","giao-dien/icon-phuthe/cap-toc-2.webp","giao-dien/icon-phuthe/cap-toc-3.webp","giao-dien/icon-phuthe/cap-toc-4.webp","giao-dien/icon-phuthe/cap-toc-5.webp","giao-dien/icon-phuthe/cap-toc-6.webp","giao-dien/icon-phuthe/cap-toc-7.webp","giao-dien/icon-phuthe/gia-toc-1.webp","giao-dien/icon-phuthe/gia-toc-2.webp","giao-dien/icon-phuthe/gia-toc-3.webp","giao-dien/icon-phuthe/gia-toc-4.webp","giao-dien/icon-phuthe/gia-toc-5.webp","giao-dien/icon-phuthe/gia-toc-6.webp","giao-dien/icon-phuthe/gia-toc-7.webp","giao-dien/icon-phuthe/ho-thuan-1.webp","giao-dien/icon-phuthe/ho-thuan-2.webp","giao-dien/icon-phuthe/ho-thuan-3.webp","giao-dien/icon-phuthe/ho-thuan-4.webp","giao-dien/icon-phuthe/ho-thuan-5.webp","giao-dien/icon-phuthe/ho-thuan-6.webp","giao-dien/icon-phuthe/ho-thuan-7.webp","giao-dien/icon-phuthe/ho-toc-1.webp","giao-dien/icon-phuthe/ho-toc-2.webp","giao-dien/icon-phuthe/ho-toc-3.webp","giao-dien/icon-phuthe/ho-toc-4.webp","giao-dien/icon-phuthe/ho-toc-5.webp","giao-dien/icon-phuthe/ho-toc-6.webp","giao-dien/icon-phuthe/ho-toc-7.webp","giao-dien/icon-phuthe/than-thuan-1.webp","giao-dien/icon-phuthe/than-thuan-2.webp","giao-dien/icon-phuthe/than-thuan-3.webp","giao-dien/icon-phuthe/than-thuan-4.webp","giao-dien/icon-phuthe/than-thuan-5.webp","giao-dien/icon-phuthe/than-thuan-6.webp","giao-dien/icon-phuthe/than-thuan-7.webp","giao-dien/icon-phuthe/than-toc-1.webp","giao-dien/icon-phuthe/than-toc-2.webp","giao-dien/icon-phuthe/than-toc-3.webp","giao-dien/icon-phuthe/than-toc-4.webp","giao-dien/icon-phuthe/than-toc-5.webp","giao-dien/icon-phuthe/than-toc-6.webp","giao-dien/icon-phuthe/than-toc-7.webp","giao-dien/icon-phuthe/tro-thuan-1.webp","giao-dien/icon-phuthe/tro-thuan-2.webp","giao-dien/icon-phuthe/tro-thuan-3.webp","giao-dien/icon-phuthe/tro-thuan-4.webp","giao-dien/icon-phuthe/tro-thuan-5.webp","giao-dien/icon-phuthe/tro-thuan-6.webp","giao-dien/icon-phuthe/tro-thuan-7.webp","giao-dien/icon-phuthe/tro-toc-1.webp","giao-dien/icon-phuthe/tro-toc-2.webp","giao-dien/icon-phuthe/tro-toc-3.webp","giao-dien/icon-phuthe/tro-toc-4.webp","giao-dien/icon-phuthe/tro-toc-5.webp","giao-dien/icon-phuthe/tro-toc-6.webp","giao-dien/icon-phuthe/tro-toc-7.webp","giao-dien/vat-pham-game/bao-vat/ton-su-ki.webp?v=25","giao-dien/vat-pham-game/bao-vat/ba-vuong-kiem.webp?v=25","giao-dien/vat-pham-game/bao-vat/treasure-09.webp","giao-dien/vat-pham-game/bao-vat/treasure-10.webp","giao-dien/vat-pham-game/bao-vat/treasure-11.webp","giao-dien/vat-pham-game/bao-vat/treasure-12.webp","giao-dien/vat-pham-game/bao-vat/treasure-13.webp","giao-dien/vat-pham-game/bao-vat/treasure-14.webp","giao-dien/vat-pham-game/bao-vat/treasure-15.webp","giao-dien/vat-pham-game/bao-vat/treasure-16.webp","giao-dien/vat-pham-game/bao-vat/treasure-17.webp","giao-dien/vat-pham-game/bao-vat/treasure-18.webp","giao-dien/vat-pham-game/bao-vat/treasure-19.webp","giao-dien/vat-pham-game/bao-vat/treasure-20.webp","giao-dien/vat-pham-game/bao-vat/treasure-21.webp"];
+  const LIST = ["giao-dien/icon-home/bang-hoi.webp","giao-dien/icon-home/bao-li-xi.webp","giao-dien/icon-home/bao-vat.webp","giao-dien/icon-home/cai-dat.webp","giao-dien/icon-home/chieu-mo.webp","giao-dien/icon-home/de-mo.webp","giao-dien/icon-home/cua-tiem.webp","giao-dien/icon-home/doi-ngu.webp","giao-dien/icon-home/giang-ho.webp","giao-dien/icon-home/gift-code.webp","giao-dien/icon-home/hop-thu.webp","giao-dien/icon-home/ky-ngo.webp","giao-dien/icon-home/luyen-hoa.webp","giao-dien/icon-home/nhiem-vu.webp","giao-dien/icon-home/pve.webp","giao-dien/icon-home/pvp.webp","giao-dien/icon-home/su-kien.webp","giao-dien/icon-home/tang-cap.webp","giao-dien/icon-home/the-thang.webp","giao-dien/icon-home/trang-bi.webp","giao-dien/icon-home/trang-chu.webp","giao-dien/icon-home/tui-do.webp","giao-dien/icon-home/vo-hiep.webp","giao-dien/icon-home/linh-thu.webp","giao-dien/linh-thu/linh-thu.webp","giao-dien/linh-thu/manh-thu.webp","giao-dien/bao-vat/bao-vat.webp","giao-dien/bao-vat/manh-bao-vat.webp","giao-dien/tuong/boi_duong.webp","giao-dien/tuong/dot_pha.webp","giao-dien/tuong/ghep_manh.webp","giao-dien/tuong/giang_ho_ky.webp","giao-dien/tuong/kinh_mach.webp","giao-dien/tuong/ky_nang.webp","giao-dien/tuong/manh_vo_hiep.webp","giao-dien/tuong/tang_sao.webp","giao-dien/vat-pham-game/trang-bi/equipment-hat.webp?v=24","giao-dien/vat-pham-game/trang-bi/equipment-armor.webp?v=24","giao-dien/vat-pham-game/trang-bi/equipment-sword.webp?v=24","giao-dien/vat-pham-game/trang-bi/equipment-boots.webp?v=24","giao-dien/buc-may.webp","giao-dien/thong-bao/khung-thong-bao.webp?v=5","giao-dien/thong-bao/khung-thua.webp","giao-dien/thong-bao/khung-thang.webp","giao-dien/thong-bao/khung-chat.webp?v=1","giao-dien/icon-phuthe/cap-toc-1.webp","giao-dien/icon-phuthe/cap-toc-2.webp","giao-dien/icon-phuthe/cap-toc-3.webp","giao-dien/icon-phuthe/cap-toc-4.webp","giao-dien/icon-phuthe/cap-toc-5.webp","giao-dien/icon-phuthe/cap-toc-6.webp","giao-dien/icon-phuthe/cap-toc-7.webp","giao-dien/icon-phuthe/gia-toc-1.webp","giao-dien/icon-phuthe/gia-toc-2.webp","giao-dien/icon-phuthe/gia-toc-3.webp","giao-dien/icon-phuthe/gia-toc-4.webp","giao-dien/icon-phuthe/gia-toc-5.webp","giao-dien/icon-phuthe/gia-toc-6.webp","giao-dien/icon-phuthe/gia-toc-7.webp","giao-dien/icon-phuthe/ho-thuan-1.webp","giao-dien/icon-phuthe/ho-thuan-2.webp","giao-dien/icon-phuthe/ho-thuan-3.webp","giao-dien/icon-phuthe/ho-thuan-4.webp","giao-dien/icon-phuthe/ho-thuan-5.webp","giao-dien/icon-phuthe/ho-thuan-6.webp","giao-dien/icon-phuthe/ho-thuan-7.webp","giao-dien/icon-phuthe/ho-toc-1.webp","giao-dien/icon-phuthe/ho-toc-2.webp","giao-dien/icon-phuthe/ho-toc-3.webp","giao-dien/icon-phuthe/ho-toc-4.webp","giao-dien/icon-phuthe/ho-toc-5.webp","giao-dien/icon-phuthe/ho-toc-6.webp","giao-dien/icon-phuthe/ho-toc-7.webp","giao-dien/icon-phuthe/than-thuan-1.webp","giao-dien/icon-phuthe/than-thuan-2.webp","giao-dien/icon-phuthe/than-thuan-3.webp","giao-dien/icon-phuthe/than-thuan-4.webp","giao-dien/icon-phuthe/than-thuan-5.webp","giao-dien/icon-phuthe/than-thuan-6.webp","giao-dien/icon-phuthe/than-thuan-7.webp","giao-dien/icon-phuthe/than-toc-1.webp","giao-dien/icon-phuthe/than-toc-2.webp","giao-dien/icon-phuthe/than-toc-3.webp","giao-dien/icon-phuthe/than-toc-4.webp","giao-dien/icon-phuthe/than-toc-5.webp","giao-dien/icon-phuthe/than-toc-6.webp","giao-dien/icon-phuthe/than-toc-7.webp","giao-dien/icon-phuthe/tro-thuan-1.webp","giao-dien/icon-phuthe/tro-thuan-2.webp","giao-dien/icon-phuthe/tro-thuan-3.webp","giao-dien/icon-phuthe/tro-thuan-4.webp","giao-dien/icon-phuthe/tro-thuan-5.webp","giao-dien/icon-phuthe/tro-thuan-6.webp","giao-dien/icon-phuthe/tro-thuan-7.webp","giao-dien/icon-phuthe/tro-toc-1.webp","giao-dien/icon-phuthe/tro-toc-2.webp","giao-dien/icon-phuthe/tro-toc-3.webp","giao-dien/icon-phuthe/tro-toc-4.webp","giao-dien/icon-phuthe/tro-toc-5.webp","giao-dien/icon-phuthe/tro-toc-6.webp","giao-dien/icon-phuthe/tro-toc-7.webp","giao-dien/vat-pham-game/bao-vat/ton-su-ki.webp?v=25","giao-dien/vat-pham-game/bao-vat/ba-vuong-kiem.webp?v=25","giao-dien/vat-pham-game/bao-vat/treasure-09.webp","giao-dien/vat-pham-game/bao-vat/treasure-10.webp","giao-dien/vat-pham-game/bao-vat/treasure-11.webp","giao-dien/vat-pham-game/bao-vat/treasure-12.webp","giao-dien/vat-pham-game/bao-vat/treasure-13.webp","giao-dien/vat-pham-game/bao-vat/treasure-14.webp","giao-dien/vat-pham-game/bao-vat/treasure-15.webp","giao-dien/vat-pham-game/bao-vat/treasure-16.webp","giao-dien/vat-pham-game/bao-vat/treasure-17.webp","giao-dien/vat-pham-game/bao-vat/treasure-18.webp","giao-dien/vat-pham-game/bao-vat/treasure-19.webp","giao-dien/vat-pham-game/bao-vat/treasure-20.webp","giao-dien/vat-pham-game/bao-vat/treasure-21.webp"];
   try { (window.HEROES || []).forEach(h => { if (h.img) LIST.unshift(h.img); if (h.body) LIST.push(h.body); }); } catch (e) {}
   // Phân ưu tiên theo thư mục: giao diện màn chính + ảnh đại diện tướng nạp ngay (prio 0); nhóm nặng của màn khác (phụ thể 5,9 MB, bảo vật 2 MB, thân tướng) chạy ngầm sau cùng (prio 2)
-  const NOW = /^(icon-home|icon-kihieu|icons|trang-bi|vat-pham-game|ky-nang)\//;
+  const NOW = /^(icon-home|icons|trang-bi|vat-pham-game|ky-nang)\//;
   const heroImg = new Set((window.HEROES || []).map(h => h.img));
   GP.add(LIST.filter(u => NOW.test(u) || heroImg.has(u)), 0);
   GP.add(LIST.filter(u => !(NOW.test(u) || heroImg.has(u))), 2);
@@ -14012,14 +13943,14 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
      → tướng đứng ở khung đó ra trận có hào quang phù đó dưới chân + nhận chỉ số phù (PHU_STATS → window.phuLinhBonus).
    • Ngọc / phù là vật phẩm trong Kho (tên: 'Ngọc HP','Ngọc Công','Ngọc Thủ','Ngọc Tốc','Tiên Phù','Tôn Phù','Vương Phù','Ma Phù','Thánh Phù','Hoàng Phù','Đế Phù')
      → admin cho thưởng loại "Vật phẩm" đúng tên đó. Ngọc trong kho tự chuyển vào kho ngọc (cấp 1) khi mở màn Khảm Ngọc.
-   • Ảnh: giao-dien/vat-pham-game/ngoc/*.webp • giao-dien/vat-pham-game/phu-linh/*.webp • giao-dien/trang-bi/kham-ngoc.webp, linh-phu.webp */
+   • Ngọc dùng hình Canvas từ ItemIcons. Ảnh phù nằm trong giao-dien/vat-pham-game/phu-linh/. */
 (function () {
-  const GEM_DIR = 'giao-dien/vat-pham-game/ngoc/', PHU_DIR = 'giao-dien/vat-pham-game/phu-linh/', UI_DIR = 'giao-dien/trang-bi/';
+  const PHU_DIR = 'giao-dien/vat-pham-game/phu-linh/', UI_DIR = 'giao-dien/trang-bi/';
   const GEM_TYPES = [
-    { k: 'hp',  name: 'Ngọc HP',   stat: 'hp',  label: 'HP',   base: 1000, img: 'ngo-hp',   alt: 'ngoc-hp' },
-    { k: 'atk', name: 'Ngọc Công', stat: 'atk', label: 'Công', base: 300,  img: 'ngoc-cong' },
-    { k: 'def', name: 'Ngọc Thủ',  stat: 'def', label: 'Thủ',  base: 250,  img: 'ngoc-thu' },
-    { k: 'spd', name: 'Ngọc Tốc',  stat: 'spd', label: 'Tốc',  base: 2,    img: 'ngoc-toc' }
+    { k: 'hp',  name: 'Ngọc HP',   stat: 'hp',  label: 'HP',   base: 1000 },
+    { k: 'atk', name: 'Ngọc Công', stat: 'atk', label: 'Công', base: 300 },
+    { k: 'def', name: 'Ngọc Thủ',  stat: 'def', label: 'Thủ',  base: 250 },
+    { k: 'spd', name: 'Ngọc Tốc',  stat: 'spd', label: 'Tốc',  base: 2 }
   ];
   const PHU_TYPES = [
     { k: 'tien',  name: 'Tiên Phù',  img: 'tien-phu',  col: '#60a5fa', fx: 'pháp trận xanh dương' },
@@ -14041,7 +13972,7 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
   const toast = t => { try { scToast(t); } catch (e) { alert(t); } };
 
   /* ---------- icon trong Kho / Túi đồ (gdIco đọc DAN_IMG trước) ---------- */
-  const gemImgHtml = (t, w) => `<img class="gp-i" ${w ? `style="width:${w}px;height:${w}px"` : ''} src="${GEM_DIR}${t.img}.webp" alt="${t.name}" onerror="this.onerror=null;this.src='${GEM_DIR}${t.alt || t.img}.webp'">`;
+  const gemImgHtml = (t, w) => `<img class="gp-i" ${w ? `style="width:${w}px;height:${w}px"` : ''} src="${ItemIcons.src(t.name)}" alt="${t.name}">`;
   const phuImgHtml = (t, w) => `<img class="gp-i" ${w ? `style="width:${w}px;height:${w}px"` : ''} src="${PHU_DIR}${t.img}.webp" alt="${t.name}">`;
   try {
     GEM_TYPES.forEach(t => { DAN_IMG[t.name] = gemImgHtml(t).replace('class="gp-i"', 'class="gi"'); });
@@ -14401,43 +14332,36 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
       return true;
     } catch (e) { return true; }
   }
-  const alignUnit = el => { const a = el.querySelector('.bf-phu'), sp = el.querySelector('.bf-sprite .hero-seq'); if (a && sp) phuAlign(a, sp, 1); };
+  const alignUnit = el => {
+    const sp = el.querySelector('.bf-sprite .hero-seq');
+    if (!sp) return;
+    el.querySelectorAll(':scope > .bf-phu, :scope > .bf-qa-circle').forEach(a => phuAlign(a, sp, 1));
+  };
   /* ----- Chế độ DEMO chiêu (màn xem thử có nút Trước / Sau / Phe / Chậm / Ulti): thêm nút "Phù: ..." đổi qua lại 7 loại phù,
      hào quang gắn lên tướng đang xem (không cần có phù). Nhận diện màn demo = trong battle-overlay có nút bắt đầu bằng "Phe:". ----- */
   window._phuDemo = null;
   const phuDemoCycle = [null].concat(PHU_TYPES.map(p => p.k));
   function demoBtnText() { const p = window._phuDemo && pT(window._phuDemo); return 'Phù ấn: ' + (p ? p.name.replace(' Phù', '') : 'TẮT'); }
-  const nenList = () => (typeof BATTLE_BGS !== 'undefined' && BATTLE_BGS.length) ? BATTLE_BGS : [];
-  function nenCur() { try { if (typeof lastBgIdx === 'number' && lastBgIdx >= 0 && lastBgIdx < nenList().length) return lastBgIdx; if (typeof window._demoBg === 'number') return window._demoBg; } catch (e) {} return 0; }
-  function nenText() { const n = nenList().length; return 'Nền: ' + (nenCur() + 1) + '/' + (n || '?'); }
-  function nenApply(i) {   // đổi nền đấu: dùng đúng biến --bf-bg của sân đấu (như setBattleBg)
-    const L = nenList(); if (!L.length) return;
-    i = ((i % L.length) + L.length) % L.length; window._demoBg = i;
-    try { lastBgIdx = i; } catch (e) {}
-    const f = $('battle-arena'); if (f) f.style.setProperty('--bf-bg', 'url(' + L[i] + ')');
-  }
-  // Màn DEMO nhận diện bằng nút gốc "Phe: ..." (ở file khác). Nút gốc được ẨN đi và thay bằng 2 nút: "Nền: n/N" (đổi nền đấu 1→hết theo thứ tự) và "Phù ấn: ..." (đổi hiệu ứng phù theo thứ tự).
   function ensureDemoBtn(ov) {
-    const orig = [].filter.call(ov.querySelectorAll('button'), b => /^Phe:/.test(b.textContent.trim()))[0] || ov.querySelector('button[data-nf-phe]');
-    let bn = $('btn-nen-demo'), bp = $('btn-phu-demo');
-    if (!orig) {   // không phải màn demo: dọn nút + hào quang demo
-      if (bn) bn.remove(); if (bp) bp.remove();
+    const side = ov.classList.contains('demo-mode') && ov.querySelector('#dm-side');
+    let bp = $('btn-phu-demo');
+    if (!side) {
+      if (bp) bp.remove();
       if (window._phuDemo) { window._phuDemo = null; ov.querySelectorAll('.bf-phu[data-demo]').forEach(x => x.remove()); }
-      window._demoBg = undefined; return false;
+      return false;
     }
-    orig.setAttribute('data-nf-phe', '1'); orig.style.display = 'none';
-    const mk = (id, text, fn) => { const b = document.createElement('button'); b.id = id; b.className = orig.className.replace(/\bon\b/, '').trim(); b.style.cssText = orig.style.cssText; b.style.display = ''; b.textContent = text; b.onclick = fn; return b; };
-    if (!bn) { bn = mk('btn-nen-demo', nenText(), function () { nenApply(nenCur() + 1); bn.textContent = nenText(); }); orig.parentNode.insertBefore(bn, orig); }
     if (!bp) {
-      bp = mk('btn-phu-demo', demoBtnText(), function () {
+      bp = document.createElement('button');
+      bp.id = 'btn-phu-demo';
+      bp.textContent = demoBtnText();
+      bp.onclick = () => {
         const i = (phuDemoCycle.indexOf(window._phuDemo) + 1) % phuDemoCycle.length; window._phuDemo = phuDemoCycle[i];
         bp.textContent = demoBtnText(); bp.classList.toggle('on', !!window._phuDemo);
         if (!window._phuDemo) ov.querySelectorAll('.bf-phu[data-demo]').forEach(x => x.remove());
         demoAura(ov);
-      });
-      bn.parentNode.insertBefore(bp, bn.nextSibling);
+      };
+      side.after(bp);
     }
-    if (bn.textContent !== nenText()) bn.textContent = nenText();   // nền đổi sau mỗi lần nạp đợt → nhãn theo kịp
     return true;
   }
   function demoAura(ov) {   // gắn hào quang demo lên mọi đơn vị là TƯỚNG (có chuỗi khung / thân / ảnh tướng), bỏ qua cọc gỗ, người nộm

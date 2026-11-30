@@ -160,7 +160,6 @@
     pvp = null; bossB = null; ghB = null; busy = false; isPlayerTurn = false; battleFast = false; ultTimeScale = 1;
     const o = $('battle-overlay');
     o.classList.remove('pvp-mode'); o.classList.add('demo-mode'); o.style.display = 'flex';
-    setBattleBg();
     $('ui-stage-title').innerText = 'DEMO'; $('ui-wave-title').innerText = ''; $('ui-enemy-name').innerText = '';
     build(); prepareDemo(); updateSlow();
   };
@@ -198,8 +197,16 @@
         await sleep(1000);
       } else if (kind === 'ult') {
         if (u.id === 1) D.allies.forEach(a => { a.alive = false; a.hp = 0; a.el.classList.add('dead'); setHpBar(a); });   // Thanh Y: cần đồng đội gục để hồi sinh
+        const team = [u, ...D.allies];
+        if (u.id === 25) team.forEach(a => { a.hp = Math.floor(a.max * .7); setHpBar(a); });
         u.rage = 100; u.stun = 0;
         await ultimate(u, tok);
+        if (tok !== battleToken) return;
+        if (u.id === 25) {
+          await sleep(550);
+          if (tok !== battleToken) return;
+          healBattleRound(team);
+        }
         await sleep(1200);
       } else {
         await normalAttack(u, foesOf(u), tok);
