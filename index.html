@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261130-status-canvas">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
+  <link rel="stylesheet" href="game.css?v=20261130-quach-tinh">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
   <style id="bf-icon-size">
     /* Icon trạng thái trên đầu tướng trong trận (choáng, độc, chảy máu, buff/debuff...). Muốn to/nhỏ hơn: đổi 2 số --bf-ic và --bf-ic-n */
     :root { --bf-ic: 26px; --bf-ic-n: 15px; --bf-lift: -22px; }  /* --bf-lift: số âm càng lớn thì icon càng cao hơn đầu tướng */
@@ -455,17 +455,18 @@
   </div></div>
 
   <!-- ===== SCRIPT: nạp theo đúng thứ tự (các file dùng chung biến toàn cục, KHÔNG đổi thứ tự) ===== -->
-  <script src="heros/hero-data.js?v=20261129body3"></script>   <!-- dữ liệu 18 tướng -->
-  <script src="cong-phap-data.js?v=2"></script>
+  <script src="heros/hero-data.js?v=20261130-vtd"></script>   <!-- dữ liệu 18 tướng -->
+  <script src="cong-phap-data.js?v=20261130-vtd"></script>
   <script src="battle-quality.js?v=20261128d30"></script>
-  <script src="hero-perf.js?v=20261129body3"></script>
+  <script src="hero-perf.js?v=20261130-vtd"></script>
   <script src="functions/rewards.js?v=20261129gift2"></script>
   <script src="item-icons.js?v=2"></script>
   <script src="game-icon-art.js?v=4"></script>
   <script src="tu-tien-items.js?v=8"></script>
   <script src="status-icons.js?v=1"></script>
   <script src="item-layout.js?v=1"></script>
-  <script src="game.js?v=20261130-status-canvas"></script>
+  <script src="time-stop-vfx.js?v=1"></script>
+  <script src="game.js?v=20261130-quach-tinh-breath"></script>
   <script src="demo.js?v=20261130-floor75"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>

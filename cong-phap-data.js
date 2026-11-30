@@ -581,28 +581,9 @@ window.CP_SKILL_DATA = {
   "17": {
     "name": "Vương Trùng Dương",
     "fn": "vtdUlt",
-    "fields": [
-      [
-        "VTD_ALL_UP",
-        "Tăng mọi thuộc tính chiến đấu",
-        "%"
-      ]
-    ],
-    "tiers": [
-      {
-        "VTD_ALL_UP": 0.37
-      },
-      {
-        "VTD_ALL_UP": 0.4
-      },
-      {
-        "VTD_ALL_UP": 0.45
-      },
-      {
-        "VTD_ALL_UP": 0.5
-      }
-    ],
-    "keep": "Toàn đội 2 hiệp."
+    "fields": [],
+    "tiers": [{}, {}, {}, {}],
+    "keep": "Cấm toàn địch nhận buff trong 3 hiệp."
   },
   "18": {
     "name": "Ma Tôn",

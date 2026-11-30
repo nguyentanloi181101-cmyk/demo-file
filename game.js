@@ -509,7 +509,21 @@ window.GP = (function () {
   if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 73649)) window.HERO_DATA.heroes.push({"id": 73649, "audio": "duong-qua-ult.mp3", "key": "duongqua", "slug": "duong-qua", "name": "Dương Quá", "emoji": "🦅", "role": "atk", "body": "duong-qua-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ám Nhiên Tiêu Hồn Chưởng"}, "sprites": {"DQIdle": {"src": "duong-qua-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQAtk": {"src": "duong-qua-atk.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQCast": {"src": "duong-qua-ult.webp", "cw": 512, "ch": 512, "n": 16, "face": "R"}, "DQTornado": {"src": "duong-qua-tornado.webp?v=20261128dq", "cw": 320, "ch": 320, "n": 20}}, "idle": {"sheet": "DQIdle", "h": 120, "ms": 1760}, "ultFn": "duongQuaUlt", "skillConfig": {"DQ_HITS": 5, "DQ_TARGETS": 3, "DQ_ACC": 300, "DQ_DODGE": 300, "DQ_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 47283)) window.HERO_DATA.heroes.push({
+    id: 47283, key: 'quachtinh', slug: 'quach-tinh', name: 'Quách Tĩnh', emoji: '🐉',
+    role: 'atk', body: 'quach-tinh-body.png', bodyH: 96, tia: 1,
+    stats: { hp: 6400, atk: 840, spd: 120 },
+    combat: { def: 315, dodge: 55, acc: 350, crit: 0, critDmg: 0, tough: 0, pierce: 0, block: 0 },
+    constants: { lv: 1, star: 1, border: 'orange', ultName: 'Hàng Long Thập Bát Chưởng' },
+    idle: { sheet: 'quachTinhIdle', h: 120, ms: 1680 }, ultFn: 'quachTinhUlt',
+    sprites: {
+      quachTinhIdle: { src: 'quach-tinh-idle.png', cw: 362, ch: 362, n: 12, grid: true, cols: 4, rows: 3, face: 'R' },
+      quachTinhCast: { src: 'quach-tinh-ult.png', cw: 2172 / 7, ch: 181, n: 28, grid: true, cols: 7, rows: 4, face: 'R' },
+    },
+    skillConfig: { QT_HITS: 3 },
+  });
   const HERO_UID = {
+    47283: [47283, 'quachtinh'],
     63917: [63917, 'linhdanhthue'],
     58316: [58316, 'linda'],
     91763: [91763, 'tieulongnu'],
@@ -701,7 +715,7 @@ function cpTierText(id, tier) {
     if(key==='LQ_HEAL_UP') return 'Hồi máu ×'+(1+v);
     return label+' '+fmt(v,unit);
   });
-  return window.CP_STAGE_NAMES[tier]+': '+fields.join(' · ')+'. '+d.keep;
+  return window.CP_STAGE_NAMES[tier]+': '+[fields.join(' · '), d.keep].filter(Boolean).join('. ');
 }
 function cpCost(tier) {
   const def=window.CP_BOOK_COST(tier);
@@ -2178,8 +2192,8 @@ function seqEl(s, w) {
 }
 // Phủ chuỗi khung lên tướng u (ẩn ảnh thân/dáng đứng trong lúc diễn, căn đáy giữa). end() trả lại như cũ.
 const seqHiddenIdle = new WeakMap();
-function seqOverlay(u, s, w) {
-  const d = seqEl(s, w); d.classList.add('seq-over'); if (s.drop) d.style.bottom = (2 - Math.round(s.drop * parseFloat(d.style.height))) + 'px'; if (seqFlip(s, u.side)) d.style.transform = 'translateX(-50%) scaleX(-1)'; u.el.appendChild(d);   // đội ta lật ngang để nhìn sang phải (về phía địch)
+function seqOverlay(u, s, w, create = seqEl) {
+  const d = create(s, w); d.classList.add('seq-over'); if (s.drop) d.style.bottom = (2 - Math.round(s.drop * parseFloat(d.style.height))) + 'px'; if (seqFlip(s, u.side)) d.style.transform = 'translateX(-50%) scaleX(-1)'; u.el.appendChild(d);   // đội ta lật ngang để nhìn sang phải (về phía địch)
   const hid = u.el.querySelectorAll('.hero-body, .hero-img, .bf-emo, .bf-sprite .hero-seq'); hid.forEach(b => {
     let old = seqHiddenIdle.get(b); if (!old) { old = { count: 0, visibility: b.style.visibility, play: b.style.animationPlayState }; seqHiddenIdle.set(b, old); }
     old.count++; b.style.visibility = 'hidden'; if (b.classList.contains('hero-seq')) b.style.animationPlayState = 'paused';
@@ -3112,7 +3126,7 @@ function addAccExp(n) {
       else if (id === 14) ult = `Nhảy lên cao thổi ra sóng âm, ${DT_HITS} lần gây sát thương lên TOÀN địch (tổng ${pct(sk)}% Công ≈ ${fmtN(st.atk * sk)}). TRƯỚC khi thổi sóng âm: tăng ${pct(DT_CRIT)}% Bạo toàn đội rồi giảm ${pct(DT_CRIT)}% Bạo của toàn địch (kéo dài ${DT_TURNS} hiệp).`;
       else if (id === 15) ult = `Triệu hồi cóc độc phun độc qua đội hình địch: toàn địch giảm ${pct(TD_DEF_DOWN)}% Thủ, mất ${pct(TD_HP_DOWN)}% máu hiện tại (bỏ qua giáp) và giảm ${pct(TD_SPD_DOWN)}% Tốc trong ${TD_TURNS} hiệp.`;
       else if (id === 16) ult = `Triệu hồi Phật Như Lai, chưởng ấn chữ Vạn rơi từ trời xuống: toàn địch giảm ${pct(ND_ALL_DOWN)}% TẤT CẢ thuộc tính (Công, Thủ, Tốc, Né, Chuẩn, Bạo, Bạo Sát, Bền, Phá giáp, Đỡ đòn) trong ${ND_TURNS} hiệp.`;
-      else if (id === 17) ult = `Tăng TẤT CẢ thuộc tính của toàn đội thêm ${pct(VTD_ALL_UP)}% trong ${VTD_TURNS} hiệp, tính theo thuộc tính hiện có của từng đồng đội (Đỡ đòn tối đa 100%).`;
+      else if (id === 17) ult = `Đóng băng đồng hồ thời gian, cấm toàn bộ địch nhận buff trong ${VTD_BUFF_LOCK_TURNS} hiệp.`;
       else if (id === 18) ult = `Cần đầy 100 nộ. Bắn 5 loạt đạn pháp thuật tím từ Ma Tôn sang từng địch; gây ${MT_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / MT_HITS)}). TRƯỚC khi đạn trúng: toàn đội ta tăng ${pct(MT_ACC_UP)}% Chuẩn, toàn địch giảm ${pct(MT_ACC_DOWN)}% Chuẩn trong ${MT_TURNS} hiệp.`;
       else if (id === 19) ult = `Cần đầy 100 nộ. Tung kiếm khí rồi LAO QUA đội hình địch, kéo theo ${TM_SWORDS} thanh kiếm từ phía sau đội ta ào ạt bay thành từng hàng ngang sang đội địch; gây ${TM_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / TM_HITS)}). TRƯỚC khi kiếm giáng xuống: toàn địch giảm ${pct(TM_BLOCK_DOWN)}% Đỡ đòn, toàn đội ta tăng ${pct(TM_BLOCK_UP)}% Đỡ đòn trong ${TM_TURNS} hiệp.`;
       else if (id === 20) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: toàn đội ta tăng ${pct(QA_DODGE_UP)}% Né, toàn địch giảm ${pct(QA_DODGE_DOWN)}% Né trong ${QA_TURNS} hiệp. Rồi chạy XUYÊN qua đội địch: đưa thương từ dưới lên ${QA_HITS_UP} lần, rồi bổ từ trên xuống ${QA_HITS_DOWN} lần — tổng ${QA_HITS_UP + QA_HITS_DOWN} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / (QA_HITS_UP + QA_HITS_DOWN))}).`;
@@ -3131,6 +3145,7 @@ function addAccExp(n) {
       else if (id === 32) ult = `Cần đầy 100 nộ. HÓA THÂN thành BẠCH CỐT (bộ xương), nhảy vào GIỮA đội địch gây ${BCT_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / BCT_HITS)}). Đánh xong, THÔI MIÊN 1 địch (ưu tiên công kích / kỹ năng): địch đó lập tức TỰ ULTI đánh chính đồng đội của mình.`;
       else if (id === 33) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: toàn đội ta tăng ${pct(LQ_HEAL_UP)}% hiệu quả hồi máu (x${1 + LQ_HEAL_UP}) trong ${LQ_HEAL_TURNS} hiệp, toàn địch bị CẤM HỒI MÁU ${LQ_NOHEAL_TURNS} hiệp. Rồi nhảy lên, giơ ĐỈNH khổng lồ quá đầu và ném xuống đội địch: gây ${LQ_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LQ_HITS)}).`;
       else if (id === 90770) ult = `Gây ${LTP_HITS} lần sát thương toàn địch; toàn đội ta tăng ${pct(LTP_DODGE)}% Né ${pct(LTP_ATK)}% Công trong ${LTP_TURNS} hiệp. Tổng ${pct(sk)}% Công.`;
+      else if (id === 47283) ult = `Phóng ${quachTinhHitCount()} luồng long khí xanh tấn công toàn địch. Tổng sát thương lên mỗi mục tiêu bằng ${pct(sk)}% Công.`;
       else if (id === 91763) ult = `Gây ${TLN_HITS} lần sát thương lên địch có Công cao nhất, bỏ qua Thủ; trước khi đánh tăng ${Math.round(TLN_ATK_UP*100)}% Công bản thân trong ${TLN_ATK_TURNS} hiệp, tăng ${TLN_DODGE} Né trong ${TLN_DODGE_TURNS} hiệp. Tổng ${pct(sk)}% Công sau buff.`;
       else if (id === 58372) ult = `Gây ${DPBB_HITS} lần sát thương mỗi mục tiêu trong ${DPBB_TARGETS} địch ngẫu nhiên; bản thân tăng ${DPBB_PIERCE} Phá giáp, mục tiêu giảm ${Math.round(DPBB_DOWN*100)}% Phá giáp trong ${DPBB_TURNS} hiệp. Tổng ${pct(sk)}% Công mỗi mục tiêu.`;
       else if (id === 73649) ult = `Gây ${DQ_HITS} lần sát thương trên mỗi mục tiêu trong ${DQ_TARGETS} địch ngẫu nhiên; giảm ${DQ_ACC} Chuẩn và ${DQ_DODGE} Né của các mục tiêu, tăng ${DQ_ACC} Chuẩn và ${DQ_DODGE} Né toàn đội ta trong ${DQ_TURNS} hiệp. Tổng ${pct(sk)}% Công trên mỗi mục tiêu.`;
@@ -3183,7 +3198,7 @@ function addAccExp(n) {
           case 14: return `Đánh TOÀN BỘ địch. Cả đội +${pct(DT_CRIT)}% Bạo, toàn địch giảm ${pct(DT_CRIT)}% Bạo, ${DT_TURNS} hiệp.`;
           case 15: return `TOÀN BỘ địch trong ${TD_TURNS} hiệp: giảm ${pct(TD_DEF_DOWN)}% Thủ, giảm ${pct(TD_SPD_DOWN)}% Tốc, trúng độc mất ${pct(TD_HP_DOWN)}% máu hiện tại.`;
           case 16: return `TOÀN BỘ địch giảm ${pct(ND_ALL_DOWN)}% mọi thuộc tính trong ${ND_TURNS} hiệp.`;
-          case 17: return `Cả đội tăng ${pct(VTD_ALL_UP)}% mọi thuộc tính trong ${VTD_TURNS} hiệp.`;
+          case 17: return `Cấm toàn địch nhận buff trong ${VTD_BUFF_LOCK_TURNS} hiệp.`;
           case 18: return `Bắn đạn pháp thuật tím đánh TOÀN địch ${MT_HITS} lần. Cả đội ta +${pct(MT_ACC_UP)}% Chuẩn, toàn địch -${pct(MT_ACC_DOWN)}% Chuẩn, ${MT_TURNS} hiệp.`;
           case 19: return `Lao qua địch kéo theo ${TM_SWORDS} kiếm bay hàng ngang, đánh TOÀN địch ${TM_HITS} lần. Địch -${pct(TM_BLOCK_DOWN)}% Đỡ đòn, cả đội ta +${pct(TM_BLOCK_UP)}% Đỡ đòn, ${TM_TURNS} hiệp.`;
           case 20: return `Chạy qua địch: hất thương ${QA_HITS_UP} lần rồi bổ xuống ${QA_HITS_DOWN} lần lên TOÀN địch. Cả đội ta +${pct(QA_DODGE_UP)}% Né, toàn địch -${pct(QA_DODGE_DOWN)}% Né, ${QA_TURNS} hiệp.`;
@@ -3202,6 +3217,7 @@ function addAccExp(n) {
           case 32: return `Hóa Bạch Cốt nhảy vào giữa địch, ${BCT_HITS} lần sát thương TOÀN địch. Rồi thôi miên 1 địch (ưu tiên công kích/kỹ năng) tự ulti đánh đồng đội.`;
           case 33: return `Cả đội ta x${1 + LQ_HEAL_UP} hồi máu ${LQ_HEAL_TURNS} hiệp, toàn địch cấm hồi máu ${LQ_NOHEAL_TURNS} hiệp. Ném đỉnh khổng lồ xuống địch, ${LQ_HITS} lần sát thương TOÀN địch.`;
           case 90770: return `Gây ${LTP_HITS} lần sát thương toàn địch; toàn đội ta tăng ${pct(LTP_DODGE)}% Né ${pct(LTP_ATK)}% Công trong ${LTP_TURNS} hiệp.`;
+          case 47283: return `Phóng ${quachTinhHitCount()} luồng long khí xanh, gây sát thương lên toàn địch.`;
           case 91763: return `Gây ${TLN_HITS} lần sát thương lên địch có Công cao nhất, bỏ qua Thủ; trước khi đánh tăng ${Math.round(TLN_ATK_UP*100)}% Công bản thân trong ${TLN_ATK_TURNS} hiệp, tăng ${TLN_DODGE} Né trong ${TLN_DODGE_TURNS} hiệp.`;
           case 58372: return `Gây ${DPBB_HITS} lần sát thương mỗi mục tiêu trong ${DPBB_TARGETS} địch ngẫu nhiên; bản thân tăng ${DPBB_PIERCE} Phá giáp, mục tiêu giảm ${Math.round(DPBB_DOWN*100)}% Phá giáp trong ${DPBB_TURNS} hiệp.`;
           case 73649: return `Gây ${DQ_HITS} lần sát thương trên mỗi mục tiêu trong ${DQ_TARGETS} địch ngẫu nhiên; giảm ${DQ_ACC} Chuẩn và ${DQ_DODGE} Né của các mục tiêu, tăng ${DQ_ACC} Chuẩn và ${DQ_DODGE} Né toàn đội ta trong ${DQ_TURNS} hiệp.`;
@@ -4188,7 +4204,7 @@ function addAccExp(n) {
     // Bên ta tick đầu hiệp, bên địch tick sau khi ra đòn -> bên ta (và Tỷ Võ) cộng thêm 1 để "N hiệp" đủ N hiệp đầy đủ.
     const MOD_STATS = ['atk', 'def', 'spd', 'dodge', 'acc', 'crit', 'critDmg', 'tough', 'pierce', 'block'];
     function addMod(u, k, delta, turns, kind, tag) {
-      if (!delta || (kind === 'buff' && u.dn && u.dn.hccLock > 0)) return;
+      if (!delta || (kind === 'buff' && noBuff(u))) return;
       if (kind === 'debuff' && bossB && u === bossB.unit) return;   // boss bang miễn nhiễm hiệu ứng bất lợi
       u.mods = u.mods || []; const old = u.mods.findIndex(m => m.k === k && m.tag === tag);
       if (old >= 0) { u[k] -= u.mods[old].d; u.mods.splice(old, 1); }   // cùng nguồn: làm mới, không cộng dồn
@@ -6319,49 +6335,247 @@ GP.add('heros/tay-doc/tay-doc-toad3d.webp', 2);
     }
 
 /* === vuong-trung-duong (tuyệt kỹ Vương Trùng Dương) === */
-GP.add('heros/vuong-trung-duong/vuong-trung-duong-taiji-vortex.webp', 2);
+    const VTD_BUFF_LOCK_TURNS = 3;
 
-    // ---------- VƯƠNG TRÙNG DƯƠNG: tung Thái Cực (chuỗi 12 khung), lốc xoáy âm dương mở ra bên ĐỊCH, đội ta tăng 300% mọi thuộc tính ----------
-    // Khung tung chiêu phủ lên tướng (hero-seq.js › seqOverlay) • lốc xoáy là chuỗi khung lặp (SEQ.vtdStorm) đặt giữa đội địch • cầu Thái Cực bay từ tướng sang từng đồng đội.
+    function vtdLockEnemyBuffs(caster) {
+      for (const enemy of foesOf(caster)) {
+        if (!enemy.alive) continue;
+        const debuffs = enemy.dn || (enemy.dn = {});
+        // Tỷ Võ và phe ta trừ trạng thái đầu hiệp. Địch PvE trừ cuối hiệp.
+        const turns = VTD_BUFF_LOCK_TURNS + ((enemy.side === 'hero' || pvp) ? 1 : 0);
+        debuffs.nobuff = Math.max(debuffs.nobuff || 0, turns);
+        refreshDbf(enemy);
+        floatText(enemy, '🚫 KHÓA TĂNG PHÚC ' + VTD_BUFF_LOCK_TURNS + ' HIỆP');
+      }
+    }
+
     async function vtdUlt(u, tok) {
-  // Công Pháp: chụp tham số của người tung chiêu, an toàn qua await/timer.
-  const VTD_ALL_UP=cpParam(u,'VTD_ALL_UP',window.VTD_ALL_UP);
+      if (tok !== battleToken) return;
+      const { box, W, H, es, box0 } = nt(u);
+      const targets = es();
+      if (!targets.length) return;
+      if (battleFast || !W || !H) {
+        vtdLockEnemyBuffs(u);
+        return;
+      }
 
-      const g = nt(u), { W, H, made } = g, as = g.as(); if (!as.length) return;
-      const es0 = g.es(), b = g.box0(es0.length ? es0 : as);
-      const SW = Math.round(Math.max(160, Math.min(W * 0.4, H * 0.52))), SH = Math.round(SW * SEQ.vtdStorm.ch / SEQ.vtdStorm.cw), hw = SW * 0.5 / W * 100, hh = SH * 0.5 / H * 100;
-      const cx = Math.max(hw + 1, Math.min(99 - hw, b.cx)), cy = Math.max(hh + 2, Math.min(98 - hh, b.cy - 3));
-      const cast = seqOverlay(u, SEQ.vtdCast, 130), timers = [], oldZ = u.el.style.zIndex; let storm = null;
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        vtdLockEnemyBuffs(u);
+        return;
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.className = 'bf-vtd-clock';
+      canvas.setAttribute('aria-hidden', 'true');
+      box.appendChild(canvas);
+
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const sheet = SEQ.vtdCast;
+      const cast = seqOverlay(u, sheet, 130);
+      const oldZ = u.el.style.zIndex;
+      const duration = TimeStop3D.duration * 1000;
+      const scaledDuration = seqT(duration);
+      const bounds = box0(targets);
+      const size = Math.min(W * .69, H * .54);
+      const x = Math.max(size * .43, Math.min(W - size * .43, bounds.cx * W / 100));
+      const y = Math.min(H - size * .13, bounds.cy * H / 100 + 24);
+      const started = performance.now();
+      let frame;
+      u.el.style.zIndex = 99;
       try {
-        u.el.style.zIndex = 99;
-        for (let i = 0; i < SEQ.vtdCast.n; i++) timers.push(setTimeout(() => { if (tok === battleToken) cast.show(i); }, seqT(i * 1320/SEQ.vtdCast.n)));
-        timers.push(setTimeout(() => {   // đĩa Thái Cực đã lên cao → lốc xoáy mở ra bên địch
-          if (tok !== battleToken) return;
-          storm = g.mk('bf-seq-fx', '', cx, cy); storm.style.width = SW + 'px'; storm.style.height = SH + 'px';
-          const sc = seqEl(SEQ.vtdStorm, SW); sc.loop(1250); storm.appendChild(sc);
-          storm.animate([{ transform: 'translate(-50%,-50%) scale(.15,.05)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.08,1.12)', opacity: 1, offset: .65 }, { transform: 'translate(-50%,-50%) scale(1,1)', opacity: 1 }], { duration: 700, easing: 'ease-out', fill: 'forwards' });
-          g.ring(cx, Math.min(94, cy + hh * 0.8), '#fde047');
-        }, seqT(660)));
-        await sleep(1350); if (tok !== battleToken) return;
-        const ox = u.x, oy = Math.max(6, u.y - 9);   // đĩa Thái Cực trên đầu tướng
-        as.forEach((a, i) => setTimeout(() => {
-          if (tok !== battleToken || !a.alive) return;
-          const orb = g.mk('bf-vtd-orb', '', ox, oy), dx = (a.x - ox) * W / 100, dy = (a.y - oy) * H / 100;
-          orb.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1.2)`, opacity: 1 }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
-          setTimeout(() => {
-            orb.remove(); if (tok !== battleToken || !a.alive) return;
-            if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; }
-            g.ring(a.x, a.y, '#fde047'); setTimeout(() => g.ring(a.x, a.y, '#60a5fa'), 90);
-            MOD_STATS.forEach(k => k==='block'&&cpUnitLevel(u) ? blockMod(a,VTD_ALL_UP,VTD_TURNS,'buff','vtd:block') : pctMod(a, k, VTD_ALL_UP, VTD_TURNS, 'buff', 'vtd:' + k));
-            floatText(a, '☯ TẤT CẢ +' + Math.round(VTD_ALL_UP * 100) + '%'); refreshPanel();
-          }, 420);
-        }, i * 140));
-        await sleep(as.length * 140 + 1250); if (tok !== battleToken) return;
-        if (storm) storm.animate([{ opacity: 1, transform: 'translate(-50%,-50%) scale(1,1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.6,1.25)' }], { duration: 480, fill: 'forwards' });
-        await sleep(500);
-      } finally { timers.forEach(clearTimeout); cast.end(); u.el.style.zIndex = oldZ; made.forEach(d => d.remove()); }
+        function draw(now) {
+          if (tok !== battleToken || !canvas.isConnected) return;
+          const elapsed = Math.min(duration, Math.max(0, now - started) * duration / scaledDuration);
+          cast.show(Math.floor(elapsed / 1850 * sheet.n));
+          ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          TimeStop3D.draw(ctx, x, y, size, reduced ? 1.7 : elapsed / 1000);
+          if (elapsed < duration && !reduced) frame = requestAnimationFrame(draw);
+        }
+        frame = requestAnimationFrame(draw);
+        await sleep(1550);
+        if (tok !== battleToken) return;
+        vtdLockEnemyBuffs(u);
+        await sleep((reduced ? 2050 : duration) - 1550);
+      } finally {
+        cancelAnimationFrame(frame);
+        cast.end();
+        canvas.remove();
+        u.el.style.zIndex = oldZ;
+      }
     }
 ;
+
+/* === Quách Tĩnh · Hàng Long Thập Bát Chưởng === */
+const quachTinhHitCount = () => Math.max(1, Math.min(6, Math.round(Number(window.QT_HITS) || 3)));
+
+// Các hàng và cột trong ảnh gốc không có kích thước bằng nhau.
+const quachTinhCastRows = [
+  { y: 0, end: 195, edges: [0, 310, 621, 935, 1243, 1550, 1860, 2172],
+    feet: [[164, 192], [476, 192], [792, 190], [1077, 187], [1368, 186], [1668, 188], [1968, 187]] },
+  { y: 195, end: 366, edges: [0, 319, 635, 949, 1251, 1563, 1870, 2172],
+    feet: [[134, 362], [448, 363], [748, 365], [1060, 365], [1374, 365], [1698, 365], [2003, 365]] },
+  { y: 366, end: 537, edges: [0, 340, 654, 975, 1291, 1604, 1893, 2172],
+    feet: [[127, 532], [422, 532], [732, 530], [1056, 531], [1372, 530], [1685, 529], [1982, 527]] },
+  { y: 537, end: 724, edges: [0, 342, 617, 925, 1235, 1538, 1840, 2172],
+    feet: [[144, 709], [460, 710], [778, 716], [1100, 716], [1402, 716], [1704, 715], [2002, 716]] },
+];
+
+function quachTinhCastLayer(unit, sheet, image) {
+  const depth = Number(unit.el.style.getPropertyValue('--dep')) || 1;
+  const scale = .61 * depth;
+  const facing = seqFlip(sheet, unit.side) ? -1 : 1;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return { show() {}, end() {} };
+
+  canvas.width = 540;
+  canvas.height = 216;
+  const footX = canvas.width / 2;
+  const footY = 197;
+  let previous = -1;
+  canvas.className = 'hero-seq';
+  canvas.style.width = canvas.width * scale + 'px';
+  canvas.style.height = canvas.height * scale + 'px';
+  canvas.style.left = 'calc(50% + ' + (5 * depth * facing) + 'px)';
+  canvas.style.bottom = 9 + 5 * depth - (canvas.height - footY) * scale + 'px';
+  canvas.show = frame => {
+    const i = Math.max(0, Math.min(sheet.n - 1, frame));
+    if (i === previous) return;
+    previous = i;
+    const row = quachTinhCastRows[Math.floor(i / 7)];
+    const col = i % 7;
+    const left = row.edges[col];
+    const width = row.edges[col + 1] - left;
+    const height = row.end - row.y;
+    const [x, y] = row.feet[col];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, left, row.y, width, height, footX + left - x, footY + row.y - y, width, height);
+  };
+  canvas.show(0);
+  return seqOverlay(unit, sheet, 0, () => canvas);
+}
+
+async function quachTinhUlt(u, tok) {
+  if (tok !== battleToken) return;
+  const { box, W, H, as, es, box0 } = nt(u);
+  const targets = es();
+  if (!targets.length) return;
+
+  const hits = quachTinhHitCount();
+  const raw = (u.atk * (u.sk || 1)) / hits;
+  function impact() {
+    for (const target of targets) {
+      if (tok !== battleToken || !u.alive) break;
+      if (target.alive) skillHit(target, raw, u);
+    }
+    refreshPanel();
+  }
+  if (battleFast) {
+    for (let i = 0; i < hits; i++) impact();
+    return;
+  }
+
+  const sheet = SEQ.quachTinhCast;
+  const image = new Image();
+  image.src = sheet.src;
+  await image.decode().catch(() => {});
+  if (tok !== battleToken || !u.alive) return;
+  const cast = image.naturalWidth ? quachTinhCastLayer(u, sheet, image) : { show() {}, end() {} };
+  const canvas = document.createElement('canvas');
+  const ctx = W && H ? canvas.getContext('2d') : null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bounds = box0(targets);
+  const allies = box0([u, ...as()]);
+  const towardsRight = bounds.cx === allies.cx ? u.side === 'hero' : bounds.cx > allies.cx;
+  const rear = towardsRight ? allies.minX : allies.maxX;
+  const farEdge = towardsRight ? bounds.maxX : bounds.minX;
+  const originX = Math.max(4, Math.min(W - 4, W * (rear + (towardsRight ? -13 : 13)) / 100));
+  const targetX = Math.max(4, Math.min(W - 4, W * (farEdge + (towardsRight ? 17 : -17)) / 100));
+  const originY = H * allies.cy / 100 - 12;
+  const targetY = H * bounds.cy / 100 - 6;
+  const angle = Math.atan2(targetY - originY, targetX - originX);
+  const reach = Math.hypot(targetX - originX, targetY - originY);
+  const spread = Math.min(H * .28, Math.max(42, (bounds.maxY - bounds.minY) * H / 135));
+  const flight = 440;
+  const launches = Array.from({ length: hits }, (_, i) => 650 + i * 700 / Math.max(1, hits - 1));
+  const duration = 2100;
+  const scaledDuration = seqT(duration);
+  const particles = Array.from({ length: reduced ? 25 : 92 }, (_, i) => ({
+    offset: Math.sqrt(((i * 47) % 97) / 97),
+    angle: i * 2.399963,
+    delay: ((i * 37) % 101) / 420,
+    radius: i % 13 === 0 ? 9 : 1.5 + (i % 5) * .55,
+    color: i % 4 ? '91,255,116' : '208,255,167',
+  }));
+  const timers = [];
+  const previousZ = u.el.style.zIndex;
+  const started = performance.now();
+  let frame;
+
+  try {
+    u.el.style.zIndex = 99;
+    if (ctx) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.className = 'bf-quach-tinh-breath';
+      canvas.setAttribute('aria-hidden', 'true');
+      box.appendChild(canvas);
+    }
+
+    // Phỏng theo mẫu chùm sáng: hạt xoắn dọc trục, loe rộng và nhạt dần.
+    function animate(now) {
+      if (tok !== battleToken || !u.el.isConnected) return;
+      const elapsed = Math.min(duration, (now - started) * duration / scaledDuration);
+      cast.show(Math.floor(elapsed * sheet.n / duration));
+      if (ctx) {
+        ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.translate(originX, originY);
+        ctx.rotate(angle);
+        ctx.globalCompositeOperation = 'lighter';
+        for (const launch of launches) {
+          const time = (elapsed - launch) / flight;
+          if (time < 0 || time >= 1.24) continue;
+          for (const particle of particles) {
+            const progress = (time - particle.delay) / .98;
+            if (progress <= 0 || progress >= 1) continue;
+            const swirl = particle.angle + progress * 2.7;
+            const x = reach * progress;
+            const y = Math.cos(swirl) * particle.offset * (4 + spread * progress ** 1.05);
+            const fade = Math.min(1, progress * 12) * (1 - progress) ** .85;
+            const radius = particle.radius * (1 + progress);
+            const green = ctx.createRadialGradient(x, y, 0, x, y, radius);
+            green.addColorStop(0, 'rgba(' + particle.color + ',' + fade * .8 + ')');
+            green.addColorStop(1, 'rgba(' + particle.color + ',0)');
+            ctx.fillStyle = green;
+            ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+          }
+        }
+        ctx.restore();
+      }
+      if (elapsed < duration) frame = requestAnimationFrame(animate);
+    }
+    for (const launch of launches) {
+      timers.push(setTimeout(() => {
+        if (tok === battleToken && u.alive) impact();
+      }, seqT(launch + flight)));
+    }
+    frame = requestAnimationFrame(animate);
+    await sleep(duration);
+  } finally {
+    timers.forEach(clearTimeout);
+    cancelAnimationFrame(frame);
+    canvas.remove();
+    cast.end();
+    u.el.style.zIndex = previousZ;
+  }
+}
 
 /* Hiệu ứng tuyệt kỹ Ma Tôn: Arcane Missiles 3D (Canvas 2D) — 5 chùm đạn pháp thuật tím bay từ Ma Tôn sang từng địch (thay cổng + bàn tay ma) */
 /* Arcane Missiles 3D — independent Canvas 2D VFX, one shot. */
@@ -7282,40 +7496,25 @@ async function luctieuphungUlt(u, tok) {
       await wait(castWindup[i]);
       if(tok!==battleToken)return;
     }
-    // Quạt mở: vòng lửa hiện. Phượng trong khung tung chiêu và bên địch cùng xoè cánh.
+    // Quạt mở: mưa lửa dày đặc + phượng hoàng lửa (canvas) thay ảnh phượng và tàn lửa
     cast.show(2);
-    const b=g.box0(targets), d=g.mk('bf-seq-fx','',b.cx,b.cy);
-    const width=Math.round(Math.min(g.W*.72,410));
-    d.style.zIndex='104';
-    d.style.transform='translate(-50%,-75%)';
-    const phoenix=seqEl(F,width);
-    phoenix.classList.add('bf-ltp-phoenix');
-    if(seqFlip(S,u.side)) phoenix.style.transform='scaleX(-1)';
-    d.appendChild(phoenix);
+    const b=g.box0(targets);
+    ltpFireFx(g,tok,b);
     let hits=0;
+    const ST=1.8;   // kéo dài nhịp ulti để mưa lửa và phượng hoàng kịp thể hiện
     for(let i=0;i<F.n;i++){
-      phoenix.show(i);
       if(i===3) cast.show(3);
       if(i===5) cast.show(4);
       if(i===9) cast.show(5);
       if(i===6 && !battleFast) playHeroSound(u.id);
-      if(i===7 && !battleFast){
-        for(let j=0;j<12;j++){
-          const ember=g.mk('bf-ltp-ember','',b.cx,b.cy+4);
-          const spread=(j-5.5)*width/13;
-          ember.animate([
-            {transform:'translate(0,0) rotate(0deg)',opacity:1},
-            {transform:`translate(${spread}px,${-36-Math.random()*85}px) rotate(${spread}deg)`,opacity:0}
-          ],{duration:seqT(420),easing:'ease-out',fill:'both'});
-        }
-      }
       while(hits<n && i>=3+Math.round(hits*6/Math.max(1,n-1))){
         targets.filter(e=>e.alive).forEach(e=>skillHit(e,per,u));
         hits++;refreshPanel();
       }
-      await wait(i===6 || i===7 ? 160 : 96);
+      await wait((i===6 || i===7 ? 160 : 96)*ST);
       if(tok!==battleToken)return;
     }
+    await wait(500);if(tok!==battleToken)return;
     
     dropDeadEffects(targets);refreshPanel();
   } finally {cast.end();u.el.style.zIndex=oldZ;g.made.forEach(d=>d.remove());}
@@ -7775,6 +7974,196 @@ function healAoeTeam(list, o) {
   } catch (e) {}
 }
 
+/* === Hiệu ứng canvas: mưa lửa + phượng hoàng lửa (Lục Tiểu Phụng), pháp trận 3D (Đường Tăng) === */
+/* FireRain3D — procedural 3D coordinates, Canvas 2D projection. No assets. */
+class FireRain3D {
+ constructor(canvas,{duration=6.2,seed=2718,count=27}={}){this.count=count;this.canvas=canvas;this.ctx=canvas.getContext('2d');this.duration=duration;this.seed=seed;this.resize();this.reset()}
+ resize(){const r=this.canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);this.w=r.width;this.h=r.height;this.canvas.width=Math.round(r.width*d);this.canvas.height=Math.round(r.height*d);this.ctx.setTransform(d,0,0,d,0,0);this.f=Math.min(this.w*.92,this.h*1.35)}
+ random(){this.r=(Math.imul(this.r,1664525)+1013904223)>>>0;return this.r/4294967296}
+ reset(){this.r=this.seed;this.time=0;this.meteors=[];for(let i=0;i<this.count;i++){let r=Math.sqrt(this.random())*4.2,a=this.random()*Math.PI*2;let m={x:Math.cos(a)*r,z:Math.sin(a)*r*.75,start:.15+i*(3/this.count)+this.random()*.23,fall:.67+this.random()*.35,h:7.4+this.random()*2.9,size:.13+this.random()*.16,phase:this.random()*6.28,sparks:[]};for(let j=0;j<18;j++){let a=this.random()*6.283,v=.65+this.random()*3.4;m.sparks.push({a,v,vy:.8+this.random()*3.8,life:.38+this.random()*.85,r:.5+this.random()*1.8,p:this.random()*6.28})}this.meteors.push(m)} }
+ project(x,y,z){let q=y*.94-z*.342,dep=y*.342+z*.94;let s=this.f/(14.5-dep);return [this.w*.50+x*s,this.h*.76-q*s,s,dep]}
+ pos(m,u){let v=1-u;return [m.x-2.8*v,m.h*v*(.72+.28*v),m.z-1.1*v]}
+ glow(x,y,r,color,alpha){if(r<=0)return;let g=this.ctx,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${color},${alpha})`);gr.addColorStop(.25,`rgba(${color},${alpha*.35})`);gr.addColorStop(1,`rgba(${color},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+ ribbon(m,u,offset,width,alpha,t){let g=this.ctx,pts=[],N=23;for(let i=0;i<=N;i++){let k=i/N,v=u-k*.43;let [x,y,z]=this.pos(m,v);let wave=Math.sin(k*13+t*13+m.phase+offset*5)*k;let p=this.project(x+offset*k*.48+wave*.11,y,z+Math.cos(k*11+t*9+m.phase)*k*.16);let b=this.pos(m,v-.01),q=this.project(...b);let dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)||1;let w=m.size*p[2]*width*(.22+.78*Math.sin(Math.PI*Math.pow(k,.65)))*Math.pow(1-k,.48);pts.push([p[0],p[1],-dy/len*w,dx/len*w])}let a=pts[0],b=pts[N],gr=g.createLinearGradient(a[0],a[1],b[0],b[1]);gr.addColorStop(0,`rgba(255,249,184,${alpha})`);gr.addColorStop(.15,`rgba(255,184,57,${alpha})`);gr.addColorStop(.45,`rgba(255,72,9,${alpha*.78})`);gr.addColorStop(.8,`rgba(199,24,3,${alpha*.30})`);gr.addColorStop(1,'rgba(100,10,0,0)');g.fillStyle=gr;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]+p[2],p[1]+p[3]):g.moveTo(p[0]+p[2],p[1]+p[3]));for(let i=N;i>=0;i--){let p=pts[i];g.lineTo(p[0]-p[2],p[1]-p[3])}g.closePath();g.fill()}
+ meteor(m,u,t){let g=this.ctx,p=this.project(...this.pos(m,u)),r=m.size*p[2],a=Math.min(1,u*10);this.glow(p[0],p[1],r*7,'255,57,5',a*.44);for(let j=-2;j<=2;j++)this.ribbon(m,u,j*.55,1.4-Math.abs(j)*.25,a*(j===0?.96:.40),t);this.ribbon(m,u,0,.55,a*.95,t);this.glow(p[0],p[1],r*2.3,'255,208,88',a*.88);this.glow(p[0],p[1],r*.83,'255,255,220',a);for(let j=0;j<11;j++){let k=(j+1)/12, v=u-k*.39;let [x,y,z]=this.pos(m,v);let a2=m.phase+j*2.4+t*4;let q=this.project(x+Math.sin(a2)*k*.6,y+Math.cos(a2)*k*.22,z+Math.cos(a2)*k*.7);let s=(1-k)*1.8+.45;g.fillStyle=`rgba(255,${130+j*7},45,${a*(1-k)*.85})`;g.beginPath();g.arc(q[0],q[1],s,0,6.283);g.fill()}}
+ ring(m,age,r,alpha){let g=this.ctx;g.beginPath();for(let j=0;j<=64;j++){let a=j/64*6.28318,rr=r*(1+.055*Math.sin(a*7+m.phase));let p=this.project(m.x+Math.cos(a)*rr,.018,m.z+Math.sin(a)*rr);j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.strokeStyle=`rgba(255,93,16,${alpha*.32})`;g.lineWidth=7;g.stroke();g.strokeStyle=`rgba(255,191,75,${alpha})`;g.lineWidth=1.7;g.stroke()}
+ impact(m,a,t){if(a>1.45)return;let g=this.ctx,p=this.project(m.x,0,m.z),fade=Math.max(0,1-a/1.45);this.glow(p[0],p[1],p[2]*(.55+a*1.25),'255,49,4',fade*.52);if(a<.7)this.ring(m,a,.12+a*2.4,Math.pow(1-a/.7,1.5));if(a<.25)this.glow(p[0],p[1],p[2]*(.5+a*2),'255,225,120',.9*(1-a/.25));for(let j=0;j<10;j++){let k=j/10*6.283+m.phase,phase=Math.sin(t*17+j*3);let life=Math.max(0,1-a/.82);if(!life)continue;let r=.15+a*.75;let base=this.project(m.x+Math.cos(k)*r,0,m.z+Math.sin(k)*r),tip=this.project(m.x+Math.cos(k)*(r+.35+a*.35),(.65+.48*Math.sin(j*5+m.phase)**2)*Math.sin(Math.min(1,a/.15)*Math.PI*.5)*life,m.z+Math.sin(k)*(r+.3));let w=p[2]*(.12+.06*phase)*life,gr=g.createLinearGradient(base[0],base[1],tip[0],tip[1]);gr.addColorStop(0,`rgba(255,223,101,${life*.86})`);gr.addColorStop(.45,`rgba(255,101,14,${life*.75})`);gr.addColorStop(1,'rgba(255,36,0,0)');g.fillStyle=gr;g.beginPath();g.moveTo(base[0]-w,base[1]);g.bezierCurveTo(base[0]-w*1.5,base[1]-w*4,tip[0]+w*2,tip[1]+w,tip[0],tip[1]);g.bezierCurveTo(tip[0]-w,tip[1]+w*2,base[0]+w*2,base[1]-w*3,base[0]+w,base[1]);g.fill()}for(let s of m.sparks){if(a>s.life)continue;let y=s.vy*a-4.8*a*a;if(y<0)continue;let q=this.project(m.x+Math.cos(s.a)*s.v*a,y,m.z+Math.sin(s.a)*s.v*a),f=1-a/s.life;let prev=Math.max(0,a-.047),b=this.project(m.x+Math.cos(s.a)*s.v*prev,Math.max(0,s.vy*prev-4.8*prev*prev),m.z+Math.sin(s.a)*s.v*prev);g.strokeStyle=`rgba(255,${Math.round(105+125*f)},40,${f*.85})`;g.lineWidth=s.r*f+.45;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(q[0],q[1]);g.stroke();if(s.r>1.5)this.glow(q[0],q[1],4.5,'255,104,12',f*.33)}}
+ draw(time=this.time){this.time=time;const g=this.ctx;g.clearRect(0,0,this.w,this.h);if(time<0||time>=this.duration)return;g.save();g.globalCompositeOperation='lighter';let sorted=[...this.meteors].sort((a,b)=>a.z-b.z);for(let m of sorted){let a=time-m.start-m.fall;if(a>=0)this.impact(m,a,time)}for(let m of sorted){let u=(time-m.start)/m.fall;if(u>=0&&u<1)this.meteor(m,u,time)}g.restore()}
+ update(dt){this.draw(this.time+dt);return this.time<this.duration}
+}
+
+
+/* PhoenixFX: canvas renderer for a fully procedural 3D firebird. */
+class PhoenixFX {
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.duration=6.6;this.time=0;this.particles=[];this.history=[];this.emit=0;this.lastPos=null;this.resize();}
+ resize(){const r=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);this.w=r.width;this.h=r.height;this.canvas.width=Math.round(r.width*d);this.canvas.height=Math.round(r.height*d);this.ctx.setTransform(d,0,0,d,0,0);this.focal=Math.min(this.w*.84,this.h*1.23);}
+ reset(){this.time=0;this.particles=[];this.history=[];this.emit=0;this.lastPos=null;}
+ clamp(x){return Math.max(0,Math.min(1,x))} smooth(x){x=this.clamp(x);return x*x*(3-2*x)}
+ // camera at (0, 5.4, 12.5), pitched toward the center
+ camera(p){return [p[0],p[1]*.918-p[2]*.397,p[1]*.397+p[2]*.918]}
+ project(p){const q=this.camera(p),s=this.focal/(12.2-q[2]);return [this.w*.5+q[0]*s,this.h*.53-q[1]*s,q[2],s]}
+ add(a,b){return a.map((v,i)=>v+b[i])} sub(a,b){return a.map((v,i)=>v-b[i])} mul(a,s){return a.map(v=>v*s)}
+ cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]} norm(a){let d=Math.hypot(...a)||1;return this.mul(a,1/d)}
+ mix(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
+ rgb(c){return `rgb(${c.map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`}
+ pose(t){let u=this.clamp((t-.7)/4.4),a=-1.15+u*Math.PI*2;let radius=2.65*this.smooth(t/.85);return {p:[radius*Math.sin(a),-.45+1.04*Math.sin(Math.PI*u)+.17*Math.sin(a*2),radius*.69*Math.cos(a)],yaw:Math.atan2(Math.cos(a)*2.65,-Math.sin(a)*1.83),flap:.15+.64*Math.sin(t*6.1),bank:.37*Math.cos(a),size:.25+.75*this.smooth(t/.75)};}
+ world(p,pose){let [x,y,z]=p;let b=pose.bank;let xx=x*Math.cos(b)-y*Math.sin(b),yy=x*Math.sin(b)+y*Math.cos(b);let c=Math.cos(pose.yaw),s=Math.sin(pose.yaw);return this.add(pose.p,this.mul([xx*c+z*s,yy,-xx*s+z*c],pose.size));}
+ // Continuous curved surfaces in 3D, projected onto Canvas. No triangle seams.
+ ribbon(a,b,c,d,width,warp,kind='wing',seed=0){
+  const N=24, l=[],r=[],mid=[],Z=[];let project=p=>this.project(this.transform(warp(p)));
+  for(let i=0;i<=N;i++){
+   let u=i/N,v=1-u;let p=a.map((x,k)=>v*v*v*x+3*v*v*u*b[k]+3*v*u*u*c[k]+u*u*u*d[k]);
+   let tangent=a.map((x,k)=>3*v*v*(b[k]-x)+6*v*u*(c[k]-b[k])+3*u*u*(d[k]-c[k]));
+   let side=this.norm([-tangent[2],0,tangent[0]]);if(Math.hypot(tangent[0],tangent[2])<.001)side=[1,0,0];
+   let w=width*Math.pow(Math.sin(Math.PI*(.10+.90*u)),.73)*(1-.22*u);let ripple=1+.13*Math.sin(18*u+seed);
+   l.push(project(this.add(p,this.mul(side,w*ripple))));r.push(project(this.add(p,this.mul(side,-w))));mid.push(project(p));Z.push(mid[i][2]);
+  }
+  const z=Z.reduce((s,x)=>s+x,0)/Z.length;
+  this.layers.push({z,draw:g=>{
+   let start=mid[0],end=mid[N];if(Math.hypot(end[0]-start[0],end[1]-start[1])<.1)end=[end[0]+.1,end[1]];
+   let gr=g.createLinearGradient(start[0],start[1],end[0],end[1]);
+   let stops=kind==='tail'?[[0,'#fff0a4'],[.17,'#ffc455'],[.40,'#f97920'],[.70,'rgba(222,48,12,.78)'],[1,'rgba(197,22,8,.04)']]:kind==='cover'?[[0,'#bc3e16'],[.28,'#f09132'],[.62,'#ffd06e'],[1,'rgba(252,92,17,.55)']]:[[0,'#f6b65c'],[.23,'#ffcf70'],[.48,'#f88a2d'],[.78,'#d53a0d'],[1,'rgba(225,40,5,.10)']];
+   stops.forEach(([k,col])=>gr.addColorStop(k,col));
+   g.beginPath();g.moveTo(l[0][0],l[0][1]);for(let p of l.slice(1))g.lineTo(p[0],p[1]);for(let p of r.slice().reverse())g.lineTo(p[0],p[1]);g.closePath();g.fillStyle=gr;g.fill();
+   // Delicate filament, not a hard specular edge.
+   let line=g.createLinearGradient(start[0],start[1],end[0],end[1]);line.addColorStop(0,'rgba(255,231,150,0)');line.addColorStop(.23,'rgba(255,232,161,.78)');line.addColorStop(.63,'rgba(255,151,47,.55)');line.addColorStop(1,'rgba(255,70,5,0)');
+   g.beginPath();g.moveTo(mid[0][0],mid[0][1]);for(let p of mid.slice(1))g.lineTo(p[0],p[1]);g.strokeStyle=line;g.lineWidth=Math.max(.5,start[3]*width*.085);g.stroke();
+  }});
+ }
+ orb(center,r,col,pose){
+  let p=this.project(this.world(center,pose)),a=this.project(this.world(this.add(center,[0,0,r[2]]),pose)),b=this.project(this.world(this.add(center,[0,0,-r[2]]),pose));
+  let dx=a[0]-b[0],dy=a[1]-b[1],ang=Math.atan2(dy,dx),rx=Math.max(r[0]*p[3],Math.hypot(dx,dy)/2),ry=r[1]*p[3];
+  this.layers.push({z:p[2],draw:g=>{g.save();g.translate(p[0],p[1]);g.rotate(ang);g.scale(rx,ry);let gr=g.createLinearGradient(-.4,-1,.5,1);gr.addColorStop(0,col[0]);gr.addColorStop(.53,col[1]);gr.addColorStop(1,col[2]);g.fillStyle=gr;g.beginPath();g.ellipse(0,0,1,1,0,0,Math.PI*2);g.fill();g.restore();}});
+ }
+ bird(pose,t,opacity){
+  this.layers=[];this.transform=p=>this.world(p,pose);const id=p=>p;
+  // Long flame silk, with a traveling wave along every tail streamer.
+  for(let i=0;i<11;i++){let j=i-5,spread=j*.28,len=4.15-.22*Math.abs(j),wave=.22*Math.sin(t*3.9+j*.65);
+   let tail=p=>{let u=Math.max(0,-p[2]-.55)/4;return [p[0]+u*u*.87*Math.sin(t*3.7-u*6+j*.40),p[1]+u*.62*Math.sin(t*3.4-u*6+j*.45),p[2]];};
+   this.ribbon([j*.026,-.11,-.47],[spread*.21,-.32,-1.55],[spread*.75+.24*Math.sin(j),.12+wave,-2.7],[spread*1.4+.40*Math.cos(j),-.32+wave,len*-1],.092+.048*(1-Math.abs(j)/5),tail,'tail',i);
+   if(i%2===0)this.ribbon([j*.03,-.11,-.57],[spread*.23,-.30,-1.7],[spread*.90,.12+wave,-3.0],[spread*1.4+.40*Math.cos(j),-.22+wave,-len-.35],.032,tail,'tail',i+4);
+  }
+  // Wing feathers are swept backwards; flex travels from shoulder to tips.
+  for(let s of [-1,1]){
+   const wing=p=>{let [x,y,z]=p;let k=x/3.6;let f=.15+.64*Math.sin(t*6.1-k*.80)+.14*k;return [s*(x*Math.cos(f)-y*Math.sin(f)),x*Math.sin(f)+y*Math.cos(f),z+.13*k*k*Math.sin(t*6.1-k*2)];};
+   for(let i=0;i<13;i++){let q=i/12;this.ribbon([.45+1.6*q,.03,.12+.03*q],[.67+2.0*q,.08,.09-.1*q],[.88+2.6*q,.08,-.78+.38*q],[.75+3.1*q,-.08+.22*q,-1.52+.76*q],.15+.025*q,wing,'wing',i);}
+   for(let i=0;i<11;i++){let q=i/10;this.ribbon([.17+1.8*q,.08,.30-.19*q],[.39+2.00*q,.12,.40-.24*q],[.64+2.18*q,.10,-.18+.12*q],[.71+2.18*q,.03,-.84+.35*q],.15,wing,'cover',i);}
+   for(let i=0;i<8;i++){let q=i/7;this.ribbon([.10+1.24*q,.16,.36-.14*q],[.24+1.48*q,.21,.38-.19*q],[.42+1.56*q,.16,.08],[.47+1.64*q,.08,-.39+.13*q],.13,wing,'cover',i);}
+  }
+  // The body remains a soft ember silhouette with feathered contours.
+  this.orb([0,.02,-.05],[.28,.26,.72],['#e7a047','#d85c1a','#8e2410'],pose);
+  this.orb([0,.14,.40],[.24,.30,.46],['#ffd17b','#f29339','#b73e12'],pose);
+  this.orb([0,.37,.64],[.19,.29,.27],['#ffe1a0','#ed9a43','#a92f0d'],pose);
+  this.orb([0,.55,.86],[.19,.18,.24],['#ffe4ad','#e59a41','#b74b15'],pose);
+  for(let s of [-1,1]){
+   for(let i=0;i<4;i++){this.ribbon([s*.12,.40,.77-i*.05],[s*.23,.35,.50],[s*.26,.12,.45-i*.07],[s*.27,.04,.03-i*.10],.07,id,'cover',i);}
+   this.orb([s*.16,.60,.97],[.027,.030,.037],['#fff4c2','#65250d','#3d1008'],pose);
+  }
+  // Delicate pointed beak and sweeping crest.
+  let beak=[[0,.58,1.06],[-.08,.50,1.04],[0,.47,1.28],[.08,.50,1.04]].map(p=>this.project(this.world(p,pose)));this.layers.push({z:beak.reduce((a,b)=>a+b[2],0)/4,draw:g=>{g.fillStyle='#f9c66e';g.beginPath();beak.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();}});
+  for(let i=0;i<5;i++){let j=i-2;this.ribbon([j*.027,.66,.83],[j*.06,.91,.67],[j*.11,1.11,.43],[j*.14,1.02-.07*Math.abs(j),.06-.12*Math.abs(j)],.052,id,'tail',i);}
+  this.layers.sort((a,b)=>a.z-b.z);let g=this.ctx;g.save();g.globalAlpha=opacity;for(let layer of this.layers)layer.draw(g);g.restore();
+ }
+ spark(p,v,life,size){life=Math.min(life,Math.max(.001,this.duration-this.time));this.particles.push({p:[...p],v,life,max:life,size});}
+ burst(p,count,energy){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,y=Math.random()*2-1,r=Math.sqrt(1-y*y),s=energy*(.25+Math.random()*.8);this.spark(p,[Math.cos(a)*r*s,y*s,Math.sin(a)*r*s],.4+Math.random()*.9,.015+Math.random()*.035);}}
+ update(dt){let old=this.time;this.time+=dt;let t=this.time,p=this.pose(t);if(old<.14&&t>=.14)this.burst(p.p,90,2.5);if(old<5.45&&t>=5.45)this.burst(p.p,180,3.4);
+ if(t<5.65){this.emit+=dt*72;while(this.emit>=1){this.emit--;let j=(Math.random()-.5)*2,tail=this.world([j*.66,-.16,-3.1+Math.random()*.8],p);let tip=this.world([(Math.random()<.5?-1:1)*2.65*Math.cos(p.flap),2.65*Math.sin(p.flap),-.65],p);let pos=Math.random()<.7?tail:tip;this.spark(pos,[(Math.random()-.5)*.8,.25+Math.random()*.75,(Math.random()-.5)*.8],.35+Math.random()*.8,.012+Math.random()*.035);}
+ this.history.push({p:this.world([0,-.22,-3.7],p),t});}
+ this.history=this.history.filter(h=>t-h.t<.72);for(let q of this.particles){q.life-=dt;q.p=this.add(q.p,this.mul(q.v,dt));q.v[1]+=dt*.30;q.v=this.mul(q.v,Math.exp(-dt*.7));}this.particles=this.particles.filter(q=>q.life>0&&this.time<this.duration-1e-6);}
+ glow(x,y,r,a){if(r<1)return;let g=this.ctx,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,218,87,${a})`);gr.addColorStop(.25,`rgba(255,112,12,${a*.45})`);gr.addColorStop(1,'rgba(255,35,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);}
+ draw(){let g=this.ctx,t=this.time,p=this.pose(t);g.clearRect(0,0,this.w,this.h);let opacity=this.smooth(t/.48)*(1-this.smooth((t-5.12)/.61));let center=this.project(p.p);g.save();g.globalCompositeOperation='lighter';if(opacity>0)this.glow(center[0],center[1],center[3]*2.4,opacity*.13);
+ // glowing afterimage follows the 3D tail, not a static orbit graphic.
+ for(let i=1;i<this.history.length;i++){let h=this.history[i],a=this.project(this.history[i-1].p),b=this.project(h.p),k=this.clamp(1-(t-h.t)/.72);g.lineCap='round';for(let j=0;j<3;j++){g.strokeStyle=`rgba(255,${j===2?205:70+j*40},${j===2?85:5},${k*(j===2?.38:.09)})`;g.lineWidth=(j===0?18:j===1?7:1.5)*k*b[3]/55;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
+ for(let q of this.particles){let a=this.project(q.p),k=q.life/q.max,r=Math.max(1,a[3]*q.size);this.glow(a[0],a[1],r*5,k*.4);g.fillStyle=`rgba(255,${Math.floor(115+125*k)},${Math.floor(12+130*k)},${k})`;g.beginPath();g.arc(a[0],a[1],r*k+.25,0,Math.PI*2);g.fill();}
+ if(t<.85||t>5.37&&t<6.2){let age=t<.85?t:t-5.37;let k=1-this.smooth(age/.83);let r=(.2+age*4)*center[3];g.strokeStyle=`rgba(255,130,26,${k*.58})`;g.lineWidth=2+3*k;g.beginPath();g.ellipse(center[0],center[1]+8,r,r*.35,0,0,Math.PI*2);g.stroke();this.glow(center[0],center[1],center[3]*(.7+age*3),k*.35);}g.restore();if(opacity>.005)this.bird(p,t,opacity);}
+}
+
+
+/* Lục Tiểu Phụng: mưa lửa dày đặc + phượng hoàng lửa (canvas) thay ảnh phượng; canvas tự dọn */
+function ltpFireFx(g, tok, be) {
+  if (battleFast) return;
+  try {
+    const BW = g.box.clientWidth || g.W, BH = g.box.clientHeight || g.H, low = window.BattleQuality?.getQuality() === 'low', sc = (seqT(1000) / 1000) || 1;
+    const cxp = be.cx / 100 * BW, feet = be.cy / 100 * BH + 30, spanX = (be.maxX - be.minX) * BW / 100;
+    const mkCv = (w, h, left, top, z) => { const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = `position:absolute;left:${left}px;top:${top}px;width:${w}px;height:${h}px;z-index:${z};pointer-events:none;`; g.box.appendChild(cv); return cv; };
+    const run = (cv, step) => {   // step(dtGiây) trả false khi xong
+      let last = performance.now();
+      const frame = () => { if (tok !== battleToken || !cv.isConnected) { cv.remove(); return; } const now = performance.now(), dt = (now - last) / 1000 / sc; last = now; if (!step(dt)) { cv.remove(); return; } requestAnimationFrame(frame); };
+      frame();
+    };
+    // mưa lửa
+    const f0 = Math.max(360, Math.min((spanX + 200) / .58, BH * 1.3)), RW = Math.round(f0 / .9), RH = Math.round(BH);
+    const rcv = mkCv(RW, RH, cxp - RW / 2, feet - .76 * RH, 109);
+    const rain = new FireRain3D(rcv, { count: low ? 45 : 100, seed: 2718 });
+    run(rcv, dt => rain.update(dt * 1.5));
+    // phượng hoàng lửa
+    const PW = Math.round(Math.min(BW * 1.1, 760)), PH = Math.round(PW * .8);   // phượng to hơn
+    const pcv = mkCv(PW, PH, Math.max(Math.min(0, BW - PW), Math.min(Math.max(0, BW - PW), cxp - PW / 2)), be.cy / 100 * BH - BH * .3 - PH * .53, 108);   // bay cao hơn đội địch
+    const phx = new PhoenixFX(pcv);
+    run(pcv, dt => { phx.update(dt * 2.4); phx.draw(); return phx.time < phx.duration; });
+  } catch (e) {}
+}
+
+/* Đường Tăng: pháp trận 3D (canvas) thay chuỗi ảnh pháp trận */
+function createPhapTran3D(g, s, ox, oy, TH = 300) {
+  const TAU = Math.PI * 2;
+  const P = (x, y, z) => { const k = 650 / (650 + z * .48); return [ox + x * s * k, oy + (z * .43 - y) * s * k]; };
+  function path(points, color, width = 1, glow = 0) { g.beginPath(); points.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.strokeStyle = color; g.lineWidth = width * .66; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = '#ffad23'; g.shadowBlur = glow * .55; g.stroke(); g.shadowBlur = 0; }
+  function ring(r, y, a, w = 1, col = '#ffd36a') { const p = []; for (let i = 0; i <= 240; i++) { const q = i / 240 * TAU + a; p.push(P(r * Math.cos(q), y, r * Math.sin(q))); } path(p, col, w, 9); }
+  function curve(y, a, r, fn, col, w) { const p = []; for (let i = 0; i <= 240; i++) { const q = i / 240 * TAU, rr = r * fn(q); p.push(P(rr * Math.cos(q + a), y, rr * Math.sin(q + a))); } path(p, col, w, 7); }
+  function dot(x, y, z, r, alpha = 1) { const [u, v] = P(x, y, z), old = g.globalAlpha; g.globalAlpha *= alpha; const b = g.createRadialGradient(u, v, 0, u, v, r); b.addColorStop(0, '#fffde6'); b.addColorStop(.2, '#ffdc69'); b.addColorStop(.5, '#ff9b204f'); b.addColorStop(1, '#ff850000'); g.fillStyle = b; g.fillRect(u - r, v - r, r * 2, r * 2); g.globalAlpha = old; }
+  function seal(y, a, scale, top, t) {
+    g.save(); const [cx, cy] = P(0, y, 0);
+    const halo = g.createRadialGradient(0, 0, 0, 0, 0, 175 * s * scale);
+    halo.addColorStop(0, '#ffb62806'); halo.addColorStop(.72, '#ffae160c'); halo.addColorStop(.91, '#ffb62820'); halo.addColorStop(1, '#ffb62800');
+    g.save(); g.translate(cx, cy); g.scale(1, .43); g.fillStyle = halo; g.fillRect(-190 * s, -190 * s, 380 * s, 380 * s); g.restore();
+    const R = scale;
+    [50, 76, 105, 112, 143, 150, 159, 165].forEach((r, i) => ring(r * R, y, a, i === 6 ? 1.7 : .85, i === 6 ? '#fff2b0' : '#ffcb61'));
+    curve(y, -a * .7, 100 * R, q => .64 + .36 * Math.abs(Math.cos(q * 6)), '#ffda79', 1.5);
+    curve(y, a, 138 * R, q => .84 + .16 * Math.cos(q * 12), '#ffbe43', 1.2);
+    for (let j = 0; j < 12; j++) { const q = a + j * TAU / 12, pts = []; for (let i = 0; i <= 4; i++) { const b = q + i * TAU / 4; pts.push(P(R * (132 * Math.cos(q) + 9 * Math.cos(b)), y, R * (132 * Math.sin(q) + 9 * Math.sin(b)))); } path(pts, '#ffdd83', 1, 5); dot(159 * R * Math.cos(q), y, 159 * R * Math.sin(q), 3 + 1.5 * Math.sin(t * 5 + j), .7); }
+    for (let j = 0; j < 72; j++) { const q = a + j * TAU / 72, r = j % 6 === 0 ? 145 : 148; path([P(r * R * Math.cos(q), y, r * R * Math.sin(q)), P(151 * R * Math.cos(q), y, 151 * R * Math.sin(q))], '#ffd98999', .75, 3); }
+    for (let j = 0; j < 8; j++) { const q = -a + j * TAU / 8, p = []; for (let i = 0; i <= 40; i++) { const b = i / 40 * TAU, x = 47 + 33 * Math.cos(b), z = 17 * Math.sin(b); p.push(P(R * (x * Math.cos(q) - z * Math.sin(q)), y, R * (x * Math.sin(q) + z * Math.cos(q)))); } path(p, '#ffe49a', 1.6, 8); }
+    if (top) { g.save(); g.translate(cx, cy); g.scale(1, .49); g.rotate(-a * .35); g.strokeStyle = '#fff1a0'; g.lineWidth = 2.6 * s; g.lineJoin = 'round'; g.lineCap = 'square'; g.shadowColor = '#ffb000'; g.shadowBlur = 7; const m = 25 * s * R; g.beginPath(); g.moveTo(-m, -m); g.lineTo(-m, 0); g.lineTo(m, 0); g.lineTo(m, m); g.moveTo(m, -m); g.lineTo(0, -m); g.lineTo(0, m); g.lineTo(-m, m); g.stroke(); g.restore(); }
+    g.restore();
+  }
+  let seed = 1234; const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const particles = Array.from({ length: 150 }, () => [rand() * TAU, rand(), rand(), rand()]);
+  return t => {   // t = giây của pháp trận (0 → 6.4)
+    if (t >= 6.4) return false;
+    const fade = Math.min(1, t * 2.2, Math.max(0, (6.4 - t) / .85)), sz = .78 + .22 * Math.min(1, t * 2);
+    g.globalAlpha = fade; g.globalCompositeOperation = 'lighter';
+    seal(0, t * .65, sz, false, t);
+    for (let j = 0; j < 12; j++) { const a = j * TAU / 12 + t * .27, r = 139 * sz, p = []; for (let k = 0; k <= 30; k++) { const h = k / 30, q = a + .13 * Math.sin(h * 9 + t * 4 + j); p.push(P(r * Math.cos(q), h * TH, r * Math.sin(q))); } path(p, '#ffb52918', 3, 8); path(p, '#ffe7a199', .85, 4); }
+    for (const [a, b, d, e] of particles) { const h = ((b + t * (.22 + d * .35)) % 1) * TH, q = a + t * (.35 + d), r = (75 + e * 90) * sz; dot(r * Math.cos(q), h, r * Math.sin(q), 1 + e * 2.8, .35 + d * .5); }
+    seal(TH, -t * .78, sz, true, t);
+    if (t > 3.6 && t < 5.6) { const f = (t - 3.6) % .65 / .65; for (let j = 0; j < 7; j++) { const q = j * TAU / 7 + t * .4, r = 90, a = P(r * Math.cos(q), TH, r * Math.sin(q)), b = P(r * Math.cos(q), 0, r * Math.sin(q)); path([a, b], `rgba(255,193,70,${(1 - f) * .22})`, 7, 12); path([a, b], `rgba(255,250,200,${1 - f})`, 1.3, 6); } ring(40 + f * 205, 1, 0, 1.5, `rgba(255,225,123,${1 - f})`); }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    return true;
+  };
+}
+function phapTran3DCast(g, tok, be, spanX) {
+  if (battleFast) return;
+  try {
+    // Bố cục y như bản demo đầy đủ: canvas phủ cả sân, pháp trận nằm giữa và tự co để vừa khung (cả 2 pháp trận + trụ sáng đều hiện trọn)
+    const BW = g.box.clientWidth || g.W, BH = g.box.clientHeight || g.H, DPR = Math.min(1.5, window.devicePixelRatio || 1), sc = (seqT(1000) / 1000) || 1;
+    const s = Math.max(.001, Math.min((BW - 32) / 560, (BH - 32) / 510)), ox = BW / 2, oy = BH / 2 + 150 * s;
+    const cv = document.createElement('canvas'); cv.width = Math.round(BW * DPR); cv.height = Math.round(BH * DPR); cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = `position:absolute;left:0;top:0;width:${BW}px;height:${BH}px;z-index:107;pointer-events:none;`;
+    const cx = cv.getContext('2d');
+    if (!cx) return;
+    const draw = createPhapTran3D(cx, s, ox, oy), t0 = performance.now();
+    g.box.appendChild(cv);
+    const frame = () => {
+      if (tok !== battleToken || !cv.isConnected) { cv.remove(); return; }
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (!draw((performance.now() - t0) / 1000 * 3 / sc)) { cv.remove(); return; }
+      requestAnimationFrame(frame);
+    };
+    frame();
+  } catch (e) {}
+}
+
 /* === thuy-tinh (tuyệt kỹ Thủy Tinh) === */
 async function thuyTinhUlt(u, tok) {
   // Công Pháp: chụp tham số của người tung chiêu, an toàn qua await/timer.
@@ -7783,23 +8172,23 @@ async function thuyTinhUlt(u, tok) {
   const g = nt(u), es0 = g.es(); if (!es0.length) return;
   const as0 = g.as().filter(a => a !== u), S = SEQ.ttinhWave;
   const nHit = Math.max(1, Math.floor(TTINH_HITS)), per = u.atk * (u.sk || 1) / nHit;
-  const be = g.box0(es0), timers = [], hidden = [];
+  const be = g.box0(es0), timers = [], hidden = [], LEAD = 1000;   // LEAD: mưa sao rơi TRƯỚC, rồi sóng nước mới tới
   const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
   const wait = ms => new Promise(resolve => setTimeout(resolve, seqT(ms)));
   const width = Math.round(Math.max(130, Math.min(g.W * .9, Math.max(g.W * .65, (be.maxX-be.minX)*g.W/100+120, (be.maxY-be.minY)*g.H/100+120))));
   try {
-    u.el.querySelectorAll('.bf-sprite, .seq-over').forEach(el => { hidden.push([el, el.style.visibility]); el.style.visibility = 'hidden'; });
+    at(LEAD, () => u.el.querySelectorAll('.bf-sprite, .seq-over').forEach(el => { hidden.push([el, el.style.visibility]); el.style.visibility = 'hidden'; }));
     const fx = g.mk('bf-seq-fx', '', u.x, u.y), wave = seqEl(S, width);
-    fx.style.zIndex = '106'; fx.style.pointerEvents = 'none'; fx.appendChild(wave);
+    fx.style.visibility = 'hidden'; at(LEAD, () => { fx.style.visibility = 'visible'; }); fx.style.zIndex = '106'; fx.style.pointerEvents = 'none'; fx.appendChild(wave);
     if (be.cx < u.x) wave.style.transform = 'scaleX(-1)';
-    if (!battleFast) at(350, () => {   // mưa sao rơi xuống đội địch; canvas tự dọn nên mưa vẫn rơi nốt sau khi ulti kết thúc
+    if (!battleFast) at(0, () => {   // mưa sao rơi xuống đội địch; canvas tự dọn nên mưa vẫn rơi nốt sau khi ulti kết thúc
       try {
         const BW = g.box.clientWidth || g.W, BH = g.box.clientHeight || g.H, DPR = Math.min(1.5, window.devicePixelRatio || 1), low = window.BattleQuality?.getQuality() === 'low';
         const sz = Math.max(1, Math.min(2.2, ((be.maxX - be.minX) * BW / 100 + 170) / 190));
         const cv = document.createElement('canvas'); cv.width = Math.round(BW * DPR); cv.height = Math.round(BH * DPR); cv.setAttribute('aria-hidden', 'true');
         cv.style.cssText = `position:absolute;left:0;top:0;width:${BW}px;height:${BH}px;z-index:109;pointer-events:none;`;
         g.box.appendChild(cv);
-        const rain = createStarFall3D({ x: be.cx / 100 * BW, y: be.cy / 100 * BH + 30, size: sz, starCount: low ? 18 : 34, duration: 1.7 }), cx = cv.getContext('2d'), sc = (seqT(1000) / 1000) || 1;
+        const rain = createStarFall3D({ x: be.cx / 100 * BW, y: be.cy / 100 * BH + 30, size: sz, starCount: low ? 40 : 110, duration: 1.7 }), cx = cv.getContext('2d'), sc = (seqT(1000) / 1000) || 1;
         let last = performance.now();
         const frame = () => {
           if (tok !== battleToken || !cv.isConnected) { cv.remove(); return; }
@@ -7812,12 +8201,12 @@ async function thuyTinhUlt(u, tok) {
       } catch (e) {}
     });
     const end = 1000, frameMs = end / S.n;
-    for (let i = 0; i < S.n; i++) at(i * frameMs, () => {
+    for (let i = 0; i < S.n; i++) at(i * frameMs + LEAD, () => {
       const t = Math.min(1, i / 5);
       fx.style.left = (u.x + (be.cx-u.x)*t) + '%';
       fx.style.top = (u.y + (be.cy-u.y)*t) + '%'; wave.show(i);
     });
-    for (let i = 0; i < nHit; i++) at(nHit === 1 ? 800 : 400 + 400*i/(nHit-1), () => {
+    for (let i = 0; i < nHit; i++) at(LEAD + (nHit === 1 ? 800 : 400 + 400*i/(nHit-1)), () => {
       es0.forEach(e => { if (e.alive) skillHit(e, per, u); });
       if (i === nHit-1) {
         es0.forEach(e => { if (!e.alive) return; e.rage = 0; stunEnemy(e, Math.max(TTINH_STUN, e.stun || 0)); floatText(e, 'NỘ VỀ 0'); });
@@ -7825,7 +8214,7 @@ async function thuyTinhUlt(u, tok) {
       }
       refreshPanel();
     });
-    await wait(end); if (tok !== battleToken) return;
+    await wait(LEAD + end); if (tok !== battleToken) return;
     dropDeadEffects(es0);
   } finally {
     timers.forEach(clearTimeout); g.made.forEach(el => el.remove());
@@ -8559,6 +8948,11 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
         return { wrap, cv, cx: cv.getContext('2d') };
       };
       const back = layer(false), front = layer(true), t0 = performance.now();
+      fxPhapTran(back.wrap, 0, 0, {
+        R: 46, tilt: Math.cos(75 * Math.PI / 180), h: 25, n: 4, loop: true, enter: 260,
+        col: '#fde047', core: '#fff7b3',
+      });
+      if (!back.cx || !front.cx) return;
       let last = 0;
       const frame = now => {
         if (!back.wrap.isConnected || !front.wrap.isConnected) { back.wrap.remove(); front.wrap.remove(); return; }
@@ -8597,6 +8991,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
       await quanAmCast(u, tok);
       if (tok !== battleToken) return;
 
+      healAoeTeam(alliesOf(u).filter(x => x.alive && !noBuff(x)), { min: 260 });   // hồi máu trước
       for (const ally of alliesOf(u)) {
         if (!ally.alive) continue;
         if (noBuff(ally)) { floatText(ally, '🚫 KHÓA TĂNG PHÚC'); continue; }
@@ -8640,14 +9035,6 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
       const be = g.box0(es0), spanX = (be.maxX - be.minX) * W / 100, spanY = (be.maxY - be.minY) * H / 100;
       const dx = (be.cx - u.x) * W / 100, dy = (be.cy - u.y) * H / 100, go = `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
       const DASH = 420, FR = 80, FF = 70, BACK = 420, T_SLAM = DASH + 7 * FR, T_BACK = T_SLAM + 9 * FR;   // ms
-      // Pháp trận đủ rộng để BAO TRỌN cả đội địch
-      const fw = Math.round(Math.max(260, Math.min(W * 0.95, Math.max(spanX, spanY * 1.6) + 230))), fh = Math.round(fw * SF.ch / SF.cw);
-      const mkForm = (flip, x, y, z) => {
-        const r = g.mk('bf-seq-fx', '', x, y); r.style.width = fw + 'px'; r.style.height = fh + 'px'; r.style.transform = 'translate(-50%,-50%)' + (flip ? ' scaleY(-1)' : '');
-        r.style.zIndex = z; r.style.opacity = '0'; r.style.transition = 'opacity .2s'; const sc = seqEl(SF, fw); r.appendChild(sc); return { r, sc };
-      };
-      const ground = mkForm(false, be.cx, be.cy + 3, 5);                                            // 1 cái dưới đất
-      const sky = mkForm(true, be.cx, Math.max(8, be.cy - fh * 0.9 / H * 100), 106);               // 1 cái trên trời, úp ngược xuống
       try {
         u.el.style.zIndex = 110;
         u.el.animate([{ filter: 'drop-shadow(0 0 0 #fbbf24)' }, { filter: 'drop-shadow(0 0 8px #fbbf24)' }, { filter: 'drop-shadow(0 0 0 #fbbf24)' }], { duration: 900 });
@@ -8658,7 +9045,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
         for (let i = 4; i < 20; i++) at(i < 11 ? DASH + (i - 4) * FR : T_SLAM + (i - 11) * FR, () => cast.show(i));
         // 3. Lúc nện: 2 pháp trận hiện + toàn địch giảm Chuẩn / Né
         at(T_SLAM, () => {
-          ground.r.style.opacity = '1'; sky.r.style.opacity = '0.92'; g.shake(); g.ring(be.cx, be.cy, '#fbbf24');
+          phapTran3DCast(g, tok, be, spanX); g.shake(); g.ring(be.cx, be.cy, '#fbbf24');
           es0.forEach(e => {
             if (!e.alive) return;
             pctMod(e, 'acc', -DTA_ACC_DOWN, DTA_TURNS, 'debuff', 'dta:acc'); pctMod(e, 'dodge', -DTA_DODGE_DOWN, DTA_TURNS, 'debuff', 'dta:dodge');
@@ -8666,7 +9053,6 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
           });
           refreshPanel();
         });
-        for (let i = 0; i < SF.n; i++) at(T_SLAM + i * FF, () => { ground.sc.show(i); sky.sc.show(i); });
         // 4. DTA_HITS lần sát thương lên TOÀN địch trong pháp trận
         for (let k = 0; k < nHit; k++) at(T_SLAM + k * 260, () => {
           const es = g.es(); if (!es.length) return;
@@ -8682,8 +9068,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
           u.el.getAnimations().forEach(a => a.cancel());
           u.el.animate([{ transform: go }, { transform: base }], { duration: seqT(BACK) || 1, easing: 'ease-in-out', fill: 'forwards' });
         });
-        at(T_SLAM + SF.n * FF - 200, () => { ground.r.style.opacity = '0'; sky.r.style.opacity = '0'; });
-        await sleep(T_SLAM + SF.n * FF + 100); if (tok !== battleToken) return;
+        await sleep(T_SLAM + 1500); if (tok !== battleToken) return;
         dropDeadEffects(es0);
       } finally { timers.forEach(clearTimeout); cast.end(); made.forEach(d => d.remove()); u.el.getAnimations().forEach(a => a.cancel()); u.el.style.zIndex = oldZ; }
     }

@@ -587,13 +587,11 @@ window.HERO_DATA = {
     "audio": "17-vuong-trung-duong.mp3?v=2",
     "sprites": {
       "vtdIdle": {"src":"vuong-trung-duong-idle.webp?v=20261129body1","cw":361.75,"ch":362.3333333333333,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"},
-      "vtdCast": {"src":"vuong-trung-duong-ult.webp?v=20261129body1","cw":317.75,"ch":309.25,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},
-      "vtdStorm": { "src": "vuong-trung-duong-storm.webp?v=24", "cw": 181, "ch": 250, "n": 12 }
+      "vtdCast": {"src":"vuong-trung-duong-time-ult.png","cw":318,"ch":309.25,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}
     },
     "idle": { "sheet": "vtdIdle", "h": 92, "ms": 1300 },
     "ultFn": "vtdUlt",
-    "skillConfig": { "VTD_ALL_UP": 0.35, "VTD_TURNS": 2 },
-    "skillNote": "Vương Trùng Dương: đội tăng 35% tất cả thuộc tính (theo thuộc tính của từng người) 2 hiệp"
+    "skillNote": "Vương Trùng Dương: cấm toàn địch nhận buff trong 3 hiệp"
   },
 
   // ===== 18 · Ma Tôn =====
