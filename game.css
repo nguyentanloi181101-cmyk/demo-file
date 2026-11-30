@@ -458,7 +458,6 @@
     .bf-vortex{position:absolute;font-size:96px;line-height:1;margin:-48px 0 0 -48px;z-index:94;pointer-events:none;filter:drop-shadow(0 0 12px #c084fc);animation:vSpin .6s linear infinite}
     @keyframes vSpin{to{transform:rotate(360deg)}}
     .bf-fxorb{position:absolute;font-size:22px;line-height:1;z-index:96;pointer-events:none;filter:drop-shadow(0 0 6px #fde047)}
-    .bf-moonshield{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:2px solid rgba(254,240,138,.9);background:radial-gradient(circle,rgba(254,249,195,.04) 45%,rgba(253,224,71,.3) 100%);box-shadow:0 0 14px #fde047,inset 0 0 14px rgba(254,249,195,.6);z-index:12;pointer-events:none;animation:moonPulse 1.6s ease-in-out infinite}
     @keyframes moonPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
     .bf-shield{position:absolute;top:-42px;right:2px;font-size:16px;z-index:25;filter:drop-shadow(0 0 6px #38bdf8)}
 .bf-dmg.bf-d-main{font-size:22px}.bf-dmg.bf-d-crit{color:#fbbf24;-webkit-text-stroke:2px #78350f;font-size:26px}.bf-dmg.bf-d-pierce{color:#e9d5ff;-webkit-text-stroke:2px #581c87;font-size:20px}
@@ -1344,7 +1343,26 @@
 .gd-scene{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:2px 6px;padding:2px 8px 4px;container-type:size;overflow:hidden}
 .gd-loc{position:static;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;text-align:center;cursor:pointer;color:#fff}
 .gd-img{aspect-ratio:var(--a,1.5);width:min(calc(50cqw - 14px),calc((25cqh - 28px) * var(--a,1.5)));container-type:inline-size;display:flex;align-items:center;justify-content:center}
-.gd-img img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.guild-icon{position:relative;border-radius:14px;overflow:hidden;perspective:520px;cursor:pointer;touch-action:pan-y;
+ background:radial-gradient(120% 90% at 50% 72%,hsl(var(--h) 55% 24%),#0d0b16 72%);
+ border:1px solid hsl(var(--h) 60% 50%/.35);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 30px hsl(var(--h) 80% 50%/.12)}
+.guild-icon-tilt,.guild-icon-float{position:absolute;inset:0;transform-style:preserve-3d}
+.guild-icon-tilt{transition:transform .18s ease-out}
+.guild-icon-float{animation:guild-icon-float 5s ease-in-out infinite}
+.guild-icon-aura{position:absolute;left:50%;top:46%;width:82%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(hsl(var(--h) 100% 60%/.45),transparent 65%);transform:translate3d(-50%,-50%,-24px);animation:guild-icon-glow 3.6s ease-in-out infinite}
+.guild-icon-ring{position:absolute;left:50%;top:70%;width:78%;aspect-ratio:1;border-radius:50%;
+ border:1.5px solid hsl(var(--h) 100% 72%/.75);
+ background:repeating-conic-gradient(hsl(var(--h) 100% 70%/.2) 0 8deg,transparent 8deg 24deg);
+ box-shadow:0 0 14px hsl(var(--h) 100% 60%/.5),inset 0 0 16px hsl(var(--h) 100% 60%/.35);
+ transform:translate3d(-50%,-50%,-8px) rotateX(68deg);animation:guild-icon-spin 14s linear infinite}
+.guild-icon-art{position:absolute;left:50%;top:44%;width:58%;transform:translate3d(-50%,-50%,36px);overflow:visible;
+ filter:drop-shadow(0 10px 7px rgba(0,0,0,.55)) drop-shadow(0 0 12px hsl(var(--h) 100% 60%/.55))}
+.guild-icon canvas{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(72px);pointer-events:none}
+@keyframes guild-icon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes guild-icon-glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes guild-icon-spin{from{transform:translate3d(-50%,-50%,-8px) rotateX(68deg) rotateZ(0)}to{transform:translate3d(-50%,-50%,-8px) rotateX(68deg) rotateZ(360deg)}}
+@media (prefers-reduced-motion:reduce){.guild-icon-float,.guild-icon-ring,.guild-icon-aura{animation:none}}
 .gd-spr{width:100%;height:100%;background-repeat:no-repeat;background-size:calc(var(--n) * 100%) 100%;animation:gdRun var(--ms,3.6s) steps(var(--n)) infinite}
 @keyframes gdRun{from{background-position:0 0}to{background-position:calc(var(--n) * -100cqw) 0}}
 .gd-loc .ic{font-size:42px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.7))}
@@ -1637,7 +1655,6 @@
 .pv-lc .hero-img{width:100%;height:auto;aspect-ratio:1;border-radius:6px;border-width:1px}
     .pv-p .hero-img{width:100%;height:100%;border:0;border-radius:4px}
     .pvp-team .hero-img{width:38px;height:38px}
-    .bf-moonshield b{position:absolute;top:-8px;right:-4px;font-size:11px;background:#1e293b;border:1px solid #fde047;border-radius:8px;padding:0 4px;color:#fef08a}
     .pill-box b { color: #4ade80; }
 
 /* === css/battle/status-icons.css === */
@@ -1856,8 +1873,8 @@
 :is(.btn-back:not(.management-box .btn-back), .td-back, .pi-back, .sh-back, .sm-back:not(.sm-editing)) {
   position: fixed;
   inset: auto;
-  top: 70vh !important;
-  top: 70dvh !important;
+  top: 30vh !important;
+  top: 30dvh !important;
   left: max(calc((100vw - 450px) / 2 + 10px), calc(env(safe-area-inset-left, 0px) + 10px)) !important;
   transform: translateY(-50%);
   min-height: 44px;
