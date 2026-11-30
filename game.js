@@ -620,11 +620,11 @@ window.GP = (function () {
   }
   { const td = META.find(m => m.slug === 'ta-de'); if (td && td.sprites) { td.sprites = Object.assign({}, td.sprites); delete td.sprites.tdeTele; } }
   { const m7 = META.find(m => m.id === 7); if (m7) m7.name = 'Phạm Dao'; }   // id 7 = Phạm Dao (thay Kiều Phong) — chống dữ liệu cũ còn tên Kiều Phong
-  // DOT32: use actual asset bytes present in HBN1, never request retired sheets.
+  // DOT32: use the available sprites, never request retired sheets.
   { const bySlug = s => META.find(m => m.slug === s);
     const tp = bySlug('thiet-phien'); if (tp) { tp.sprites = Object.assign({}, tp.sprites); delete tp.sprites.tpAtk; tp.sprites.tpIdle = { src:'thiet-phien-body.webp?v=1', cw:259, ch:256, n:1, staticFallback:true }; }
     const nk = bySlug('ngo-khong'); if (nk) { nk.sprites = Object.assign({}, nk.sprites); nk.sprites.nkIdle = { src:'ton-ngo-khong-body.webp?v=1', cw:301, ch:300, n:1, staticFallback:true }; nk.sprites.nkUlt = Object.assign({}, nk.sprites.nkUlt, {cw:307,ch:256,n:20}); }
-    // Real sheet dimensions measured from HBN1, keep intended frame counts and facing.
+    // Measured sheet dimensions, keep intended frame counts and facing.
     const td = bySlug('ta-de'); if (td && td.sprites?.tdeIdle) Object.assign(td.sprites.tdeIdle,{cw:315,ch:311,n:16});
     const dy = bySlug('duong-tien'); if (dy) { if(dy.sprites?.dyIdle) Object.assign(dy.sprites.dyIdle,{cw:307,ch:256,n:20}); if(dy.sprites?.dyUlt) Object.assign(dy.sprites.dyUlt,{cw:350,ch:300,n:25}); }
     const hm = bySlug('hoa-man-lau'); if(hm && hm.sprites?.hmlFan) Object.assign(hm.sprites.hmlFan,{cw:1536,ch:1024,n:1});

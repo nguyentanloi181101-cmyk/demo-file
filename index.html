@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
   <link rel="stylesheet" href="game.css?v=20261130-mobile-ui-beast-roster">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
-<script>/* HBN1: claim the page before subsequent asset requests. */
-(function(){if(location.hostname==='appassets.androidplatform.net'||!('serviceWorker' in navigator)||!window.isSecureContext)return;
- const sw=navigator.serviceWorker;let reloaded=false;
- sw.addEventListener('controllerchange',function(){if(!reloaded){reloaded=true;location.reload();}});
- sw.register('./hero-binary-sw.js?v=20261130-status-canvas',{scope:'./',updateViaCache:'none'}).catch(function(e){console.warn('HBN1 fallback:',e);});
-})();</script>
+<script>
+  // Update existing asset workers so returning players switch to direct file requests.
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    const url = new URL('./hero-binary-sw.js', location.href);
+    navigator.serviceWorker.getRegistration().then(registration => {
+      const worker = registration?.active || registration?.waiting || registration?.installing;
+      if (worker && new URL(worker.scriptURL).pathname === url.pathname) return registration.update();
+    }).catch(error => console.warn('Asset service worker update:', error));
+  }
+</script>
   <link rel="stylesheet" href="battle-quality.css?v=20261129ltp3">
 </head>
 <body>
@@ -440,7 +444,7 @@
   <script src="cong-phap-data.js?v=20261130-vtd"></script>
   <script src="battle-quality.js?v=20261128d30"></script>
   <script src="bamboo-countdown.js?v=4"></script>
-  <script src="hero-perf.js?v=20261130-countdown-21"></script>
+  <script src="hero-perf.js?v=20261130-direct-assets"></script>
   <script src="functions/rewards.js?v=20261130-beast-roster"></script>
   <script src="item-icons.js?v=2"></script>
   <script src="game-icon-art.js?v=4"></script>

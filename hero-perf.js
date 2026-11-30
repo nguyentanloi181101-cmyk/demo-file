@@ -37,7 +37,7 @@ window.HBNPerf=(()=>{
    let resolve;const promise=new Promise(r=>resolve=r);const j={url,key,resolve,promise,priority,mode,epoch,started:false};jobs.set(key,j);queue.push(j);if(!defer)pump();return promise;
  }
  let preparation=null, label=null;
- function release(){window.releaseBattleFxPool?.();epoch++;token=null;rosterKey=null;preparation=null;label?.remove();label=null;while(queue.length)queue.shift().resolve(false);for(const cancel of [...running])cancel();jobs.clear();navigator.serviceWorker?.controller?.postMessage({type:'HBN_RELEASE'});}
+ function release(){window.releaseBattleFxPool?.();epoch++;token=null;rosterKey=null;preparation=null;label?.remove();label=null;while(queue.length)queue.shift().resolve(false);for(const cancel of [...running])cancel();jobs.clear();}
  function rosterUrls(){const units=[...waveUnits.heroes,...waveUnits.enemies];const ids=new Set(units.map(u=>u.id));const a=[];for(const id of ids)a.push(...urls(id));return a;}
  let rosterKey=null;
  function warmRoster(){try{if(document.getElementById('battle-overlay')?.style.display==='none')return;if(token!==battleToken){release();token=battleToken;}const k=JSON.stringify([battleToken,...waveUnits.heroes.map(u=>u.id),'enemy',...waveUnits.enemies.map(u=>u.id)]);if(k===rosterKey)return;for(const u of rosterUrls())enqueue(u,1,'decode',true);rosterKey=k;pump();}catch(e){}}

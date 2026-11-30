@@ -19,21 +19,7 @@ function safePath(name) {
     return target;
 }
 
-function readTable(file, name) {
-    const prefix = 'const ' + name + ' = ';
-    const line = fs.readFileSync(safePath(file), 'utf8')
-        .replace(/^\uFEFF/, '').split(/\r?\n/).find(value => value.startsWith(prefix));
-    if (!line) throw new Error('Missing ' + name + ' in ' + file);
-    return JSON.parse(line.slice(prefix.length).trim().replace(/;$/, ''));
-}
-
 fs.accessSync(safePath('index.html'));
-const assets = new Map(Object.entries(readTable('extra-assets-sw.js', 'EXTRA_ASSETS')));
-for (const [slug, files] of Object.entries(readTable('hero-binary-sw.js', 'RANGES'))) {
-    for (const [name, [offset, size, mime]] of Object.entries(files)) {
-        assets.set(`heros/${slug}/${name}`, { pack: `heros/${slug}/${slug}.bin`, offset, size, mime });
-    }
-}
 
 const mimeTypes = {
     '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -58,25 +44,19 @@ const server = http.createServer((req, res) => {
         if (name.includes('\\') || name.includes(':') || name.split('/').includes('..')) {
             throw new Error('Invalid path');
         }
-        file = safePath(assets.get(name)?.pack ?? name);
+        file = safePath(name);
     } catch {
         res.writeHead(400).end();
         return;
     }
 
-    const asset = assets.get(name);
     let size;
-    const offset = asset?.offset ?? 0;
     try {
         const stat = fs.statSync(file);
         if (!stat.isFile()) throw new Error('Expected file');
-        size = asset?.size ?? stat.size;
-        if (asset && (!Number.isSafeInteger(offset) || !Number.isSafeInteger(size)
-            || offset < 8 || size <= 0 || offset + size > stat.size)) {
-            throw new Error('Invalid packed asset');
-        }
+        size = stat.size;
     } catch {
-        res.writeHead(asset ? 503 : 404).end();
+        res.writeHead(404).end();
         return;
     }
 
@@ -99,15 +79,14 @@ const server = http.createServer((req, res) => {
     }
 
     res.setHeader('Accept-Ranges', 'bytes');
-    res.setHeader('Content-Type', asset?.mime ?? mimeTypes[path.extname(file).toLowerCase()] ?? 'application/octet-stream');
+    res.setHeader('Content-Type', mimeTypes[path.extname(file).toLowerCase()] ?? 'application/octet-stream');
     res.setHeader('Content-Length', end - start + 1);
-    if (asset) res.setHeader('X-Hero-Binary', 'HBN1-local');
     res.writeHead(range ? 206 : 200);
     if (req.method === 'HEAD' || size === 0) {
         res.end();
         return;
     }
-    const stream = fs.createReadStream(file, { start: offset + start, end: offset + end });
+    const stream = fs.createReadStream(file, { start, end });
     stream.on('error', error => res.destroy(error));
     res.on('close', () => stream.destroy());
     stream.pipe(res);
