@@ -9998,7 +9998,7 @@ cfgOnApply(() => {
         return { h, hp: Math.round(num(m.hp)), atk: Math.round(num(m.atk)), def: Math.round(num(m.def)), spd: num(m.spd) || h.spd, dodge: num(m.dodge), acc: num(m.acc), crit: num(m.crit), critDmg: num(m.critDmg), tough: num(m.tough), pierce: num(m.pierce), tia: Math.max(1, Math.floor(num(m.tia)) || h.tia || 1), block: num(m.block), heal: Math.max(0, Math.round(num(m.heal))), sk: Math.max(1, num(m.sk)), star: Math.max(1, num(m.star)), cpTier: cpClamp(m.cpTier) };
       }).filter(Boolean);
       if (!stats.length) return null;
-      return { real: true, beast: '', pt: [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
+      return { real: true, beast: ttBeast(x.beast) ? x.beast : '', pt: ttBeast(x.beast) && Array.isArray(x.pt) ? x.pt.slice(0, 20).filter(p => p && TT_PT.includes(p.n)).map(p => ({ n: p.n, v: num(p.v), pts: !!p.pts })) : [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
                name: pvCleanName(x.name) || 'Người chơi', lvl: Math.max(1, Math.floor(num(x.lvl)) || 1), power: stats.reduce((a, s) => a + unitPower(s), 0) };
     }
     const pvpKeyOf = d => { const v = d.data().rank; return (typeof v === 'number' && isFinite(v)) ? v : 1e9; };
@@ -10043,7 +10043,7 @@ cfgOnApply(() => {
         const k = Math.max(0.02, (T - F) / Math.max(1, V));
         return { h, hp: Math.max(1, Math.round(s.hp * k)), atk: Math.max(1, Math.round(s.atk * k)), def: Math.max(0, Math.round(s.def * k)), spd: s.spd || h.spd, dodge: s.dodge || 0, acc: s.acc || 0, crit: s.crit || 0, critDmg: s.critDmg || 0, tough: s.tough || 0, pierce: s.pierce || 0, tia: Math.max(1, Math.floor(s.tia || h.tia || 1)), block: s.block || 0, heal: Math.max(0, Math.round((s.heal || 0) * k)), sk: Math.max(1, (typeof skillMult === 'function' ? skillMultOf(getProg(h.id).sk,h.id,undefined,0) : 1) || 1), star: 5 };
       });
-      const beast = '';
+      const beasts = Object.keys(TT_SLUG), beast = r() < 0.7 ? beasts[Math.floor(r() * beasts.length)] : '';
       return { real: false, bot: true, beast, pt: [], uid: 'bot_' + i, rank, steps: 0, heroes: stats.map(s => s.h), stats, name: pvpBotName(i), lvl: Math.max(5, Math.round(accLevel * Math.min(1.4, Math.max(0.6, f)) + Math.floor(r() * 5) - 2)), power: stats.reduce((a, s) => a + unitPower(s), 0) };
     }
     // Bảng xếp hạng: [{ id, key, doc }] đã sắp (khóa tăng dần; trùng khóa thì theo uid để ổn định)
@@ -10251,7 +10251,7 @@ cfgOnApply(() => {
       return `<div class="pi-c" style="--rc:${ROLE_COLOR[rl] || '#b45309'}" onclick="scToast('${tip}')"><div class="pi-p">${heroIcon(h)}</div><div class="pi-st">${pvStars(star)}</div>${piRole(h.id)}</div>`;
     }
     const piEmpty = add => `<div class="pi-c empty${add ? ' add' : ''}"${add ? ' onclick="pvClose();openTeam()"' : ''}>${add ? '<span>+</span>' : ''}</div>`;
-    const piBeast = name => !TT_BEASTS.length ? '' : name && TT_SLUG[name] ? `<div class="pi-c beast" style="--rc:#7c3aed" onclick="scToast('Thần thú ${name}')"><div class="pi-p">${ttImg(name)}</div></div>` : piEmpty(false);
+    const piBeast = name => ttBeast(name) ? `<div class="pi-c beast" style="--rc:#7c3aed" onclick="scToast('Thần thú ${name}')"><div class="pi-p">${ttImg(name)}</div></div>` : piEmpty(false);
     const piSlots = (cells, beast) => { while (cells.length < 5) cells.push(piEmpty(false)); return `<div class="pi-row">${cells.slice(0, 5).join('')}${beast}</div>`; };
     const piTip = (h, hp, atk, def) => `${h.name}: HP ${fmtN(hp)} • Công ${fmtN(atk)} • Thủ ${fmtN(def)}`;
     const piShell = body => `<div class="pi-wrap"><div class="pi-head"><button class="pi-back" onclick="pvClose()">Trở về</button><div class="pi-title">Thông Tin Thi Đấu</div></div>${body}</div>`;
@@ -12251,7 +12251,7 @@ cfgOnApply(() => {
 });
 const gdBossHp = (k, ct) => BOSS_CFG.baseHp * Math.pow(BOSS_CFG.hpMult, k) * (ct ? BOSS_CFG.ctMult : 1);
 const gdBossAtk = (k, ct) => Math.round(gdBossHp(k, 0) / BOSS_CFG.atkDiv) * (ct ? BOSS_CFG.ctMult : 1);   // sát thương 1 đòn lên 1 tướng
-const gdDrops = k => { const b = GD_BOSS[k][0]; return (k < 4 ? GD_DROPS_LOW : GD_DROPS_HIGH).map(n => n.indexOf('{boss}') >= 0 ? [n.replace('{boss}', b), '🔮'] : [n, GD_DROP_ICO[n] || '🎁']).filter(([name]) => !name.startsWith('Châu ') || ttBeast(name.slice(5))); };
+const gdDrops = k => { const b = GD_BOSS[k][0]; return (k < 4 ? GD_DROPS_LOW : GD_DROPS_HIGH).map(n => n.indexOf('{boss}') >= 0 ? [n.replace('{boss}', b), '🔮'] : [n, GD_DROP_ICO[n] || '🎁']); };
 let bbTab = 'thuong', bbCur = null;
 const bbDaily = () => { const v = Math.floor(Number(BOSS_CFG.daily)); return isFinite(v) && v >= 0 ? v : 2; };   // số lượt đánh boss/ngày (admin chỉnh)
 function gdTick() {   // đổi ngày: +lượt; thứ 2 & thứ 5 3h: boss hồi đầy; 12h: kết thúc đấu giá
@@ -12276,7 +12276,7 @@ function bbCtUnlock(k) { const s = gdSt(); if (gold < G2.ctCost) return scToast(
 function bbInfo(k, ct) {
   bbCur = [k, ct]; const b = GD_BOSS[k], m = document.getElementById('boss-modal');
   m.innerHTML = `<div class="md-box"><button class="md-x" onclick="document.getElementById('boss-modal').style.display='none'">✕</button><div class="hd-name" style="text-align:center;color:#fde047">BOSS${ct ? ' CHÍ TÔN' : ''}</div>
-  <div class="bm-top"><div class="bm-pic">${ttImg(b[0], ct)}</div><div class="bm-desc">Cách đánh: ${b[3]}<br><br>Đặc điểm: ${b[4]}${ct ? '<br>HP & sát thương x' + BOSS_CFG.ctMult : ''}<br><br>HP ${fmtN(gdBossHp(k, ct))}</div></div>
+  <div class="bm-top"><div class="bm-pic">${ttBossImg(b[0], ct)}</div><div class="bm-desc">Cách đánh: ${b[3]}<br><br>Đặc điểm: ${b[4]}${ct ? '<br>HP & sát thương x' + BOSS_CFG.ctMult : ''}<br><br>HP ${fmtN(gdBossHp(k, ct))}</div></div>
   <div class="bm-sk">${b[5].map((n, i) => `<span>Kỹ Năng ${i + 1}: ${n}</span>`).join('')}</div>
   <div class="gs-bar">Vật Phẩm <span>(Chuyển vào Kho)</span></div><div class="bm-drops">${gdDrops(k).map(d => `<span class="item-slot" title="${d[0]}">${gdIco(d[0], d[1])}</span>`).join('')}${'<span class="item-slot e">+</span>'.repeat(4)}</div>
   <div class="gs-act"><div>Hôm nay còn: ${gdSt().left}</div><button onclick="bbFight()">Khiêu chiến</button></div></div>`;
@@ -12316,7 +12316,7 @@ function renderBangBoss() {
     const open = ct ? !!s.ct[k] : b[1] <= s.bangLv, mx = gdBossHp(k, ct), h = (ct ? s.bossCt : s.boss)[k], cur = h === undefined ? mx : h, pct = Math.ceil(cur / mx * 100);
     const act = open ? `bbInfo(${k},${ct ? 1 : 0})` : ct ? `bbCtUnlock(${k})` : '';
     return `<div class="bb-card ${open ? '' : 'lock'}"><div class="bb-h"><b>${ct ? b[6] : b[0]}</b><span class="${open ? 'ok' : 'no'}">Bang cấp ${ct ? 10 : b[1]}</span><button onclick="mh4GuildLog()">Hạng</button></div>
-    <div class="bb-pic" onclick="${act}"><div class="bb-ico ${open ? 'img' : ''}">${open ? ttImg(b[0], ct) : '⛓️'}</div>${open ? `<div class="bb-hp"><div style="width:${pct}%"></div></div><div class="bb-t">${cur <= 0 ? 'Đã hạ' : 'HP BOSS: ' + pct + '%'}</div>` : `${ct ? `<div class="bb-mid">Mở cần ${fmtN(G2.ctCost)} Vàng</div>` : ''}<div class="bb-t">Chưa mở</div>`}</div></div>`;
+    <div class="bb-pic" onclick="${act}"><div class="bb-ico ${open ? 'img' : ''}">${open ? ttBossImg(b[0], ct) : '⛓️'}</div>${open ? `<div class="bb-hp"><div style="width:${pct}%"></div></div><div class="bb-t">${cur <= 0 ? 'Đã hạ' : 'HP BOSS: ' + pct + '%'}</div>` : `${ct ? `<div class="bb-mid">Mở cần ${fmtN(G2.ctCost)} Vàng</div>` : ''}<div class="bb-t">Chưa mở</div>`}</div></div>`;
   }).join('');
 }
 function renderBossShop(s, body) {
@@ -12378,7 +12378,7 @@ function bbFight() {
 }
 
 function makeBeastUnit(side, beast, ct, x, y, hp, atk, name = beast) {
-  const unit = makeUnit(side, ttImg(beast, ct), x, y, hp, atk, true, name);
+  const unit = makeUnit(side, ttBossImg(beast, ct), x, y, hp, atk, true, name);
   unit.el.classList.add("bossu");
   if (beast === 'Hắc Điêu') unit.el.classList.add('bf-hac-dieu');
   const facesLeft = TT_FACE_LEFT.includes(beast);
@@ -13765,7 +13765,17 @@ function bossFinish(title) {
 ;
 /* === js/social/thanthu.js === */
 /* THẦN THÚ (Bang Hội): 18 thần thú, cấp / sao / phụ thể (Lĩnh Ngộ), Cấm Địa (nhận mảnh) */
-const TT_BEASTS = [];
+const TT_BEASTS = [   // [tên, hạng, mảnh cần, icon, [hiệu quả phụ thể: tên, giá trị, là điểm?]]
+  ['Kỳ Lân', 'A+', 0, '🦄', [['Bạo Tức', 10], ['Cường Công', 5]]], ['Xích Vũ', 'A+', 30, '🦅', [['Kích Phá', 2000, 1], ['Cường Công', 8], ['Đẩy Lui', 10]]],
+  ['Tiên Lộc', 'A+', 40, '🦌', [['Kích Sát', 10], ['Bạo Tức', 10], ['Cấp Tốc', 5]]], ['Long Quy', 'A+', 50, '🐢', [['Chiến Thuẫn', 15], ['Thần Thuẫn', 15], ['Kích Phá', 3000, 1]]],
+  ['Báo Tuyết', 'A+', 100, '🐆', [['Thần Tốc', 4], ['Cấp Tốc', 8], ['Bạo Tức', 12], ['Tinh Chuẩn', 15]]], ['Hắc Điêu', 'A+', 150, '🦅', [['Thần Tốc', 8], ['Sát Lục', 12], ['Ẩn Thân', 12], ['Tàn Ảnh', 10]]],
+  ['Cuồng Ngưu', 'A+', 150, '🐂', [['Trợ Tốc', 8], ['Cường Công', 12], ['Thần Thuẫn', 10], ['Kích Phá', 5000, 1]]], ['Lân Sư', 'A+', 200, '🦁', [['Thần Tốc', 11], ['Trợ Tốc', 11], ['Cấp Tốc', 11], ['Gia Tốc', 11]]],
+  ['Thiên Lân', 'S', 250, '🦄', [['Tàn Ảnh', 25], ['Cường Công', 10], ['Bạo Tức', 15], ['Trợ Tốc', 5]]], ['Xích Tinh', 'S', 250, '🦩', [['Kích Phá', 10000, 1], ['Cường Công', 12], ['Đẩy Lui', 20], ['Trợ Tốc', 5]]],
+  ['Kim Quy', 'S', 250, '🐢', [['Thần Thuẫn', 25], ['Chiến Thuẫn', 25], ['Tàn Ảnh', 25], ['Ngự Thuẫn', 20]]], ['Thiên Lộc', 'S', 250, '🦌', [['Kích Sát', 20], ['Bạo Tức', 30], ['Kích Phá', 20000, 1], ['Cấp Tốc', 10]]],
+  ['Mai Hoa Báo', 'S', 250, '🐆', [['Thần Tốc', 10], ['Cấp Tốc', 12], ['Bạo Tức', 22], ['Tinh Chuẩn', 30]]], ['Tử Sắc Điêu', 'S', 250, '🦅', [['Cấp Tốc', 14], ['Kích Phá', 40000, 1], ['Bạo Tức', 24], ['Tàn Ảnh', 30]]],
+  ['Nham Ngưu', 'S', 250, '🐂', [['Chiến Thuẫn', 30], ['Thần Tốc', 12], ['Bạo Tức', 25], ['Kích Sát', 25]]], ['Thiên Niên Thú', 'S', 250, '🦁', [['Thần Tốc', 13], ['Cấp Tốc', 13], ['Bạo Tức', 20], ['Cường Công', 25]]],
+  ['Địa Niên Thú', 'S', 250, '👹', [['Trợ Tốc', 13], ['Gia Tốc', 13], ['Kích Phá', 20000, 1], ['Tàn Ảnh', 22]]], ['Kim Sư', 'S', 250, '🦁', [['Trợ Tốc', 12], ['Tàn Ảnh', 25], ['Kích Phá', 40000, 1], ['Cường Công', 20]]], ['Tản Viên Thần', 'S', 250, '🗿', [['Thần Thuẫn', 20], ['Thần Tốc', 11], ['Ngự Thuẫn', 25], ['Kỳ Thuẫn', 25]]], ['Giáp Thìn', 'S', 250, '🐉', [['Cấp Tốc', 12], ['Kích Sát', 25], ['Bạo Tức', 23], ['Cường Công', 23]]],
+  ['Cửu Vỹ Hồ', 'S', 250, '🦊', [['Thần Tốc', 12], ['Tàn Ảnh', 24], ['Kỳ Thuẫn', 25], ['Cường Công', 20]]], ['Hỏa Kỳ Lân', 'S', 250, '🔥', []], ['Khổng Tước', 'S', 250, '🦚', [['Thần Tốc', 17], ['Cấp Tốc', 17], ['Trợ Tốc', 14], ['Cường Công', 30]]]];
 /* ===== Admin chỉnh được (admin.html → tab "Thần Thú"): tt.beasts.<tên> = { rank, shards, fx: [{n,v,p}] } và tt.<tham số công thức> ===== */
 const TT_BEASTS_DEF = JSON.parse(JSON.stringify(TT_BEASTS));
 const TT_P_DEF = { capBase: 20, capPer: 20, needMul: 2.7, needAdd: 100, hpPer: 963.5, starGrow: 0.15, sMul: 1.5, ptsMul: 0.4008, healDiv: 5, phaPer: 800, dodgePer: 10, maxStar: 15, sSlots: 5, starLinh: 10, starDa: 400, freeMin: 2, rerollCost: 500, histMax: 30, pct1: 5, pct2: 10, pct3: 15, pct4: 20, pct5: 25, pct6: 30, pct7: 35, rate7: 1, rate6: 3, rate5: 5, rate4: 10, rate3: 50, rate2: 90, rate1: 100, hpct1: 30, hpct2: 50, hpct3: 100, hpct4: 150, hpct5: 200, hpct6: 250, hpct7: 300 };
@@ -13812,19 +13822,9 @@ function ttPtImg(n, q, em) {
 const TT_FEED_DEF = Object.assign({}, TT_FEED);
 cfgOnApply(() => { Object.assign(TT_FEED, TT_FEED_DEF); const o = cfgGet('misc.ttFeed', {}) || {}; Object.keys(TT_FEED_DEF).forEach(k => { const v = Number(o[k]); if (isFinite(v) && v >= 0) TT_FEED[k] = v; }); });   // EXP mỗi món cho thần thú ăn — admin chỉnh: misc.ttFeed
 const TT_SLUG = { 'Kỳ Lân': 'ky-lan', 'Xích Vũ': 'xich-vu', 'Tiên Lộc': 'tien-loc', 'Long Quy': 'long-quy', 'Báo Tuyết': 'bao-tuyet', 'Hắc Điêu': 'hac-dieu', 'Cuồng Ngưu': 'cuong-nguu', 'Lân Sư': 'lan-su', 'Khổng Tước': 'khong-tuoc', 'Cửu Vỹ Hồ': 'cuu-vi-ho', 'Hỏa Kỳ Lân': 'hoa-ky-lan', 'Kim Sư': 'kim-su', 'Thiên Lân': 'thien-lan' };
-// Thần thú có chuỗi 16 khung (giao-dien/bang-hoi/thanthu/seq/<slug>-00..15.webp, ảnh gốc đều quay mặt sang PHẢI). Muốn thêm: bỏ đủ 16 khung vào thư mục seq rồi thêm slug vào TT_SEQ.
-const TT_SEQ = ['long-quy', 'xich-vu', 'thien-lan', 'cuu-vi-ho', 'cuong-nguu', 'khong-tuoc'], TT_SEQ_N = 16, TT_SEQ_MS = 110;
-// Khung bị thiếu trong thư mục seq (thiếu file ảnh): lấy khung liền trước. Lân Sư chưa có khung nào → không nằm trong TT_SEQ, hiện ảnh tĩnh lan-su.webp.
-const TT_GAP = {};
-// Thần thú dùng thẳng file webp ĐỘNG (idle) tại giao-dien/bang-hoi/thanthu/anim/<slug>.webp — trình duyệt tự chạy, đúng tốc độ gốc. Muốn thêm: bỏ file vào thư mục anim + thêm slug vào đây (tăng TT_VER để tải lại).
-const TT_ANIM = ['ky-lan', 'tien-loc', 'bao-tuyet', 'hac-dieu'];
-const TT_SEQ_NS = { 'thien-lan': 25, 'xich-vu': 25, 'long-quy': 25, 'cuong-nguu': 25, 'cuu-vi-ho': 28, 'khong-tuoc': 20 }, ttN = sl => TT_SEQ_NS[sl] || TT_SEQ_N;   // số khung riêng từng loài (mặc định 16); Thiên Lân & Xích Vũ 25 khung
-const TT_VER = { 'long-quy': 28, 'cuong-nguu': 29, 'cuu-vi-ho': 30, 'khong-tuoc': 30 };   // số ?v= riêng từng loài để trình duyệt tải lại ảnh mới
-const ttFrame = (sl, i) => { i %= ttN(sl); const g = TT_GAP[sl]; while (g && i > 0 && g.includes(i)) i--; return `giao-dien/bang-hoi/thanthu/seq/${sl}-${String(i).padStart(2, '0')}.webp?v=${TT_VER[sl] || 27}`; };
-const ttWarm = sl => { if (ttWarm.d[sl]) return; ttWarm.d[sl] = 1; const a = []; for (let i = 0; i < ttN(sl); i++) a.push(ttFrame(sl, i)); GP.add(a, 0); };   // nạp 16 khung của loài đang hiển thị
-ttWarm.d = {};
-let ttSeqI = 0;
-setInterval(() => { const l = document.querySelectorAll('img[data-seq]'); if (!l.length) return; ttSeqI = (ttSeqI + 1) % 400; l.forEach(im => { im.src = ttFrame(im.dataset.seq, ttSeqI); }); }, TT_SEQ_MS);
+// Dáng đứng của Thần Thú đồng hành dùng ảnh tĩnh. Boss Bang giữ hoạt ảnh riêng.
+const TT_STATIC = new Set(['ky-lan', 'tien-loc', 'long-quy', 'bao-tuyet', 'hac-dieu']);
+const TT_BOSS_ANIM = new Set(['ky-lan', 'tien-loc', 'bao-tuyet', 'hac-dieu']);
 /* === THẦN THÚ: HOẠT HÌNH BẰNG RIG XƯƠNG (JSON) thay cho chuỗi ảnh — dùng cho MỌI thần thú ===
    Mỗi thần thú 1 file rig đặt ở giao-dien/bang-hoi/thanthu/rig/<slug>.js (slug theo TT_SLUG: bao-tuyet, long-quy, ky-lan, tien-loc...).
    File .js tạo từ JSON xuất ra của trình dựng "bone-rig-2.5d" bằng công cụ rig-to-js.html (mở thẳng file, không cần cài gì), nội dung: (window.TT_RIGS = window.TT_RIGS || {})['<slug>'] = {...JSON...};
@@ -14006,27 +14006,54 @@ function ttRigFallback(sl) {   // thần thú này không có rig / rig lỗi: �
       } catch (e) { console.warn('[ttRig] không đổi lại được dáng đứng tướng', e); }
       return;
     }
-    const t = document.createElement('template'); t.innerHTML = ttImgOld(c.dataset.n, c.dataset.ct === '1'); const el = c.closest('.ct-wrap') || c; el.replaceWith(t.content); });
+    const t = document.createElement('template'); t.innerHTML = ttImg(c.dataset.n, c.dataset.ct === '1'); const el = c.closest('.ct-wrap') || c; el.replaceWith(t.content); });
 }
-const TT_RIG_OFF = TT_ANIM;   // thần thú đã có chuỗi khung mới (seq) → bỏ qua rig cũ, dùng chuỗi ảnh
-const ttRigUsable = sl => !!sl && TT_RIG_ON && !TT_RIG_OFF.includes(sl) && !(ttRigs[sl] && ttRigs[sl].st === 3);
+const ttRigUsable = sl => !!sl && TT_RIG_ON && !(ttRigs[sl] && ttRigs[sl].st === 3);
 function ttRigHTML(n, ct) {
   const sl = TT_SLUG[n]; ttRigLoad(sl); ttRigKick();
   const r = ttRigs[sl], mw = r && r.master ? r.master.width : 320, mh = r && r.master ? r.master.height : 280;
   const cv = `<canvas class="tt-img tt-rig${ct ? ' ct' : ''}" data-rig="${sl}" data-n="${n}" data-ct="${ct ? 1 : 0}" width="${mw}" height="${mh}"></canvas>`;
   return ct ? `<span class="ct-wrap">${cv}<i class="ct-crown">👑</i></span>` : cv;
 }
-function ttImgFail(el) { el.onerror = null; const b = TT_BEASTS.find(x => x[0] === el.alt), sp = document.createElement('span'); sp.className = 'tt-emo'; sp.textContent = b ? b[3] : '❔'; (el.parentNode.classList.contains('ct-wrap') ? el.parentNode.replaceChild(sp, el) : el.replaceWith(sp)); }   // thiếu ảnh thần thú → hiện icon thay vì ảnh vỡ
-function ttImgOld(n, ct) { const sl = TT_SLUG[n], b = TT_BEASTS.find(x => x[0] === n); if (sl && TT_SEQ.includes(sl)) ttWarm(sl); const animated = TT_ANIM.includes(sl); const seq = TT_SEQ.includes(sl); const sq = seq ? ` data-seq="${sl}" data-f="0"` : animated ? ' data-idle' : ''; const src0 = seq ? ttFrame(sl, ttSeqI) : (animated ? `giao-dien/bang-hoi/thanthu/anim/${sl}-idle.webp` : `giao-dien/bang-hoi/thanthu/${sl}.webp`); return sl ? (ct ? `<span class="ct-wrap"><img class="tt-img ct"${sq} alt="${n}" src="${src0}" onerror="ttImgFail(this)"><i class="ct-crown">👑</i></span>` : `<img class="tt-img"${sq} alt="${n}" src="${src0}" onerror="ttImgFail(this)">`) : `<span class="tt-emo">${b ? b[3] : '❔'}</span>`; }
-function ttImg(n, ct) { return ttRigUsable(TT_SLUG[n]) ? ttRigHTML(n, ct) : ttImgOld(n, ct); }   // thần thú có rig xương (JSON) thì dùng rig; chưa có/lỗi/tắt thì dùng chuỗi ảnh
+function ttImgFail(el) { el.onerror = null; const b = TT_BEASTS.find(x => x[0] === el.alt), sp = document.createElement('span'); sp.className = 'tt-emo'; sp.textContent = b ? b[3] : '❔'; (el.replaceWith(sp)); }   // thiếu ảnh thần thú → hiện icon thay vì ảnh vỡ
+function ttImg(n, ct = false, animated = false) {
+  const slug = TT_SLUG[n];
+  const path = animated && TT_BOSS_ANIM.has(slug) ? 'anim/' + slug + '-idle.webp'
+    : TT_STATIC.has(slug) ? 'static/' + slug + '.webp' : null;
+  const beast = ttBeast(n);
+  const art = path
+    ? `<img class="tt-img${ct ? ' ct' : ''}"${animated ? ' data-idle' : ''} alt="${n}" src="giao-dien/bang-hoi/thanthu/${path}" onerror="ttImgFail(this)">`
+    : `<span class="tt-emo" aria-label="${n}">${beast?.[3] || '❔'}</span>`;
+  return ct ? `<span class="ct-wrap">${art}<i class="ct-crown">👑</i></span>` : art;
+}
+function ttBossImg(n, ct) {
+  const slug = TT_SLUG[n];
+  return slug === 'long-quy' && ttRigUsable(slug) ? ttRigHTML(n, ct) : ttImg(n, ct, true);
+}
 const ttBeast = n => TT_BEASTS.find(b => b[0] === n);
 function ttSt() {
   const s = gdSt();
   if (!s.tt) { s.tt = { cur: 'Kỳ Lân', own: { 'Kỳ Lân': { lv: 1, star: 1, exp: 0 } }, sh: {}, slots: {}, sel: 0, prev: null, freeAt: 0, cc: { day: '', left: 3 } };
     s.kho['Thú Hồn'] = { ico: '🟠', qty: 100 }; s.kho['Thú Linh'] = { ico: '🔥', qty: 10 }; s.kho['Dị Linh'] = { ico: '🎭', qty: 10 }; s.kho['Đá Nữ Oa'] = { ico: '🔻', qty: 400 }; gdSave(s); }   // quà khởi đầu
-  const t = s.tt; t.hist = Array.isArray(t.hist) ? t.hist : []; if (t.pick === undefined) t.pick = -1; t.newN = t.newN | 0;
-  if (t.ptv !== 2) { t.slots = {}; t.hist = []; t.pick = -1; t.newN = 0; t.prev = null; t.ptv = 2; t.pts = []; gdSave(s); }   // hệ Phụ Thể mới: xoá toàn bộ phụ thể cũ (ô đã lắp + kết quả tẩy + hoàn tác)   // hist: tối đa 30 Phụ Thể vừa tẩy
-  if (!Array.isArray(t.pts)) { const sv = t.slots && (t.slots[t.cur] || Object.values(t.slots).find(a => Array.isArray(a) && a.some(Boolean))); t.pts = Array.isArray(sv) ? sv.slice(0, 10) : []; gdSave(s); }   // Phụ Thể GÁN CỨNG vào ô (10 ô dùng chung), đổi thần thú vẫn nằm nguyên trong ô; chuyển dữ liệu cũ (theo từng thú) sang
+  const t = s.tt;
+  let migrated = false;
+  t.own ||= {};
+  t.sh ||= {};
+  if (!ttBeast(t.cur) || !t.own[t.cur]) {
+    t.cur = Object.keys(t.own).find(name => ttBeast(name) && t.own[name]) || 'Kỳ Lân';
+    t.own[t.cur] ||= { lv: 1, star: 1, exp: 0 };
+    migrated = true;
+  }
+  t.hist = Array.isArray(t.hist) ? t.hist : [];
+  if (t.pick === undefined) t.pick = -1;
+  t.newN = t.newN | 0;
+  if (!Array.isArray(t.pts)) {
+    const savedSlots = t.slots?.[t.cur] || Object.values(t.slots || {}).find(slots => Array.isArray(slots) && slots.some(Boolean));
+    t.pts = Array.isArray(savedSlots) ? savedSlots.slice(0, 10) : [];
+    migrated = true;
+  }
+  if (t.ptv !== 2) { t.ptv = 2; migrated = true; }
+  if (migrated) gdSave(s);
   if (!t.prog) { const ow = Object.keys(t.own || {}).map(k => t.own[k]).filter(Boolean); const best = ow.reduce((a, c) => (!a || (c.star * 1e6 + c.lv * 1e3 + c.exp) > (a.star * 1e6 + a.lv * 1e3 + a.exp)) ? c : a, null); t.prog = best ? { lv: best.lv, star: best.star, exp: best.exp } : { lv: 1, star: 1, exp: 0 }; gdSave(s); }   // chuyển cấp/sao cũ (theo từng thú) sang ô chung: lấy của thú mạnh nhất
   Object.keys(s.kho).forEach(k => { if (k.indexOf('Châu ') === 0 && s.kho[k].qty > 0 && ttBeast(k.slice(5))) { t.sh[k.slice(5)] = (t.sh[k.slice(5)] || 0) + s.kho[k].qty; s.kho[k].qty = 0; } });   // Châu = mảnh thần thú
   return s;
@@ -14045,10 +14072,7 @@ const ttItem = (s, n) => (s.kho[n] && s.kho[n].qty) || 0;
 const ttTake = (s, n, q) => { s.kho[n].qty -= q; };
 let ttTab = 'thu', ttTimerOn = false;
 const ttHome = () => { const d = document.getElementById('tt-body'); return d; };
-function openThanThu() {
-  if (!TT_BEASTS.length) return scToast('Hiện chưa có Thần Thú');
-  ttSt(); renderThanThu(); switchScreen('thanthu');
-}
+function openThanThu() { ttSt(); renderThanThu(); switchScreen('thanthu'); }
 function ttTabSet(t) { ttTab = t; renderThanThu(); }
 function ttSlotDesc(sl) { if (!sl) return 'Trống'; const m = TT_PT_META[sl.n]; return `Hiệu quả ${sl.n} +${ttPct(sl.n, sl.q)}% ${ttStatLabel(sl.n)}` + (m ? ` cho ${ttRoleLabel(m.role)}` : ''); }
 function ttRoll(max) {   // Tẩy ngẫu nhiên: xét từ bậc 7 xuống bậc 1, mỗi bậc có tỉ lệ % riêng (rate7..rate1, bậc 1 = 100 là mức chốt); loại ngẫu nhiên trong 8 loại
@@ -14159,9 +14183,8 @@ function ttChange() {
 }
 function ttUse(n) { if (!ttBeast(n)) return; const s = ttSt(); if (!s.tt.own[n]) return; s.tt.cur = n; s.tt.sel = 0; s.tt.prev = null; gdSave(s); ttClose(); renderThanThu(); }
 /* own[n] chỉ đánh dấu ĐÃ SỞ HỮU thần thú; cấp/sao/exp dùng chung ở t.prog (gán theo ô) */
-function ttGet(n) { const b = ttBeast(n); if (!b) return; const s = ttSt(); if ((s.tt.sh[n] || 0) < b[2]) return; s.tt.sh[n] -= b[2]; s.tt.own[n] = { lv: 1, star: 1, exp: 0 }; gdSave(s); ttChange(); scToast('Đã nhận ' + n); }
+function ttGet(n) { const b = ttBeast(n); if (!b) return; const s = ttSt(); if (s.tt.own[n] || (s.tt.sh[n] || 0) < b[2]) return; s.tt.sh[n] -= b[2]; s.tt.own[n] = { lv: 1, star: 1, exp: 0 }; gdSave(s); ttChange(); scToast('Đã nhận ' + n); }
 function renderThanThu() {
-  if (!TT_BEASTS.length) return;
   const s = ttSt(), t = s.tt, o = ttCur(s), b = ttBeast(t.cur), st = ttStat(b, o), nx = o.star < TT_P.maxStar ? ttStat(b, Object.assign({}, o, { star: o.star + 1 })) : null;
   document.getElementById('tt-tabs').innerHTML = [['thu', 'Thần Thú'], ['lv', 'Cấp'], ['star', 'Sao'], ['phu', 'Phụ Thể']].map(([k, n]) => `<button class="${ttTab === k ? 'on' : ''}" onclick="ttTabSet('${k}')">${n}</button>`).join('');
   const stars = `<span class="gold">${'★'.repeat(o.star)}${'☆'.repeat(Math.max(0, TT_P.maxStar - o.star))}</span>`, arr = t.pts || [];
@@ -14212,7 +14235,6 @@ function ttPtList(cur, slotsArr, star) {
   return out;
 }
 function ttMine() {
-  if (!TT_BEASTS.length) return null;
   try { const s = ttSt(), c = ttCur(s); if (!c || !ttBeast(s.tt.cur)) return null; return { beast: s.tt.cur, pt: ttPtList(s.tt.cur, s.tt.pts, c.star) }; } catch (e) { return null; }
 }
 // cộng dồn theo chỉ số: % hoặc điểm (Kích Phá). Phụ thể theo chất tướng gom riêng: bonus.<chỉ số>.role = { skill, tank, atk, sup, heal }
@@ -14471,7 +14493,7 @@ function ttSetupUI(my, foe) {
   });
 }
 // đối thủ giả (bot / PVE): thần thú ngẫu nhiên cố định theo tên, chỉ để trang trí
-function ttFake(seed) { let h = 0; String(seed || '').split('').forEach(c => h = (h * 31 + c.charCodeAt(0)) | 0); const b = TT_BEASTS[Math.abs(h) % Math.min(8, TT_BEASTS.length)]; return b ? { beast: b[0], pt: [], deco: true } : null; }
+function ttFake(seed) { let h = 0; String(seed || '').split('').forEach(c => h = (h * 31 + c.charCodeAt(0)) | 0); const b = TT_BEASTS[Math.abs(h) % 8]; return { beast: b[0], pt: [], deco: true }; }
 
 ;
 /* === js/social/daisanh.js === */
