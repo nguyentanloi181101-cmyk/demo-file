@@ -19,7 +19,9 @@ function validateRewards(rs){
  }
 }
 function applyRewards(source,rs,cfg={},now=Date.now()){
- validateRewards(rs);if(!source||typeof source!=='object'||Array.isArray(source))fail('Invalid save');
+ validateRewards(rs);
+ if(rs.every(r=>r.t==='beast'||r.t==='tshard'))fail('Phần thưởng Thần Thú đã ngừng sử dụng');
+ if(!source||typeof source!=='object'||Array.isArray(source))fail('Invalid save');
  const d={...source}, blank=d.blank_start==='1';
  const num=(v,def=0)=>{if(v===undefined||v===null)return def;let x=Number(v);if(!Number.isSafeInteger(x))fail('Invalid saved number');return x};
  const add=(a,b)=>{let n=a+b;if(!Number.isSafeInteger(n))fail('Reward exceeds integer range');return n};
@@ -35,7 +37,8 @@ function applyRewards(source,rs,cfg={},now=Date.now()){
  case 'shard':case 'tsshard':case 'ltshard':{const k={shard:'hero_shards',tsshard:'ts_shards',ltshard:'lt_shards'}[r.t],s=obj(k,{});s[id]=add(num(s[id]),n);set(k,s);break;}
  case 'treasure':case 'linhthu':{const k=r.t==='treasure'?'ts_bag':'lt_bag';if(k==='ts_bag'&&!blank&&d[k]===undefined)fail('Legacy treasure bag must be initialized first');const a=obj(k,[],true);let u=a.reduce((m,x)=>Math.max(m,num(x.u)),0);for(let i=0;i<n;i++){u=add(u,1);a.push({u,id,lv:0,star:0,f:-1,...(k==='ts_bag'?{exp:0}:{})});}set(k,a);break;}
  case 'exp':{let lv=Math.min(1000,Math.max(blank?1:74,num(d.acc_level,blank?1:74))),xp=num(d.acc_exp);if(lv<1000){xp=add(xp,n);const base=Math.max(1,Number(cfg.exp?.base)||3000),g=Number(cfg.exp?.growth??10),gr=1+Math.max(0,Number.isFinite(g)?g:10)/100;while(lv<1000){const v=Math.round(base*Math.pow(gr,lv-1)),need=Number.isFinite(v)?Math.max(1,v):Number.MAX_SAFE_INTEGER;if(xp<need)break;xp-=need;lv++;}if(lv===1000)xp=0;d.acc_level=String(lv);d.acc_exp=String(xp);}break;}
- case 'beast':case 'tshard':{const s=guild();if(!s.tt){s.tt={cur:'Kỳ Lân',own:{'Kỳ Lân':{lv:1,star:1,exp:0}},sh:{},slots:{},sel:0,prev:null,freeAt:0,cc:{day:'',left:3}};s.kho=s.kho||{};for(const [name,qty,ico] of [['Thú Hồn',100,'🟠'],['Thú Linh',10,'🔥'],['Dị Linh',10,'🎭'],['Đá Nữ Oa',400,'🔻']])s.kho[name]={ico,qty};}const t=s.tt;t.own=t.own||{};t.sh=t.sh||{};if(r.t==='beast'){if(!Object.hasOwn(t.own,r.name))t.own[r.name]={lv:1,star:1,exp:0};}else t.sh[r.name]=add(num(t.sh[r.name]),n);set('guild_state',s);break;}
+ // Legacy mixed reward lists still grant their other items.
+ case 'beast':case 'tshard':break;
  default:fail('Unsupported reward');}}
  if(new TextEncoder().encode(JSON.stringify(d)).length>800000)fail('Save too large');return d;
 }
