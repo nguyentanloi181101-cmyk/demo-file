@@ -3771,7 +3771,7 @@ function addAccExp(n) {
       document.getElementById('upg-body').innerHTML = `
         <div class="up-name"><button onclick="upgNav(-1)">◀</button><b>${h.name}</b><button onclick="upgNav(1)">▶</button></div>
         <div class="up-stage ${mode}">${art(p.star, 'l')}<div class="up-tbl"><div class="up-r hd"><span></span><b>Hiện tại</b><b>Sau</b></div>${rows}</div>${art(np.star, 'r')}</div>
-        ${(mode === 'kynang' || mode === 'phamchat') ? `<div class="up-desc">${heroSkills(upgId)[1].desc}</div>` : ''}${cost}${mode === 'kynang' ? skbTableHTML(p.sk) + skbShowHTML() : ''}<div class="up-btns">${btns}</div>
+        ${(mode === 'kynang' || mode === 'phamchat') ? `<div class="up-desc">${heroSkills(upgId)[1].desc}</div>` : ''}${cost}${mode === 'kynang' ? skbShowHTML() : ''}<div class="up-btns">${btns}</div>
         <div class="up-note">${mode === 'sao' ? 'Tăng sao chỉ cần mảnh tướng. Cấp tướng được giữ nguyên, chỉ số tăng mạnh.' : mode === 'phamchat' ? 'Mỗi bậc phẩm chất (A → A+ → S → S+ → SS → SS+ → SSS) tăng hiệu lực tuyệt kỹ khởi điểm. Mỗi bậc sau tốn thêm ' + Math.round(cfgNum('quality.grow', QL_GROW * 100)) + '% nguyên liệu so với bậc trước.' : mode === 'boiduong' ? 'Tăng cấp tốn bạc + gạo + EXP tướng. 1 Đào Tiên = ' + TAO_EXP + ' EXP, tự dùng khi thiếu (nhận ở Giang Hồ → Đào Tiên).' : 'Mỗi cấp kỹ năng tăng hiệu lực tuyệt kỹ. Sách kỹ năng chỉ rơi ở Giang Hồ → Danh Tướng Lầu.'}</div>`;
     }
     // ===== NÂNG PHẨM CHẤT TƯỚNG: A → A+ → S → S+ → SS → SS+ → SSS (6 bậc). Chi phí bậc 1 = bảng gốc; mỗi bậc sau đắt hơn bậc trước QL_GROW (30%, cộng dồn: ×1.3 mỗi bậc) =====

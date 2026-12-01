@@ -18,13 +18,6 @@
   <link rel="stylesheet" href="battle-quality.css?v=20261129ltp3">
 </head>
 <body>
-  <div id="local-asset-notice" hidden style="position:fixed;inset:0 0 auto;z-index:2147483647;padding:12px;background:#271a12;color:#fff3d8;text-align:center;font:16px system-ui">
-    Để tải đầy đủ ảnh và âm thanh, hãy chạy <strong>node tools/mo-game-local.cjs</strong> hoặc <strong>py -3 tools/mo-game-local.py</strong> trong thư mục game.
-    Nếu máy chủ đã chạy, <a href="http://127.0.0.1:8765/index.html" style="color:#ffdc8a">mở game trên localhost</a>.
-  </div>
-  <script>
-    if (location.protocol === 'file:') document.getElementById('local-asset-notice').hidden = false;
-  </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
       <filter id="sprite-sharpen" color-interpolation-filters="sRGB">
@@ -251,7 +244,6 @@
         <div class="pve-header"><button class="btn-back" onclick="switchScreen('home')">Trở về</button><h2 class="pve-title">Quản lý Trang Bị</h2></div>
         <div class="vh-grid">
           <div class="vh-btn" onclick="eqGo('lv')" title="Tăng Cấp"><img class="vh-ic" src="giao-dien/icon/tang-cap.webp" alt="Tăng Cấp" decoding="async" onerror="eqIcFallback(this,'⬆️','Tăng Cấp')"></div>
-          <div class="vh-btn" onclick="eqGo('star')" title="Tăng Sao"><img class="vh-ic" src="giao-dien/trang-bi/tang-sao.webp" alt="Tăng Sao" decoding="async" onerror="eqIcFallback(this,'⭐','Tăng Sao')"></div>
         </div>
       </div>
 
