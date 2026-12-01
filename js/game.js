@@ -8,16 +8,14 @@
   // Vật phẩm thêm mới (png): đổi tên file (giá trị) cho khớp ảnh bạn có trong giao-dien/vat-pham-game/
   const PNG_NEW = {
     peach: 'dao-tien', 'Đào Tiên': 'dao-tien', exp: 'exp', 'EXP': 'exp', hammer: 'bua', 'Búa': 'bua',
-    'Ngọc HP': 'ngoc-hp', 'Ngọc Công': 'ngoc-cong', 'Ngọc Thủ': 'ngoc-thu', 'Ngọc Tốc': 'ngoc-toc',
-    'Mũ': 'mu', 'Áo': 'ao', 'Kiếm': 'kiem', 'Giày': 'giay',
-    'Đá Xanh Lá': 'da-xanh-la', 'Đá Tím': 'da-tim', 'Đá Đen': 'da-den', 'Đá Vàng': 'da-vang', 'Đá Cam': 'da-cam', 'Đá Đỏ': 'da-do', 'Đá Trắng': 'da-trang',
-    'Tiên Phù': 'tien-phu', 'Tôn Phù': 'ton-phu', 'Vương Phù': 'vuong-phu', 'Ma Phù': 'ma-phu', 'Thánh Phù': 'thanh-phu', 'Hoàng Phù': 'hoang-phu', 'Đế Phù': 'de-phu'
   };
   // File ĐÃ CÓ trong giao-dien/vat-pham-game/ (phách, hỏa thạch) và giao-dien/vat-pham-game/dan-duoc/ (đan dược)
   const PNG_NOW = { 'Linh Phách': 'linh-phach', 'Tiên Phách': 'tien-phach', 'Thần Phách': 'than-phach', 'Hỏa Thạch': 'hoa-thach', hoathach: 'hoa-thach',
     'Bảo Đan': 'dan-duoc/bao-dan', 'Huyền Đan': 'dan-duoc/huyen-dan', 'Kim Đan': 'dan-duoc/kim-dan', 'Đế Đan': 'dan-duoc/de-dan',
     'Thẻ Chiêu Mộ Sơ Cấp': 'so-cap', 'Thẻ Chiêu Mộ Cao Cấp': 'cao-cap',
     'Bồ Đề Đan': 'dan-duoc/bo-de-dan', 'Cửu Âm Huyền Long Đan': 'dan-duoc/cuu-am-huyen-long-dan' };
+  GEM_ITEMS.forEach(item => { PNG_ITEM[item.name] = item.path.slice(0, -4); });
+  EQUIPMENT_DATA.forEach(item => { PNG_ITEM[item.name] = 'trang-bi/' + item.dir + '/' + item.images[0].slice(0, -4); });
   Object.assign(PNG_NEW, PNG_NOW);
   Object.assign(PNG_ITEM, PNG_NEW);
   window.PNG_ITEM = PNG_ITEM;
@@ -109,8 +107,8 @@ window.mgHTML = (ns, o) => {
 
    ▌D. LỖI ĐÃ GẶP — CẤM LẶP LẠI
    ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-     • ĐỠ ĐÒN là % có sẵn (0–100): tăng/giảm bằng blockMod(t, phân_số, hiệp, 'buff'|'debuff', tag) (+100% = +100 điểm). CẤM pctMod cho Đỡ đòn
-       (pctMod nhân với giá trị hiện có, mà đa số tướng = 0 → +0: không buff, không hiện icon). Đỡ đòn 100% = miễn hẳn sát thương Công & Bạo, chỉ Phá giáp còn xuyên.
+     • Đỡ đòn là điểm cộng dồn. blockMod(t, phân_số, hiệp, 'buff'|'debuff', tag) quy đổi 1 thành 100 điểm.
+       100 điểm giảm 50% sát thương Công và Bạo. Phá giáp tính riêng.
      • "Bỏ qua Thủ": gọi skillHit(t, raw + t.def, u) (cộng lại phần Thủ sẽ bị trừ); Đỡ đòn vẫn giảm bình thường. Không tự viết công thức hit() riêng.
      • Mọi chiêu ĐÁNH ĐÚNG mục tiêu đã chọn: mục tiêu chết giữa chừng thì BỎ QUA, KHÔNG chuyển sang địch khác (sẽ chết lan thêm người).
      • Đồng bộ thời gian: trong 1 chiêu chỉ dùng MỘT đồng hồ. Hiệu ứng/sát thương dùng at(ms, fn) (= setTimeout theo seqT); chờ giữa các pha dùng
@@ -751,7 +749,7 @@ window.GP = (function () {
    Cấu trúc JSON:
      heroes:   { "<id>": { hp, atk, def, dodge, acc, crit, critDmg, tough, pierce, block, heal, spd, startRage, tia, role } }  (chỉ trường nào khác mặc định)
      treasure: { starAdd, maxLv, maxStar, kinds: { "<loại>": [ {base, per} | null, ... 3 dòng ] } }
-     equip:    { maxLv, rewardEach, rewardStartLv, per: { hat, armor, sword, boots } }
+     equip:    { maxLv, starBase, starGrow, starArr }
      progress: { lvPerStar, maxStar, starNeedsLv, accLimitsLv, lvGrowthPct, starGrowthPct, skillGrowthPct, skillMax, costSilver, costRice, costGrowthPct }   (luật cấp/sao tướng)
      exp:      { base, growth }                                  (EXP lên cấp 2 • % tăng mỗi cấp)
      pve:      { silverBase, riceBase, growth, thanBase, tienBase, expBase, pillBase, extra: [ {t,n,...} ] }   (extra = thưởng thêm mỗi trận)
@@ -883,10 +881,8 @@ function cfgApply(refresh) {
       }));
       TS_STAR_ADD = cfgNum('treasure.starAdd', cfgBase.tsStarAdd); TS_MAX = cfgNum('treasure.maxLv', cfgBase.tsMax); TS_STAR_MAX = cfgNum('treasure.maxStar', cfgBase.tsStarMax);
     }
-    if (typeof EQUIP !== 'undefined' && cfgBase.eqper) {
-      EQUIP.forEach((e, i) => { e.per = cfgNum('equip.per.' + e.k, cfgBase.eqper[i]); });
+    if (typeof EQUIP !== 'undefined') {
       EQUIP_MAX = cfgNum('equip.maxLv', cfgBase.eqMax);
-      EQ_REWARD.each = cfgNum('equip.rewardEach', cfgBase.eqReward.each); EQ_REWARD.startLv = cfgNum('equip.rewardStartLv', cfgBase.eqReward.startLv);
     }
     if (typeof GD_PER !== 'undefined' && cfgBase.gdper) Object.assign(GD_PER, cfgBase.gdper, GAME_CFG.guild || {});
     if (typeof BOSS_CFG !== 'undefined' && cfgBase.boss) Object.assign(BOSS_CFG, cfgBase.boss, GAME_CFG.boss || {});
@@ -928,13 +924,13 @@ let ghB = null;   // trận Hang Tụ Linh đang đánh: { kind:'hang', tier }  
 
 // ================= CẤU HÌNH =================
 const HANG_TIERS = [
-  { n: 'I',   name: 'Đá Xanh Lá', img: 'da-xanh-la', ban: 'hang-1' },
-  { n: 'II',  name: 'Đá Tím',     img: 'da-tim',     ban: 'hang-2' },
-  { n: 'III', name: 'Đá Đen',     img: 'da-den',     ban: 'hang-3' },
-  { n: 'IV',  name: 'Đá Vàng',    img: 'da-vang',    ban: 'hang-4' },
-  { n: 'V',   name: 'Đá Cam',     img: 'da-cam',     ban: 'hang-5' },
-  { n: 'VI',  name: 'Đá Đỏ',      img: 'da-do',      ban: 'hang-6' },
-  { n: 'VII', name: 'Đá Trắng',   img: 'da-trang',   ban: 'hang-7' }
+  { n: 'I',   name: 'Đá Xanh Lá', ban: 'hang-1' },
+  { n: 'II',  name: 'Đá Tím',         ban: 'hang-2' },
+  { n: 'III', name: 'Đá Đen',         ban: 'hang-3' },
+  { n: 'IV',  name: 'Đá Vàng',       ban: 'hang-4' },
+  { n: 'V',   name: 'Đá Cam',         ban: 'hang-5' },
+  { n: 'VI',  name: 'Đá Đỏ',           ban: 'hang-6' },
+  { n: 'VII', name: 'Đá Trắng',     ban: 'hang-7' }
 ];
 // sta: thể lực/lần đánh • gemMin/gemMax: số đá rơi • exp: EXP tài khoản • sweepPerDay: số lần quét/ngày
 // bans[i]: độ mạnh địch hạng i+1 = như Bàn thứ ... của PVE (đếm liên tục, Ải a Bàn b = (a-1)*10+b) • counts: số tướng địch ở trận 1..3 (trận 3 là boss)
@@ -963,7 +959,6 @@ function ghLockWhy(mode, clearedPrev, lvNeed, what) {
 
 const ghToday = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 const ghRand = (a, b) => { a = Math.floor(a); b = Math.max(a, Math.floor(b)); return a + Math.floor(Math.random() * (b - a + 1)); };
-const ghGemImg = (t, px) => TuTienItems.html(t.name, 'gi-g', (px || 30) + 'px') || `<img src="giao-dien/vat-pham-game/da-linh/${t.img}.webp" alt="${t.name}" style="width:${px || 30}px;height:auto;vertical-align:middle">`;
 
 // ================= HANG TỤ LINH =================
 let hangState = null;   // đọc lười: file này nạp trước game-state.js nên chưa có loadJSON lúc nạp
@@ -985,7 +980,7 @@ function renderHang() {
     const open = hangOpen(i), cleared = !!hangState.clear[i + 1];
     return `<div class="hg-row ${open ? '' : 'locked'}">` +
       `<div class="hg-art"><img class="hg-ban" src="giao-dien/nen/hang-tu-linh/${t.ban}.webp" alt="Hạng Tụ Linh ${t.n}" draggable="false">` +
-      `<div class="hg-drop"><span>Rớt: ${ghGemImg(t, 26)} <b>${HANG_CFG.gemMin}–${HANG_CFG.gemMax}</b> ${t.name}</span><span>✨ ${fmtN(HANG_CFG.exp)} EXP</span></div>` +
+      `<div class="hg-drop"><span>Rớt: <b>${HANG_CFG.gemMin}–${HANG_CFG.gemMax}</b> ${t.name}</span><span>✨ ${fmtN(HANG_CFG.exp)} EXP</span></div>` +
       `</div>` +
       `<div class="bd-btnrow"><button class="bd-go" onclick="hangStart(${i + 1})" ${open ? '' : 'disabled'}>Đánh (${sta10}⚡)</button>` +
       `<button class="bd-go sw" onclick="hangSweep(${i + 1})" ${open && (cleared || Number(HANG_CFG.sweepNeedClear) === 0) ? '' : 'disabled'}>Quét</button></div>` +
@@ -1631,7 +1626,7 @@ function ghTowerFinish(m, win, timeout) {   // pvp-battle.js gọi khi trận T�
           <div class="battle-item ${isLocked ? 'locked' : ''}" onclick="${isLocked ? '' : `startBattleSequence(${stageNum}, ${i})`}">
             <div>
               <div class="battle-item-title">Bàn ${i} ${isLocked ? '🔒' : ''}</div>
-              <div class="battle-item-desc">${IC_SILVER} ${fmtN(banReward(stageNum, i).silver)} bạc • ${IC_RICE} ${fmtN(banReward(stageNum, i).rice)} gạo<br>${danIcoHTML('Thần Đan', '1.1em')} ${fmtN(banReward(stageNum, i).than)} Thần Đan • ${danIcoHTML('Tiên Đan', '1.1em')} ${fmtN(banReward(stageNum, i).tien)} Tiên Đan${banReward(stageNum, i).exp > 0 ? ' • ✨ ' + fmtN(banReward(stageNum, i).exp) + ' EXP' : ''}<br>⚡ Tốn ${STA_WAVES * STA_PER_WAVE} thể lực • ${pillPerClear() > 0 ? IC_PILL + ' Thưởng ' + pillPerClear() + ' viên thể lực' : ''}${extraList().length ? '<br>🎁 Thêm: ' + extraRewardText() : ''}${stageNum === EQ_REWARD.stage && i === EQ_REWARD.battle ? '<br>🎁 Thưởng: ' + EQ_REWARD.each + ' Mũ, ' + EQ_REWARD.each + ' Áo, ' + EQ_REWARD.each + ' Kiếm, ' + EQ_REWARD.each + ' Giày' : ''}</div>
+              <div class="battle-item-desc">${IC_SILVER} ${fmtN(banReward(stageNum, i).silver)} bạc • ${IC_RICE} ${fmtN(banReward(stageNum, i).rice)} gạo<br>${danIcoHTML('Thần Đan', '1.1em')} ${fmtN(banReward(stageNum, i).than)} Thần Đan • ${danIcoHTML('Tiên Đan', '1.1em')} ${fmtN(banReward(stageNum, i).tien)} Tiên Đan${banReward(stageNum, i).exp > 0 ? ' • ✨ ' + fmtN(banReward(stageNum, i).exp) + ' EXP' : ''}<br>⚡ Tốn ${STA_WAVES * STA_PER_WAVE} thể lực • ${pillPerClear() > 0 ? IC_PILL + ' Thưởng ' + pillPerClear() + ' viên thể lực' : ''}${extraList().length ? '<br>🎁 Thêm: ' + extraRewardText() : ''}${eqRewardPreview(stageNum, i)}</div>
             </div>
             ${isLocked ? '<div class="battle-item-btn disabled">Chưa mở</div>' : `<div class="battle-btns">${isCleared(stageNum, i) ? `<div class="battle-item-btn sweep" onclick="event.stopPropagation();sweepBattle(${stageNum}, ${i})">Quét ×${SWEEP_N}<small>⚡${SWEEP_N * STA_WAVES * STA_PER_WAVE}</small></div>` : ''}<div class="battle-item-btn">Đánh ▶</div></div>`}
           </div>
@@ -1650,9 +1645,9 @@ function ghTowerFinish(m, win, timeout) {   // pvp-battle.js gọi khi trận T�
       if (!isCleared(stage, battle)) return;
       const cost = SWEEP_N * STA_WAVES * STA_PER_WAVE;
       if (!staSpend(cost)) { alert('⚡ Không đủ thể lực để quét! Cần ' + cost + ' thể lực (có ' + staState.v + ').\nDùng Viên Thể Lực trong Túi đồ để hồi thêm.'); return; }
-      const r = banReward(stage, battle); let extra = ''; const lv0 = accLevel;
-      for (let n = 0; n < SWEEP_N; n++) { grantBanReward(stage, battle); grantPills(); if (n === 0) extra = grantStageReward(stage, battle); }
-      extra = grantExtraReward(SWEEP_N) + extra;
+      const r = banReward(stage, battle), lv0 = accLevel;
+      for (let n = 0; n < SWEEP_N; n++) { grantBanReward(stage, battle); grantPills(); }
+      const extra = grantExtraReward(SWEEP_N);
       if (typeof updatePower === 'function') updatePower();
       pvpToast(`⚔️ Quét Ải ${stage} - Bàn ${battle} ×${SWEEP_N}!\n\n🥈 +${fmtN(r.silver * SWEEP_N)} bạc • 🍚 +${fmtN(r.rice * SWEEP_N)} gạo\n🟣 +${fmtN(r.than * SWEEP_N)} Thần Đan • 🔴 +${fmtN(r.tien * SWEEP_N)} Tiên Đan${r.exp > 0 ? '\n✨ +' + fmtN(r.exp * SWEEP_N) + ' EXP' + (accLevel > lv0 ? ' • 🎉 Lên cấp ' + accLevel + '!' : '') : ''}\n${pillPerClear() > 0 ? '💊 +' + pillPerClear() * SWEEP_N + ' Viên Thể Lực (có ' + staState.pills + ')\n' : ''}⚡ -${cost} thể lực` + extra, true);
     }
@@ -2051,7 +2046,7 @@ window.renderStages = function () {
       { k:'critDmg', label:'Bạo Sát',  min:0, max:99999 },
       { k:'tough', label:'Bền',        min:0, max:99999 },
       { k:'pierce', label:'Phá giáp',  min:0, max:9999999 },
-      { k:'block', label:'Đỡ đòn (%)', min:0, max:100 },
+      { k:'block', label:'Đỡ đòn (điểm)', min:0, max:Infinity },
       { k:'heal',  label:'Hồi máu (mỗi hiệp)', min:0, max:99999999 },
       { k:'spd',   label:'Tốc',        min:0, max:99999 },
       { k:'startRage', label:'Nộ khởi đầu', min:0, max:100 }
@@ -2679,7 +2674,7 @@ window.linhThuBonus = function (heroId) {
   Object.keys(o).forEach(k => { o[k] = Math.round(o[k] * 10) / 10; });
   return o;
 };
-function ltLines(t) { const d = LT_DEFS[t.id]; return d ? d.stats.filter(st => st[1] > 0).map(st => `<div>${LT_LABEL[st[0]] || st[0]} +${ltNum(ltVal(st, t))}${st[0] === "block" ? "%" : ""}</div>`).join('') + (mh3PetRules()[t.id] ? '<div style="color:#fde68a">'+mh3PetRules()[t.id].name+': '+mh3Desc(mh3PetRules()[t.id])+'</div>' : '') : ''; }
+function ltLines(t) { const d = LT_DEFS[t.id]; return d ? d.stats.filter(st => st[1] > 0).map(st => `<div>${LT_LABEL[st[0]] || st[0]} +${ltNum(ltVal(st, t))}${st[0] === "block" ? " điểm" : ""}</div>`).join('') + (mh3PetRules()[t.id] ? '<div style="color:#fde68a">'+mh3PetRules()[t.id].name+': '+mh3Desc(mh3PetRules()[t.id])+'</div>' : '') : ''; }
 
 /* ---- Giao diện ---- */
 let ltCtx = -1, ltView = 'list';   // ltView: 'list' = tab Linh Thú • 'merge' = tab Mảnh Thú
@@ -2953,22 +2948,14 @@ progCfgSync();   // áp thông số admin (sau khi các biến ở trên đã kh
     // ---- TRANG BỊ: gắn vào KHUNG (vị trí 1-5 ở trang chủ). Tướng đang đứng ở khung nào thì nhận chỉ số của khung đó ----
     const FRAMES = 5;
     let EQUIP_MAX = cfgNum('equip.maxLv', cfgSnap('eqMax', 1000));
-    var EQUIP = [
-      { k:'hat',   name:'Mũ',   icon:TuTienItems.html('Mũ', 'eq-img'), stat:'hp',  per:1000, label:'HP'   },
-      { k:'armor', name:'Áo',   icon:TuTienItems.html('Áo', 'eq-img'), stat:'def', per:50,   label:'Thủ'  },
-      { k:'sword', name:'Kiếm', icon:TuTienItems.html('Kiếm', 'eq-img'), stat:'atk', per:300,  label:'Công' },
-      { k:'boots', name:'Giày', icon:TuTienItems.html('Giày', 'eq-img'), stat:'spd', per:1,    label:'Tốc'  }
-    ];
-    // Phần thưởng: đánh thắng Ải 1 - Bàn 5 nhận mỗi loại 4 món vào Túi đồ (once = chỉ nhận lần đầu thắng)
-    const EQ_REWARD = cfgSnap('eqReward', { stage:1, battle:5, each:4, startLv:1, once:true });
-    cfgSnap('eqper', EQUIP.map(e => e.per)); EQUIP.forEach(e => { e.per = cfgNum('equip.per.' + e.k, e.per); });   // admin chỉnh "mỗi cấp +bao nhiêu"
-    EQ_REWARD.each = cfgNum('equip.rewardEach', EQ_REWARD.each); EQ_REWARD.startLv = cfgNum('equip.rewardStartLv', EQ_REWARD.startLv);
+    var EQUIP = EQUIPMENT_DATA.map(e => ({ ...e, icon: eqImage(e, 1) }));
+    const EQ_REWARD_STAGE = 1, EQ_REWARD_BOARDS = 10;
 
 ;
 /* === js/core/acc-exp.js === */
 /* CẤP TÀI KHOẢN + EXP (thay cho hệ thống Chìa Khóa 🔑 cũ)
    - Thắng mỗi Bàn PVE (và quét) nhận EXP (admin chỉnh `pve.expBase` như bạc/gạo/Thần Đan/Tiên Đan). Đủ EXP thì tự lên cấp acc.
-   - Cấp tướng ≤ cấp acc. Tăng sao đòi cấp tướng: cấp 20 mới lên ★2, cấp 30 mới lên ★3... (hệ số 10 và 2 luật này admin chỉnh ở game_config → progress). Trang bị cũng bị giới hạn bởi cấp acc (eqCap).
+   - Cấp tướng ≤ cấp acc. Tăng sao đòi cấp tướng: cấp 20 mới lên ★2, cấp 30 mới lên ★3... (hệ số 10 và 2 luật này admin chỉnh ở game_config → progress).
    - Admin chỉnh ở admin-config.html → tab "Cấp & EXP":
        exp.base = EXP cần để lên cấp 2 • exp.growth = % tăng thêm mỗi cấp  (EXP nhận mỗi Bàn: tab "Thưởng PVE")
    - Cấp 1→2 cần `base` EXP; cấp k→k+1 cần base × (1 + growth/100)^(k−1)  (mặc định 3000, +10%/cấp) */
@@ -2991,7 +2978,7 @@ const expNeed = lv => {
 // Cấp acc chính là giới hạn cấp của TẤT CẢ tướng và trang bị
 // Cấp tối đa của 1 tướng = cấp acc (admin có thể tắt bằng progress.accLimitsLv = 0). Tướng đã vượt mức này từ trước giữ nguyên cấp.
 const heroCap = id => Math.max(PROG_CFG.accLimitsLv ? accLevel : LV_MAX, getProg(id).lv);
-const eqCap = () => accLevel;
+
 
 function accSave() {
   try { localStorage.setItem('acc_level', String(accLevel)); localStorage.setItem('acc_exp', String(Math.floor(accExp))); } catch (e) {}
@@ -3099,7 +3086,7 @@ function addAccExp(n) {
         const a = JSON.parse(localStorage.getItem('eq_bag'));
         if (Array.isArray(a)) return a.filter(i => i && eqType(i.k)).map(i => ({
           id: Math.floor(i.id) || 0, k: i.k, lv: Math.min(EQUIP_MAX, Math.max(1, Math.floor(i.lv) || 1)),
-          star: Math.max(0, Math.min(eqStarMax(), Math.floor(i.star) || 0)),
+          star: eqStar(i),
           f: (Number.isInteger(i.f) && i.f >= 0 && i.f < FRAMES) ? i.f : -1,
           phu: ['tien','ton','vuong','ma','thanh','hoang','de'].includes(i.phu) ? i.phu : undefined }));
       } catch (e) {}
@@ -3113,15 +3100,13 @@ function addAccExp(n) {
     })();
     const frameOf = id => teamSlots.indexOf(id);      // khung hiện tại của tướng (-1 = không ra trận)
     const eqAt = (f, k) => f >= 0 ? eqBag.find(i => i.f === f && i.k === k) : undefined;   // món loại k đang gắn ở khung f
-    // ---- SAO TRANG BỊ: chỉ số cuối = chỉ số gốc × (1 + số★ × 25% + cấp × 5%) ----
-    // chỉ số gốc = e.per (admin: "Chỉ số gốc" từng loại trang bị). Admin chỉnh: equip.starAdd (% mỗi sao, mặc định 25), equip.lvAdd (% mỗi cấp, mặc định 5), equip.maxStar (mặc định 10).
-    // Tăng sao: tiêu 1 trang bị CÙNG LOẠI chưa gắn khung (tự chọn món cấp thấp nhất) → +1★ cho món được chọn.
-    function eqStarAdd() { return Math.max(0, cfgNum('equip.starAdd', 25)) / 100; }
-    function eqLvAdd() { return Math.max(0, cfgNum('equip.lvAdd', 5)) / 100; }
-    function eqStarMax() { return Math.max(0, Math.floor(cfgNum('equip.maxStar', 10))); }
-    function eqVal(it) { const e = eqType(it.k); return e ? e.per * (1 + (it.star | 0) * eqStarAdd() + (it.lv | 0) * eqLvAdd()) : 0; }
+    function eqStarMax() { return EQUIPMENT_DATA[0].values.length; }
+    function eqStar(it) { return Math.min(eqStarMax(), Math.max(1, Math.floor(Number(it.star) || 1))); }
+    function eqImage(e, star) { return '<img class="eq-img" src="giao-dien/vat-pham-game/trang-bi/' + e.dir + '/' + e.images[star - 1] + '" alt="' + e.name + '">'; }
+    function eqItemIcon(it) { return eqImage(eqType(it.k), eqStar(it)); }
+    function eqVal(it) { return eqType(it.k)?.values[eqStar(it) - 1] || 0; }
     function equipBonus(frame) {
-      const b = { hp:0, atk:0, def:0, spd:0 };
+      const b = ZERO_PART();
       if (frame < 0) return b;
       eqBag.forEach(i => { if (i.f === frame) { const e = eqType(i.k); b[e.stat] += eqVal(i); } });
       return b;
@@ -3185,7 +3170,7 @@ function addAccExp(n) {
     function statSrc(fn, arg) { try { const r = (typeof fn === 'function') ? fn(arg) : null; if (!r) return ZERO_PART(); const o = ZERO_PART(); Object.keys(r).forEach(k => { if (k in o) o[k] = _num(r[k]); }); return o; } catch (e) { return ZERO_PART(); } }
     const kmSrc = id => { try { const b = (typeof window.kmBonus === 'function') ? window.kmBonus(id) : null; return Object.assign({ spd: 0, def: 0, dodge: 0, tough: 0, block: 0 }, b || {}); } catch (e) { return { spd: 0, def: 0, dodge: 0, tough: 0, block: 0 }; } };
     const dpSrc = id => { try { return (typeof window.dpStatsOf === 'function') ? window.dpStatsOf(id) : { bp: 0, exp: 0, pct: 0 }; } catch (e) { return { bp: 0, exp: 0, pct: 0 }; } };
-    // Ngọc gắn trên trang bị của khung (CHƯA có hệ thống ngọc): định nghĩa window.gemBonus = frame => ({ hp, atk, def, spd }) khi làm xong.
+    // Chỉ số ngọc gắn trên các trang bị của khung.
     const gemSrc = frame => statSrc(window.gemBonus, frame);
     // Phụ linh cộng RIÊNG (CHƯA có hệ thống phụ linh): định nghĩa window.phuLinhBonus = frame => ({ hp, atk, def, spd }) khi làm xong. Không nhân với trang bị / ngọc.
     const phuLinhSrc = frame => statSrc(window.phuLinhBonus, frame);
@@ -3205,14 +3190,14 @@ function addAccExp(n) {
       P.base.spd = R(h.spd * (1 + km.spd / 100));
       P.base.dodge = Math.round((h.dodge || 0) * (1 + km.dodge / 100) * 10) / 10;
       P.base.acc = h.acc || 0; P.base.crit = h.crit || 0; P.base.critDmg = h.critDmg || 0; P.base.pierce = h.pierce || 0;
-      P.base.tough = (h.tough || 0) + km.tough; P.base.block = Math.min(100, (h.block || 0) + km.block);
+      P.base.tough = (h.tough || 0) + km.tough; P.base.block = (h.block || 0) + km.block;
       // 2) BẢO VẬT (% tính trên chỉ số cơ bản)
       P.bv.hp = R(P.base.hp * tb.hp / 100) + tb.hpFlat; P.bv.atk = R(P.base.atk * tb.atk / 100) + tb.atkFlat; P.bv.def = R(P.base.def * tb.def / 100);
       ['dodge', 'acc', 'crit', 'critDmg', 'tough', 'pierce', 'spd', 'heal'].forEach(k => { P.bv[k] = tb[k] || 0; });
       // 3) BANG
       ['hp', 'atk', 'def', 'pierce', 'spd', 'critDmg', 'heal'].forEach(k => { P.bang[k] = gb[k] || 0; });
       // 4) TRANG BỊ, NGỌC, PHỤ LINH: 3 nguồn cộng RIÊNG, độc lập nhau, mỗi nguồn cộng thẳng vào tướng (không nhân qua lại)
-      ['hp', 'atk', 'def', 'spd'].forEach(k => { P.eq[k] = R(eb[k] || 0); P.gem[k] = R(gem[k] || 0); });
+      STAT_KEYS.forEach(k => { P.eq[k] = eb[k] || 0; P.gem[k] = R(gem[k] || 0); });
       STAT_KEYS.forEach(k => { P.phu[k] = k === 'dodge' ? Math.round((phu[k] || 0) * 10) / 10 : R(phu[k] || 0); });   // phụ linh (Linh Phù đủ 4 ô): cộng được mọi chỉ số
       // 5) HỖ TRỢ (chỉ tướng ra trận)
       if (team.includes(id)) { const b = supTotal(base); ['hp', 'atk', 'def', 'heal'].forEach(k => { P.sup[k] = b[k] || 0; }); }
@@ -3226,7 +3211,7 @@ function addAccExp(n) {
       const t = {};
       STAT_KEYS.forEach(k => { t[k] = STAT_PART_NAMES.reduce((a, [p]) => a + (P[p][k] || 0), 0); });
       ['hp', 'atk', 'def', 'heal', 'spd'].forEach(k => { t[k] = R(t[k]); });
-      t.dodge = Math.round(t.dodge * 10) / 10; t.block = Math.min(100, t.block);
+      t.dodge = Math.round(t.dodge * 10) / 10;
       t.healGuild = P.bang.heal; t.rage = h.startRage || 0; t.tia = Math.max(1, Math.floor(h.tia || 1));
       Object.defineProperty(t, 'parts', { value: P, enumerable: false });   // không bị Object.assign / JSON cuốn theo
       return t;
@@ -3248,7 +3233,7 @@ function addAccExp(n) {
       const row = (nm, f, bold) => `<tr style="${bold ? 'font-weight:900;border-top:1px solid #475569' : ''}"><td style="padding:2px 6px;text-align:left">${nm}</td>${cols.map(c => `<td ${td}>${fmtN(f(c[0]))}</td>`).join('')}</tr>`;
       return `<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">📊 Chỉ số tính từ đâu?</summary><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr><td></td>${cols.map(c => `<td ${th}>${c[1]}</td>`).join('')}</tr>`
         + STAT_PART_NAMES.map(([k, n]) => row(n, s => P[k][s] || 0)).join('')
-        + row('Tổng của tướng', s => st[s] || 0, true) + row('Vô trận (× phụ thể)', s => bs[s] || 0, true)
+        + row('Tổng của tướng', s => st[s] || 0, true) + row('Vô trận (× phụ thể)', s => s === 'block' ? blockDisplay(bs[s]) : bs[s] || 0, true)
         + `</table></div><div class="set-note" style="margin-top:4px">Khi đánh chỉ lấy dòng "Vô trận". Tổng của tướng = Cơ bản + Bảo vật + Bang + Trang bị + Ngọc + Phụ linh + Hỗ trợ + Bồi dưỡng + Linh thú. Trang bị, Ngọc, Phụ linh là 3 nguồn riêng, cộng thẳng vào tướng.</div></details>`;
     }
 
@@ -3275,14 +3260,14 @@ function addAccExp(n) {
       else if (id === 16) ult = `Triệu hồi Phật Như Lai, chưởng ấn chữ Vạn rơi từ trời xuống: toàn địch giảm ${pct(ND_ALL_DOWN)}% TẤT CẢ thuộc tính (Công, Thủ, Tốc, Né, Chuẩn, Bạo, Bạo Sát, Bền, Phá giáp, Đỡ đòn) trong ${ND_TURNS} hiệp.`;
       else if (id === 17) ult = `Đóng băng đồng hồ thời gian, cấm toàn bộ địch nhận buff trong ${VTD_BUFF_LOCK_TURNS} hiệp.`;
       else if (id === 18) ult = `Cần đầy 100 nộ. Bắn 5 loạt đạn pháp thuật tím từ Ma Tôn sang từng địch; gây ${MT_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / MT_HITS)}). TRƯỚC khi đạn trúng: toàn đội ta tăng ${pct(MT_ACC_UP)}% Chuẩn, toàn địch giảm ${pct(MT_ACC_DOWN)}% Chuẩn trong ${MT_TURNS} hiệp.`;
-      else if (id === 19) ult = `Cần đầy 100 nộ. Tung kiếm khí rồi LAO QUA đội hình địch, kéo theo ${TM_SWORDS} thanh kiếm từ phía sau đội ta ào ạt bay thành từng hàng ngang sang đội địch; gây ${TM_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / TM_HITS)}). TRƯỚC khi kiếm giáng xuống: toàn địch giảm ${pct(TM_BLOCK_DOWN)}% Đỡ đòn, toàn đội ta tăng ${pct(TM_BLOCK_UP)}% Đỡ đòn trong ${TM_TURNS} hiệp.`;
+      else if (id === 19) ult = `Cần đầy 100 nộ. Tung kiếm khí rồi LAO QUA đội hình địch, kéo theo ${TM_SWORDS} thanh kiếm từ phía sau đội ta ào ạt bay thành từng hàng ngang sang đội địch; gây ${TM_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / TM_HITS)}). TRƯỚC khi kiếm giáng xuống: toàn địch giảm ${pct(TM_BLOCK_DOWN)} điểm Đỡ đòn, toàn đội ta tăng ${pct(TM_BLOCK_UP)} điểm Đỡ đòn trong ${TM_TURNS} hiệp.`;
       else if (id === 20) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: toàn đội ta tăng ${pct(QA_DODGE_UP)}% Né, toàn địch giảm ${pct(QA_DODGE_DOWN)}% Né trong ${QA_TURNS} hiệp. Rồi chạy XUYÊN qua đội địch: đưa thương từ dưới lên ${QA_HITS_UP} lần, rồi bổ từ trên xuống ${QA_HITS_DOWN} lần — tổng ${QA_HITS_UP + QA_HITS_DOWN} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / (QA_HITS_UP + QA_HITS_DOWN))}).`;
       else if (id === 21) ult = `Cần đầy 100 nộ. TRƯỚC khi bắn: bản thân tăng ${pct(HR_CRIT_UP)}% Bạo, ${pct(HR_CDMG_UP)}% Bạo Sát và ${pct(HR_ACC_UP)}% Chuẩn trong ${HR_TURNS} hiệp. Rồi bắn lên trời: MƯA ${HR_ARROWS} mũi tên lớn từ trời bên ta ập xuống bên địch, gây ${HR_HITS} lần sát thương lên ${HR_TARGETS} tướng địch ngẫu nhiên; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / HR_HITS)} lên mỗi tướng bị trúng).`;
       else if (id === 22) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. TRƯỚC khi ra đòn: bản thân tăng ${pct(BQ_CRIT_UP)}% Bạo trong ${BQ_TURNS} hiệp. Rồi phân thân làm ${BQ_CLONES} người chạy sang đập đàn vào đầu ${BQ_CLONES} địch ngẫu nhiên, mỗi địch bị đánh ${BQ_HITS} lần; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / BQ_HITS)} lên mỗi địch). SAU khi đánh: ${BQ_CLONES} địch bị đánh bị choáng ${BQ_STUN} hiệp và bị CẤM HỒI MÁU ${BQ_TURNS} hiệp.`;
 
       else if (id === 23) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. Nhảy lên tung quạt, xoay tròn tạo LỐC XOÁY LỚN giữa đội địch: gây ${TP_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / TP_HITS)}). Toàn địch giảm ${pct(TP_SLOW)}% Tốc trong ${TP_SLOW_TURNS} hiệp; sau khi đánh, ${TP_SILENCE_TARGETS} địch ngẫu nhiên bị CÂM LẶNG ${TP_SILENCE_TURNS} hiệp (không thể dùng tuyệt kỹ).`;
-      else if (id === 24) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân +${fmtN(DY_PIERCE)} Phá giáp trong ${DY_PIERCE_TURNS} hiệp, toàn địch giảm ${pct(DY_BLOCK_DOWN)}% Đỡ đòn trong ${DY_TURNS} hiệp. Rồi lao xuyên đội địch, đánh địch có CÔNG CAO NHẤT ${DY_HITS} lần trong 1 lần ulti; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DY_HITS)}).`;
-      else if (id === 25) ult = `Cần đầy 100 nộ. Ban phúc cho đồng đội: TOÀN đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn và hồi máu liên tục mỗi hiệp ${pct(sk * QA_HEAL)}% Công của Quan Âm (≈ ${fmtN(st.atk * sk * QA_HEAL)} mỗi hiệp) trong ${QY_TURNS} hiệp; TOÀN địch giảm ${pct(QA_PIERCE_DOWN)}% Phá giáp trong ${QY_TURNS} hiệp.`;
+      else if (id === 24) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân +${fmtN(DY_PIERCE)} Phá giáp trong ${DY_PIERCE_TURNS} hiệp, toàn địch giảm ${pct(DY_BLOCK_DOWN)} điểm Đỡ đòn trong ${DY_TURNS} hiệp. Rồi lao xuyên đội địch, đánh địch có CÔNG CAO NHẤT ${DY_HITS} lần trong 1 lần ulti; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DY_HITS)}).`;
+      else if (id === 25) ult = `Cần đầy 100 nộ. Ban phúc cho đồng đội: TOÀN đội ta +${pct(QA_BLOCK_UP)} điểm Đỡ đòn và hồi máu liên tục mỗi hiệp ${pct(sk * QA_HEAL)}% Công của Quan Âm (≈ ${fmtN(st.atk * sk * QA_HEAL)} mỗi hiệp) trong ${QY_TURNS} hiệp; TOÀN địch giảm ${pct(QA_PIERCE_DOWN)}% Phá giáp trong ${QY_TURNS} hiệp.`;
       else if (id === 26) ult = `Cần đầy 100 nộ. Chạy qua đội địch, đứng GIỮA đội hình, nện tích trượng xuống: 1 pháp trận dưới đất và 1 pháp trận trên trời úp ngược xuống bao trọn toàn địch. Gây ${DTA_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DTA_HITS)}); toàn địch giảm ${pct(DTA_ACC_DOWN)}% Chuẩn và ${pct(DTA_DODGE_DOWN)}% Né trong ${DTA_TURNS} hiệp.`;
       else if (id === 27) ult = `Cần đầy 100 nộ. Triệu hồi BẢO THÁP lơ lửng trên đầu đội địch, chiếu ánh sáng lung linh lấp lánh xuống: gây ${LLG_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LLG_HITS)}). CẦM CHÂN: Tốc toàn địch về 0 trong ${LLG_TURNS} hiệp.`;
       else if (id === 28) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. TRƯỚC khi ra đòn: bản thân tăng ${pct(NK_ATK_UP)}% Công trong ${NK_ATK_TURNS} hiệp. Rồi phân thân chạy sang tối đa ${NK_CLONES} địch ngẫu nhiên (ưu tiên tướng kỹ năng, công kích, trị liệu; mỗi địch 1 phân thân, ít địch hơn thì ít phân thân hơn), mỗi phân thân đánh ${NK_HITS} lần; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / NK_HITS)}). Sau đó mỗi địch bị đánh nhận 1 cây gậy khổng lồ từ trời dựng đứng rồi nện ngang xuống (đánh 3 địch = 3 gậy, 2 địch = 2 gậy, 1 địch = 1 gậy), cùng lúc, mỗi cây ${pct(NK_STAFF_MULT * sk)}% Công (≈ ${fmtN(st.atk * NK_STAFF_MULT * sk)}). Mọi sát thương BỎ QUA THỦ của địch, nhưng Đỡ đòn vẫn giảm được.`;
@@ -3302,12 +3287,12 @@ function addAccExp(n) {
       else if (id === 97950) ult = `Gây ${TMXT_HITS} lần sát thương lên ${TMXT_TARGETS} địch ngẫu nhiên, choáng ${TMXT_STUN} hiệp; toàn đội ta tăng ${pct(TMXT_DODGE)}% Né trong ${TMXT_TURNS} hiệp. Tổng ${pct(sk)}% Công.`;
       else if (id === 34) ult = `VÀO TRẬN ĐẦY 100 NỘ – ulti được ngay hiệp đầu. TRƯỚC khi ra đòn: toàn đội ta tăng ${pct(DL_CRIT_UP)}% Bạo và ${pct(DL_CDMG_UP)}% Bạo Sát trong ${DL_TURNS} hiệp. Rồi Diêm La Vương đứng yên chọi Lệnh Bài Sinh Tử xuống: lệnh bài rơi giữa đội địch rồi nổ, gây ${DL_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DL_HITS)}).`;
       else if (id === 58316) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân tăng ${pct(LD_CRIT_UP)}% Bạo và ${pct(LD_CDMG_UP)}% Bạo Sát trong ${LD_TURNS} hiệp, toàn địch GIẢM ${LD_TOUGH_DOWN}% Bền ${LD_TURNS} hiệp. Rồi Linda đứng yên chọi ${LD_BRICKS} viên gạch bay qua đội địch, xoay nhiều góc độ, rơi dồn dập xuống, gây ${LD_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LD_HITS)}).`;
-      else if (id === 63917) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân tăng ${fmtN(LDT_PIERCE_UP)} Phá giáp trong ${LDT_TURNS} hiệp, toàn địch GIẢM ${pct(LDT_DEF_DOWN)}% Thủ và ${pct(LDT_BLOCK_DOWN)}% Đỡ đòn ${LDT_TURNS} hiệp. Rồi Lính Đánh Thuê quỳ gối nạp đạn cối, trực thăng xuất hiện trên trời phía địch thả ${LDT_BOMBS} quả bom, nổ sáng chói, gây ${LDT_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LDT_HITS)}); Phá giáp tính đủ MỖI lần.`
+      else if (id === 63917) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân tăng ${fmtN(LDT_PIERCE_UP)} Phá giáp trong ${LDT_TURNS} hiệp, toàn địch GIẢM ${pct(LDT_DEF_DOWN)}% Thủ và ${pct(LDT_BLOCK_DOWN)} điểm Đỡ đòn ${LDT_TURNS} hiệp. Rồi Lính Đánh Thuê quỳ gối nạp đạn cối, trực thăng xuất hiện trên trời phía địch thả ${LDT_BOMBS} quả bom, nổ sáng chói, gây ${LDT_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LDT_HITS)}); Phá giáp tính đủ MỖI lần.`
       else if (id === 59787) ult = `Cần đầy 100 nộ. Thủy Tinh biến mất, sóng nước ập qua toàn địch, gây ${TTINH_HITS} lần sát thương, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}). Sau đòn cuối: choáng ${TTINH_STUN} hiệp, nộ địch về 0, nộ đồng đội lên 100 (trừ bản thân).`;
       else if (id === 61813) ult = `Đánh địch HP thấp nhất 6 lần, tổng HL × Công; câm lặng toàn địch 1 hiệp, xóa buff và khóa buff 2 hiệp. HP dưới 10% tự bạo, gây 50.000 sát thương chuẩn mỗi địch trừ Boss, không hồi sinh.`;
       else if (id === 58271) ult = `Hỏa Diệm Pháo: đánh toàn bộ địch ${HDE_HITS} lần, tổng HL × Công trên mỗi địch; thiêu đốt ${Math.round(HDE_BURN_PCT*100)}% HP hiện tại mỗi hiệp trong ${HDE_BURN_TURNS} hiệp.`;
       else if (id === 67926) ult = `Vĩnh Đông Chi Vực: đánh toàn địch ${TDE_HITS} lần, tổng HL × Công trên mỗi địch; đóng băng (mất lượt như choáng) ${TDE_FREEZE} hiệp.`;
-      else if (id === 84621) ult = `Đánh địch Công cao nhất 3 lần, tổng HL × Công; toàn đội miễn khống chế và +30% Thủ, toàn địch -30% Công trong 2 hiệp. Nội tại: đồng đội xuống dưới 10% HP nhận +70 điểm % Đỡ đòn 2 hiệp.`;
+      else if (id === 84621) ult = `Đánh địch Công cao nhất 3 lần, tổng HL × Công; toàn đội miễn khống chế và +30% Thủ, toàn địch -30% Công trong 2 hiệp. Nội tại: đồng đội xuống dưới 10% HP nhận +70 điểm Đỡ đòn 2 hiệp.`;
       else ult = `Lao vào địch, đánh ${ULT_HITS} đòn liên tiếp, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi đòn ≈ ${fmtN(st.atk * sk / Math.max(1, ULT_HITS))}). Cần đầy 100 nộ.`;
       if (cpLevel(id) && window.CP_SKILL_DATA[id]) ult = cpTierText(id,cpLevel(id));
       { const hh = heroById(id), free = /^KHÔNG TỐN NỘ – (lượt|hiệp) nào cũng ulti được\.\s*/;
@@ -3349,14 +3334,14 @@ function addAccExp(n) {
           case 16: return `TOÀN BỘ địch giảm ${pct(ND_ALL_DOWN)}% mọi thuộc tính trong ${ND_TURNS} hiệp.`;
           case 17: return `Cấm toàn địch nhận buff trong ${VTD_BUFF_LOCK_TURNS} hiệp.`;
           case 18: return `Bắn đạn pháp thuật tím đánh TOÀN địch ${MT_HITS} lần. Cả đội ta +${pct(MT_ACC_UP)}% Chuẩn, toàn địch -${pct(MT_ACC_DOWN)}% Chuẩn, ${MT_TURNS} hiệp.`;
-          case 19: return `Lao qua địch kéo theo ${TM_SWORDS} kiếm bay hàng ngang, đánh TOÀN địch ${TM_HITS} lần. Địch -${pct(TM_BLOCK_DOWN)}% Đỡ đòn, cả đội ta +${pct(TM_BLOCK_UP)}% Đỡ đòn, ${TM_TURNS} hiệp.`;
+          case 19: return `Lao qua địch kéo theo ${TM_SWORDS} kiếm bay hàng ngang, đánh TOÀN địch ${TM_HITS} lần. Địch -${pct(TM_BLOCK_DOWN)} điểm Đỡ đòn, cả đội ta +${pct(TM_BLOCK_UP)} điểm Đỡ đòn, ${TM_TURNS} hiệp.`;
           case 20: return `Chạy qua địch: hất thương ${QA_HITS_UP} lần rồi bổ xuống ${QA_HITS_DOWN} lần lên TOÀN địch. Cả đội ta +${pct(QA_DODGE_UP)}% Né, toàn địch -${pct(QA_DODGE_DOWN)}% Né, ${QA_TURNS} hiệp.`;
           case 21: return `Bản thân +${pct(HR_CRIT_UP)}% Bạo, +${pct(HR_CDMG_UP)}% Bạo Sát, +${pct(HR_ACC_UP)}% Chuẩn ${HR_TURNS} hiệp, rồi mưa ${HR_ARROWS} mũi tên từ trời đánh ${HR_TARGETS} tướng địch ngẫu nhiên ${HR_HITS} lần.`;
           case 22: return `Phân thân ${BQ_CLONES} người đập đàn vào đầu ${BQ_CLONES} địch ngẫu nhiên, mỗi địch ${BQ_HITS} lần. Bản thân +${pct(BQ_CRIT_UP)}% Bạo ${BQ_TURNS} hiệp; địch bị đánh choáng ${BQ_STUN} hiệp và cấm hồi máu ${BQ_TURNS} hiệp.`;
 
           case 23: return `Lốc xoáy lớn giữa đội địch, đánh TOÀN địch ${TP_HITS} lần. Toàn địch -${pct(TP_SLOW)}% Tốc ${TP_SLOW_TURNS} hiệp, ${TP_SILENCE_TARGETS} địch ngẫu nhiên bị câm lặng ${TP_SILENCE_TURNS} hiệp.`;
-          case 24: return `Lao xuyên địch, đánh địch Công cao nhất ${DY_HITS} lần. Bản thân +${fmtN(DY_PIERCE)} Phá giáp ${DY_PIERCE_TURNS} hiệp, toàn địch -${pct(DY_BLOCK_DOWN)}% Đỡ đòn ${DY_TURNS} hiệp.`;
-          case 25: return `Ban phúc: toàn đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn, hồi máu ${pct(sk * QA_HEAL)}% Công mỗi hiệp; toàn địch -${pct(QA_PIERCE_DOWN)}% Phá giáp, ${QY_TURNS} hiệp.`;
+          case 24: return `Lao xuyên địch, đánh địch Công cao nhất ${DY_HITS} lần. Bản thân +${fmtN(DY_PIERCE)} Phá giáp ${DY_PIERCE_TURNS} hiệp, toàn địch -${pct(DY_BLOCK_DOWN)} điểm Đỡ đòn ${DY_TURNS} hiệp.`;
+          case 25: return `Ban phúc: toàn đội ta +${pct(QA_BLOCK_UP)} điểm Đỡ đòn, hồi máu ${pct(sk * QA_HEAL)}% Công mỗi hiệp; toàn địch -${pct(QA_PIERCE_DOWN)}% Phá giáp, ${QY_TURNS} hiệp.`;
           case 26: return `Nện tích trượng giữa đội địch, pháp trận trời đất bao trọn: toàn địch ${DTA_HITS} lần sát thương, -${pct(DTA_ACC_DOWN)}% Chuẩn, -${pct(DTA_DODGE_DOWN)}% Né ${DTA_TURNS} hiệp.`;
           case 27: return `Bảo tháp chiếu sáng xuống toàn địch ${LLG_HITS} lần; cầm chân: Tốc toàn địch về 0 trong ${LLG_TURNS} hiệp.`;
           case 28: return `Tăng ${pct(NK_ATK_UP)}% Công ${NK_ATK_TURNS} hiệp, phân thân đánh tối đa ${NK_CLONES} địch (ưu tiên kỹ năng/công kích/trị liệu) ${NK_HITS} lần, rồi mỗi địch bị đánh nhận 1 gậy từ trời nện xuống (3 địch = 3 gậy, 1 địch = 1 gậy). Bỏ qua Thủ.`;
@@ -3376,12 +3361,12 @@ function addAccExp(n) {
           case 97950: return `Gây ${TMXT_HITS} lần sát thương lên ${TMXT_TARGETS} địch ngẫu nhiên, choáng ${TMXT_STUN} hiệp; toàn đội ta tăng ${pct(TMXT_DODGE)}% Né trong ${TMXT_TURNS} hiệp.`;
           case 34: return `Vào trận đầy nộ, ulti hiệp đầu. Cả đội +${pct(DL_CRIT_UP)}% Bạo, +${pct(DL_CDMG_UP)}% Bạo Sát ${DL_TURNS} hiệp. Chọi lệnh bài xuống địch, ${DL_HITS} lần sát thương TOÀN địch.`;
           case 58316: return `Bản thân +${pct(LD_CRIT_UP)}% Bạo, +${pct(LD_CDMG_UP)}% Bạo Sát ${LD_TURNS} hiệp, toàn địch -${LD_TOUGH_DOWN}% Bền ${LD_TURNS} hiệp. Chọi ${LD_BRICKS} viên gạch xuống địch, ${LD_HITS} lần sát thương TOÀN địch.`;
-          case 63917: return `Bản thân +${fmtN(LDT_PIERCE_UP)} Phá giáp ${LDT_TURNS} hiệp, toàn địch -${pct(LDT_DEF_DOWN)}% Thủ, -${pct(LDT_BLOCK_DOWN)}% Đỡ đòn ${LDT_TURNS} hiệp. Trực thăng thả ${LDT_BOMBS} bom xuống địch, ${LDT_HITS} lần sát thương TOÀN địch.`;
+          case 63917: return `Bản thân +${fmtN(LDT_PIERCE_UP)} Phá giáp ${LDT_TURNS} hiệp, toàn địch -${pct(LDT_DEF_DOWN)}% Thủ, -${pct(LDT_BLOCK_DOWN)} điểm Đỡ đòn ${LDT_TURNS} hiệp. Trực thăng thả ${LDT_BOMBS} bom xuống địch, ${LDT_HITS} lần sát thương TOÀN địch.`;
           case 59787: return `Biến mất, sóng nước đánh toàn địch ${TTINH_HITS} lần; sau đòn cuối choáng ${TTINH_STUN} hiệp, xóa nộ địch, đầy nộ đồng đội (trừ bản thân).`;
           case 61813: return `Đánh địch HP thấp nhất 6 lần, tổng HL × Công; câm lặng toàn địch 1 hiệp, xóa buff và khóa buff 2 hiệp. HP dưới 10% tự bạo, gây 50.000 sát thương chuẩn mỗi địch trừ Boss, không hồi sinh.`;
           case 58271: return `Hỏa Diệm Pháo: đánh toàn bộ địch ${HDE_HITS} lần, tổng HL × Công trên mỗi địch; thiêu đốt ${Math.round(HDE_BURN_PCT*100)}% HP hiện tại mỗi hiệp trong ${HDE_BURN_TURNS} hiệp.`;
           case 67926: return `Vĩnh Đông Chi Vực: đánh toàn địch ${TDE_HITS} lần, tổng HL × Công trên mỗi địch; đóng băng (mất lượt như choáng) ${TDE_FREEZE} hiệp.`;
-          case 84621: return `Đánh địch Công cao nhất 3 lần, tổng HL × Công; toàn đội miễn khống chế và +30% Thủ, toàn địch -30% Công trong 2 hiệp. Nội tại: đồng đội xuống dưới 10% HP nhận +70 điểm % Đỡ đòn 2 hiệp.`;
+          case 84621: return `Đánh địch Công cao nhất 3 lần, tổng HL × Công; toàn đội miễn khống chế và +30% Thủ, toàn địch -30% Công trong 2 hiệp. Nội tại: đồng đội xuống dưới 10% HP nhận +70 điểm Đỡ đòn 2 hiệp.`;
           default: return `Lao vào địch đánh ${ULT_HITS} đòn liên tiếp.`;
         }
       } catch (e) { return ''; }
@@ -3417,14 +3402,14 @@ function addAccExp(n) {
       const tb = tsBonus(id);
       document.getElementById('hd-stats').innerHTML =
         line('❤️ HP', fmtN(st.hp), (st.parts.eq.hp + st.parts.gem.hp + st.parts.phu.hp), pb.hp, st.parts.bv.hp, st.parts.bang.hp) + line('⚔️ Công', fmtN(st.atk), (st.parts.eq.atk + st.parts.gem.atk + st.parts.phu.atk), pb.atk, st.parts.bv.atk, st.parts.bang.atk) + line('🛡️ Thủ', fmtN(st.def), (st.parts.eq.def + st.parts.gem.def + st.parts.phu.def), pb.def, st.parts.bv.def, st.parts.bang.def) +
-        line('⚡ Tốc', st.spd, (st.parts.eq.spd + st.parts.gem.spd + st.parts.phu.spd), 0, st.parts.bv.spd, st.parts.bang.spd) + line('💨 Né', tsFmt(st.dodge)) + line('🎯 Chuẩn', tsFmt(st.acc)) + line('💥 Bạo', tsFmt(st.crit)) + line('🔥 Bạo Sát', tsFmt(st.critDmg), 0, 0, 0, gb.critDmg) + line('🧱 Bền', tsFmt(st.tough)) + line('🗡️ Phá giáp', fmtN(st.pierce), 0, 0, 0, gb.pierce) + line('💚 Hồi máu', fmtN(st.heal || 0) + '/hiệp', 0, 0, 0, gb.heal) + line('🛡️ Đỡ đòn', tsFmt(st.block) + '%') +
+        line('⚡ Tốc', st.spd, (st.parts.eq.spd + st.parts.gem.spd + st.parts.phu.spd), 0, st.parts.bv.spd, st.parts.bang.spd) + line('💨 Né', tsFmt(st.dodge)) + line('🎯 Chuẩn', tsFmt(st.acc)) + line('💥 Bạo', tsFmt(st.crit)) + line('🔥 Bạo Sát', tsFmt(st.critDmg), 0, 0, 0, gb.critDmg) + line('🧱 Bền', tsFmt(st.tough)) + line('🗡️ Phá giáp', fmtN(st.pierce), 0, 0, 0, gb.pierce) + line('💚 Hồi máu', fmtN(st.heal || 0) + '/hiệp', 0, 0, 0, gb.heal) + line('🛡️ Đỡ đòn', blockDisplay(st.block)) +
         line('🎭 Chất tướng', ROLE_ICON[HERO_ROLE[id]] + ' ' + ROLE_NAME[HERO_ROLE[id]]) + line('🔥 Nộ khởi đầu', st.rage) +
         line('📈 Hệ số cấp/sao', '×' + g.toFixed(2)) +
         (f < 0 ? '<div class="set-note" style="margin-top:6px">Tướng chưa ra trận nên không có khung để gắn trang bị.</div>' : '');
       try { document.getElementById('hd-stats').insertAdjacentHTML('beforeend', heroBreakdownHTML(id)); } catch (e) {}
       document.getElementById('hd-slots').innerHTML = EQUIP.map(e => {
         const it = eqAt(f, e.k);
-        return `<div class="hd-slot ${it ? '' : 'empty'}" onclick="openEquip('${e.k}',${f})"><span>${e.icon}</span><small>${it ? 'Lv.' + it.lv + (it.star ? ' ★' + it.star : '') : 'Gắn'}</small></div>`;
+        return `<div class="hd-slot ${it ? '' : 'empty'}" onclick="openEquip('${e.k}',${f})"><span>${it ? eqItemIcon(it) : e.icon}</span><small>${it ? '★' + eqStar(it) : e.name}</small></div>`;
       }).join('') + `<div class="hd-gp-btns" style="display:flex;flex-direction:column;gap:5px;margin:8px 0"><button class="btn-attack" style="padding:5px 2px;font-size:11px;width:100%" onclick="hdOpenGemPhu('gem',${f})">💎 Ngọc</button><button class="btn-attack" style="padding:5px 2px;font-size:11px;width:100%" onclick="hdOpenGemPhu('phu',${f})">📜 Phụ Linh</button></div>` + ltSlotHTML(f);
       const tl = tsOfFrame(f);
       document.getElementById('hd-ts').innerHTML = Array.from({ length: TS_PER_HERO }, (_, i) => {
@@ -3521,8 +3506,8 @@ function addAccExp(n) {
 /* TRANG BỊ: giao diện túi đồ, nâng cấp, gắn/tháo + thưởng ải
    (tách từ index.html cũ — script) */
 
-    // ---- Túi đồ trang bị: nâng cấp / gắn vào khung / tháo ----
-    let eqTab = 'sword', eqCtx = -1, eqLock = false, eqMode = 'lv';   // eqMode: 'lv' = tăng cấp (Đá Linh) • 'star' = tăng sao (tiêu trang bị cùng loại)
+    // Túi trang bị và chọn khung gắn.
+    let eqTab = 'sword', eqCtx = -1, eqLock = false, eqMode = 'lv';
     // HUB TRANG BỊ (giống hub Bảo Vật): 2 nút Tăng Cấp / Tăng Sao. Icon: giao-dien/icon/tang-cap.webp & tang-sao.webp (chưa có ảnh thì hiện chữ thay thế)
     function openEqhub() { switchScreen('eqhub'); }
     function eqGo(mode) { openEquip(undefined, undefined, mode); }
@@ -3548,41 +3533,6 @@ function addAccExp(n) {
       if (document.getElementById('hero-modal').style.display === 'flex' && detailId !== null) openHeroDetail(detailId);
       if (document.getElementById('screen-vohiep').classList.contains('active')) renderVoHiep();
     }
-    // ---- Nâng cấp trang bị bằng ĐÁ LINH (nhận ở Hang Tụ Linh) ----
-    // Cấp 1→10: Đá Xanh Lá · 11→20: Đá Tím · 21→30: Đá Đen · 31→40: Vàng · 41→50: Cam · 51→60: Đỏ · 61→70: Trắng
-    // Từ cấp 71: mỗi cấp tốn đủ 7 loại đá. Số viên (cấp đầu, kiểu NHÂN/CỘNG, hệ số) do admin chỉnh: admin.html → Trang Bị → "Đá nâng cấp trang bị".
-    const EQ_STONES = ['Đá Xanh Lá', 'Đá Tím', 'Đá Đen', 'Đá Vàng', 'Đá Cam', 'Đá Đỏ', 'Đá Trắng'];
-    // Mặc định (admin chỉnh). mode: 1 = NHÂN, 0 = CỘNG
-    const EQ_STONE_DEF = { maxLv: 100, base: [1, 1, 1, 1, 1, 1, 1], mode: [1, 1, 1, 1, 1, 1, 1], step: [2, 3, 4, 5, 6, 7, 8], allBase: 5, allMode: 1, allStep: 2 };
-    function eqStoneCfg() { try { return (typeof cfgGet === 'function' && cfgGet('equip.stone', null)) || {}; } catch (e) { return {}; } }
-    const eqNum = (v, d) => { const x = Number(v); return (v !== undefined && v !== null && v !== '' && isFinite(x)) ? x : d; };
-    const eqMaxLv = () => Math.max(1, Math.min(Math.floor(eqNum(eqStoneCfg().maxLv, EQ_STONE_DEF.maxLv)), EQUIP_MAX));
-    const eqLvCap = () => Math.min(eqMaxLv(), eqCap());
-    function eqStoneN(base, mode, step, k) { return Math.max(0, Math.round(mode === 0 ? base + step * k : base * Math.pow(step, k))); }
-    function eqStoneCost(lv) {   // đá cần để lên từ cấp lv → lv+1: [{item, n}]
-      const c = eqStoneCfg(), D = EQ_STONE_DEF, g = (o, i) => (o && typeof o === 'object') ? o[i] : undefined;
-      if (lv <= 70) {
-        const t = Math.floor((lv - 1) / 10), k = lv - 1 - t * 10;
-        return [{ item: EQ_STONES[t], n: eqStoneN(eqNum(g(c.base, t), D.base[t]), eqNum(g(c.mode, t), D.mode[t]), eqNum(g(c.step, t), D.step[t]), k) }];
-      }
-      const n = eqStoneN(eqNum(c.allBase, D.allBase), eqNum(c.allMode, D.allMode), eqNum(c.allStep, D.allStep), lv - 71);
-      return EQ_STONES.map(item => ({ item, n }));
-    }
-    const eqStoneQty = name => { const e = ((typeof gdSt === 'function' ? gdSt().kho : null) || {})[name]; return e ? (e.qty | 0) : 0; };
-    const eqStoneImg = name => { const animated = TuTienItems.html(name, 'gi-g', '16px'); if (animated) return animated; const t = (typeof HANG_TIERS !== 'undefined' ? HANG_TIERS : []).find(x => x.name === name); return t ? `<img src="giao-dien/vat-pham-game/da-linh/${t.img}.webp" alt="${name}" style="width:16px;height:auto;vertical-align:middle">` : '💎'; };
-    function eqUpgrade(id, n) {
-      const it = eqBag.find(i => i.id === id), cap = eqLvCap(); if (!it || it.lv >= cap) return;
-      const stock = {}, spent = {}; EQ_STONES.forEach(x => { stock[x] = eqStoneQty(x); spent[x] = 0; });
-      let steps = 0;
-      while (steps < n && it.lv + steps < cap) {
-        const c = eqStoneCost(it.lv + steps);
-        if (c.some(x => stock[x.item] < x.n)) break;
-        c.forEach(x => { stock[x.item] -= x.n; spent[x.item] += x.n; }); steps++;
-      }
-      if (!steps) { const c = eqStoneCost(it.lv); return scToast('Không đủ đá: cần ' + c.map(x => fmtN(x.n) + ' ' + x.item).join(', ')); }
-      const st = gdSt(); EQ_STONES.forEach(x => { if (spent[x] > 0) st.kho[x].qty -= spent[x]; }); gdSave(st);
-      it.lv += steps; eqRefresh();
-    }
     function eqMountTo(id, f) {
       const it = eqBag.find(i => i.id === id); if (!it || teamSlots[f] == null) return;
       const old = eqAt(f, it.k); if (old && old !== it) old.f = -1;    // khung đã có món cùng loại -> món cũ về túi
@@ -3598,24 +3548,48 @@ function addAccExp(n) {
     }
     function eqStarUp(id) {
       const it = eqBag.find(i => i.id === id); if (!it) return;
-      if ((it.star | 0) >= eqStarMax()) { try { scToast('Đã đạt ' + eqStarMax() + ' sao tối đa'); } catch (e) {} return; }
-      const need = eqStarCost((it.star | 0) + 1), have = skbQty(EQ_STONE);
-      if (have < need) { try { scToast('Cần ' + fmtN(need) + ' ' + EQ_STONE + ' để lên ★' + ((it.star | 0) + 1) + ' (có ' + fmtN(have) + ')'); } catch (e) {} return; }
+      if (eqStar(it) >= eqStarMax()) { try { scToast('Đã đạt ' + eqStarMax() + ' sao tối đa'); } catch (e) {} return; }
+      const need = eqStarCost(eqStar(it) + 1), have = skbQty(EQ_STONE);
+      if (have < need) { try { scToast('Cần ' + fmtN(need) + ' ' + EQ_STONE + ' để lên ★' + (eqStar(it) + 1) + ' (có ' + fmtN(have) + ')'); } catch (e) {} return; }
       if (need > 0 && !skbSpend(EQ_STONE, need)) return;
-      it.star = (it.star | 0) + 1; eqRefresh();
+      it.star = eqStar(it) + 1; eqRefresh();
     }
     function eqToggle(id) { const it = eqBag.find(i => i.id === id); if (it) { if (it.f === eqCtx) eqUnmount(id); else eqMountTo(id, eqCtx); } }
     function eqUnmount(id) { const it = eqBag.find(i => i.id === id); if (it) { it.f = -1; eqRefresh(); } }
-    // Thưởng qua ải: cộng vào túi đồ, trả về nội dung thông báo ('' nếu không có thưởng)
+    // Mỗi loại chỉ thưởng một lần. Giữ mốc đã nhận từ bản cũ.
+    function eqRewardMask() {
+      const done = localStorage.getItem('eq_reward_done') || '';
+      if (done === '2') return (1 << EQUIP.length) - 1;
+      if (done === '1') return EQUIP.reduce((mask, item, i) => item.legacy ? mask | (1 << i) : mask, 0);
+      return done.startsWith('stage1:') ? Number(done.slice(7)) || 0 : 0;
+    }
+    function eqRewardPreview(stage, battle) {
+      if (stage !== EQ_REWARD_STAGE) return '';
+      const mask = eqRewardMask(), index = battle - 1;
+      const item = mask & (1 << index) ? '' : '<br>🎁 Thắng bàn: ' + EQUIP[index].name + ' ★1';
+      const bonus = battle === EQ_REWARD_BOARDS && !(mask & (1 << EQ_REWARD_BOARDS))
+        ? '<br>🎁 Hoàn thành Ải 1: ' + EQUIP[EQ_REWARD_BOARDS].name + ' ★1' : '';
+      return item + bonus;
+    }
     function grantStageReward(stage, battle) {
-      if (stage !== EQ_REWARD.stage || battle !== EQ_REWARD.battle) return '';
-      let done = false; try { done = localStorage.getItem('eq_reward_done') === '1'; } catch (e) {}
-      if (EQ_REWARD.once && done) return '';
-      let id = eqBag.reduce((m, i) => Math.max(m, i.id), 0);
-      EQUIP.forEach(e => { for (let n = 0; n < EQ_REWARD.each; n++) eqBag.push({ id: ++id, k: e.k, lv: EQ_REWARD.startLv, f: -1 }); });
-      try { localStorage.setItem('eq_reward_done', '1'); } catch (e) {}
+      if (stage !== EQ_REWARD_STAGE || !Number.isInteger(battle) || battle < 1 || battle > EQ_REWARD_BOARDS) return '';
+      let mask = eqRewardMask();
+      let id = eqBag.reduce((max, item) => Math.max(max, item.id), 0);
+      const grant = index => {
+        const bit = 1 << index;
+        if (mask & bit) return '';
+        const type = EQUIP[index];
+        eqBag.push({ id: ++id, k: type.k, lv: 1, star: 1, f: -1 });
+        mask |= bit;
+        return type.name + ' ★1';
+      };
+      const item = grant(battle - 1);
+      // Các bàn PvE mở tuần tự, nên đã qua Bàn 9 thì cũng đã qua 1–8.
+      const bonus = battle === EQ_REWARD_BOARDS && isCleared(stage, battle - 1) ? grant(EQ_REWARD_BOARDS) : '';
+      if (!item && !bonus) return '';
       eqSave();
-      return `\n\n🎁 Nhận thưởng vào Túi đồ: ${EQ_REWARD.each} Mũ, ${EQ_REWARD.each} Áo, ${EQ_REWARD.each} Kiếm, ${EQ_REWARD.each} Giày!`;
+      localStorage.setItem('eq_reward_done', 'stage1:' + mask);
+      return (item ? '\n🎁 Thưởng bàn: ' + item : '') + (bonus ? '\n🎁 Hoàn thành Ải 1: ' + bonus : '');
     }
     function eqRowCss() {   // nút Tăng / Tối đa / Tăng sao của trang bị nằm hàng riêng dưới thẻ, rộng hết bề ngang (không ảnh hưởng thẻ Bảo Vật / Linh Thú)
       if (document.getElementById('eq-row-css')) return;
@@ -3637,17 +3611,8 @@ function addAccExp(n) {
       eqRowCss();
       const e = eqType(eqTab);
       document.getElementById('eq-pills').innerHTML = '';   // Viên Thể Lực chỉ nằm trong Túi Đồ
-      const ttl = document.getElementById('eq-title'); if (ttl) ttl.textContent = eqLock ? '🎒 Trang Bị' : eqMode === 'star' ? '⭐ Tăng Sao Trang Bị' : '⬆️ Tăng Cấp Trang Bị';
-      document.getElementById('eq-sub').innerHTML = eqLock
-        ? `Chọn ${e.name} gắn vào Khung ${eqCtx + 1}. Tướng đứng ở khung nào thì nhận chỉ số của khung đó.`
-        : eqMode === 'star'
-        ? `<div class="management-resource">${gdIco(EQ_STONE, '🪨')} <span>${EQ_STONE} đang có</span><b>${fmtN(skbQty(EQ_STONE))}</b></div>
-           <details class="management-help"><summary>Cách tăng sao</summary><ul>
-             <li>Dùng ${EQ_STONE} để tăng 1 sao, tối đa ${eqStarMax()} sao.</li>
-             <li>Mỗi sao tăng ${Math.round(eqStarAdd() * 100)}% chỉ số gốc, mỗi cấp tăng ${Math.round(eqLvAdd() * 100)}%.</li>
-             <li>Nhận ${EQ_STONE} từ ải sau hoặc quà hằng ngày.</li>
-           </ul></details>`
-        : `Cấp acc ${accLevel} → trang bị nâng tối đa tới cấp ${eqLvCap()} (vượt Ải nhận EXP để lên cấp acc). Nâng cấp tốn Đá Linh từ Hang Tụ Linh. Gắn vào khung nào thì tướng đứng ở khung đó được cộng chỉ số.`;
+      const ttl = document.getElementById('eq-title'); if (ttl) ttl.textContent = 'Trang Bị';
+      document.getElementById('eq-sub').textContent = eqLock ? 'Chọn ' + e.name + ' gắn vào Khung ' + (eqCtx + 1) + '.' : 'Chọn trang bị để xem chỉ số theo sao.';
       const frBtn = f => {
         const h=f>=0 && teamSlots[f]!=null ? heroById(teamSlots[f]) : null;
         const label=f>=0 ? 'Khung '+(f+1) : 'Túi đồ';
@@ -3662,20 +3627,14 @@ function addAccExp(n) {
         : (eqFrameSel >= 0 ? EQUIP.map(x => eqAt(eqFrameSel, x.k)).filter(Boolean) : EQUIP.reduce((o, x) => o.concat(eqBag.filter(i => i.k === x.k && i.f < 0).sort((a, b) => a.id - b.id)), []));
       let html = list.map(it => {
         const e = eqType(it.k);
-        const cap = eqLvCap(), max = it.lv >= cap, fr = it.f;
-        const starMode = !eqLock && eqMode === 'star', sMax = eqStarMax(), stNeed = eqStarCost((it.star | 0) + 1), stHave = skbQty(EQ_STONE), canStar = (it.star | 0) < sMax && stHave >= stNeed;
-        const cst = (max || starMode) ? [] : eqStoneCost(it.lv), canUp = !max && !cst.some(x => eqStoneQty(x.item) < x.n);
-        const costHtml = starMode
-          ? ((it.star | 0) >= sMax ? '' : `<div class="ts-cost"><div title="${EQ_STONE}" style="color:${stHave >= stNeed ? '#bbf7d0' : '#f87171'}">${gdIco(EQ_STONE, '🪨')}<div>${fmtN(stHave)}/${fmtN(stNeed)}</div><div>→ ★${(it.star | 0) + 1}</div></div></div>`)
-          : (max ? '' : `<div class="ts-cost">${cst.map(x => { const have = eqStoneQty(x.item); return `<div title="${x.item}" style="color:${have >= x.n ? '#bbf7d0' : '#f87171'}">${eqStoneImg(x.item)}<div>${fmtN(have)}/${fmtN(x.n)}</div></div>`; }).join('')}</div>`);
+        const fr = it.f;
         const hero = (fr >= 0 && teamSlots[fr] != null) ? heroById(teamSlots[fr]) : null;
         const act = eqLock ? `eqToggle(${it.id})` : `frPick('eq',${it.id})`;
-        return `<div class="ts-row eq-row"><div class="ts-ico"><div class="ts-em">${e.icon}</div><div class="ts-nm">${e.name} ${rank(it)}</div></div><div class="ts-link">🔗</div>${frSlot(fr, act, `eqUnmount(${it.id})`)}` +
-          `<div class="ts-st"><b>Cấp ${it.lv}/${cap}${max ? (it.lv >= eqMaxLv() ? ' (tối đa)' : ' 🔒') : ''}</b><div style="color:#fbbf24">★${it.star | 0}/${sMax}</div><div>Gốc ${fmtN(e.per)} ${e.label} • ★ +${Math.round(eqStarAdd() * 100)}% • Cấp +${Math.round(eqLvAdd() * 100)}%</div><div>Hiện +${fmtN(eqVal(it))} ${e.label}</div>` +
-          `<div class="ts-cnt">${fr < 0 ? '📦 Trong túi đồ' : `Khung ${fr + 1}${hero ? ' – ' + hero.name : ' (trống)'}`}</div></div>` + costHtml +
-          `<div class="ts-btns">${starMode ? `<button class="btn-attack" style="background:linear-gradient(180deg,#a855f7,#6b21a8)" ${canStar ? '' : 'disabled'} onclick="eqStarUp(${it.id})">⭐ Tăng sao</button>` : `<button class="btn-attack" ${canUp ? '' : 'disabled'} onclick="eqUpgrade(${it.id},1)">Tăng</button><button class="btn-close-battle" ${canUp ? '' : 'disabled'} onclick="eqUpgrade(${it.id},${eqMaxLv()})">Tối đa</button>`}</div></div>`;
+        return `<div class="ts-row eq-row"><div class="ts-ico"><div class="ts-em">${eqItemIcon(it)}</div><div class="ts-nm">${e.name} ${rank(it)}</div></div>${frSlot(fr, act, `eqUnmount(${it.id})`)}
+          <div class="ts-st"><b>★${eqStar(it)}/${eqStarMax()}</b><div>+${fmtN(eqVal(it))} ${e.label}</div>
+          <div class="ts-cnt">${fr < 0 ? 'Trong túi đồ' : `Khung ${fr + 1}${hero ? ' – ' + hero.name : ''}`}</div></div></div>`;
       }).join('');
-      if (!list.length) html = `<div class="eq-empty">${eqBag.length ? (eqLock ? `Chưa có ${e.name} nào.` : eqFrameSel >= 0 ? `Khung ${eqFrameSel + 1} chưa mặc trang bị nào.` : 'Túi đồ không có trang bị nào đang tháo.') : `🎒 Túi đồ trống.<br>Thắng <b>Ải ${EQ_REWARD.stage} - Bàn ${EQ_REWARD.battle}</b> để nhận ${EQ_REWARD.each} Mũ, ${EQ_REWARD.each} Áo, ${EQ_REWARD.each} Kiếm, ${EQ_REWARD.each} Giày.`}</div>`;
+      if (!list.length) html = `<div class="eq-empty">${eqBag.length ? (eqLock ? `Chưa có ${e.name} nào.` : eqFrameSel >= 0 ? `Khung ${eqFrameSel + 1} chưa mặc trang bị nào.` : 'Túi đồ không có trang bị nào đang tháo.') : `🎒 Túi đồ trống.<br>Thắng từng bàn <b>Ải 1</b> để nhận trang bị.`}</div>`;
       if (eqLock) html += `<div class="md-acts"><button class="btn-close-battle" onclick="openEquip('${eqTab}')">Xem toàn bộ túi đồ</button></div>`;
       document.getElementById('eq-body').innerHTML = html;
     }
@@ -3747,7 +3706,7 @@ function addAccExp(n) {
         rows = `<div class="up-r"><span>Phẩm chất</span><b>${qn(p.ql)}</b><b class="${maxed ? '' : 'up'}">${qn(np.ql)}</b></div>` + row('Kỹ năng', 'Lv ' + p.sk, 'Lv ' + p.sk) + row('Hiệu lực tuyệt kỹ', eff(p.sk, p.ql), eff(np.sk, np.ql)) + row('Tuyệt kỹ', HERO_ULT_NAME[upgId] || 'Tuyệt Kỹ', HERO_ULT_NAME[upgId] || 'Tuyệt Kỹ');
       } else {
         const f = (k, fn) => row(k[0], (fn || fmtN)(cs[k[1]]), (fn || fmtN)(ns[k[1]]));
-        rows = row('Cấp', p.lv, np.lv) + [['HP', 'hp'], ['Công', 'atk'], ['Thủ', 'def'], ['Tốc', 'spd'], ['Bạo', 'crit'], ['Bạo Sát', 'critDmg'], ['Bền', 'tough'], ['Chuẩn', 'acc'], ['Né', 'dodge'], ['Phá giáp', 'pierce'], ['Đỡ đòn', 'block']].map(k => f(k, k[1] === 'block' ? (v => tsFmt(v) + '%') : (v => (k[1] === 'hp' || k[1] === 'atk' || k[1] === 'def' || k[1] === 'pierce') ? fmtN(v) : tsFmt(v)))).join('');
+        rows = row('Cấp', p.lv, np.lv) + [['HP', 'hp'], ['Công', 'atk'], ['Thủ', 'def'], ['Tốc', 'spd'], ['Bạo', 'crit'], ['Bạo Sát', 'critDmg'], ['Bền', 'tough'], ['Chuẩn', 'acc'], ['Né', 'dodge'], ['Phá giáp', 'pierce'], ['Đỡ đòn', 'block']].map(k => f(k, k[1] === 'block' ? blockDisplay : (v => (k[1] === 'hp' || k[1] === 'atk' || k[1] === 'def' || k[1] === 'pierce') ? fmtN(v) : tsFmt(v)))).join('');
       }
       const art = (star, cls) => `<div class="up-hero ${cls}"><div class="up-fig">${(typeof seqAvatarHTML === 'function' && seqAvatarHTML(h.id, '78px')) || (h.body ? `<img src="${h.body}" alt="${h.name}">` : heroIcon(h))}</div><div class="up-plat"></div><div class="up-stars">${heroStarsHTML(star, { off: true, bigPx: 15 })}</div></div>`;
       let cost = '', btns = '';
@@ -4176,15 +4135,17 @@ function addAccExp(n) {
     // ===== HỆ THỐNG TÍNH SÁT THƯƠNG =====
     // • Trúng: Chuẩn của người đánh ≥ Né của mục tiêu + 200 (Né = 0 vẫn cần Chuẩn 200). Trượt: không mất máu nhưng hiệu ứng của chiêu vẫn dính.
     // • 1 tia gồm 3 loại sát thương riêng: Công − Thủ • (Bạo − Bền) × Bạo Sát • Phá giáp (bỏ qua mọi giáp).
-    // • Đỡ đòn (%) giảm sát thương Công và Bạo (không giảm Phá giáp).  Bạo và Phá giáp là sát thương riêng, cố định mỗi tia, không nhân theo Công hay hệ số chiêu.
+    // • Điểm Đỡ đòn giảm sát thương Công và Bạo (không giảm Phá giáp).  Bạo và Phá giáp là sát thương riêng, cố định mỗi tia, không nhân theo Công hay hệ số chiêu.
     let HIT_GAP = 200, MIN_DMG_PCT = 0.1;   // admin chỉnh: skill.HIT_GAP / skill.MIN_DMG_PCT
     cfgOnApply(() => { HIT_GAP = cfgNum('skill.HIT_GAP', 200); MIN_DMG_PCT = cfgNum('skill.MIN_DMG_PCT', 0.1); });   // sát thương Công tối thiểu 10% (tránh đánh vào giáp quá cao mà chỉ còn 1)
     const missed = (u, t) => (u.acc || 0) - (t.dodge || 0) < HIT_GAP;
     const dodgeChance = (t, u) => missed(u, t) ? 100 : 0;   // dùng cho chiêu chỉ né được
+    const blockDamageFactor = points => 100 / (100 + Math.max(0, points || 0));
+    const blockDisplay = points => `${tsFmt(points || 0)} điểm · giảm ${tsFmt((1 - blockDamageFactor(points)) * 100)}%`;
     function calcDmg(u, t, raw) {
-      const keep = 1 - Math.min(100, Math.max(0, t.block || 0)) / 100;
+      const keep = blockDamageFactor(t.block);
       return {
-        main: keep <= 0 ? 0 : Math.max(1, Math.round(Math.max(raw * MIN_DMG_PCT, raw - (t.def || 0)) * keep)),   // Đỡ đòn 100% = miễn hẳn sát thương Công (trước vẫn bị tối thiểu 1)
+        main: Math.max(1, Math.round(Math.max(raw * MIN_DMG_PCT, raw - (t.def || 0)) * keep)),
         crit: Math.round(Math.max(0, (u.crit || 0) - (t.tough || 0)) * (u.critDmg || 0) * keep),
         pierce: Math.round(u.pierce || 0) };
     }
@@ -5150,20 +5111,16 @@ async function taDeUlt(u, tok) {
       const shake = () => { f.classList.add('screen-shake'); setTimeout(() => f.classList.remove('screen-shake'), 130); };
       return { f, box, W: f.clientWidth, H: f.clientHeight, made, es, as, box0, mk, ring, shake, base: 'translate(-50%,-50%)' };
     }
-    // Đổi 1 chỉ số theo % hiện có (âm = giảm). Chỉ số "block" (Đỡ đòn %) không vượt 100.
+    // Đổi một chỉ số theo tỷ lệ hiện có (âm = giảm).
     function pctMod(t, k, pct, turns, kind, tag) {
       if (typeof t[k] !== 'number' || !isFinite(t[k])) return 0;
-      let d = Math.round(t[k] * pct); if (k === 'block' && d > 0) d = Math.min(d, 100 - (t.block || 0));
+      let d = Math.round(t[k] * pct);
       if (k === 'atk' && d < 0) d = Math.max(d, -(t.atk - 1));
       addMod(t, k, d, turns, kind, tag); return d;
     }
-    // Đổi ĐỠ ĐÒN theo ĐIỂM % (Đỡ đòn vốn đã là %: +100% = +100 điểm, tối đa 100). KHÔNG dùng pctMod cho Đỡ đòn: pctMod nhân với giá trị hiện có, mà đa số tướng Đỡ đòn = 0 → +0 (không buff, không hiện icon).
+    // Cấu hình kỹ năng dùng phân số, 1 tương ứng 100 điểm Đỡ đòn.
     function blockMod(t, frac, turns, kind, tag) {
-      let d = Math.round(frac * 100);
-      if (d > 0) {
-        const current = t.mods?.find(m => m.k === 'block' && m.tag === tag)?.d || 0;
-        d = Math.max(0, Math.min(d, 100 - ((t.block || 0) - current)));
-      }
+      const d = Math.round(frac * 100);
       if (d) addMod(t, 'block', d, turns, kind, tag); return d;
     }
     const sayLater = (t, txt, ms) => {
@@ -7755,9 +7712,9 @@ GP.add(TM_SWORD_IMG, 2);
         at(300, () => {
           as0.forEach(a => {
             if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; }
-            blockMod(a, TM_BLOCK_UP, TM_TURNS, 'buff', 'tm:blk'); floatText(a, '🛡️ ĐỠ ĐÒN +' + Math.round(TM_BLOCK_UP * 100) + '%');
+            blockMod(a, TM_BLOCK_UP, TM_TURNS, 'buff', 'tm:blk'); floatText(a, '🛡️ ĐỠ ĐÒN +' + Math.round(TM_BLOCK_UP * 100) + ' điểm');
           });
-          es0.forEach(e => { blockMod(e, -TM_BLOCK_DOWN, TM_TURNS, 'debuff', 'tm:blkd'); sayLater(e, '🛡️ ĐỠ ĐÒN -' + Math.round(TM_BLOCK_DOWN * 100) + '%', 250); });
+          es0.forEach(e => { blockMod(e, -TM_BLOCK_DOWN, TM_TURNS, 'debuff', 'tm:blkd'); sayLater(e, '🛡️ ĐỠ ĐÒN -' + Math.round(TM_BLOCK_DOWN * 100) + ' điểm', 250); });
           refreshPanel();
         });
         // 3. Lao qua đội địch (khung 7-14)
@@ -7879,7 +7836,7 @@ GP.add(TM_SWORD_IMG, 2);
         u.el.animate([{ filter: 'drop-shadow(0 0 0 #60a5fa)' }, { filter: 'drop-shadow(0 0 8px #60a5fa)' }, { filter: 'drop-shadow(0 0 0 #60a5fa)' }], { duration: Math.max(1, seqT(900)) });
         // 1. Trước khi ra đòn: bản thân +Phá giáp, toàn địch -Đỡ đòn
         if (noBuff(u)) floatText(u, '🚫 KHÓA TĂNG PHÚC'); else { addMod(u, 'pierce', DY_PIERCE, DY_PIERCE_TURNS, 'buff', 'dy:pierce'); floatText(u, '🗡️ +' + fmtN(DY_PIERCE) + ' Phá giáp'); }
-        es0.forEach(e => { if (!e.alive) return; blockMod(e, -DY_BLOCK_DOWN, DY_TURNS, 'debuff', 'dy:blk'); sayLater(e, '🛡️ ĐỠ ĐÒN -' + Math.round(DY_BLOCK_DOWN * 100) + '%', 250); });
+        es0.forEach(e => { if (!e.alive) return; blockMod(e, -DY_BLOCK_DOWN, DY_TURNS, 'debuff', 'dy:blk'); sayLater(e, '🛡️ ĐỠ ĐÒN -' + Math.round(DY_BLOCK_DOWN * 100) + ' điểm', 250); });
         refreshPanel();
         // 2. Lao xuyên đội địch tới mục tiêu (khung 0-4)
         u.el.animate([{ transform: base }, { transform: go }], { duration: seqT(DASH) || 1, easing: 'cubic-bezier(.45,0,.85,.55)', fill: 'forwards' });
@@ -9357,7 +9314,7 @@ async function sonTinhUlt(u,tok) {
 /* === linh-danh-thue (tuyệt kỹ Lính Đánh Thuê) === */
 /* LÍNH ĐÁNH THUÊ (id 63917, tướng công kích): TRƯỚC khi ra đòn (luật: cộng thêm → giảm → sát thương):
      • bản thân +LDT_PIERCE_UP (50000) Phá giáp trong LDT_TURNS (2) hiệp (addMod: cộng điểm, không phải %)
-     • toàn địch GIẢM LDT_DEF_DOWN (50%) Thủ (pctMod) và LDT_BLOCK_DOWN (50 điểm %) Đỡ đòn (blockMod) trong LDT_TURNS (2) hiệp
+     • toàn địch GIẢM LDT_DEF_DOWN (50%) Thủ (pctMod) và LDT_BLOCK_DOWN (50 điểm) Đỡ đòn (blockMod) trong LDT_TURNS (2) hiệp
    → Lính Đánh Thuê QUỲ GỐI nạp đạn cối (SEQ.ltUlt, 1 khung) và giữ dáng đó suốt ulti.
    → TRỰC THĂNG (heros/linh-danh-thue/linh-danh-thue-may-bay.webp) bay vào, đậu trên trời PHÍA ĐỊCH rồi quét ngang thả LDT_BOMBS (36) quả bom (…-bom.webp)
      rơi đầu chúc xuống khắp đội địch; mỗi quả chạm đất nổ 1 cục lửa nhỏ.
@@ -9421,7 +9378,7 @@ async function linhDanhThueUlt(u, tok) {
     cast.show(0);
     cast.el.animate([{ filter: 'brightness(1.8)' }, { filter: 'brightness(1)' }], { duration: seqT(300) || 1 });
     at(T_END, () => cast.end());
-    // 2. TRƯỚC khi ra đòn: cộng thêm (bản thân +50000 Phá giáp) rồi giảm (toàn địch -50% Thủ, -50% Đỡ đòn)
+    // 2. TRƯỚC khi ra đòn: cộng thêm (bản thân +50000 Phá giáp) rồi giảm (toàn địch -50% Thủ, -50 điểm Đỡ đòn)
     at(300, () => {
       if (noBuff(u)) floatText(u, '🚫 KHÓA TĂNG PHÚC');
       else { addMod(u, 'pierce', LDT_PIERCE_UP, LDT_TURNS, 'buff', 'ldt:pierce'); sayLater(u, '🛡️ PHÁ GIÁP +' + fmtN(LDT_PIERCE_UP)); }
@@ -9431,7 +9388,7 @@ async function linhDanhThueUlt(u, tok) {
       es0.forEach(e => {
         if (!e.alive) return;
         pctMod(e, 'def', -LDT_DEF_DOWN, LDT_TURNS, 'debuff', 'ldt:def'); blockMod(e, -LDT_BLOCK_DOWN, LDT_TURNS, 'debuff', 'ldt:block');
-        sayLater(e, '💔 THỦ -' + Math.round(LDT_DEF_DOWN * 100) + '%', 250); sayLater(e, '💔 ĐỠ ĐÒN -' + Math.round(LDT_BLOCK_DOWN * 100) + '%', 850);
+        sayLater(e, '💔 THỦ -' + Math.round(LDT_DEF_DOWN * 100) + '%', 250); sayLater(e, '💔 ĐỠ ĐÒN -' + Math.round(LDT_BLOCK_DOWN * 100) + ' điểm', 850);
       });
       refreshPanel();
     });
@@ -9640,7 +9597,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
         if (noBuff(ally)) { floatText(ally, '🚫 KHÓA TĂNG PHÚC'); continue; }
         blockMod(ally, block, QY_TURNS, 'buff', 'qa:blk');
         addMod(ally, 'regen', per, QY_TURNS, 'buff', 'qa:regen');
-        floatText(ally, '🛡️ ĐỠ ĐÒN +' + Math.round(block * 100) + '%');
+        floatText(ally, '🛡️ ĐỠ ĐÒN +' + Math.round(block * 100) + ' điểm');
         sayLater(ally, '💚 HỒI MÁU ' + fmtN(per) + '/hiệp', 350);
       }
       for (const enemy of foesOf(u)) {
@@ -10121,7 +10078,7 @@ cfgOnApply(() => {
         return { h, hp: Math.round(num(m.hp)), atk: Math.round(num(m.atk)), def: Math.round(num(m.def)), spd: num(m.spd) || h.spd, dodge: num(m.dodge), acc: num(m.acc), crit: num(m.crit), critDmg: num(m.critDmg), tough: num(m.tough), pierce: num(m.pierce), tia: Math.max(1, Math.floor(num(m.tia)) || h.tia || 1), block: num(m.block), heal: Math.max(0, Math.round(num(m.heal))), sk: pvpSnapshotSkill(h.id, m), star: Math.max(1, num(m.star)), cpTier: cpClamp(m.cpTier) };
       }).filter(Boolean);
       if (!stats.length) return null;
-      return { real: true, beast: ttBeast(x.beast) ? x.beast : '', pt: ttBeast(x.beast) && Array.isArray(x.pt) ? x.pt.slice(0, 20).filter(p => p && TT_PT.includes(p.n)).map(p => ({ n: p.n, v: num(p.v), pts: !!p.pts })) : [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
+      return { real: true, beast: ttBeast(x.beast) ? x.beast : '', pt: ttBeast(x.beast) && Array.isArray(x.pt) ? x.pt.slice(0, 20).filter(p => p && (TT_PT.includes(p.n) || TT_PT_META[p.n])).map(p => ({ n: p.n, v: num(p.v), pts: !!p.pts, q: p.q, inn: !!p.inn })) : [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
                name: pvCleanName(x.name) || 'Người chơi', lvl: Math.max(1, Math.floor(num(x.lvl)) || 1), power: stats.reduce((a, s) => a + unitPower(s), 0) };
     }
     const pvpKeyOf = d => { const v = d.data().rank; return (typeof v === 'number' && isFinite(v)) ? v : 1e9; };
@@ -10697,7 +10654,7 @@ cfgOnApply(() => {
       return luanState.boss.map(id => {
         const h = heroById(id), b = Object.assign({}, h, HERO_DEFAULTS[id]), sc = v => r1((Number(v) || 0) * m);
         return { h, hp: Math.round(hp * m), atk: Math.round(atk * m), def: Math.round(def * m), spd: sc(b.spd), dodge: sc(b.dodge), acc: sc(b.acc), crit: sc(b.crit), critDmg: sc(b.critDmg),
-                 tough: sc(b.tough), pierce: sc(b.pierce), block: Math.min(100, sc(b.block)), heal: sc(b.heal), tia: Math.max(1, Math.floor(b.tia || 1)),
+                 tough: sc(b.tough), pierce: sc(b.pierce), block: sc(b.block), heal: sc(b.heal), tia: Math.max(1, Math.floor(b.tia || 1)),
                  sk: 1, cpTier: tier, star: 5 };
       });
     }
@@ -12288,9 +12245,8 @@ let G2_RESET_DAYS = [1, 4];   // ngày boss hồi đầy (0 = Chủ nhật … 6
 let GD_DROPS_LOW = GD_DROPS_LOW_DEF, GD_DROPS_HIGH = GD_DROPS_HIGH_DEF;
 const GD_SKILL_UNLOCK = GD_UNLOCK_DEF.slice(), GD_SKILL_MAX = [Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity];   // Lò Luyện Hỏa: nâng cấp không giới hạn
 const GD_ICO = {};
-const GD_ICO2 = { 'Đá Đỏ': 'giao-dien/vat-pham-game/da-linh/da-do' };
 const GD_ICO_FULL = { 'Thẻ Chiêu Mộ Sơ Cấp': 'giao-dien/vat-pham-game/so-cap.png', 'Thẻ Chiêu Mộ Cao Cấp': 'giao-dien/vat-pham-game/cao-cap.png', 'Bí Tịch': 'giao-dien/vat-pham-game/ky-nang/bi-tich.png', 'Yếu Quyết': 'giao-dien/vat-pham-game/ky-nang/yeu-quyet.png', 'Vô Tự Thiên Thư': 'giao-dien/vat-pham-game/ky-nang/vo-tu-thien-thu.png', 'Bí Kíp': 'giao-dien/vat-pham-game/ky-nang/bi-kip.png' };   // ảnh có đường dẫn đầy đủ (kể cả đuôi file)
-function gdIco(name, ico) { const animated = TuTienItems.html(name); if (animated) return animated; const generated = ItemIcons.src(name); if (generated) return `<img class="gi" src="${generated}" alt="${name}" onerror="this.style.display='none'">`; if (GD_ICO_FULL[name]) return `<img class="gi" src="${GD_ICO_FULL[name]}" alt="${name}">`; if (typeof DAN_IMG !== 'undefined' && DAN_IMG[name]) return DAN_IMG[name]; if (String(name).indexOf('Đào Tiên') === 0) return IC_PEACH; if (GD_ICO2[name]) return `<img class="gi" src="${GD_ICO2[name]}.webp" alt="${name}">`; const f = GD_ICO[name] || (String(name).indexOf('Châu ') === 0 ? 'chau' : ''); return f ? `<img class="gi" src="${'giao-dien/vat-pham-game/bang/' + f + '.webp'}" alt="${name}">` : ico; }
+function gdIco(name, ico) { const animated = TuTienItems.html(name); if (animated) return animated; const generated = ItemIcons.src(name); if (generated) return `<img class="gi" src="${generated}" alt="${name}" onerror="this.style.display='none'">`; if (GD_ICO_FULL[name]) return `<img class="gi" src="${GD_ICO_FULL[name]}" alt="${name}">`; if (typeof DAN_IMG !== 'undefined' && DAN_IMG[name]) return DAN_IMG[name]; if (String(name).indexOf('Đào Tiên') === 0) return IC_PEACH; const f = GD_ICO[name] || (String(name).indexOf('Châu ') === 0 ? 'chau' : ''); return f ? `<img class="gi" src="${'giao-dien/vat-pham-game/bang/' + f + '.webp'}" alt="${name}">` : ico; }
 function gdSt() {
   const s = loadJSON('guild_state');
   s.kho = s.kho || {}; [['Quỷ Linh', 'Dị Linh']].forEach(p => { if (s.kho[p[0]]) { s.kho[p[1]] = s.kho[p[1]] || { ico: s.kho[p[0]].ico, qty: 0 }; s.kho[p[1]].qty += s.kho[p[0]].qty; delete s.kho[p[0]]; } });
@@ -13917,23 +13873,14 @@ cfgOnApply(() => {
 });
 const TT_QPCT = () => [TT_P.pct1, TT_P.pct2, TT_P.pct3, TT_P.pct4, TT_P.pct5, TT_P.pct6, TT_P.pct7];   // % Tốc của bậc 1..7
 const TT_PT = ['Huyết Bạo', 'Ngự Thuẫn', 'Hoạt Khí', 'Cường Công', 'Sát Lục', 'Thần Huyết', 'Tái Sinh', 'Thần Thuẫn', 'Chiến Thuẫn', 'Bá Thuẫn', 'Bạo Nộ', 'Bạo Tức', 'Tinh Chuẩn', 'Cấp Tốc', 'Ẩn Thân', 'Kích Sát', 'Kích Phá', 'Đẩy Lui', 'Trợ Thuẫn', 'Tàn Ảnh', 'Kỳ Thuẫn', 'Thần Tốc', 'Trợ Tốc', 'Hộ Tốc', 'Gia Tốc', 'Hộ Thuẫn'];
-const TT_PT_ICO = ['🩸', '🛡️', '💠', '⚔️', '🗡️', '❤️‍🔥', '💚', '🔰', '🧱', '🐯', '💪', '⚡', '🎯', '🏃', '🌫️', '🔪', '👹', '💨', '🛡️', '👤', '☯️', '👢', '👟', '👞', '🥾', '🛡️'];
 const TT_QC = ['#C0C0C0', '#22C55E', '#3B82F6', '#A855F7', '#F97316', '#EF4444', '#FFD700'], TT_FEED = { 'Thú Hồn': 100, 'Thú Linh': 500 };
-/* ===== PHỤ THỂ MỚI: 8 loại × 7 bậc = 56 phụ thể (ảnh: giao-dien/icon-phuthe/<slug>-<bậc>.webp) =====
-   Bậc 1..7 = viền xanh lá, xanh dương, tím, cam, đỏ, bạc, vàng.
-   • 5 loại TỐC (+5%…+35% Tốc, admin: pct1..pct7): Thần Tốc → Kỹ năng • Hộ Tốc → Thủ • Cấp Tốc → Công kích • Trợ Tốc → Hỗ trợ • Gia Tốc → Trị liệu.
-   • 3 loại THUẪN (+30%…+300% HP, admin: hpct1..hpct7): Thần Thuẫn → TẤT CẢ • Hộ Thuẫn → Thủ • Trợ Thuẫn → Hỗ trợ.
-   Muốn thêm loại mới: thêm 1 dòng vào TT_SLOT_PT + thêm tên vào TT_PT (+ icon) + TT_ROLE_FX (thanthu-battle.js) + bỏ đủ 7 ảnh vào icon-phuthe. */
+// Tên Phụ Thể bản cũ vẫn dùng để đọc dữ liệu đã lưu.
 const TT_SLOT_PT_OLD = [
   { n: 'Thần Tốc', slug: 'than-toc', role: 'skill', stat: 'spd' }, { n: 'Hộ Tốc', slug: 'ho-toc', role: 'tank', stat: 'spd' }, { n: 'Cấp Tốc', slug: 'cap-toc', role: 'atk', stat: 'spd' },
   { n: 'Trợ Tốc', slug: 'tro-toc', role: 'sup', stat: 'spd' }, { n: 'Gia Tốc', slug: 'gia-toc', role: 'heal', stat: 'spd' },
   { n: 'Thần Thuẫn', slug: 'than-thuan', role: 'all', stat: 'hp' }, { n: 'Hộ Thuẫn', slug: 'ho-thuan', role: 'tank', stat: 'hp' }, { n: 'Trợ Thuẫn', slug: 'tro-thuan', role: 'sup', stat: 'hp' }
 ];
-/* ===== PHỤ THỂ 385 = 11 chỉ số × 5 hệ × 7 phẩm chất (thay hệ 56 phụ thể cũ) =====
-   • Mỗi ô phụ thể vẫn lưu { n: tên phụ thể, q: bậc 1..7 } như cũ (bản lưu cũ không hỏng). ID đầy đủ: PHU_THE_LIST[i].id = <loại>_<hệ 1-5>_<bậc 1-7>
-   • Phụ thể chỉ cộng % cho tướng ĐÚNG HỆ (Hỗ trợ / Công kích / Trị liệu / Hộ vệ = Thủ / Kỹ năng); % của nhiều phụ thể CỘNG DỒN đủ, không giảm, không nhân chồng (xem ttBonus).
-   • Ảnh: giao-dien/icon-phuthe/<thư mục>/<Phẩm chất> - <Tên>.png  (thiếu ảnh thì tự hiện emoji thay thế, game không lỗi).
-   • Phụ thể cũ (Thần Tốc, Thần Thuẫn...) vẫn đọc được để không mất đồ đã có, nhưng KHÔNG còn xuất hiện khi Tẩy / trong Danh Sách. */
+// Phụ Thể lưu theo tên gốc và bậc, độc lập với tên file ảnh.
 const PHU_THE_PHAM_CHAT = [
   { bac: 1, ten: "Phàm phẩm", mau: "#C0C0C0" }, { bac: 2, ten: "Linh phẩm", mau: "#22C55E" }, { bac: 3, ten: "Huyền phẩm", mau: "#3B82F6" },
   { bac: 4, ten: "Địa phẩm", mau: "#A855F7" }, { bac: 5, ten: "Thiên phẩm", mau: "#F97316" }, { bac: 6, ten: "Tiên phẩm", mau: "#EF4444" }, { bac: 7, ten: "Thần phẩm", mau: "#FFD700" }
@@ -13964,13 +13911,43 @@ const PHU_THE_DATA = {
   doDon: { chiSo: "Đỡ Đòn", stat: 'block', thuMuc: "do-don", ten: ["Hộ Mệnh Hộ", "Chiến Hồn Hộ", "Hộ Sinh Hộ", "Kim Cương Hộ", "Ngự Pháp Hộ"],
     thongSo: [[1, 0.5, 1, 1.5, 0.5], [2, 1, 2, 3, 1], [3, 1.5, 3, 5, 2], [4, 2, 4, 7, 3], [6, 3, 6, 10, 4], [8, 4, 8, 13, 6], [10, 6, 11, 18, 8]] }
 };
-// 385 phụ thể đầy đủ (id, tên, hệ, phẩm chất, giá trị, đường dẫn ảnh) — dùng để tra cứu / hiển thị
+const TT_PT_IMAGE_ROOT = "giao-dien/vat-pham-game/phu-the/";
+// Các nhóm có tên PNG khác tên hiển thị. Mỗi mảng đi từ bậc 1 đến 7.
+const TT_PT_IMAGE_FILES = {
+  "Thiên Mệnh Nhẫn": ["bao-sat/pham-pham-thien-menh-nhan.png","bao-sat/linh-pham-thien-menh-nhan.png","bao-sat/huyen-pham-thien-menh-nhan.png","bao-sat/dia-pham-thien-menh-nhan.png","bao-sat/thien-pham-thien-menh-nhan.png","bao-sat/tien-pham-thien-menh-nhan.png","bao-sat/than-pham-thien-menh-nhan.png"],
+  "Thí Thần Nhẫn": ["bao-sat/pham-pham-thi-than-nhan.png","bao-sat/linh-pham-thi-than-nhan.png","bao-sat/huyen-pham-thi-than-nhan.png","bao-sat/dia-pham-thi-than-nhan.png","bao-sat/thien-pham-thi-than-nhan.png","bao-sat/tien-pham-thi-than-nhan.png","bao-sat/than-pham-thi-than-nhan.png"],
+  "Ngọc Liên Nhẫn": ["bao-sat/pham-pham-ngoc-lien-nhan.png","bao-sat/linh-pham-ngoc-lien-nhan.png","bao-sat/huyen-pham-ngoc-lien-nhan.png","bao-sat/dia-pham-ngoc-lien-nhan.png","bao-sat/thien-pham-ngoc-lien-nhan.png","bao-sat/tien-pham-ngoc-lien-nhan.png","bao-sat/than-pham-ngoc-lien-nhan.png"],
+  "Bá Vương Nhẫn": ["bao-sat/pham-pham-ba-vuong-nhan.png","bao-sat/linh-pham-ba-vuong-nhan.png","bao-sat/huyen-pham-ba-vuong-nhan.png","bao-sat/dia-pham-ba-vuong-nhan.png","bao-sat/thien-pham-ba-vuong-nhan.png","bao-sat/tien-pham-ba-vuong-nhan.png","bao-sat/than-pham-ba-vuong-nhan.png"],
+  "Diệt Pháp Nhẫn": ["bao-sat/pham-pham-diet-phap-nhan.png","bao-sat/linh-pham-diet-phap-nhan.png","bao-sat/huyen-pham-diet-phap-nhan.png","bao-sat/dia-pham-diet-phap-nhan.png","bao-sat/thien-pham-diet-phap-nhan.png","bao-sat/tien-pham-diet-phap-nhan.png","bao-sat/than-pham-diet-phap-nhan.png"],
+  "Tinh Nhãn": ["chuan/pham-pham-tinh-nhan.png","chuan/linh-pham-tinh-nhan.png","chuan/huyen-pham-tinh-nhan.png","chuan/dia-pham-tinh-nhan.png","chuan/thien-pham-tinh-nhan.png","chuan/tien-pham-tinh-nhan.png","chuan/than-pham-tinh-nhan.png"],
+  "Long Nhãn": ["chuan/pham-pham-long-nhan.png","chuan/linh-pham-long-nhan.png","chuan/huyen-pham-long-nhan.png","chuan/dia-pham-long-nhan.png","chuan/thien-pham-long-nhan.png","chuan/tien-pham-long-nhan.png","chuan/than-pham-long-nhan.png"],
+  "Linh Nhãn": ["chuan/pham-pham-linh-nhan.png","chuan/linh-pham-linh-nhan.png","chuan/huyen-pham-linh-nhan.png","chuan/dia-pham-linh-nhan.png","chuan/thien-pham-linh-nhan.png","chuan/tien-pham-linh-nhan.png","chuan/than-pham-linh-nhan.png"],
+  "Huyền Nhãn": ["chuan/pham-pham-huyen-nhan.png","chuan/linh-pham-huyen-nhan.png","chuan/huyen-pham-huyen-nhan.png","chuan/dia-pham-huyen-nhan.png","chuan/thien-pham-huyen-nhan.png","chuan/tien-pham-huyen-nhan.png","chuan/than-pham-huyen-nhan.png"],
+  "Thiên Nhãn": ["chuan/pham-pham-thien-nhan.png","chuan/linh-pham-thien-nhan.png","chuan/huyen-pham-thien-nhan.png","chuan/dia-pham-thien-nhan.png","chuan/thien-pham-thien-nhan.png","chuan/tien-pham-thien-nhan.png","chuan/than-pham-thien-nhan.png"],
+  "Đoạn Không Thương": ["pha-giap/pham-pham-doan-khong-thuong.png","pha-giap/linh-pham-doan-khong-thuong.png","pha-giap/huyen-pham-doan-khong-thuong.png","pha-giap/dia-pham-doan-khong-thuong.png","pha-giap/thien-pham-doan-khong-thuong.png","pha-giap/tien-pham-doan-khong-thuong.png","pha-giap/than-pham-doan-khong-thuong.png"],
+  "Xuyên Thiên Thương": ["pha-giap/pham-pham-xuyen-thien-thuong.png","pha-giap/linh-pham-xuyen-thien-thuong.png","pha-giap/huyen-pham-xuyen-thien-thuong.png","pha-giap/dia-pham-xuyen-thien-thuong.png","pha-giap/thien-pham-xuyen-thien-thuong.png","pha-giap/tien-pham-xuyen-thien-thuong.png","pha-giap/than-pham-xuyen-thien-thuong.png"],
+  "Thanh Ngọc Thương": ["pha-giap/pham-pham-thanh-ngoc-thuong.png","pha-giap/linh-pham-thanh-ngoc-thuong.png","pha-giap/huyen-pham-thanh-ngoc-thuong.png","pha-giap/dia-pham-thanh-ngoc-thuong.png","pha-giap/thien-pham-thanh-ngoc-thuong.png","pha-giap/tien-pham-thanh-ngoc-thuong.png","pha-giap/than-pham-thanh-ngoc-thuong.png"],
+  "Phá Thành Thương": ["pha-giap/pham-pham-pha-thanh-thuong.png","pha-giap/linh-pham-pha-thanh-thuong.png","pha-giap/huyen-pham-pha-thanh-thuong.png","pha-giap/dia-pham-pha-thanh-thuong.png","pha-giap/thien-pham-pha-thanh-thuong.png","pha-giap/tien-pham-pha-thanh-thuong.png","pha-giap/than-pham-pha-thanh-thuong.png"],
+  "Phá Linh Thương": ["pha-giap/pham-pham-pha-linh-thuong.png","pha-giap/linh-pham-pha-linh-thuong.png","pha-giap/huyen-pham-pha-linh-thuong.png","pha-giap/dia-pham-pha-linh-thuong.png","pha-giap/thien-pham-pha-linh-thuong.png","pha-giap/tien-pham-pha-linh-thuong.png","pha-giap/than-pham-pha-linh-thuong.png"],
+  "Dưỡng Thần Dược": ["hoi/pham-pham-duong-than-duoc.png","hoi/linh-pham-duong-than-duoc.png","hoi/huyen-pham-duong-than-duoc.png","hoi/dia-pham-duong-than-duoc.png","hoi/thien-pham-duong-than-duoc.png","hoi/tien-pham-duong-than-duoc.png","hoi/than-pham-duong-than-duoc.png"],
+  "Huyết Nguyên Dược": ["hoi/pham-pham-huyet-nguyen-duoc.png","hoi/linh-pham-huyet-nguyen-duoc.png","hoi/huyen-pham-huyet-nguyen-duoc.png","hoi/dia-pham-huyet-nguyen-duoc.png","hoi/thien-pham-huyet-nguyen-duoc.png","hoi/tien-pham-huyet-nguyen-duoc.png","hoi/than-pham-huyet-nguyen-duoc.png"],
+  "Hồi Xuân Dược": ["hoi/pham-pham-hoi-xuan-duoc.png","hoi/linh-pham-hoi-xuan-duoc.png","hoi/huyen-pham-hoi-xuan-duoc.png","hoi/dia-pham-hoi-xuan-duoc.png","hoi/thien-pham-hoi-xuan-duoc.png","hoi/tien-pham-hoi-xuan-duoc.png","hoi/than-pham-hoi-xuan-duoc.png"],
+  "Bất Tử Dược": ["hoi/pham-pham-bat-tu-duoc.png","hoi/linh-pham-bat-tu-duoc.png","hoi/huyen-pham-bat-tu-duoc.png","hoi/dia-pham-bat-tu-duoc.png","hoi/thien-pham-bat-tu-duoc.png","hoi/tien-pham-bat-tu-duoc.png","hoi/than-pham-bat-tu-duoc.png"],
+  "Tụ Linh Dược": ["hoi/pham-pham-tu-linh-duoc.png","hoi/linh-pham-tu-linh-duoc.png","hoi/huyen-pham-tu-linh-duoc.png","hoi/dia-pham-tu-linh-duoc.png","hoi/thien-pham-tu-linh-duoc.png","hoi/tien-pham-tu-linh-duoc.png","hoi/than-pham-tu-linh-duoc.png"],
+  "Hộ Mệnh Hộ": ["do-don/pham-pham-ho-menh-ho.png","do-don/linh-pham-ho-menh-ho.png","do-don/huyen-pham-ho-menh-ho.png","do-don/dia-pham-ho-menh-ho.png","do-don/thien-pham-ho-menh-ho.png","do-don/tien-pham-ho-menh-ho.png","do-don/than-pham-ho-menh-ho.png"],
+  "Chiến Hồn Hộ": ["do-don/pham-pham-chien-hon-ho.png","do-don/linh-pham-chien-hon-ho.png","do-don/huyen-pham-chien-hon-ho.png","do-don/dia-pham-chien-hon-ho.png","do-don/thien-pham-chien-hon-ho.png","do-don/tien-pham-chien-hon-ho.png","do-don/than-pham-chien-hon-ho.png"],
+  "Hộ Sinh Hộ": ["do-don/pham-pham-ho-sinh-ho.png","do-don/linh-pham-ho-sinh-ho.png","do-don/huyen-pham-ho-sinh-ho.png","do-don/dia-pham-ho-sinh-ho.png","do-don/thien-pham-ho-sinh-ho.png","do-don/tien-pham-ho-sinh-ho.png","do-don/than-pham-ho-sinh-ho.png"],
+  "Kim Cương Hộ": ["do-don/pham-pham-kim-cuong-ho.png","do-don/linh-pham-kim-cuong-ho.png","do-don/huyen-pham-kim-cuong-ho.png","do-don/dia-pham-kim-cuong-ho.png","do-don/thien-pham-kim-cuong-ho.png","do-don/tien-pham-kim-cuong-ho.png","do-don/than-pham-kim-cuong-ho.png"],
+  "Ngự Pháp Hộ": ["do-don/pham-pham-ngu-phap-ho.png","do-don/linh-pham-ngu-phap-ho.png","do-don/huyen-pham-ngu-phap-ho.png","do-don/dia-pham-ngu-phap-ho.png","do-don/thien-pham-ngu-phap-ho.png","do-don/tien-pham-ngu-phap-ho.png","do-don/than-pham-ngu-phap-ho.png"],
+};
+// Danh mục dùng chung cho tra cứu và hiển thị.
 const PHU_THE_LIST = [];
 for (const [key, data] of Object.entries(PHU_THE_DATA)) for (let bac = 0; bac < 7; bac++) for (let he = 0; he < 5; he++) {
   const pc = PHU_THE_PHAM_CHAT[bac], ten = `${pc.ten} - ${data.ten[he]}`;
   PHU_THE_LIST.push({ id: `${key}_${he + 1}_${bac + 1}`, loai: key, ten, tenGoc: data.ten[he], he: PHU_THE_HE[he], bac: pc.bac, phamChat: pc.ten, mau: pc.mau, chiSo: data.chiSo, giaTri: data.thongSo[bac][he], donVi: "%",
-    anh: `giao-dien/vat-pham-game/phu-the/${data.thuMuc}/${ten}.png`, moTa: `Tăng ${data.thongSo[bac][he]}% ${data.chiSo} cho tướng hệ ${PHU_THE_HE[he]}` });
+    anh: TT_PT_IMAGE_ROOT + (TT_PT_IMAGE_FILES[data.ten[he]]?.[bac] || `${data.thuMuc}/${ten}.png`), moTa: `Tăng ${data.thongSo[bac][he]}% ${data.chiSo} cho tướng hệ ${PHU_THE_HE[he]}` });
 }
+const TT_PT_CATALOG = new Map(PHU_THE_LIST.map(item => [item.tenGoc + ':' + item.bac, item]));
 // 55 loại phụ thể (11 chỉ số × 5 hệ) dùng cho ô phụ thể / Tẩy; giá trị % theo bậc 1..7 nằm ở TT_PT_VAL[tên]
 const TT_SLOT_PT = [], TT_PT_VAL = {};
 Object.keys(PHU_THE_DATA).forEach(key => { const d = PHU_THE_DATA[key]; d.ten.forEach((ten, he) => {
@@ -13985,16 +13962,13 @@ const ttQOf = (n, v) => { const m = TT_PT_META[n], a = TT_PT_VAL[n] || ((m && m.
 const TT_HE_LABEL = { sup: 'Hỗ trợ', atk: 'Công kích', heal: 'Trị liệu', tank: 'Hộ vệ', skill: 'Kỹ năng' };
 const ttRoleLabel = r => r === 'all' ? 'tất cả' : (TT_HE_LABEL[r] || (typeof ROLE_NAME !== 'undefined' && ROLE_NAME[r]) || r);
 const ttStatLabel = n => TT_PT_META[n] && TT_PT_META[n].chiSo ? TT_PT_META[n].chiSo : ((TT_PT_META[n] && TT_PT_META[n].stat === 'hp') ? 'HP' : 'Tốc');
-// Ảnh phụ thể (loại có ảnh mới) hoặc emoji (các hiệu quả cũ của thần thú). em = cỡ theo chữ
-const TT_STAT_EMO = { atk: '⚔️', def: '🛡️', hp: '❤️', spd: '👟', dodge: '🌫️', crit: '💥', critDmg: '🗡️', acc: '🎯', pierce: '🔱', heal: '💚', block: '🔰' };
-function ttPtImg(n, q, em) {
-  const m = TT_PT_META[n];
-  if (!m) return TT_PT_ICO[TT_PT.indexOf(n)] || '✨';
-  const b = Math.min(7, Math.max(1, Math.round(Number(q)) || 1)), z = (em || 1.5) + 'em';
-  if (m.legacy) return `<img src="giao-dien/icon-phuthe/${m.slug}-${b}.webp" alt="${n}" style="width:${z};height:${z};object-fit:contain;vertical-align:middle;pointer-events:none">`;
-  // phụ thể mới: ảnh PNG theo thư mục chỉ số; thiếu ảnh thì thay bằng emoji chỉ số
-  const src = 'giao-dien/vat-pham-game/phu-the/' + encodeURI(m.thuMuc + '/' + PHU_THE_PHAM_CHAT[b - 1].ten + ' - ' + m.n + '.png');
-  return `<img src="${src}" alt="${n}" style="width:${z};height:${z};object-fit:contain;vertical-align:middle;pointer-events:none" onerror="this.outerHTML='<span>${TT_STAT_EMO[m.stat] || '✨'}</span>'">`;
+const ttPtEntry = (n, q) => TT_PT_CATALOG.get(n + ':' + q);
+const ttPtName = (n, q) => ttPtEntry(n, q)?.ten || n;
+function ttPtImg(n, q, em = 1.5) {
+  const item = ttPtEntry(n, q);
+  if (!item) return '';
+  const src = item.anh.split('/').map(encodeURIComponent).join('/');
+  return `<img class="tt-pt-img" src="${src}" alt="" loading="lazy" decoding="async" style="width:${em}em;height:${em}em;object-fit:contain;vertical-align:middle;pointer-events:none">`;
 }
 const TT_FEED_DEF = Object.assign({}, TT_FEED);
 cfgOnApply(() => { Object.assign(TT_FEED, TT_FEED_DEF); const o = cfgGet('misc.ttFeed', {}) || {}; Object.keys(TT_FEED_DEF).forEach(k => { const v = Number(o[k]); if (isFinite(v) && v >= 0) TT_FEED[k] = v; }); });   // EXP mỗi món cho thần thú ăn — admin chỉnh: misc.ttFeed
@@ -14251,7 +14225,11 @@ let ttTab = 'thu', ttTimerOn = false;
 const ttHome = () => { const d = document.getElementById('tt-body'); return d; };
 function openThanThu() { ttSt(); renderThanThu(); switchScreen('thanthu'); }
 function ttTabSet(t) { ttTab = t; renderThanThu(); }
-function ttSlotDesc(sl) { if (!sl) return 'Trống'; const m = TT_PT_META[sl.n]; return `Hiệu quả ${sl.n} +${ttPct(sl.n, sl.q)}% ${ttStatLabel(sl.n)}` + (m ? ` cho ${ttRoleLabel(m.role)}` : ''); }
+function ttSlotDesc(sl) {
+  if (!sl) return 'Trống';
+  const m = TT_PT_META[sl.n];
+  return `Bậc ${sl.q} · +${ttPct(sl.n, sl.q)}% ${ttStatLabel(sl.n)}${m ? ' · ' + ttRoleLabel(m.role) : ''}`;
+}
 function ttRoll(max) {   // Tẩy ngẫu nhiên: xét từ bậc 7 xuống bậc 1, mỗi bậc có tỉ lệ % riêng (rate7..rate1, bậc 1 = 100 là mức chốt); loại ngẫu nhiên trong 8 loại
   let q = 1;
   for (let k = 7; k >= 1; k--) if (Math.random() * 100 < (Number(TT_P['rate' + k]) || 0)) { q = k; break; }
@@ -14276,7 +14254,6 @@ function ttSel(i) { const s = ttSt(); s.tt.sel = i; gdSave(s); renderThanThu(); 
   if (document.getElementById('tt-slots-css')) return;
   const st = document.createElement('style'); st.id = 'tt-slots-css';
   st.textContent = '#tt-slots{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#fbbf24 rgba(0,0,0,.35);padding-bottom:8px}'
-    + '#tt-slots .tt-sk{flex:0 0 auto!important}'
     + '#tt-slots::-webkit-scrollbar{height:10px}#tt-slots::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:6px}#tt-slots::-webkit-scrollbar-thumb{background:#fbbf24;border-radius:6px}';
   document.head.appendChild(st);
 })();
@@ -14346,10 +14323,17 @@ function ttRevert() {   // hoàn tác lần Lưu gần nhất: ô trở lại nh
   const s = ttSt(), t = s.tt, arr = t.pts = t.pts || []; if (!t.prev) return scToast('Chưa có lần lưu trước');
   arr[t.prev.i] = t.prev.v; if (t.prev.saved) { t.hist = [t.prev.saved]; t.newN = 1; } t.prev = null; t.pick = -1; gdSave(s); renderThanThu();
 }
-function ttList() {   // Danh sách Phụ Thể: 8 loại × 7 bậc
-  const cell = (x, i) => `<div style="flex:1 1 0;min-width:0;text-align:center;border:2px solid ${TT_QC[i]};border-radius:8px;padding:3px 1px;background:rgba(0,0,0,.35)"><div>${ttPtImg(x.n, i + 1, 2.2)}</div><small style="display:block;font-size:10px;line-height:1.2;color:${TT_QC[i]}">Bậc ${i + 1}<br>+${ttPct(x.n, i + 1)}%</small></div>`;
-  const rows = TT_SLOT_PT.map(x => `<div style="margin:6px 0"><div style="text-align:left;font-weight:900;color:#fde68a;margin-bottom:3px">${x.n} <small style="color:#cbd5e1;font-weight:700">• Tăng ${ttStatLabel(x.n)} cho ${ttRoleLabel(x.role)}</small></div><div style="display:flex;gap:3px">${TT_QC.map((_, i) => cell(x, i)).join('')}</div></div>`).join('');
-  document.getElementById('tt-modal').innerHTML = `<div class="md-box"><button class="md-x" onclick="ttClose()">✕</button><div class="hd-name" style="text-align:center">Phụ Thể (${TT_SLOT_PT.length} loại × 7 bậc)</div><div style="max-height:70vh;overflow-y:auto;padding:0 2px">${rows}</div></div>`; document.getElementById('tt-modal').style.display = 'flex';
+function ttList() {
+  const rows = TT_SLOT_PT.map(group => {
+    const cards = TT_QC.map((color, i) => {
+      const item = ttPtEntry(group.n, i + 1);
+      return `<div class="tt-pt-catalog-card" style="--pt-color:${color}">${ttPtImg(group.n, item.bac, 2.5)}<b>${item.ten}</b><small>Bậc ${item.bac} · +${item.giaTri}% ${item.chiSo}</small></div>`;
+    }).join('');
+    return `<section class="tt-pt-group"><h3>${group.n} <small>${ttRoleLabel(group.role)} · ${group.chiSo}</small></h3><div class="tt-pt-catalog-grid">${cards}</div></section>`;
+  }).join('');
+  const modal = document.getElementById('tt-modal');
+  modal.innerHTML = `<div class="md-box"><button class="md-x" onclick="ttClose()">✕</button><div class="hd-name" style="text-align:center">Phụ Thể (${PHU_THE_LIST.length} món)</div><div class="tt-pt-catalog">${rows}</div></div>`;
+  modal.style.display = 'flex';
 }
 function ttClose() { document.getElementById('tt-modal').style.display = 'none'; }
 function ttChange() {
@@ -14366,22 +14350,22 @@ function renderThanThu() {
   document.getElementById('tt-tabs').innerHTML = [['thu', 'Thần Thú'], ['lv', 'Cấp'], ['star', 'Sao'], ['phu', 'Phụ Thể']].map(([k, n]) => `<button class="${ttTab === k ? 'on' : ''}" onclick="ttTabSet('${k}')">${n}</button>`).join('');
   const stars = `<span class="gold">${'★'.repeat(o.star)}${'☆'.repeat(Math.max(0, TT_P.maxStar - o.star))}</span>`, arr = t.pts || [];
   const slotRow = (cnt, offs) => Array.from({ length: cnt }, (_, k) => { const i = k + offs, sl = arr[i], on = ttSlotOn(b, o, i);
-    return `<div class="tt-sk ${t.sel === i && on ? 'use' : ''}" data-i="${i}" style="user-select:none;-webkit-user-select:none;${on && sl ? 'cursor:grab;' : ''}" onclick="${on ? `ttSel(${i})` : ''}"><i style="${on && sl ? 'border-color:' + TT_QC[sl.q - 1] : ''}">${!on ? '🔒' : sl ? ttPtImg(sl.n, sl.q) : '＋'}</i>${!on ? (i < 5 ? (i + 1) + ' Sao mở' : 'Cấp S mở') : sl ? sl.n : 'Trống'}</div>`; }).join('');
+    return `<div class="tt-sk ${t.sel === i && on ? 'use' : ''}" data-i="${i}" style="user-select:none;-webkit-user-select:none;${on && sl ? 'cursor:grab;' : ''}" onclick="${on ? `ttSel(${i})` : ''}"><i style="${on && sl ? 'border-color:' + TT_QC[sl.q - 1] : ''}">${!on ? '🔒' : sl ? ttPtImg(sl.n, sl.q) : '＋'}</i><span class="tt-slot-name">${!on ? (i < 5 ? (i + 1) + ' Sao mở' : 'Cấp S mở') : sl ? ttPtName(sl.n, sl.q) : 'Trống'}</span></div>`; }).join('');
   let body = '';
-  if (ttTab === 'thu') body = `<div class="tt-card"><div class="tt-pic">${ttImg(b[0])}<button onclick="ttChange()">Đổi</button></div><div class="tt-info"><div class="tt-nm">${b[0]} <small>${b[1]}</small></div><div>Điểm: <b class="gold">${fmtN(st.pts)}</b></div><div>Sao: ${stars} &nbsp; Cấp: ${o.lv}</div><div>HP: ${fmtN(st.hp)} &nbsp; Hồi: ${fmtN(st.heal)}</div><div>Phá Giáp: ${fmtN(st.pha)} &nbsp; Đỡ Đòn: ${st.dodge}%</div></div></div>`;
+  if (ttTab === 'thu') body = `<div class="tt-card"><div class="tt-pic">${ttImg(b[0])}<button onclick="ttChange()">Đổi</button></div><div class="tt-info"><div class="tt-nm">${b[0]} <small>${b[1]}</small></div><div>Điểm: <b class="gold">${fmtN(st.pts)}</b></div><div>Sao: ${stars} &nbsp; Cấp: ${o.lv}</div><div>HP: ${fmtN(st.hp)} &nbsp; Hồi: ${fmtN(st.heal)}</div><div>Phá Giáp: ${fmtN(st.pha)} &nbsp; Đỡ Đòn: ${st.dodge} điểm</div></div></div>`;
   if (ttTab === 'lv') { const need = ttNeed(o.lv), have = Object.keys(TT_FEED).map(k => ttItem(s, k));
-    body = `<div class="tt-lv"><div class="tt-pic big">${ttImg(b[0])}</div><div class="tt-info box">Cấp: ${o.lv}<br>Sao: ${stars}<br>Phá Giáp: ${fmtN(st.pha)}<br>Đỡ Đòn: ${st.dodge}%<br>HP: ${fmtN(st.hp)}<br>Hồi: ${fmtN(st.heal)}</div></div><div class="tt-exp">${fmtN(o.exp)}/${fmtN(need)}<i style="width:${Math.min(100, o.exp / need * 100)}%"></i></div>
+    body = `<div class="tt-lv"><div class="tt-pic big">${ttImg(b[0])}</div><div class="tt-info box">Cấp: ${o.lv}<br>Sao: ${stars}<br>Phá Giáp: ${fmtN(st.pha)}<br>Đỡ Đòn: ${st.dodge} điểm<br>HP: ${fmtN(st.hp)}<br>Hồi: ${fmtN(st.heal)}</div></div><div class="tt-exp">${fmtN(o.exp)}/${fmtN(need)}<i style="width:${Math.min(100, o.exp / need * 100)}%"></i></div>
     <div class="gs-bar">Vật Liệu <span>Giới hạn cấp ${ttCap(o)} (theo cấp acc)</span></div><div class="tt-row">${['Thú Hồn', 'Thú Linh'].map((k, i) => `<div class="tt-sk">${itemSlotHTML(gdIco(k, ['🟠', '🔥'][i]), 'tt-material')}${k}<br>×${fmtN(have[i])}<br><small>+${TT_FEED[k]} EXP</small></div>`).join('')}</div><div class="gs-act"><div>Tự động dùng toàn bộ Thú Hồn & Thú Linh</div><button onclick="ttFeed()">Cho Ăn</button></div>`; }
   if (ttTab === 'star') { const ql = TT_P.starLinh * o.star, da = TT_P.starDa * o.star, hq = ttItem(s, 'Dị Linh'), hd = ttItem(s, 'Đá Nữ Oa');
-    body = o.star >= TT_P.maxStar ? `<div class="ch-empty" style="padding:40px">Thần thú đã đạt ${TT_P.maxStar} sao</div>` : `<div class="tt-lv"><div class="tt-pic big">${ttImg(b[0])}</div><div class="tt-info box"><div>HP:</div><div class="cmp">${fmtN(st.hp)} → ${fmtN(nx.hp)}</div><div>Hồi:</div><div class="cmp">${fmtN(st.heal)} → ${fmtN(nx.heal)}</div><div>Phá Giáp:</div><div class="cmp">${st.pha} → ${nx.pha}</div><div>Đỡ Đòn:</div><div class="cmp">${st.dodge}% → ${nx.dodge}%</div><small class="gr">Thăng sao sẽ mở thêm 1 ô Phụ Thể</small></div></div>
+    body = o.star >= TT_P.maxStar ? `<div class="ch-empty" style="padding:40px">Thần thú đã đạt ${TT_P.maxStar} sao</div>` : `<div class="tt-lv"><div class="tt-pic big">${ttImg(b[0])}</div><div class="tt-info box"><div>HP:</div><div class="cmp">${fmtN(st.hp)} → ${fmtN(nx.hp)}</div><div>Hồi:</div><div class="cmp">${fmtN(st.heal)} → ${fmtN(nx.heal)}</div><div>Phá Giáp:</div><div class="cmp">${st.pha} → ${nx.pha}</div><div>Đỡ Đòn:</div><div class="cmp">${st.dodge} điểm → ${nx.dodge} điểm</div><small class="gr">Thăng sao sẽ mở thêm 1 ô Phụ Thể</small></div></div>
     <div class="gs-bar">Tăng Sao</div><div class="tt-row cost"><div class="tt-sk"><small>Dị Linh</small>${itemSlotHTML(gdIco('Dị Linh', '🎭'), 'tt-material')}${hq}/${ql}</div><div class="tt-sk"><small>Đá Nữ Oa</small>${itemSlotHTML(gdIco('Đá Nữ Oa', '🔻'), 'tt-material')}${hd}/${da}</div></div><div class="gs-act"><div>${ttStarLocked(o) ? '🔒 Cần cấp acc ' + ttStarNeedAcc(o.star + 1) + ' để lên ' + (o.star + 1) + ' sao (acc hiện tại ' + accLevel + ')' : 'Cần Dị Linh & Đá Nữ Oa (rơi từ Boss bang)'}</div><button ${ttStarLocked(o) ? 'disabled' : ''} onclick="ttStarUp()">Tăng</button></div>`; }
   if (ttTab === 'phu') { const sl = arr[t.sel] || null, left = Math.max(0, Math.ceil((t.freeAt - Date.now()) / 1000)), pk = t.hist[t.pick] || null;
     body = `<div class="tt-row" id="tt-slots">${slotRow(10, 0)}</div><div class="gs-bar">Lĩnh Ngộ <button class="tt-ngo" onclick="ttList()">Danh Sách</button></div>
-    <div class="tt-ngo2"><div class="c"><h4>Hiện Tại (ô ${t.sel + 1})</h4><div class="cb" style="${sl ? 'border-color:' + TT_QC[sl.q - 1] : ''}"><i>${sl ? ttPtImg(sl.n, sl.q, 2.4) : '＋'}</i><b>${sl ? sl.n : 'Trống'}</b><p>${ttSlotDesc(sl)}</p></div></div>
+    <div class="tt-ngo2"><div class="c"><h4>Hiện Tại (ô ${t.sel + 1})</h4><div class="cb" style="${sl ? 'border-color:' + TT_QC[sl.q - 1] : ''}"><i>${sl ? ttPtImg(sl.n, sl.q, 2.4) : '＋'}</i><b>${sl ? ttPtName(sl.n, sl.q) : 'Trống'}</b><p>${ttSlotDesc(sl)}</p></div></div>
     <div class="c"><h4>Tẩy phụ thể</h4><div class="cb dark"><p>Tẩy để có Phụ Thể mới.</p><div>Miễn phí ${IC_GOLD}</div><button ${left ? 'disabled' : ''} onclick="ttReroll(1)">Tẩy</button><div style="margin-top:6px">${fmtN(TT_P.rerollCost)} ${IC_GOLD} <em>Siêu</em></div><button onclick="ttReroll(10)">Tẩy 10 lần</button></div></div></div>
     <div class="gs-bar">Kết quả tẩy <span>${t.hist.length} kết quả • chọn 1 rồi bấm Lưu (tẩy tiếp sẽ thay danh sách)</span></div>
-    <div class="tt-hist">${t.hist.length ? t.hist.map((p, i) => `<div class="${t.pick === i ? 'sel' : ''} ${i < t.newN ? 'new' : ''}" style="border-color:${TT_QC[p.q - 1]}" onclick="ttPick(${i})"><i>${ttPtImg(p.n, p.q)}</i>${p.n}<small>+${ttPct(p.n, p.q)}%</small></div>`).join('') : '<div class="tt-hist-empty">Chưa có kết quả. Bấm Tẩy hoặc Tẩy 10 lần.</div>'}</div>
-    <div class="gs-act"><div>${pk ? `Đã chọn: <b>${pk.n}</b> ${ttSlotDesc(pk).replace('Hiệu quả ', '')} → ô ${t.sel + 1}` : 'Chưa chọn Phụ Thể'}</div><button class="tt-save" ${pk ? '' : 'disabled'} onclick="ttSave()">Lưu</button></div>
+    <div class="tt-hist">${t.hist.length ? t.hist.map((p, i) => `<div class="${t.pick === i ? 'sel' : ''} ${i < t.newN ? 'new' : ''}" style="border-color:${TT_QC[p.q - 1]}" onclick="ttPick(${i})"><i>${ttPtImg(p.n, p.q)}</i>${ttPtName(p.n, p.q)}<small>${ttSlotDesc(p)}</small></div>`).join('') : '<div class="tt-hist-empty">Chưa có kết quả. Bấm Tẩy hoặc Tẩy 10 lần.</div>'}</div>
+    <div class="gs-act"><div>${pk ? `Đã chọn: <b>${ttPtName(pk.n, pk.q)}</b> ${ttSlotDesc(pk)} → ô ${t.sel + 1}` : 'Chưa chọn Phụ Thể'}</div><button class="tt-save" ${pk ? '' : 'disabled'} onclick="ttSave()">Lưu</button></div>
     <div class="gs-act"><button class="red" onclick="ttRevert()">Hoàn tác lần lưu</button><div id="tt-free">Miễn phí: ${[left / 3600 | 0, left / 60 % 60 | 0, left % 60].map(v => String(v).padStart(2, '0')).join(':')}</div></div>`; }
   const _ts = document.getElementById('tt-slots'), _sl = _ts ? _ts.scrollLeft : 0;   // giữ vị trí thanh trượt hàng ô khi vẽ lại
   document.getElementById('tt-body').innerHTML = body;
@@ -14442,11 +14426,10 @@ function ttApply(u, bonus, heroId) {
     if (u[k] === undefined && !o.pts) return;   // đơn vị không có chỉ số này thì bỏ qua (không ghi 0 vào)
     const raw = v * (1 + pct / 100) + (o.pts || 0);
     u[k] = k === 'spd' ? +raw.toFixed(2) : TT_FRAC1.has(k) ? Math.round(raw * 10) / 10 : Math.round(raw);   // chỉ số % nhỏ (Né, Bạo, Chuẩn...) giữ 1 số lẻ để +0,5% không bị làm tròn mất
-    if (k === 'block') u[k] = Math.min(100, u[k]);
+
   });
   return u;
 }
-const ttPtIco = (n, q, v) => (TT_ROLE_FX[n] && typeof ttPtImg === 'function') ? ttPtImg(n, q || ttQOf(n, Number(v) || 0), 1.5) : (TT_PT_ICO[TT_PT.indexOf(n)] || '✨');   // loại Tốc / Thuẫn dùng ảnh icon-phuthe, còn lại emoji
 const TT_FACE_LEFT = ['Kim Sư', 'Cửu Vỹ Hồ', 'Cuồng Ngưu'];   // thần thú có ảnh gốc quay mặt sang TRÁI (các con khác quay sang phải)
 // Vị trí đám mây MẶC ĐỊNH cho mọi trình duyệt / mọi tài khoản: khóa 'l.<tên thần thú>' (phe trái) hoặc 'r.<tên thần thú>' (phe phải), x/y là px lệch so với chỗ gốc.
 // Chỉnh xong bằng F2 thì bấm nút "📋 Sao chép" trên đầu màn hình, dán đè cả khối const này vào đây, lưu file rồi đẩy lên host.
@@ -14671,7 +14654,11 @@ function ttSetupUI(my, foe) {
     } catch (e) {}
     ar.appendChild(st); ttCloudDrag(st, side, x.beast); ttBeastDrag(st, side, x.beast);   // kéo thả đám mây dưới chân
     if (x.pt && x.pt.length) { const r = document.createElement('div'); r.className = 'bf-ptrow ' + side;
-      r.innerHTML = x.pt.filter(p => !p.inn).map(p => `<span title="${p.n} +${p.v}${p.pts ? '' : '%'}">${ttPtIco(p.n, p.q, p.v)}</span>`).join(''); ar.appendChild(r); }
+      r.innerHTML = x.pt.filter(p => !p.inn).map(p => {
+        const q = p.q || ttQOf(p.n, Number(p.v) || 0), name = ttPtName(p.n, q);
+        const label = name + ' · ' + ttSlotDesc({ n: p.n, q });
+        return `<span title="${label}" aria-label="${label}">${ttPtImg(p.n, q) || name}</span>`;
+      }).join(''); ar.appendChild(r); }
   });
 }
 // đối thủ giả (bot / PVE): thần thú ngẫu nhiên cố định theo tên, chỉ để trang trí
@@ -14991,7 +14978,7 @@ setTimeout(() => { try { const s = gdBang(), e = document.querySelector('.server
      event.list   = [ { id, name, ico, kind: 'daily' | 'once' | 'soon', gifts: [quà...], from, to, off } ]   (có thì thay hoàn toàn danh sách mặc định)
    Quà dùng chung định dạng Gift Code (xem remote-config.js). */
 const QS_TASKS_DEF = [   // [id, tên, mục tiêu, điểm, nhãn]
-  ['gh', 'Vượt 10 phó bản Giang Hồ', 10, 10], ['rec', 'Chiêu mộ võ hiệp 1 lần', 1, 10], ['rec2', 'Chiêu Mộ Cao Cấp 1 lần', 1, 15], ['eq', 'Cường hóa trang bị 2 lần', 2, 10],
+  ['gh', 'Vượt 10 phó bản Giang Hồ', 10, 10], ['rec', 'Chiêu mộ võ hiệp 1 lần', 1, 10], ['rec2', 'Chiêu Mộ Cao Cấp 1 lần', 1, 15], ['eq', 'Tăng sao trang bị 2 lần', 2, 10],
   ['pvp', 'Tỷ võ 3 lần', 3, 15], ['dtl', 'Vượt ải Danh Tướng Lầu 1 lần', 1, 10, 1], ['bd', 'Bồi dưỡng 10 lần', 10, 10], ['bd2', 'Bồi dưỡng cao cấp 1 lần', 1, 10], ['lk', 'Tham gia Luận Kiếm 1 lần', 1, 10, 1]];
 const QS_CHESTS_DEF = [[25, [{ t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 }, { t: 'item', name: 'Thú Hồn', ico: '🟠', n: 100 }]],
   [50, [{ t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 } ]],
@@ -15132,7 +15119,7 @@ function evGo(id) {
   const wrap = (name, fn) => { const o = window[name]; if (typeof o !== 'function') return; window[name] = function () { return fn(o, arguments); }; };
   wrap('grantBanReward', (o, a) => { qsAdd('gh'); qsTrig('pve'); return o.apply(null, a); });
   wrap('pvpFinish', (o, a) => { qsAdd('pvp'); qsTrig('pvp'); return o.apply(null, a); });
-  wrap('eqUpgrade', (o, a) => { const it = eqBag.find(i => i.id === a[0]), b = it ? it.lv : 0; const r = o.apply(null, a); if (it && it.lv > b) { qsAdd('eq'); qsTrig('eq'); } return r; });
+  wrap('eqStarUp', (o, a) => { const it = eqBag.find(i => i.id === a[0]), b = it ? eqStar(it) : 0; const r = o.apply(null, a); if (it && eqStar(it) > b) { qsAdd('eq'); qsTrig('eq'); } return r; });
   wrap('doRecruit', (o, a) => { const tot = () => Object.values(heroShards).reduce((x, y) => x + y, 0) + Object.keys(heroOwned).length, b = tot(); const r = o.apply(null, a); if (tot() > b) { qsAdd('rec'); qsTrig('rec'); if (a[0] !== 'lam') qsAdd('rec2'); } return r; });
   /* 'Bồi dưỡng' / 'Bồi dưỡng cao cấp' được tính trong dotpha.js (dpTrain), không tính theo Thăng Cấp tướng nữa */
 })();
@@ -16116,252 +16103,102 @@ cfgOnApply(evBadgeUpdate); document.addEventListener('DOMContentLoaded', evBadge
 })();
 
 ;
-/* === LinhPhu25D: vẽ Linh Phù 2.5D hoàn toàn bằng code (Canvas), thay cho ảnh phù cũ === */
-const LinhPhu25D = (() => {
-  const types = {
-    tien:  ['Tiên Phù','#66dcff','#f6fdff','#237ab3'],
-    ton:   ['Tôn Phù','#ff9b4c','#fff3e1','#b65a1e'],
-    vuong: ['Vương Phù','#ff5e77','#fff1ec','#aa2e49'],
-    ma:    ['Ma Phù','#b28aff','#f5eeff','#7443b0'],
-    thanh: ['Thánh Phù','#a4cfff','#fffff7','#4c81c9'],
-    hoang: ['Hoàng Phù','#ffbf53','#fff7dc','#b27b26'],
-    de:    ['Đế Phù','#ffe67d','#fffde9','#b38b2e']
-  };
-  const seals = [
-    'M-8 -7 Q0 -19 8 -7 M-10 0 Q0 -4 10 0 M0 -13 Q-2 2 0 14 M-8 12 Q0 4 8 12',
-    'M-9 -12 Q0 -16 9 -12 L7 -5 Q0 -1 -7 -5 Z M-9 3 Q0 -1 9 3 M-5 3 Q-2 14 0 14 Q4 12 6 3',
-    'M-10 -12 Q0 -16 10 -12 M0 -14 Q-2 0 0 14 M-8 0 Q0 -3 8 0 M-11 13 Q0 9 11 13',
-    'M-10 -13 C12 -13 10 5 0 8 S-12 0 -7 -4 M10 -13 C-12 -13 -10 5 0 8 S12 0 7 -4 M0 8 Q-3 13 0 16',
-    'M-8 -13 Q0 -16 8 -13 L8 0 Q0 3 -8 0 Z M-8 -6 Q0 -9 8 -6 M0 2 Q-2 8 0 14 M-9 13 Q0 9 9 13',
-    'M0 -17 Q3 -11 9 -8 Q3 -5 0 0 Q-3 -5 -9 -8 Q-3 -11 0 -17 M-10 5 Q0 1 10 5 M0 0 V15 M-10 14 Q0 10 10 14',
-    'M-10 -13 Q0 -17 10 -13 M-6 -18 Q0 -10 6 -18 M-11 -4 Q0 -8 11 -4 L8 3 Q0 6 -8 3 Z M0 4 Q-2 10 0 16 M-8 11 Q0 7 8 11'
-  ];
-  const cache = new Map();
-  let warpCanvas;
-  function grad(c,x1,y1,x2,y2,stops) {
-    const g = c.createLinearGradient(x1,y1,x2,y2);
-    for(const [p,v] of stops) g.addColorStop(p,v);
-    return g;
-  }
-  function path(c,d,f,s,w=1) {
-    const p = new Path2D(d);
-    if(f) { c.fillStyle = f; c.fill(p); }
-    if(s) { c.strokeStyle = s; c.lineWidth = w; c.stroke(p); }
-  }
-  function paperTexture(id) {
-    if(cache.has(id)) return cache.get(id);
-    const [,light,paper,ink] = types[id];
-    const cv = document.createElement('canvas');
-    cv.width = 240; cv.height = 520;
-    const c = cv.getContext('2d');
-    c.scale(3,3); c.translate(40,86);
-    c.lineCap = c.lineJoin = 'round';
-    const shape = `M-31 -78 Q-4 -73 29 -80 C25 -55 36 -32 31 -5 S21 43 29 78 Q0 73 -30 80 C-36 54 -24 30 -30 3 S-36 -54 -31 -78 Z`;
-    const gold = grad(c,-28,-70,31,78,[[0,'#9b681b'],[.18,'#d5a843'],[.33,'#a77724'],[.48,'#e5b84e'],[.64,'#ad7624'],[.83,'#cf9b31'],[1,'#815519']]);
-    path(c, shape, grad(c,-32,0,32,0,[[0,'#d7c399'],[.12,paper],[.36,'#ffffff'],[.62,paper],[.83,'#ece1c4'],[1,'#bca779']]), '#d4c49e', .35);
-    c.save();
-    c.clip(new Path2D(shape));
-    for(let i=0;i<100;i++) {
-      const y = -80+i*1.65;
-      c.strokeStyle = i%3 ? '#b19a6c0b' : '#ffffff45';
-      c.lineWidth = .25;
-      c.beginPath(); c.moveTo(-35,y); c.bezierCurveTo(-12,y-2,15,y+2,35,y); c.stroke();
-    }
-    const border = `M-26 -71 Q0 -67 24 -73 C22 -49 31 -31 26 -5 S17 43 24 71 Q0 67 -25 73 C-30 50 -19 30 -25 3 S-31 -49 -26 -71 Z`;
-    path(c,border,null,gold,1.05);
-    for(const sy of [-1,1]) for(const sx of [-1,1]) {
-      c.save(); c.scale(sx,sy);
-      path(c,`M-23 -57 C-16 -56 -25 -65 -18 -67 Q-12 -68 -12 -63 Q-12 -59 -17 -61 M-23 -68 Q-24 -64 -21 -61`,null,gold,1.1);
-      c.restore();
-    }
-    function brush(d,w=1.5) { path(c,d,null,'#fff3bf',w+.55); path(c,d,null,gold,w); }
-    brush(`M-18 -56 C-9 -64 -3 -52 0 -59 C3 -52 9 -64 18 -56 M-20 -43 C-8 -41 -5 -56 0 -51 S8 -41 20 -43 M-12 -48 Q0 -32 12 -48 M0 -55 C-6 -43 7 -40 0 -33`,2);
-    for(const s of [-1,1]) {
-      c.save(); c.scale(s,1);
-      brush(`M0 -32 C-8 -31 -20 -28 -20 -18 C-20 -12 -13 -12 -13 -17 C-13 -23 -24 -23 -23 -10 C-22 9 -10 17 -16 33 C-19 43 -23 50 -18 56 C-13 62 -9 55 -13 52`,1.65);
-      brush(`M-5 -27 C-10 -24 -15 -23 -15 -10 S-4 20 -10 34 Q-17 45 -10 49`,.8);
-      c.restore();
-    }
-    brush(seals[Object.keys(types).indexOf(id)],2);
-    brush(`M-8 23 C-6 17 0 29 8 23 M-9 31 Q0 24 9 31 M0 26 C-6 36 6 39 0 45 M-8 50 C-14 45 -5 42 0 50 C5 42 14 45 8 50 M0 50 V60`,1.45);
-    path(c,'M0 60 Q-8 56 -5 63 Q0 69 5 63 Q8 56 0 60 Z',null,ink,1);
-    path(c,'M0 -36 Q-5 -40 0 -44 Q5 -40 0 -36 Z',light,gold,.7);
-    c.restore();
-    cache.set(id,cv);
-    return cv;
-  }
-  function draw(c,id,x,y,size=160,t=0,fx=true) {
-    if(!types[id] || !Number.isFinite(size) || size<=0) return false;
-    const [,light] = types[id];
-    const phase = fx ? t : 0;
-    const bob = fx ? 2.5*Math.sin(phase*2) : 0;
-    c.save();
-    c.translate(x,y);
-    c.scale(size/200,size/200);
-    c.lineCap = c.lineJoin = 'round';
-    const cy = 96+bob;
-    if(fx) {
-      const g = c.createRadialGradient(100,cy,6,100,cy,84);
-      g.addColorStop(0,light+'25'); g.addColorStop(.6,light+'0b'); g.addColorStop(1,light+'00');
-      c.fillStyle = g; c.fillRect(0,0,200,200);
-    }
-    function ribbons(front) {
-      for(let k=0;k<2;k++) {
-        const pts = [];
-        for(let i=0;i<=100;i++) {
-          const u = i/100;
-          const a = phase*1.65+k*Math.PI+u*Math.PI*2.12;
-          pts.push({
-            x:100+(49+9*Math.sin(u*Math.PI))*Math.cos(a),
-            y:cy-77+154*u+3*Math.sin(a),
-            z:Math.sin(a),
-            w:Math.pow(Math.sin(Math.PI*u),.8)
-          });
-        }
-        c.save();
-        for(let i=0;i<100;i++) {
-          const A = pts[i], B = pts[i+1];
-          if(((A.z+B.z>0)!==front)) continue;
-          const w = (A.w+B.w)/2;
-          const d = `M${A.x} ${A.y} L${B.x} ${B.y}`;
-          c.globalAlpha = w*(front?.14:.06);  path(c,d,null,light,10*w+.2);
-          c.globalAlpha = w*(front?.65:.30);  path(c,d,null,light,3*w+.2);
-          c.globalAlpha = w*(front?.95:.4);   path(c,d,null,'#fffde9',.7*w+.12);
-        }
-        c.restore();
-      }
-    }
-    if(fx) ribbons(false);
-    const cv = paperTexture(id);
-    c.save();
-    c.translate(100,cy);
-    c.rotate(-.11+.025*Math.sin(phase*1.3));
-    const wave = u => 4.5*Math.sin(u*6.2+phase*2.1)+2*Math.sin(u*11-phase*1.1);
-    if(!warpCanvas) { warpCanvas = document.createElement('canvas'); warpCanvas.width = 300; warpCanvas.height = 520; }
-    const wc = warpCanvas.getContext('2d');
-    wc.clearRect(0,0,300,520);
-    for(let i=0;i<cv.height;i++) {
-      const u = i/cv.height, off = wave(u);
-      const w = .92+.065*Math.cos(u*6.2+phase*2.1);
-      wc.drawImage(cv,0,i,cv.width,1,150-120*w+off*3,i,240*w,1);
-    }
-    c.drawImage(warpCanvas,-50,-86,100,520/3);
-    c.restore();
-    if(fx) {
-      ribbons(true);
-      for(let i=0;i<14;i++) {
-        const u = ((i*.618+phase*.16)%1+1)%1, a = i*2.4+phase*.5;
-        c.globalAlpha = Math.sin(u*Math.PI)*.65;
-        c.fillStyle = light;
-        c.beginPath();
-        c.arc(100+Math.cos(a)*(57+i%3*6),176-u*158,.55+i%3*.35,0,Math.PI*2);
-        c.fill();
-      }
-      c.globalAlpha = 1;
-    }
-    c.restore();
-    return true;
-  }
-  /* Ảnh tĩnh (data URL) cắt sát lá phù — dùng cho icon trong Kho / Túi đồ / bảng khảm; vẽ 1 lần rồi nhớ */
-  const iconCache = {};
-  function icon(id) {
-    if(id in iconCache) return iconCache[id];
-    let url = '';
-    try {
-      const cv = document.createElement('canvas'); cv.width = 200; cv.height = 290;
-      const c = cv.getContext('2d');
-      if(draw(c,id,-60.8,-9.6,320,0,false)) url = cv.toDataURL('image/png');
-    } catch(e) {}
-    return iconCache[id] = url;
-  }
-  // Có file png (giao-dien/vat-pham-game/<loai>-phu.png) thì dùng ảnh thay cho phù vẽ bằng code; chưa có file thì giữ như cũ
-  const PHU_PNG = { tien: 'tien-phu', ton: 'ton-phu', vuong: 'vuong-phu', ma: 'ma-phu', thanh: 'thanh-phu', hoang: 'hoang-phu', de: 'de-phu' };
-  const phuImg = {};
-  Object.keys(PHU_PNG).forEach(k => { const im = new Image(); im.onload = () => { phuImg[k] = im; }; im.src = 'giao-dien/vat-pham-game/' + PHU_PNG[k] + '.png?v=1'; });
-  const iconCode = icon, drawCode = draw;
-  const iconPng = k => phuImg[k] ? phuImg[k].src : iconCode(k);
-  const drawPng = function (cx, k, x, y, size) { const im = phuImg[k]; if (!im) return drawCode.apply(this, arguments); const r = Math.min(size / im.width, size / im.height); cx.drawImage(im, x + (size - im.width * r) / 2, y + (size - im.height * r) / 2, im.width * r, im.height * r); };
-  return { types, draw: drawPng, icon: iconPng };
-})();
-
-;
 /* === js/items/gem-phu.js ===
    KHẢM NGỌC + LINH PHÙ (trong mục Trang Bị)
-   • Ngọc: 4 loại (HP / Công / Thủ / Tốc). Ngọc cấp n = n × chỉ số gốc (cấp 1: 1000 HP • 300 Công • 250 Thủ • 2 Tốc).
-     Mỗi trang bị gắn cố định 3 ngọc. Nâng cấp ngọc cấp n → n+1 tốn 2^n viên ngọc CẤP 1 cùng loại (1→2 = 2 viên, 2→3 = 4 viên, 3→4 = 8 viên ...).
-     Chỉ số ngọc là 1 nguồn cộng RIÊNG (dòng "Ngọc") qua window.gemBonus, móc trong heroStatParts; phụ linh cũng là dòng riêng (window.phuLinhBonus), không nhân với trang bị / ngọc.
+   • Ngọc: 11 loại, 7 cấp, cộng thẳng theo bảng GEM_DATA. Mỗi trang bị có 3 ô.
+     Ghép 3 viên cùng loại, cùng cấp để nhận 1 viên cấp kế tiếp.
    • Linh Phù: mỗi trang bị khảm 1 phù (mỗi lần khảm tốn 25 phù cùng loại). 4 trang bị (Mũ/Áo/Kiếm/Giày) của 1 khung cùng 1 loại phù
-     → tướng đứng ở khung đó ra trận có hào quang phù đó dưới chân + nhận chỉ số phù (PHU_STATS → window.phuLinhBonus).
-   • Ngọc / phù là vật phẩm trong Kho (tên: 'Ngọc HP','Ngọc Công','Ngọc Thủ','Ngọc Tốc','Tiên Phù','Tôn Phù','Vương Phù','Ma Phù','Thánh Phù','Hoàng Phù','Đế Phù')
-     → admin cho thưởng loại "Vật phẩm" đúng tên đó. Ngọc trong kho tự chuyển vào kho ngọc (cấp 1) khi mở màn Khảm Ngọc.
-   • Ngọc dùng hình Canvas từ ItemIcons. Hình phù vẽ bằng code Canvas (LinhPhu25D), không dùng file ảnh. */
+     → tướng đứng ở khung đó nhận chỉ số phù (PHU_STATS → window.phuLinhBonus).
+   • Ngọc từ phần thưởng được chuyển vào Kho Ngọc khi mở Khảm Ngọc. */
 (function () {
   const UI_DIR = 'giao-dien/icon/';
-  const GEM_TYPES = [
-    { k: 'hp',  name: 'Ngọc HP',   stat: 'hp',  label: 'HP',   base: 1000 },
-    { k: 'atk', name: 'Ngọc Công', stat: 'atk', label: 'Công', base: 300 },
-    { k: 'def', name: 'Ngọc Thủ',  stat: 'def', label: 'Thủ',  base: 250 },
-    { k: 'spd', name: 'Ngọc Tốc',  stat: 'spd', label: 'Tốc',  base: 2 }
-  ];
   const PHU_TYPES = [
-    { k: 'tien',  name: 'Tiên Phù',   col: '#60a5fa', fx: 'pháp trận xanh dương' },
-    { k: 'ton',   name: 'Tôn Phù',     col: '#ef4444', fx: 'pháp trận đỏ' },
-    { k: 'vuong', name: 'Vương Phù', col: '#fb923c', fx: 'pháp trận cam' },
-    { k: 'ma',    name: 'Ma Phù',       col: '#a855f7', fx: 'pháp trận tím' },
-    { k: 'thanh', name: 'Thánh Phù', col: '#facc15', fx: 'pháp trận vàng' },
-    { k: 'hoang', name: 'Hoàng Phù', col: '#4ade80', fx: 'pháp trận xanh lá' },
-    { k: 'de',    name: 'Đế Phù',       col: '#f472b6', fx: 'pháp trận hồng' }
+    { k: 'tien',  name: 'Tiên Phù',   col: '#60a5fa' },
+    { k: 'ton',   name: 'Tôn Phù',     col: '#ef4444' },
+    { k: 'vuong', name: 'Vương Phù', col: '#fb923c' },
+    { k: 'ma',    name: 'Ma Phù',       col: '#a855f7' },
+    { k: 'thanh', name: 'Thánh Phù', col: '#facc15' },
+    { k: 'hoang', name: 'Hoàng Phù', col: '#4ade80' },
+    { k: 'de',    name: 'Đế Phù',       col: '#f472b6' }
   ];
   const GEM_SLOTS = 3, PHU_COST = 25;
-  const gemMax = () => Math.max(1, Math.floor(cfgNum('gem.max', 10)));
-  const gemBase = t => Math.max(0, cfgNum('gem.base.' + t.k, t.base));
-  const gemVal = (t, lv) => gemBase(t) * lv;
-  const gemMats = lv => Math.pow(2, lv);   // nâng cấp lv → lv+1 tốn bấy nhiêu ngọc CẤP 1 cùng loại
-  const gT = k => GEM_TYPES.find(t => t.k === k), pT = k => PHU_TYPES.find(t => t.k === k);
+  const gemMax = () => GEM_DATA[0].values.length;
+  const gemVal = (t, lv) => t.values[lv - 1];
+  const GEM_MERGE_COUNT = 3;
+  const LEGACY_GEM_NAMES = ['Ngọc HP', 'Ngọc Công', 'Ngọc Thủ', 'Ngọc Tốc'];
+  const gT = k => GEM_DATA.find(t => t.k === k), pT = k => PHU_TYPES.find(t => t.k === k);
+  const validGemLevel = lv => Number.isInteger(lv) && lv >= 1 && lv <= gemMax();
   const $ = id => document.getElementById(id);
   const num = n => (typeof fmtN === 'function' ? fmtN(n) : String(n));
   const toast = t => { try { scToast(t); } catch (e) { alert(t); } };
 
   /* ---------- icon trong Kho / Túi đồ (gdIco đọc DAN_IMG trước) ---------- */
-  const gemImgHtml = (t, w) => `<img class="gp-i" ${w ? `style="width:${w}px;height:${w}px"` : ''} src="${ItemIcons.src(t.name)}" alt="${t.name}">`;
-  const phuImgHtml = (t, w) => { const u = LinhPhu25D.icon(t.k); return u ? `<img class="gp-i" ${w ? `style="width:${w}px;height:${w}px"` : ''} src="${u}" alt="${t.name}">` : `<span class="gp-i" style="display:inline-block;text-align:center">📜</span>`; };
-  try {
-    GEM_TYPES.forEach(t => { DAN_IMG[t.name] = gemImgHtml(t).replace('class="gp-i"', 'class="gi"'); });
-    PHU_TYPES.forEach(t => { DAN_IMG[t.name] = phuImgHtml(t).replace('class="gp-i"', 'class="gi"'); });
-  } catch (e) {}
-
+  const gemImgHtml = (t, lv, w) => {
+    const name = gemItemName(t, lv);
+    return `<img class="gp-i" ${w ? `style="width:${w}px;height:${w}px"` : ''} src="giao-dien/vat-pham-game/${gemItemPath(t, lv)}" alt="${name}">`;
+  };
   /* ---------- dữ liệu ngọc: stock[loại][cấp] = số viên • slot[idTrangBị] = [{t,lv}|null ×3] ---------- */
   function gst() {
-    const s = loadJSON('eq_gem');
-    s.stock = s.stock || {}; s.slot = s.slot || {};
-    GEM_TYPES.forEach(t => { s.stock[t.k] = s.stock[t.k] || {}; });
-    return s;
+    const raw = loadJSON('eq_gem');
+    const stock = {};
+    GEM_DATA.forEach(t => {
+      stock[t.k] = Object.fromEntries(Object.entries(raw.stock?.[t.k] || {}).filter(([lv]) => validGemLevel(Number(lv))));
+    });
+    const slot = {};
+    Object.entries(raw.slot || {}).forEach(([id, gems]) => {
+      if (!Array.isArray(gems)) return;
+      const valid = gems.slice(0, GEM_SLOTS).map(g => g && gT(g.t) && validGemLevel(g.lv) ? g : null);
+      if (valid.some(Boolean)) slot[id] = valid;
+    });
+    return { stock, slot };
   }
   const gsave = s => saveJSON('eq_gem', s);
-  const stockN = (s, k, lv) => Math.max(0, Math.floor(s.stock[k][lv] || 0));
+  const stockN = (s, k, lv) => Math.max(0, Math.floor(Number(s.stock[k]?.[lv]) || 0));
   const stockAdd = (s, k, lv, n) => { s.stock[k][lv] = Math.max(0, stockN(s, k, lv) + n); if (!s.stock[k][lv]) delete s.stock[k][lv]; };
-  function gemSync() {   // ngọc trong Kho → kho ngọc cấp 1; ngọc gắn vào trang bị đã mất → trả về kho ngọc
-    const s = gst(); let ch = false;
-    GEM_TYPES.forEach(t => { const q = skbQty(t.name); if (q > 0 && skbSpend(t.name, q)) { stockAdd(s, t.k, 1, q); ch = true; } });
-    Object.keys(s.slot).forEach(eid => {
-      if (eqBag.some(i => String(i.id) === eid)) return;
-      (s.slot[eid] || []).forEach(g => { if (g) stockAdd(s, g.t, g.lv, 1); }); delete s.slot[eid]; ch = true;
-    });
-    if (ch) gsave(s);
+  function gemSync() {
+    const s = gst(), guild = gdSt();
+    let khoChanged = false;
+    for (const name of LEGACY_GEM_NAMES) {
+      if (!Object.prototype.hasOwnProperty.call(guild.kho, name)) continue;
+      delete guild.kho[name];
+      khoChanged = true;
+    }
+    for (const item of GEM_ITEMS) {
+      const qty = Math.floor(Number(guild.kho[item.name]?.qty) || 0);
+      if (qty <= 0) continue;
+      stockAdd(s, item.k, item.lv, qty);
+      delete guild.kho[item.name];
+      khoChanged = true;
+    }
+    for (const eid of Object.keys(s.slot)) {
+      if (eqBag.some(it => String(it.id) === eid)) continue;
+      s.slot[eid].forEach(g => { if (g) stockAdd(s, g.t, g.lv, 1); });
+      delete s.slot[eid];
+    }
+    if (JSON.stringify(s) !== JSON.stringify(loadJSON('eq_gem'))) gsave(s);
+    if (khoChanged) gdSave(guild);
     return s;
   }
-  window.gemBonus = function (frame) {   // móc vào heroStatParts: cộng HP/Công/Thủ/Tốc của ngọc gắn trên các trang bị ở khung này
-    const b = { hp: 0, atk: 0, def: 0, spd: 0 }; if (frame < 0) return b;
+  window.gemBonus = function (frame) {
+    const bonus = ZERO_PART();
+    if (frame < 0) return bonus;
     const s = gst();
-    eqBag.forEach(it => { if (it.f !== frame) return; (s.slot[it.id] || []).forEach(g => { const t = g && gT(g.t); if (t) b[t.stat] += gemVal(t, g.lv); }); });
-    return b;
+    eqBag.forEach(it => {
+      if (it.f !== frame) return;
+      (s.slot[it.id] || []).forEach(g => {
+        if (!g) return;
+        const t = gT(g.t);
+        bonus[t.stat] += gemVal(t, g.lv);
+      });
+    });
+    return bonus;
   };
 
   /* ---------- linh phù: it.phu = khoá phù khảm trên món trang bị ---------- */
   function phuAuraOf(frame) {
     if (frame < 0) return null;
     let key = null;
-    for (const e of EQUIP) { const it = eqAt(frame, e.k); if (!it || !it.phu) return null; if (key && key !== it.phu) return null; key = it.phu; }
+    for (const e of EQUIP.filter(e => e.legacy)) { const it = eqAt(frame, e.k); if (!it || !it.phu) return null; if (key && key !== it.phu) return null; key = it.phu; }
     return key;
   }
   window.phuAuraOf = phuAuraOf;
@@ -16377,7 +16214,6 @@ const LinhPhu25D = (() => {
   };
   const PHU_LABEL = { hp: 'HP', atk: 'Công', def: 'Thủ', spd: 'Tốc', dodge: 'Né', acc: 'Chuẩn', crit: 'Bạo', critDmg: 'Bạo sát', tough: 'Bền', pierce: 'Phá giáp', heal: 'Hồi', block: 'Đỡ đòn' };
   const phuStatsOf = k => { const o = {}, d = PHU_STATS[k] || {}; Object.keys(d).forEach(st => { const v = Math.max(0, cfgNum('phu.' + k + '.' + st, d[st])); if (v) o[st] = v; }); return o; };   // admin chỉnh: phu.<loại>.<chỉ số>
-  const phuStatsTxt = k => Object.keys(phuStatsOf(k)).map(st => PHU_LABEL[st] + ' ' + num(phuStatsOf(k)[st])).join(' • ');
   window.phuLinhBonus = function (frame) { const k = phuAuraOf(frame); return k ? phuStatsOf(k) : {}; };   // móc vào heroStatParts
 
   /* ---------- giao diện ---------- */
@@ -16388,7 +16224,6 @@ const LinhPhu25D = (() => {
 .gp-note{font-size:12px;line-height:1.5;background:rgba(0,0,0,.3);border:1px solid #a16207;border-radius:10px;padding:8px;margin-bottom:10px}
 .gp-h{font-weight:900;margin:10px 2px 6px;font-size:14px}
 .gp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.gp-grid.p7{grid-template-columns:repeat(4,1fr)}
 .gp-card{background:rgba(0,0,0,.3);border:1px solid #475569;border-radius:10px;padding:6px;text-align:center;font-size:12px}
 .gp-card.sel{border-color:#4ade80}
 .gp-i{width:44px;height:44px;object-fit:contain;vertical-align:middle}
@@ -16411,7 +16246,6 @@ const LinhPhu25D = (() => {
 .gp-opt .t{flex:1}
 .gp-hub{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .gp-hubbtn{cursor:pointer}
-.gp-card>.gp-i{display:block;margin:0 auto 2px}
 .gp-card>b{display:block;white-space:nowrap}
 .gp-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
 .gp-tab{flex:1;max-width:160px;text-align:center;cursor:pointer;border:2px solid #475569;border-radius:12px;padding:6px 4px;background:rgba(0,0,0,.3);opacity:.75}
@@ -16421,8 +16255,6 @@ const LinhPhu25D = (() => {
 .gp-tab.on{border-color:#fde047;opacity:1;box-shadow:0 0 8px rgba(253,224,71,.5)}
 .gp-card.cur{border-color:#fde047;box-shadow:0 0 0 1px #fde047}
 .gp-det{margin-top:10px;background:rgba(0,0,0,.35);border:2px solid #a16207;border-radius:10px;padding:8px;font-size:13px;line-height:1.6}
-.bf-phu{--phap-tran-width:145%;position:absolute;left:50%;top:calc(100% - 10px);width:calc(var(--dep,.85)*168px);height:0;pointer-events:none;z-index:0}
-.bf-unit.dead .bf-phu{visibility:hidden}
 `;
     document.head.appendChild(st);
   }
@@ -16434,7 +16266,7 @@ const LinhPhu25D = (() => {
   const eqRank = it => eqBag.filter(i => i.k === it.k).sort((a, b) => a.id - b.id).findIndex(i => i.id === it.id) + 1;
   const eqList = () => { const out = []; EQUIP.forEach(e => eqBag.filter(i => i.k === e.k).sort((a, b) => a.id - b.id).forEach(it => out.push({ e, it, rank: eqRank(it) }))); return out; };
   const frTxt = it => { if (it.f < 0) return '📦 Trong túi đồ'; const h = teamSlots[it.f] != null ? heroById(teamSlots[it.f]) : null; return `Khung ${it.f + 1}${h ? ' – ' + h.name : ' (trống)'}`; };
-  const emptyEq = () => `<div class="gp-note">🎒 Túi đồ chưa có trang bị nào. Thắng <b>Ải ${EQ_REWARD.stage} - Bàn ${EQ_REWARD.battle}</b> để nhận trang bị.</div>`;
+  const emptyEq = () => `<div class="gp-note">🎒 Túi đồ chưa có trang bị nào. Thắng từng bàn <b>Ải 1</b> để nhận trang bị.</div>`;
 
   /* ===== MÀN KHẢM NGỌC ===== */
   /* thanh 2 nút chuyển mục (ảnh nút ở giao-dien/trang-bi/): list = [[khoá, tên file ảnh, nhãn, emoji dự phòng]] */
@@ -16443,20 +16275,21 @@ const LinhPhu25D = (() => {
   function gemRender() {
     const s = gemSync(), body = $('eg-body'); if (!body) return;
     const tab = window._egTab === 'kho' ? 'kho' : 'gem';
+    body.classList.toggle('gem-stock-view', tab === 'kho');
     const head = tabsHtml([['gem', 'ngoc.webp', 'Ngọc', '💎'], ['kho', 'kho-ngoc.webp', 'Kho Ngọc', '🧰']], tab, 'egTab');
     if (tab === 'kho') {
       const items = [];
-      GEM_TYPES.forEach(t => {
+      GEM_DATA.forEach(t => {
         Object.keys(s.stock[t.k]).map(Number).filter(l => stockN(s, t.k, l) > 0).sort((x, y) => x - y).forEach(l => {
-          const mats = gemMats(l), have1 = stockN(s, t.k, 1) - (l === 1 ? 1 : 0), mx = l >= gemMax();
-          items.push({ id: t.k + ':' + l, name: `${t.name} Cấp ${l} ×${stockN(s, t.k, l)}`, ico: gemImgHtml(t), color: '#38bdf8', badge: 'Lv' + l, have: Math.max(0, have1), need: mats, can: !mx && have1 >= mats, max: mx,
-            desc: mx ? 'Đã đạt cấp tối đa' : `Ghép lên Cấp ${l + 1}: +${num(gemVal(t, l + 1))} ${t.label}`, detail: `Cấp n: +${num(gemBase(t))}×n ${t.label} • Cấp ${l} hiện +${num(gemVal(t, l))} ${t.label}` });
+          const have = stockN(s, t.k, l), mx = l >= gemMax();
+          items.push({ id: t.k + ':' + l, name: gemItemName(t, l), ico: gemImgHtml(t, l), color: '#38bdf8', badge: 'Lv' + l, have, need: GEM_MERGE_COUNT, can: !mx && have >= GEM_MERGE_COUNT, max: mx,
+            desc: mx ? 'Đã đạt cấp tối đa' : `Ghép lên Cấp ${l + 1}: +${num(gemVal(t, l + 1))} ${t.label}`, detail: `+${num(gemVal(t, l))} ${t.label}` });
         });
       });
       items.sort((x, y) => (y.can - x.can) || 0);
       MG.re.eg = gemRender;
       body.innerHTML = head + mgHTML('eg', { title: '💎 Kho Ngọc', unit: 'Ngọc', mergeLabel: 'Ghép Ngọc', merge: id => { const q = String(id).split(':'); egUpStock(q[0], Number(q[1])); }, items,
-        note: `Ghép nâng cấp: ngọc cấp n → n+1 tốn <b>2<sup>n</sup></b> ngọc cấp 1 cùng loại (1→2: 2 viên, 2→3: 4 viên, 3→4: 8 viên…). Tối đa cấp ${gemMax()}.` });
+        note: `Ghép <b>3 viên cùng loại, cùng cấp</b> thành 1 viên cấp kế tiếp. Tối đa cấp ${gemMax()}.` });
       return;
     }
     const F = Math.min(4, Math.max(0, Number(window._egFrame) || 0));
@@ -16472,8 +16305,8 @@ const LinhPhu25D = (() => {
       const sl = s.slot[it.id] || [null, null, null], sum = {};
       sl.forEach(g => { const t = g && gT(g.t); if (t) sum[t.label] = (sum[t.label] || 0) + gemVal(t, g.lv); });
       const sumTxt = Object.keys(sum).map(k => `+${num(sum[k])} ${k}`).join(' • ') || 'Chưa gắn ngọc';
-      const slots = [0, 1, 2].map(i => { const g = sl[i], t = g && gT(g.t); return `<div class="gp-slot ${t ? 'on' : ''}" onclick="egSlot(${it.id},${i})">${t ? gemImgHtml(t) + `<em>${g.lv}</em>` : '＋'}</div>`; }).join('');
-      return `<div class="gp-row"><div class="ico">${e.icon}</div><div class="inf"><b>${e.name} ${eqRank(it)}</b><small>${frTxt(it)}</small><small style="color:#bbf7d0">${sumTxt}</small></div><div class="gp-slots">${slots}</div></div>`;
+      const slots = [0, 1, 2].map(i => { const g = sl[i], t = g && gT(g.t); return `<div class="gp-slot ${t ? 'on' : ''}" onclick="egSlot(${it.id},${i})">${t ? gemImgHtml(t, g.lv) + `<em>${g.lv}</em>` : '＋'}</div>`; }).join('');
+      return `<div class="gp-row"><div class="ico">${eqItemIcon(it)}</div><div class="inf"><b>${e.name} ${eqRank(it)}</b><small>${frTxt(it)}</small><small style="color:#bbf7d0">${sumTxt}</small></div><div class="gp-slots">${slots}</div></div>`;
     }).join('');
     body.innerHTML = head + `<div class="gp-note">Mỗi trang bị gắn tối đa <b>${GEM_SLOTS} ngọc</b>. Ngọc đi theo món trang bị.</div>
       <div class="gp-h">🛡️ Chọn khung</div><div class="gp-grid" style="grid-template-columns:repeat(3,1fr)">${fr}</div>
@@ -16483,25 +16316,28 @@ const LinhPhu25D = (() => {
   window.egFrame = function (f) { window._egFrame = f; gemRender(); };
   window.egTab = function (k) { window._egTab = k; gemRender(); };
   window.egUpStock = function (k, lv) {
-    const s = gst(), mats = gemMats(lv);
-    if (lv >= gemMax()) return;
-    if (stockN(s, k, lv) < 1 || stockN(s, k, 1) - (lv === 1 ? 1 : 0) < mats) return toast(`Cần ${mats} ngọc cấp 1 cùng loại`);
-    stockAdd(s, k, 1, -mats); stockAdd(s, k, lv, -1); stockAdd(s, k, lv + 1, 1); gsave(s); gemRender();
+    if (!gT(k) || !validGemLevel(lv) || lv >= gemMax()) return;
+    const s = gst();
+    if (stockN(s, k, lv) < GEM_MERGE_COUNT) return toast('Cần 3 viên cùng loại, cùng cấp');
+    stockAdd(s, k, lv, -GEM_MERGE_COUNT);
+    stockAdd(s, k, lv + 1, 1);
+    gsave(s); gemRender();
   };
   window.egSlot = function (eid, i) {
     const s = gemSync(), it = eqBag.find(x => x.id === eid); if (!it) return;
     const arr = s.slot[eid] = s.slot[eid] || [null, null, null], g = arr[i], e = eqType(it.k);
     if (!g) {
       let opts = '';
-      GEM_TYPES.forEach(t => Object.keys(s.stock[t.k]).map(Number).sort((a, b) => b - a).forEach(l => { const n = stockN(s, t.k, l); if (n > 0) opts += `<div class="gp-opt">${gemImgHtml(t, 34)}<div class="t"><b>${t.name} cấp ${l}</b> ×${n}<br><small>+${num(gemVal(t, l))} ${t.label}</small></div><button class="gp-btn" onclick="egPut(${eid},${i},'${t.k}',${l})">Gắn</button></div>`; }));
+      GEM_DATA.forEach(t => Object.keys(s.stock[t.k]).map(Number).sort((a, b) => b - a).forEach(l => { const n = stockN(s, t.k, l); if (n > 0) opts += `<div class="gp-opt">${gemImgHtml(t, l, 34)}<div class="t"><b>${gemItemName(t, l)}</b> ×${n}<br><small>+${num(gemVal(t, l))} ${t.label}</small></div><button class="gp-btn" onclick="egPut(${eid},${i},'${t.k}',${l})">Gắn</button></div>`; }));
       modal(`<h3>Gắn ngọc vào ${e.name} ${eqRank(it)} (ô ${i + 1}/${GEM_SLOTS})</h3>${opts || '<div class="gp-note">Chưa có ngọc nào trong kho ngọc.</div>'}<div style="text-align:center"><button class="gp-btn g" onclick="gpClose()">Đóng</button></div>`);
     } else {
-      const t = gT(g.t), mats = gemMats(g.lv), can = g.lv < gemMax() && stockN(s, g.t, 1) >= mats;
-      modal(`<h3>${t.name} cấp ${g.lv}</h3><div class="gp-opt">${gemImgHtml(t, 40)}<div class="t">+${num(gemVal(t, g.lv))} ${t.label}${g.lv < gemMax() ? `<br><small>Lên cấp ${g.lv + 1}: +${num(gemVal(t, g.lv + 1))} ${t.label} • tốn ${mats} ngọc cấp 1 (có ${stockN(s, g.t, 1)})</small>` : '<br><small>Đã tối đa</small>'}</div></div>
+      const t = gT(g.t), mats = GEM_MERGE_COUNT - 1, can = g.lv < gemMax() && stockN(s, g.t, g.lv) >= mats;
+      modal(`<h3>${gemItemName(t, g.lv)}</h3><div class="gp-opt">${gemImgHtml(t, g.lv, 40)}<div class="t">+${num(gemVal(t, g.lv))} ${t.label}${g.lv < gemMax() ? `<br><small>Lên cấp ${g.lv + 1}: +${num(gemVal(t, g.lv + 1))} ${t.label} • tốn ${mats} viên cùng loại cấp ${g.lv} trong kho (có ${stockN(s, g.t, g.lv)})</small>` : '<br><small>Đã tối đa</small>'}</div></div>
         <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="gp-btn" ${can ? '' : 'disabled'} onclick="egUpSlot(${eid},${i})">⬆ Nâng cấp</button><button class="gp-btn g" onclick="egTake(${eid},${i})">Tháo ngọc</button><button class="gp-btn g" onclick="gpClose()">Đóng</button></div>`);
     }
   };
   window.egPut = function (eid, i, k, lv) {
+    if (!Number.isInteger(i) || i < 0 || i >= GEM_SLOTS || !eqBag.some(it => it.id === eid) || !gT(k) || !validGemLevel(lv)) return;
     const s = gst(), arr = s.slot[eid] = s.slot[eid] || [null, null, null];
     if (arr[i] || stockN(s, k, lv) < 1) return;
     stockAdd(s, k, lv, -1); arr[i] = { t: k, lv }; gsave(s); modalClose(); gemRefresh();
@@ -16512,8 +16348,9 @@ const LinhPhu25D = (() => {
   };
   window.egUpSlot = function (eid, i) {
     const s = gst(), arr = s.slot[eid], g = arr && arr[i]; if (!g || g.lv >= gemMax()) return;
-    const mats = gemMats(g.lv); if (stockN(s, g.t, 1) < mats) return toast(`Cần ${mats} ngọc cấp 1 cùng loại`);
-    stockAdd(s, g.t, 1, -mats); g.lv++; gsave(s); modalClose(); gemRefresh(); egSlot(eid, i);
+    const mats = GEM_MERGE_COUNT - 1;
+    if (stockN(s, g.t, g.lv) < mats) return toast(`Cần thêm ${mats} viên cùng loại, cùng cấp trong kho`);
+    stockAdd(s, g.t, g.lv, -mats); g.lv++; gsave(s); modalClose(); gemRefresh(); egSlot(eid, i);
   };
   function gemRefresh() {
     gemRender();
@@ -16526,41 +16363,32 @@ const LinhPhu25D = (() => {
   window._epSel = window._epSel || null;           // phù đang chọn ở Kho Phù
   function phuRender() {
     const body = $('ep-body'); if (!body) return;
-    const tab = (window._epTab === 'kho' || window._epTab === 'fx') ? window._epTab : 'phu';
-    const head = tabsHtml([['phu', 'phu-linh.webp', 'Phù Linh', '📜'], ['kho', 'kho-phu.webp', 'Kho Phù', '🗃️'], ['fx', 'hieu-ung.webp', 'Hiệu Ứng', '✨']], tab, 'epTab');
+    const tab = window._epTab === 'kho' ? 'kho' : 'phu';
+    const head = tabsHtml([['phu', 'phu-linh.webp', 'Phù Linh', '📜'], ['kho', 'kho-phu.webp', 'Kho Phù', '🗃️']], tab, 'epTab');
     if (tab === 'kho') {
       const sel = window._epSel && pT(window._epSel);
-      const chips = PHU_TYPES.map(p => `<div class="gp-card ${sel && sel.k === p.k ? 'cur' : ''}" style="cursor:pointer" onclick="epPick('${p.k}')">${phuImgHtml(p, 56)}<b style="color:${p.col}">${p.name}</b><small>×${num(skbQty(p.name))}</small></div>`).join('');
+      const chips = PHU_TYPES.map(p => `<div class="gp-card ${sel && sel.k === p.k ? 'cur' : ''}" style="cursor:pointer" onclick="epPick('${p.k}')"><b style="color:${p.col}">${p.name}</b><small>×${num(skbQty(p.name))}</small></div>`).join('');
       const stt = sel ? phuStatsOf(sel.k) : null;
       const det = sel
-        ? `<div class="gp-det" style="border-color:${sel.col}"><canvas id="ep-cv" width="220" height="220" style="display:block;margin:0 auto;width:150px;height:150px"></canvas><b style="color:${sel.col}">${sel.name}</b> — ${sel.fx}${Object.keys(stt).map(x => `<div>${PHU_LABEL[x]}: <b>+${num(stt[x])}</b></div>`).join('')}</div>`
+        ? `<div class="gp-det" style="border-color:${sel.col}"><b style="color:${sel.col}">${sel.name}</b>${Object.keys(stt).map(x => `<div>${PHU_LABEL[x]}: <b>+${num(stt[x])}</b></div>`).join('')}</div>`
         : '<div class="gp-note" style="text-align:center;margin-top:10px">Chạm vào một phù để xem thông số</div>';
       body.innerHTML = head + `<div class="gp-h">📜 Kho phù</div><div class="gp-grid p7" style="grid-template-columns:repeat(4,1fr)">${chips}</div>${det}`;
-      { const cv = $('ep-cv'); if (cv && sel) { const cx = cv.getContext('2d'), loop = () => { if (!cv.isConnected) return; cx.clearRect(0, 0, 220, 220); LinhPhu25D.draw(cx, sel.k, 0, 0, 220, performance.now() / 1000, true); requestAnimationFrame(loop); }; loop(); } }   // phù động 2.5D vẽ bằng code
-      return;
-    }
-    if (tab === 'fx') {
-      body.innerHTML = head + `<div class="gp-h">✨ Xem thử hiệu ứng hào quang</div>
-      <div class="gp-grid p7" style="grid-template-columns:repeat(4,1fr)">${PHU_TYPES.map(p => `<div class="gp-card" id="ep-d-${p.k}" onclick="epDemo('${p.k}')" style="cursor:pointer">${phuImgHtml(p, 40)}<small>${p.name}</small></div>`).join('')}</div>
-      <div id="ep-stage" style="--dep:1;position:relative;height:270px;margin-top:8px;border:1px solid #475569;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 78%,#1e3a5f 0,#0b1220 70%)"></div>
-      <div id="ep-fx" style="text-align:center;font-size:12px;margin-top:4px"></div>`;
-      epDemo(window._epK || 'tien');
       return;
     }
     const F = Math.min(4, Math.max(0, Number(window._epFrame) || 0));
     const fr = [0, 1, 2, 3, 4].map(f => {
       const id = teamSlots[f], h = id != null ? heroById(id) : null, a = phuAuraOf(f);
-      const cnt = {}; EQUIP.forEach(e => { const it = eqAt(f, e.k); if (it && it.phu) cnt[it.phu] = (cnt[it.phu] || 0) + 1; });
+      const cnt = {}; EQUIP.filter(e => e.legacy).forEach(e => { const it = eqAt(f, e.k); if (it && it.phu) cnt[it.phu] = (cnt[it.phu] || 0) + 1; });
       const best = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0];
-      const st = a ? `<span style="color:${pT(a).col}">✨ Hào quang ${pT(a).name}</span>` : best ? `${pT(best).name} ${cnt[best]}/4` : 'Chưa khảm';
+      const st = a ? `<span style="color:${pT(a).col}">${pT(a).name} đang kích hoạt</span>` : best ? `${pT(best).name} ${cnt[best]}/4` : 'Chưa khảm';
       return `<div class="gp-card ${a ? 'sel' : ''} ${f === F ? 'cur' : ''}" style="cursor:pointer" onclick="epFrame(${f})"><b>Khung ${f + 1}</b><small>${h ? h.name : '(trống)'}</small><small>${st}</small></div>`;
     }).join('');
     const hF = teamSlots[F] != null ? heroById(teamSlots[F]) : null;
-    const rows = EQUIP.map(e => {
+    const rows = EQUIP.filter(e => e.legacy).map(e => {
       const it = eqAt(F, e.k);
       if (!it) return `<div class="gp-row" style="opacity:.55"><div class="ico">${e.icon}</div><div class="inf"><b>${e.name}</b><small>Khung ${F + 1} chưa mặc ${e.name}</small></div></div>`;
       const p = it.phu && pT(it.phu);
-      return `<div class="gp-row"><div class="ico">${e.icon}</div><div class="inf"><b>${e.name} ${eqRank(it)}</b><small>${frTxt(it)}</small><small style="color:${p ? p.col : '#94a3b8'}">${p ? p.name : 'Chưa khảm phù'}</small></div><div class="gp-slots"><div class="gp-slot ${p ? 'on' : ''}" onclick="epSlot(${it.id})">${p ? phuImgHtml(p) : '＋'}</div></div></div>`;
+      return `<div class="gp-row"><div class="ico">${eqItemIcon(it)}</div><div class="inf"><b>${e.name} ${eqRank(it)}</b><small>${frTxt(it)}</small><small style="color:${p ? p.col : '#94a3b8'}">${p ? p.name : 'Chưa khảm phù'}</small></div><div class="gp-slots"><div class="gp-slot ${p ? 'on' : ''}" onclick="epSlot(${it.id})">${p ? '✓' : '＋'}</div></div></div>`;
     }).join('');
     body.innerHTML = head + `<div class="gp-h">🛡️ Chọn khung</div><div class="gp-grid" style="grid-template-columns:repeat(3,1fr)">${fr}</div>
       <div class="gp-h">🎒 Khảm phù vào trang bị — Khung ${F + 1}${hF ? ' · ' + hF.name : ''}</div>${rows}`;
@@ -16569,35 +16397,17 @@ const LinhPhu25D = (() => {
   window.epFrame = function (f) { window._epFrame = f; phuRender(); };
   window.epPick = function (k) { window._epSel = window._epSel === k ? null : k; phuRender(); };
   window.epSlot = function (eid) {
-    const it = eqBag.find(x => x.id === eid); if (!it) return; const e = eqType(it.k);
-    const opts = PHU_TYPES.map(p => { const n = skbQty(p.name), same = it.phu === p.k; return `<div class="gp-opt">${phuImgHtml(p, 38)}<div class="t"><b style="color:${p.col}">${p.name}</b> ×${num(n)}<br><small>${p.fx}</small></div><button class="gp-btn" ${(n < PHU_COST || same) ? 'disabled' : ''} onclick="epDo(${eid},'${p.k}')">${same ? 'Đang khảm' : 'Khảm (' + PHU_COST + ')'}</button></div>`; }).join('');
+    const it = eqBag.find(x => x.id === eid); if (!it) return; const e = eqType(it.k); if (!e.legacy) return;
+    const opts = PHU_TYPES.map(p => { const n = skbQty(p.name), same = it.phu === p.k; return `<div class="gp-opt"><div class="t"><b style="color:${p.col}">${p.name}</b> ×${num(n)}</div><button class="gp-btn" ${(n < PHU_COST || same) ? 'disabled' : ''} onclick="epDo(${eid},'${p.k}')">${same ? 'Đang khảm' : 'Khảm (' + PHU_COST + ')'}</button></div>`; }).join('');
     modal(`<h3>Khảm phù vào ${e.name} ${eqRank(it)}</h3>${it.phu ? '<div class="gp-note">Món này đã có phù — khảm phù khác sẽ THAY phù cũ (phù cũ mất).</div>' : ''}${opts}<div style="display:flex;gap:8px;justify-content:center">${it.phu ? `<button class="gp-btn g" onclick="epClear(${eid})">Gỡ phù (không hoàn)</button>` : ''}<button class="gp-btn g" onclick="gpClose()">Đóng</button></div>`);
   };
   window.epDo = function (eid, k) {
-    const it = eqBag.find(x => x.id === eid), p = pT(k); if (!it || !p) return;
+    const it = eqBag.find(x => x.id === eid), p = pT(k); if (!it || !p || !eqType(it.k)?.legacy) return;
     if (skbQty(p.name) < PHU_COST) return toast(`Cần ${PHU_COST} ${p.name}`);
     if (it.phu && it.phu !== k && !confirm('Thay phù cũ trên món này? Phù cũ sẽ mất.')) return;
     if (!skbSpend(p.name, PHU_COST)) return;
     it.phu = k; eqSave(); modalClose(); phuRender();
     try { if ($('hero-modal').style.display === 'flex' && detailId !== null) openHeroDetail(detailId); } catch (e) {}
-  };
-  window.epDemo = function (k) {   // xem thử hào quang phù ngay trong màn Linh Phù (không cần có phù)
-    const p = pT(k), st = $('ep-stage'); if (!p || !st) return; window._epK = k;
-    let h = null; try { const id = teamSlots.find(v => v != null); h = id != null ? heroById(id) : (window.HEROES || [])[0]; } catch (e) {}
-    let sp = '';   // dáng đứng thật của tướng (chuỗi khung / thân), không dùng ảnh đại diện tròn quá to
-    try {
-      if (h) {
-        const sq = (typeof seqIdleHTML === 'function') ? seqIdleHTML(h.id, h, 'hero') : '';
-        if (sq) sp = sq;
-        else if (h.body) sp = `<img src="${h.body}" style="position:absolute;left:0;top:0;height:${h.bodyH || 76}px;transform:translateX(-50%)">`;
-        else if (h.img) sp = `<img src="${h.img}" style="position:absolute;left:0;top:0;height:90px;transform:translateX(-50%);border-radius:14px">`;
-      }
-    } catch (e) {}
-    st.innerHTML = `<div style="position:absolute;z-index:2;left:50%;top:36%;width:0;height:0;transform:scale(1.5);transform-origin:50% 0;pointer-events:none">${sp}</div>`;
-    const g = mountPhu(st, k); g.style.top = '79%'; g.style.width = '170px';
-    { const sp1 = st.querySelector('.hero-seq'); let tries = 0; const run = () => { if (window._epK !== k || !g || !g.isConnected) return; if (!phuAlign(g, sp1, 1.5) && tries++ < 12) setTimeout(run, 250); }; if (sp1) run(); }   // căn tâm phù vào chân tướng (khung phóng 1.5×)
-    PHU_TYPES.forEach(x => { const c = $('ep-d-' + x.k); if (c) c.classList.toggle('sel', x.k === k); });
-    const f = $('ep-fx'); if (f) f.innerHTML = `<b style="color:${p.col}">${p.name}</b>: ${p.fx}<br><small>${phuStatsTxt(k)}</small>`;
   };
   window.epClear = function (eid) { const it = eqBag.find(x => x.id === eid); if (!it) return; delete it.phu; eqSave(); modalClose(); phuRender(); };
 
@@ -16633,19 +16443,6 @@ const LinhPhu25D = (() => {
   }
   build();
 
-  /* ===== hào quang phù trong trận (tự gắn / gỡ theo trang bị của khung tướng đang đứng) ===== */
-  function mountPhu(host, k, demo = false) {
-    const type = pT(k);
-    if (!type) return null;
-    const aura = document.createElement('div');
-    aura.className = 'bf-phu';
-    aura.dataset.p = k;
-    aura.setAttribute('aria-hidden', 'true');
-    if (demo) aura.dataset.demo = '1';
-    host.prepend(aura);
-    fxPhapTran(aura, 0, 0, { R: 72, h: 117, n: 16, col: type.col, core: '#ffffff', loop: true });
-    return aura;
-  }
   /* ----- CĂN TÂM HÀO QUANG VÀO CHÂN TƯỚNG: người trong khung ảnh thường lệch khỏi giữa khung → đo vị trí chân (tâm các điểm ảnh thấp nhất) rồi dịch hào quang theo ----- */
   const FOOT = {};   // 'url|n' → tỉ lệ vị trí chân trong khung (0..1, ảnh chưa lật); null = đang tải
   function footFx(url, n) {
@@ -16689,60 +16486,12 @@ const LinhPhu25D = (() => {
   const alignUnit = el => {
     const sp = el.querySelector('.bf-sprite .hero-seq');
     if (!sp) return;
-    el.querySelectorAll(':scope > .bf-phu, :scope > .bf-qa-circle').forEach(a => phuAlign(a, sp, 1));
+    el.querySelectorAll(':scope > .bf-qa-circle').forEach(a => phuAlign(a, sp, 1));
   };
-  /* ----- Chế độ DEMO chiêu (màn xem thử có nút Trước / Sau / Phe / Chậm / Ulti): thêm nút "Phù: ..." đổi qua lại 7 loại phù,
-     hào quang gắn lên tướng đang xem (không cần có phù). Nhận diện màn demo = trong battle-overlay có nút bắt đầu bằng "Phe:". ----- */
-  window._phuDemo = null;
-  const phuDemoCycle = [null].concat(PHU_TYPES.map(p => p.k));
-  function demoBtnText() { const p = window._phuDemo && pT(window._phuDemo); return 'Phù ấn: ' + (p ? p.name.replace(' Phù', '') : 'TẮT'); }
-  function ensureDemoBtn(ov) {
-    const side = ov.classList.contains('demo-mode') && ov.querySelector('#dm-side');
-    let bp = $('btn-phu-demo');
-    if (!side) {
-      if (bp) bp.remove();
-      if (window._phuDemo) { window._phuDemo = null; ov.querySelectorAll('.bf-phu[data-demo]').forEach(x => x.remove()); }
-      return false;
-    }
-    if (!bp) {
-      bp = document.createElement('button');
-      bp.id = 'btn-phu-demo';
-      bp.textContent = demoBtnText();
-      bp.onclick = () => {
-        const i = (phuDemoCycle.indexOf(window._phuDemo) + 1) % phuDemoCycle.length; window._phuDemo = phuDemoCycle[i];
-        bp.textContent = demoBtnText(); bp.classList.toggle('on', !!window._phuDemo);
-        if (!window._phuDemo) ov.querySelectorAll('.bf-phu[data-demo]').forEach(x => x.remove());
-        demoAura(ov);
-      };
-      side.after(bp);
-    }
-    return true;
-  }
-  function demoAura(ov) {   // gắn hào quang demo lên mọi đơn vị là TƯỚNG (có chuỗi khung / thân / ảnh tướng), bỏ qua cọc gỗ, người nộm
-    const k = window._phuDemo; if (!k) return;
-    ov.querySelectorAll('.bf-unit').forEach(el => {
-      if (el.classList.contains('dead') || !el.querySelector('.bf-sprite .hero-seq, .bf-sprite .hero-body, .bf-sprite .hero-img')) return;
-      const cur = el.querySelector('.bf-phu');
-      if (cur && cur.dataset.p === k && cur.dataset.demo) return;
-      if (cur) cur.remove();
-      mountPhu(el, k, true);
-      alignUnit(el);
-    });
-  }
-  setInterval(function () {
-    try {
-      const ov = $('battle-overlay'); if (!ov || ov.style.display === 'none') return;
-      const demo = ensureDemoBtn(ov);
-      if (demo) demoAura(ov);
-      ((typeof waveUnits !== 'undefined' && waveUnits && waveUnits.heroes) || []).forEach(u => {
-        if (!u || !u.el || u.isSoldier || u.id === undefined || u.id === null) return;
-        const cur = u.el.querySelector('.bf-phu'); if (cur && cur.dataset.demo) return;
-        const k = (u.alive === false) ? null : phuAuraOf(frameOf(u.id));
-        if (cur && (!k || cur.dataset.p !== k)) cur.remove();
-        if (k && !u.el.querySelector('.bf-phu')) mountPhu(u.el, k);
-      });
-      ov.querySelectorAll('.bf-unit').forEach(alignUnit);   // căn tâm phù vào chân từng tướng (kể cả khi tướng đổi hướng)
-    } catch (e) {}
+  setInterval(() => {
+    const overlay = $('battle-overlay');
+    if (!overlay || overlay.style.display === 'none') return;
+    overlay.querySelectorAll('.bf-unit:has(> .bf-qa-circle)').forEach(alignUnit);
   }, 500);
 })();
 
@@ -17578,7 +17327,7 @@ const MH_RULES=['Cấm hồi máu phe ta (qua hàm hồi máu chung)','Không nh
 function mhPveState(){const s=loadJSON('mh_pve2')||{};const day=luanDayKey();return {floor:Math.min(1001,Math.max(1,Math.floor(Number(s.floor)||1))),day,cleared:s.day===day&&s.cleared===true};}
 function mhChallengeSpec(kind){const s=mhPveState(),f=kind==='tower'?s.floor:1,rule=kind==='secret'?(Math.floor(Date.UTC(...s.day.split("-").map((v,i)=>Number(v)-(i===1?1:0)))/86400000)%3+3)%3:-1;const n=kind==='tower'&&f%10===0?5:3;const scale=kind==='tower'?1+(f-1)*mh8Num('tower.step',0.12,0,10,false):mh8Num('secret.scale',3,0.1,10000,false);const name=kind==='tower'?'Thiên Tháp • Tầng '+f:'Thượng Cổ Bí Cảnh';const reward=kind==='tower'?{name:f%100===0?'Đế Đan':f%50===0?'Kim Đan':f%10===0?'Huyền Đan':'Bảo Đan',n:f%100===0?mh8Num('tower.r100',5,1,100000,true):f%50===0?mh8Num('tower.r50',5,1,100000,true):f%10===0?mh8Num('tower.r10',5,1,100000,true):mh8Num('tower.r1',1,1,100000,true)}:{name:'Huyền Đan',n:mh8Num('secret.reward',5,1,100000,true)};return {kind,f,rule,n,scale,name,reward,day:s.day};}
 window.mhChallengeUI=function(kind){if(!['tower','secret'].includes(kind))return;const s=mhPveState(),c=mhChallengeSpec(kind),done=kind==='tower'?s.floor>1000:s.cleared;pvShow(pvHead(c.name,kind==='tower'?'Tiến độ vĩnh viễn • '+(s.floor-1)+'/1000':'Thử thách mỗi ngày • làm mới lúc '+luanResetHour()+':00')+'<div style="padding:16px;text-align:center;background:linear-gradient(#312e81,#172554);color:#fde68a"><h2>'+ (done?'Đã hoàn thành':kind==='tower'&&c.f%10===0?'Tầng Boss':'Khiêu chiến')+'</h2><p>'+ (kind==='secret'?MH_RULES[c.rule]:'Độ khó ×'+c.scale.toFixed(2))+'</p><p>'+c.n+' địch • phe ta đánh trước</p><p>Thưởng: '+c.reward.n+' '+c.reward.name+'</p><button class="btn-attack" '+(done?'disabled':'')+' onclick="mhChallengeStart(\''+kind+'\')">Khiêu chiến</button></div>');};
-window.mhChallengeStart=function(kind){if(!['tower','secret'].includes(kind)||document.getElementById('battle-overlay').style.display==='flex'||!team.length)return;const s=mhPveState(),c=mhChallengeSpec(kind);if(kind==='tower'?s.floor>1000:s.cleared)return;const heroes=shuffled(HEROES).slice(0,c.n);if(!heroes.length)return;const stats=heroes.map(h=>{const b=Object.assign({},h,HERO_DEFAULTS[h.id]);const sc=k=>Math.round((Number(b[k])||0)*c.scale);return {h,hp:Math.round(100000*c.scale),atk:Math.round(8000*c.scale),def:Math.round(3000*c.scale),spd:sc('spd'),dodge:sc('dodge'),acc:sc('acc'),crit:sc('crit'),critDmg:sc('critDmg'),tough:sc('tough'),pierce:sc('pierce'),block:Math.min(100,sc('block')),sk:1,cpTier:0,tia:1};});pvClose();pvpBegin({name:c.name,lvl:c.f,rank:1,heroes,stats,power:stats.reduce((a,x)=>a+unitPower(x),0),real:false,beast:null},{mhChallenge:c});};
+window.mhChallengeStart=function(kind){if(!['tower','secret'].includes(kind)||document.getElementById('battle-overlay').style.display==='flex'||!team.length)return;const s=mhPveState(),c=mhChallengeSpec(kind);if(kind==='tower'?s.floor>1000:s.cleared)return;const heroes=shuffled(HEROES).slice(0,c.n);if(!heroes.length)return;const stats=heroes.map(h=>{const b=Object.assign({},h,HERO_DEFAULTS[h.id]);const sc=k=>Math.round((Number(b[k])||0)*c.scale);return {h,hp:Math.round(100000*c.scale),atk:Math.round(8000*c.scale),def:Math.round(3000*c.scale),spd:sc('spd'),dodge:sc('dodge'),acc:sc('acc'),crit:sc('crit'),critDmg:sc('critDmg'),tough:sc('tough'),pierce:sc('pierce'),block:sc('block'),sk:1,cpTier:0,tia:1};});pvClose();pvpBegin({name:c.name,lvl:c.f,rank:1,heroes,stats,power:stats.reduce((a,x)=>a+unitPower(x),0),real:false,beast:null},{mhChallenge:c});};
 function mhChallengeFinish(m,win,timeout){const c=m.mhChallenge,s=mhPveState();const eligible=c.kind==='tower'?s.floor===c.f:(!s.cleared&&s.day===c.day);if(win&&!timeout&&eligible){if(c.kind==='tower')s.floor++;else s.cleared=true;gcGrant({t:'item',...c.reward});saveJSON('mh_pve2',s);pvpToast('Chinh phục '+c.name+'! • '+c.reward.n+' '+c.reward.name,true);}else pvpToast(timeout?'Hết hiệp: cần hạ hết địch để nhận thưởng.':'Chưa nhận thưởng. Có thể thử lại.',false);}
 var mhAutoChain=false,mhChainTimer=0;
 function mhStopChain(){mhAutoChain=false;clearTimeout(mhChainTimer);mhChainTimer=0;}
@@ -17599,7 +17348,7 @@ function mh3Add(out,rule,base){for(const [k,v] of Object.entries(rule.pct||{}))o
 function mh3LinhPart(id,base){const out=ZERO_PART(),pet=ltOfFrame(frameOf(id))[0],rule=pet&&mh3PetRules()[pet.id];return rule?mh3Add(out,rule,base):out;}
 function mh3ActiveSets(id){const kinds=new Set(tsOf(id).map(t=>tsKindOf(t.id)));return mh3Sets().filter(r=>r.ids.every(k=>kinds.has(k)));}
 function mh3TreasurePart(id,base){const out=ZERO_PART();for(const r of mh3ActiveSets(id))mh3Add(out,r,base);return out;}
-function mh3Desc(r){return [...Object.entries(r.pct||{}).map(([k,v])=>(LT_LABEL[k]||k)+' +'+v+'% cơ bản'),...Object.entries(r.flat||{}).map(([k,v])=>(LT_LABEL[k]||k)+' +'+v+(k==='block'?' điểm %':''))].join(' • ');}
+function mh3Desc(r){return [...Object.entries(r.pct||{}).map(([k,v])=>(LT_LABEL[k]||k)+' +'+v+'% cơ bản'),...Object.entries(r.flat||{}).map(([k,v])=>(LT_LABEL[k]||k)+' +'+v+(k==='block'?' điểm':''))].join(' • ');}
 window.mh3UI=function(){const pets=Object.entries(mh3PetRules()).map(([id,r])=>'<div style="padding:8px;border-bottom:1px solid #64748b"><b>'+mhEscape(ltName(id))+' · '+r.name+'</b><br>'+mhEscape(mh3Desc(r))+'</div>').join('');const sets=mh3Sets().map(r=>'<div style="padding:8px;border-bottom:1px solid #64748b"><b>'+r.name+'</b><br>'+r.ids.map(k=>mhEscape(tsName(k))).join(' + ')+'<br>'+mhEscape(mh3Desc(r))+'</div>').join('');const active=team.map(id=>{const p=ltOfFrame(frameOf(id))[0],r=p&&mh3PetRules()[p.id];return '<div style="padding:6px">'+mhEscape(heroById(id)?.name||id)+': '+mhEscape([r?.name,...mh3ActiveSets(id).map(x=>x.name)].filter(Boolean).join(' • ')||'Chưa kích hoạt')+'</div>';}).join('');pvShow(pvHead('Nội tại & Bộ bảo vật','Tăng trên chỉ số cơ bản, cộng thẳng; gắn đúng khung tướng')+'<h3>Đội hình hiện tại</h3>'+active+'<h3>Nội tại linh thú</h3>'+pets+'<h3>Bộ 3 bảo vật</h3>'+sets);};
 
 /* Đợt 4: bảng Thần Đàn thử nghiệm + nhật ký cá nhân. Không cấp thưởng từ điểm client. */

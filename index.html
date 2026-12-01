@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Mộng Huyễn Giang Hồ - Full Game</title>
-  <link rel="stylesheet" href="game.css?v=20261201-eqx">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
+  <link rel="stylesheet" href="css/game.css?v=20261201-pt-slots">   <!-- TOÀN BỘ CSS game gộp 1 file (xem banner === trong file) -->
 <script>
   // Update existing asset workers so returning players switch to direct file requests.
   if ('serviceWorker' in navigator && window.isSecureContext) {
@@ -15,7 +15,7 @@
     }).catch(error => console.warn('Asset service worker update:', error));
   }
 </script>
-  <link rel="stylesheet" href="battle-quality.css?v=20261129ltp3">
+  <link rel="stylesheet" href="css/battle-quality.css?v=20261129ltp3">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -243,7 +243,7 @@
       <div class="screen" id="screen-eqhub">
         <div class="pve-header"><button class="btn-back" onclick="switchScreen('home')">Trở về</button><h2 class="pve-title">Quản lý Trang Bị</h2></div>
         <div class="vh-grid">
-          <div class="vh-btn" onclick="eqGo('lv')" title="Tăng Cấp"><img class="vh-ic" src="giao-dien/icon/tang-cap.webp" alt="Tăng Cấp" decoding="async" onerror="eqIcFallback(this,'⬆️','Tăng Cấp')"></div>
+          <div class="vh-btn" onclick="eqGo('lv')" title="Túi Trang Bị"><img class="vh-ic" src="giao-dien/icon/tang-cap.webp" alt="Túi Trang Bị" decoding="async" onerror="eqIcFallback(this,'🎒','Túi Trang Bị')"></div>
         </div>
       </div>
 
@@ -433,28 +433,30 @@
   </div></div>
 
   <!-- ===== SCRIPT: nạp theo đúng thứ tự (các file dùng chung biến toàn cục, KHÔNG đổi thứ tự) ===== -->
-  <script src="heros/hero-data.js?v=20261130-balance"></script>   <!-- dữ liệu 18 tướng -->
-  <script src="cong-phap-data.js?v=20261130-balance"></script>
-  <script src="battle-quality.js?v=20261128d30"></script>
-  <script src="bamboo-countdown.js?v=4"></script>
-  <script src="hero-perf.js?v=20261130-mobile-layout"></script>
+  <script src="heros/hero-data.js?v=20261201-block"></script>   <!-- dữ liệu 18 tướng -->
+  <script src="js/data/cong-phap-data.js?v=20261201-block"></script>
+  <script src="js/data/equipment-data.js?v=1"></script>
+  <script src="js/data/gem-data.js?v=1"></script>
+  <script src="js/battle/battle-quality.js?v=20261128d30"></script>
+  <script src="js/ui/bamboo-countdown.js?v=4"></script>
+  <script src="js/hero-perf.js?v=20261130-mobile-layout"></script>
   <script src="functions/rewards.js?v=20261130-restore-beasts"></script>
-  <script src="item-icons.js?v=3"></script>
-  <script src="game-icon-art.js?v=4"></script>
-  <script src="tu-tien-items.js?v=8"></script>
-  <script src="status-icons.js?v=20261130-guild-shield"></script>
-  <script src="item-layout.js?v=1"></script>
-  <script src="time-stop-vfx.js?v=1"></script>
-  <script src="kiem-rong-vfx.js?v=2"></script>
-  <script src="lac-long-ta-de-vfx.js?v=4"></script>
-  <script src="skill-cut-in.js?v=20261130-mobile-layout"></script>
-  <script src="battle-musical-notes.js?v=1"></script>
-  <script src="nhat-kiem-tay-lai.js?v=1"></script>
-  <script src="hoa-vu-lien-chau.js?v=2"></script>
-  <script src="mountain-river-ult.js?v=2"></script>
-  <script src="bao-vat-data.js?v=1"></script>
-  <script src="game.js?v=20261201-icons3"></script>
-  <script src="ui-reference-layout.js?v=1"></script>
-  <script src="demo.js?v=20261130-floor75"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
+  <script src="js/ui/item-icons.js?v=3"></script>
+  <script src="js/ui/game-icon-art.js?v=5"></script>
+  <script src="tu-tien-items.js?v=9"></script>
+  <script src="js/ui/status-icons.js?v=20261130-guild-shield"></script>
+  <script src="js/ui/item-layout.js?v=1"></script>
+  <script src="js/battle/time-stop-vfx.js?v=1"></script>
+  <script src="js/battle/kiem-rong-vfx.js?v=2"></script>
+  <script src="js/battle/lac-long-ta-de-vfx.js?v=4"></script>
+  <script src="js/battle/skill-cut-in.js?v=20261130-mobile-layout"></script>
+  <script src="js/battle/battle-musical-notes.js?v=1"></script>
+  <script src="js/battle/nhat-kiem-tay-lai.js?v=1"></script>
+  <script src="js/battle/hoa-vu-lien-chau.js?v=2"></script>
+  <script src="js/battle/mountain-river-ult.js?v=2"></script>
+  <script src="js/data/bao-vat-data.js?v=1"></script>
+  <script src="js/game.js?v=20261201-pt-slots"></script>
+  <script src="js/ui/ui-reference-layout.js?v=3"></script>
+  <script src="js/demo.js?v=20261130-floor75"></script>   <!-- DEMO tướng: idle / đánh thường / ulti -->   <!-- TOÀN BỘ JS game gộp 1 file (xem banner === trong file) -->
 </body>
 </html>

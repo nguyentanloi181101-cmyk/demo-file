@@ -144,7 +144,7 @@
     .feat-gift .feat-icon { width: 78%; }
 
     /* nền trang chủ */
-    #screen-home { background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.32)), url(giang-ho/nen-trang-chu.webp) center / cover no-repeat; }
+    #screen-home { background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.32)), url(../giang-ho/nen-trang-chu.webp) center / cover no-repeat; }
 
 /* === giang-ho/giangho.css === */
 /* GIANG HỒ
@@ -198,7 +198,7 @@
     #screen-tower { background: #0b1030; }
     .tw-count { font-size: 11px; font-weight: bold; color: #fde68a; padding-right: 10px; }
     .tw-scroll { flex: 1; overflow-y: auto; }
-    .tw-img { position: relative; width: 100%; aspect-ratio: 941 / 1672; background: url(giao-dien/nen/danh-tuong-lau-nen.webp) center / 100% 100% no-repeat; }
+    .tw-img { position: relative; width: 100%; aspect-ratio: 941 / 1672; background: url(../giao-dien/nen/danh-tuong-lau-nen.webp) center / 100% 100% no-repeat; }
     .tw-floors { position: absolute; inset: 0; }
     .tw-f { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 24%; height: 3.8%; border: 0; border-radius: 40px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: flex-end; padding: 0 3%; }
     .tw-f:active { background: rgba(253,224,71,.25); }
@@ -209,7 +209,7 @@
 
     /* --- LUẬN KIẾM --- */
     #screen-luankiem { background: #070a22; }
-    .lk-stage { flex: 1; position: relative; background: url(giao-dien/nen/luan-kiem-nen.webp) center / cover no-repeat; overflow: hidden; }
+    .lk-stage { flex: 1; position: relative; background: url(../giao-dien/nen/luan-kiem-nen.webp) center / cover no-repeat; overflow: hidden; }
     .lk-portal { position: absolute; left: 50%; top: 47%; width: 46%; height: 52%; transform: translate(-50%, -50%); border: 0; border-radius: 50% / 40%; background: radial-gradient(ellipse, rgba(147,197,253,.18), transparent 70%); cursor: pointer; animation: lkPulse 2.2s infinite; }
     .lk-portal:active { background: radial-gradient(ellipse, rgba(191,219,254,.45), transparent 70%); }
     @keyframes lkPulse { 0%, 100% { box-shadow: 0 0 20px rgba(96,165,250,.25); } 50% { box-shadow: 0 0 46px rgba(167,139,250,.7); } }
@@ -330,7 +330,7 @@
   
     /* ===== SÀN ĐẤU NGANG (mới) ===== */
     #battle-overlay{width:100%;max-width:450px;left:50%;right:auto;transform:translateX(-50%);background:#05070d;justify-content:flex-start}
-    .bf-field{flex:1;position:relative;overflow:hidden;background:#1b2a33 url('giao-dien/nen/nen-dau/nen-dau-trang-vang.webp') center 85%/cover no-repeat}
+    .bf-field{flex:1;position:relative;overflow:hidden;background:#1b2a33 url('../giao-dien/nen/nen-dau/nen-dau-trang-vang.webp') center 85%/cover no-repeat}
    /* nền trận đấu đơn giản */
     .bf-floor-view {
       position:absolute;inset:0;overflow:hidden;pointer-events:none;
@@ -841,7 +841,7 @@
     .bf-lotus3d .l3-water i:nth-child(2){animation-delay:.43s}
     .bf-lotus3d .l3-water i:nth-child(3){animation-delay:.86s}
     .bf-lotus3d .l3-stage{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-    .bf-lotus3d .l3-layer{position:absolute;inset:0;background:url(heros/au-co/bf-lotus3d-l3-layer.webp) center/100% 100% no-repeat}
+    .bf-lotus3d .l3-layer{position:absolute;inset:0;background:url(../heros/au-co/bf-lotus3d-l3-layer.webp) center/100% 100% no-repeat}
     /* Âu Cơ – LotusBloom3D: cánh hoa 3D nở dần + nhụy phát sáng + hạt sáng bay lên */
     .bf-lotus3d .l3-spin{position:absolute;inset:0;transform-style:preserve-3d}
     .bf-lotus3d .l3-pv{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d}
@@ -1009,14 +1009,14 @@
 .bf-toad3d .td-ground i:nth-child(2){animation-delay:.7s}
 .bf-toad3d .td-stage{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 92%;animation:tdBreathe 2.4s ease-in-out infinite}
 .bf-toad3d.mir .td-stage{scale:-1 1}   /* đội phải: lật để cóc nhìn về phía ta */
-.bf-toad3d .td-body{position:absolute;inset:0;background:url(heros/tay-doc/tay-doc-toad3d.webp) center/100% 100% no-repeat;
+.bf-toad3d .td-body{position:absolute;inset:0;background:url(../heros/tay-doc/tay-doc-toad3d.webp) center/100% 100% no-repeat;
   filter:drop-shadow(0 0 10px rgba(132,204,22,.9)) drop-shadow(0 8px 10px rgba(0,0,0,.6));transform:translateZ(0)}
 .bf-toad3d .td-eye{position:absolute;width:5.5%;height:8%;margin:-4% 0 0 -2.75%;border-radius:50%;transform:translateZ(30px);mix-blend-mode:screen;
   background:radial-gradient(circle,#fff 0%,#fde047 30%,rgba(239,68,68,.85) 60%,transparent 100%);box-shadow:0 0 14px #ef4444,0 0 28px #f97316;animation:tdEye .7s ease-in-out infinite alternate}
 /* tiền vàng quay quanh thân */
 .bf-toad3d .td-orbit{position:absolute;left:50%;top:60%;width:0;height:0;transform:rotateX(70deg);transform-style:preserve-3d}
 .bf-toad3d .td-orbit-spin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:vtOrbit 4s linear infinite}
-.bf-toad3d .td-orbit b{position:absolute;left:0;top:0;width:calc(var(--w,200px)*.12);height:calc(var(--w,200px)*.12);background:url(heros/tay-doc/td-coin.webp) center/100% 100% no-repeat;
+.bf-toad3d .td-orbit b{position:absolute;left:0;top:0;width:calc(var(--w,200px)*.12);height:calc(var(--w,200px)*.12);background:url(../heros/tay-doc/td-coin.webp) center/100% 100% no-repeat;
   filter:drop-shadow(0 0 6px #fde047);transform:rotateZ(calc(var(--i)*60deg)) translateY(calc(var(--w,200px)*-.58)) translate(-50%,-50%)}
 @keyframes tdBreathe{0%,100%{transform:rotateY(-10deg) scale(1,1) translateY(0)}50%{transform:rotateY(10deg) scale(1.025,1.05) translateY(-2%)}}
 @keyframes tdEye{from{opacity:.55;transform:translateZ(30px) scale(.85)}to{opacity:1;transform:translateZ(30px) scale(1.15)}}
@@ -1175,7 +1175,7 @@
 #battle-overlay.pvp-mode .bf-acts button.btn-close-battle{flex:0 0 auto;width:96px;padding:14px 8px;margin-right:2px}
 
 /* ===== Nền bảng xếp hạng Tỷ Võ: ảnh pvp-bg.webp (dải lụa đỏ trên cùng, bệ đá dưới cùng) ===== */
-#pvp-body{background:#7fd6dc url('giao-dien/nen/pvp-bg.webp') center/cover no-repeat}
+#pvp-body{background:#7fd6dc url('../giao-dien/nen/pvp-bg.webp') center/cover no-repeat}
 #pvp-body::before{display:none}
 
 /* Bục mây cho tướng đứng ở bảng xếp hạng Tỷ Võ: nằm sau tướng, trước nền. Chỉnh bottom/width nếu muốn */
@@ -1216,7 +1216,7 @@
 
 /* === giang-ho/luan-kiem.css === */
 /* GIANG HỒ — LUẬN KIẾM */
-#screen-luankiem{position:relative;background:#050816 url('giao-dien/nen/luan-kiem-bg.webp') center top/cover no-repeat}
+#screen-luankiem{position:relative;background:#050816 url('../giao-dien/nen/luan-kiem-bg.webp') center top/cover no-repeat}
 #screen-luankiem .pvp-head{position:relative;z-index:3;background:linear-gradient(180deg,rgba(5,8,22,.85),rgba(5,8,22,.35));border-bottom:2px solid #a5b4fc}
 #luan-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:6px 8px 10px}
 .luan-top{text-align:center;text-shadow:0 2px 6px #000,0 0 10px #4c1d95}
@@ -1708,7 +1708,7 @@
   max-width:none !important; max-height:none !important;
   height:auto !important; aspect-ratio:1205/1305;
   padding:0 !important; margin:0 !important;
-  background:url(giao-dien/nen/khung-chat.webp?v=1) center/100% 100% no-repeat !important;
+  background:url(../giao-dien/nen/khung-chat.webp?v=1) center/100% 100% no-repeat !important;
   border:0 !important; border-radius:0 !important; box-shadow:none !important;
   overflow:visible !important;
   filter:drop-shadow(0 8px 20px rgba(0,0,0,.6));
@@ -2023,6 +2023,11 @@
 
 /* ===== GIAO DIỆN GHÉP DÙNG CHUNG (.mg) — lưới ô + bảng thông tin + nút Ghép ===== */
 .mg { display: flex; flex-direction: column; gap: 8px; }
+#eg-body.gem-stock-view{display:flex;flex:1;min-height:0;flex-direction:column;overflow:hidden;padding-bottom:4px}
+#eg-body.gem-stock-view > .gp-tabs{flex:none}
+#eg-body.gem-stock-view > .mg{flex:1;min-height:0}
+#eg-body.gem-stock-view .mg-grid{min-height:0;overflow-y:auto;align-content:start;grid-auto-rows:max-content}
+#eg-body.gem-stock-view .mg-panel{position:relative;flex:none;margin-top:auto}
 .mg-title { margin: 6px 0 0; font-weight: 900; color: #fde68a; font-size: 15px; }
 .mg-note { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
 .mg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -2111,3 +2116,17 @@
 .skb-c i { display: inline-flex; align-items: center; gap: 2px; font-style: normal; background: rgba(0,0,0,.35); border-radius: 6px; padding: 1px 4px 1px 2px; }
 .skb-c i img, .skb-c i .gi { width: 22px; height: 22px; object-fit: contain; }
 .skb-c i b { font-size: 11px; color: #fde68a; text-align: left; }
+
+.tt-pt-catalog{max-height:70vh;overflow-y:auto;padding:0 4px}
+.tt-pt-group{margin:10px 0}
+.tt-pt-group h3{margin:0 0 5px;color:#fde68a;font-size:14px}
+.tt-pt-group h3 small{display:block;color:#cbd5e1}
+.tt-pt-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:5px}
+.tt-pt-catalog-card{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px;border:1px solid var(--pt-color);border-radius:6px;background:rgba(0,0,0,.35);text-align:center;font-size:11px;overflow-wrap:anywhere}
+.tt-pt-catalog-card small{color:var(--pt-color)}
+.tt-hist>div,.tt-sk{overflow-wrap:anywhere}
+
+#tt-slots .tt-sk{flex:0 0 60px;min-width:0}
+#tt-slots .tt-sk > i{box-sizing:border-box;height:56px;display:grid;place-items:center;padding:4px;font-size:22px}
+#tt-slots .tt-pt-img{width:100%!important;height:100%!important;max-width:44px;max-height:44px;object-fit:contain}
+#tt-slots .tt-slot-name{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -49,8 +49,8 @@
 
    ▌D. LỖI ĐÃ GẶP — CẤM LẶP LẠI
    ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-     • ĐỠ ĐÒN là % có sẵn (0–100): tăng/giảm bằng blockMod(t, phân_số, hiệp, 'buff'|'debuff', tag) (+100% = +100 điểm). CẤM pctMod cho Đỡ đòn
-       (pctMod nhân với giá trị hiện có, mà đa số tướng = 0 → +0: không buff, không hiện icon). Đỡ đòn 100% = miễn hẳn sát thương Công & Bạo, chỉ Phá giáp còn xuyên.
+     • Đỡ đòn là điểm cộng dồn. blockMod(t, phân_số, hiệp, 'buff'|'debuff', tag) quy đổi 1 thành 100 điểm.
+       100 điểm giảm 50% sát thương Công và Bạo. Phá giáp tính riêng.
      • "Bỏ qua Thủ": gọi skillHit(t, raw + t.def, u) (cộng lại phần Thủ sẽ bị trừ); Đỡ đòn vẫn giảm bình thường. Không tự viết công thức hit() riêng.
      • Mọi chiêu ĐÁNH ĐÚNG mục tiêu đã chọn: mục tiêu chết giữa chừng thì BỎ QUA, KHÔNG chuyển sang địch khác (sẽ chết lan thêm người).
      • Đồng bộ thời gian: trong 1 chiêu chỉ dùng MỘT đồng hồ. Hiệu ứng/sát thương dùng at(ms, fn) (= setTimeout theo seqT); chờ giữa các pha dùng
@@ -611,7 +611,7 @@ window.HERO_DATA = {
     "idle": { "sheet": "tmIdle", "h": 120, "ms": 1700 },
     "ultFn": "trieuManUlt",
     "skillConfig": { "TM_SWORDS": 32, "TM_ROWS": 4, "TM_HITS": 3, "TM_MULT": 1, "TM_BLOCK_DOWN": 0.3, "TM_BLOCK_UP": 0.5, "TM_TURNS": 2 },
-    "skillNote": "Triệu Mẫn (tướng công kích): lao qua đội địch kéo theo 32 thanh kiếm bay hàng ngang từ phía sau đội ta; gây 3 lần sát thương lên toàn địch (tổng 100% Công); toàn địch giảm 30% Đỡ đòn, toàn đội ta tăng 50% Đỡ đòn 2 hiệp"
+    "skillNote": "Triệu Mẫn (tướng công kích): lao qua đội địch kéo theo 32 thanh kiếm bay hàng ngang từ phía sau đội ta; gây 3 lần sát thương lên toàn địch (tổng 100% Công); toàn địch giảm 30 điểm Đỡ đòn, toàn đội ta tăng 50 điểm Đỡ đòn 2 hiệp"
   },
 
   // ===== 20 · Mộc Quế Anh =====

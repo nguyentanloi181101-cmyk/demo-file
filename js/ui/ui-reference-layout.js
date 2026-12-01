@@ -37,7 +37,7 @@
 
     // --- tab chế độ (giống Cường Hóa / Phụ Linh / Ngọc) ---
     $('eq-modes').innerHTML =
-      `<button class="eqx-tab ${star ? '' : 'on'}" onclick="eqSetMode('lv')">Cường Hóa</button>` +
+      `<button class="eqx-tab ${star ? '' : 'on'}" onclick="eqSetMode('lv')">Túi Trang Bị</button>` +
       `<button class="eqx-tab ${star ? 'on' : ''}" onclick="eqSetMode('star')">Tăng Sao</button>`;
 
     // --- cột trái: các khung (tướng) + túi đồ ---
@@ -56,7 +56,7 @@
     const slotBtn = it => {
       const e = eqType(it.k);
       return `<button class="eqx-slot ${it.id === eqSelId ? 'on' : ''}" onclick="eqSelect(${it.id})">` +
-        `<span class="ic">${e.icon}</span><b>+${it.lv}</b><small>${e.name}${(it.star | 0) ? ' ★' + (it.star | 0) : ''}</small></button>`;
+        `<span class="ic">${eqItemIcon(it)}</span><b>★${eqStar(it)}</b><small>${e.name}</small></button>`;
     };
     $('eq-slots').innerHTML = eqFrameSel >= 0
       ? EQUIP.map(x => { const it = eqAt(eqFrameSel, x.k); return it ? slotBtn(it) : `<div class="eqx-slot empty"><span class="ic">${x.icon}</span><small>${x.name}</small></div>`; }).join('')
@@ -66,53 +66,49 @@
     $('eq-pills').innerHTML = '';
     $('eq-sub').innerHTML = star
       ? `<div class="management-resource">${gdIco(EQ_STONE, '🪨')} <span>${EQ_STONE} đang có</span><b>${fmtN(skbQty(EQ_STONE))}</b></div>`
-      : `Cấp acc ${accLevel} → trang bị nâng tối đa cấp ${eqLvCap()}`;
+      : 'Chỉ số trang bị tính theo sao hiện tại.';
 
     const it = items.find(i => i.id === eqSelId);
     if (!it) {
       $('eq-body').innerHTML = `<div class="eq-empty">${eqFrameSel >= 0
         ? `Khung ${eqFrameSel + 1} chưa mặc trang bị nào.<br>Chọn <b>Túi đồ</b> để gắn.`
-        : (eqBag.length ? 'Túi đồ không có trang bị nào đang tháo.' : `🎒 Túi đồ trống.<br>Thắng <b>Ải ${EQ_REWARD.stage} - Bàn ${EQ_REWARD.battle}</b> để nhận trang bị.`)}</div>`;
+        : (eqBag.length ? 'Túi đồ không có trang bị nào đang tháo.' : `🎒 Túi đồ trống.<br>Thắng từng bàn <b>Ải 1</b> để nhận trang bị.`)}</div>`;
       $('eq-info').innerHTML = '<div class="eqx-info-r">Chọn một trang bị để xem chi tiết</div>';
       return;
     }
 
-    const e = eqType(it.k), cap = eqLvCap(), maxLv = it.lv >= cap, sMax = eqStarMax(), maxStar = (it.star | 0) >= sMax;
+    const e = eqType(it.k), sMax = eqStarMax(), maxStar = eqStar(it) >= sMax;
     const hero = heroOfFrame(it.f);
     const where = it.f < 0 ? '📦 Trong túi đồ' : `Khung ${it.f + 1}${hero ? ' – ' + esc(hero.name) : ' (trống)'}`;
 
     // --- panel phải: Trang Bị hiện tại  ↔  Cấp sau (giống ảnh mẫu) ---
     let cmp, reqHtml, btns;
     if (star) {
-      const nxt = Object.assign({}, it, { star: (it.star | 0) + 1 });
-      const need = eqStarCost((it.star | 0) + 1), have = skbQty(EQ_STONE), ok = !maxStar && have >= need;
-      cmp = [['Trang Bị', `★${it.star | 0}`, `+${fmtN(eqVal(it))} ${e.label}`],
-             ['Sao sau', maxStar ? 'Tối đa' : `★${(it.star | 0) + 1}`, maxStar ? '—' : `+${fmtN(eqVal(nxt))} ${e.label}`]];
+      const nxt = Object.assign({}, it, { star: eqStar(it) + 1 });
+      const need = eqStarCost(eqStar(it) + 1), have = skbQty(EQ_STONE), ok = !maxStar && have >= need;
+      cmp = [['Trang Bị', `★${it.star | 0}`, `+${fmtN(eqVal(it))} ${e.label}`, eqItemIcon(it)],
+             ['Sao sau', maxStar ? 'Tối đa' : `★${eqStar(it) + 1}`, maxStar ? '—' : `+${fmtN(eqVal(nxt))} ${e.label}`, maxStar ? eqItemIcon(it) : eqItemIcon(nxt)]];
       reqHtml = maxStar ? '' : `<div class="eqx-req"><span>${gdIco(EQ_STONE, '🪨')}</span><b style="color:${ok ? '#bbf7d0' : '#f87171'}">${fmtN(have)}/${fmtN(need)}</b></div>`;
       btns = `<button class="eqx-go blue" ${ok ? '' : 'disabled'} onclick="eqStarUp(${it.id})">Tăng Sao</button>`;
     } else {
-      const nxt = Object.assign({}, it, { lv: it.lv + 1 });
-      const cst = maxLv ? [] : eqStoneCost(it.lv), ok = !maxLv && !cst.some(x => eqStoneQty(x.item) < x.n);
-      cmp = [['Trang Bị', `Cấp ${it.lv}`, `+${fmtN(eqVal(it))} ${e.label}`],
-             ['Cấp sau', maxLv ? 'Tối đa' : `Cấp ${it.lv + 1}`, maxLv ? '—' : `+${fmtN(eqVal(nxt))} ${e.label}`]];
-      reqHtml = cst.map(x => { const have = eqStoneQty(x.item); return `<div class="eqx-req" title="${esc(x.item)}"><span>${eqStoneImg(x.item)}</span><b style="color:${have >= x.n ? '#bbf7d0' : '#f87171'}">${fmtN(have)}/${fmtN(x.n)}</b></div>`; }).join('');
-      btns = `<button class="eqx-go blue" ${ok ? '' : 'disabled'} onclick="eqUpgrade(${it.id},1)">Nâng Cấp</button>` +
-             `<button class="eqx-go" ${ok ? '' : 'disabled'} onclick="eqUpgrade(${it.id},${eqMaxLv()})">Tối Đa</button>`;
+      cmp = [['Trang Bị', '★' + eqStar(it), '+' + fmtN(eqVal(it)) + ' ' + e.label, eqItemIcon(it)]];
+      reqHtml = '';
+      btns = '<button class="eqx-go blue" onclick="eqSetMode(&quot;star&quot;)">Tăng Sao</button>';
     }
     const mount = it.f < 0
       ? `<button class="eqx-go gold" onclick="frPick('eq',${it.id})">Gắn vào khung</button>`
       : `<button class="eqx-go gray" onclick="eqUnmount(${it.id})">Gỡ Ra</button>`;
 
     $('eq-body').innerHTML =
-      `<div class="eqx-cmp">${cmp.map(c => `<div class="eqx-col"><div class="eqx-h">${c[0]}</div><div class="eqx-big">${e.icon}</div><div class="eqx-ribbon">${c[1]}</div><div class="eqx-stat">${c[2]}</div></div>`).join('')}</div>` +
+      `<div class="eqx-cmp">${cmp.map(c => `<div class="eqx-col"><div class="eqx-h">${c[0]}</div><div class="eqx-big">${c[3]}</div><div class="eqx-ribbon">${c[1]}</div><div class="eqx-stat">${c[2]}</div></div>`).join('')}</div>` +
       (reqHtml ? `<div class="eqx-reqs"><div class="eqx-h">Yêu cầu</div><div class="eqx-reqrow">${reqHtml}</div></div>` : '') +
       `<div class="eqx-acts">${btns}${mount}</div>`;
 
     // --- thanh thông tin dưới (giống ảnh mẫu) ---
     $('eq-info').innerHTML =
-      `<div class="eqx-info-l"><div><span>Loại</span><b>${e.name}</b></div><div><span>Cấp</span><b>${it.lv}/${cap}</b></div><div><span>Sao</span><b>★${it.star | 0}/${sMax}</b></div></div>` +
+      `<div class="eqx-info-l"><div><span>Loại</span><b>${e.name}</b></div><div><span>Sao</span><b>★${it.star | 0}/${sMax}</b></div></div>` +
       `<button class="eqx-go ${it.f < 0 ? 'gold' : 'gray'}" onclick="${it.f < 0 ? `frPick('eq',${it.id})` : `eqUnmount(${it.id})`}">${it.f < 0 ? 'Gắn' : 'Gỡ Ra'}</button>` +
-      `<div class="eqx-info-ic">${e.icon}</div>` +
+      `<div class="eqx-info-ic">${eqItemIcon(it)}</div>` +
       `<div class="eqx-info-r"><b>${e.name}</b><br>Hiện +${fmtN(eqVal(it))} ${e.label}<br><small>${where}</small></div>`;
   };
 

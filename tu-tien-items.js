@@ -3,22 +3,12 @@
     'Linh Phách':'linh', 'Thần Phách':'than', 'Tiên Phách':'tien', 'Vô Tự Thiên Thư':'thienthu',
     'Hỏa Thạch':'hoathach', 'Đá Nữ Oa':'danuoa', 'Thú Linh':'thulinh', 'Thú Hồn':'thuhon', 'Dị Linh':'dilinh',
     'Búa':'bua', 'Bảo Đan':'baodan', 'Huyền Đan':'huyendan', 'Kim Đan':'kimdan', 'Đế Đan':'dedan',
-    'Đá Xanh Lá':'daxanhla', 'Đá Xanh Dương':'daxanhduong', 'Đá Vàng':'davang', 'Đá Cam':'dacam',
-    'Đá Trắng':'datrang', 'Đá Đen':'daden', 'Đá Tím':'datim',
     'Thú Châu':'beastPearl', 'Công Pháp Hoàng Giai':'cpHoang', 'Công Pháp Huyền Giai':'cpHuyen',
     'Công Pháp Địa Giai':'cpDia', 'Công Pháp Thiên Giai':'cpThien',
-    'Mũ':'equipHat', 'Áo':'equipArmor', 'Kiếm':'equipSword', 'Giày':'equipBoots', 'Đai Lưng':'equipBelt',
     'Thẻ Chiêu Mộ Sơ Cấp':'recruitPrimary', 'Thẻ Chiêu Mộ Cao Cấp':'recruitAdvanced'
   }));
   const crystals = {
-    linh: ['#10b981','#a7f3d0','#064e3b','#34d399',34,58],
-    daxanhla: ['#16a34a','#86efac','#052e16','#4ade80'],
-    daxanhduong: ['#0284c7','#7dd3fc','#082f49','#38bdf8'],
-    davang: ['#eab308','#fef08a','#422006','#facc15'],
-    dacam: ['#ea580c','#fed7aa','#431407','#fb923c'],
-    datrang: ['#cbd5e1','#ffffff','#334155','#f8fafc'],
-    daden: ['#1e1b4b','#a78bfa','#030712','#c084fc'],
-    datim: ['#9333ea','#f3e8ff','#2e1065','#d8b4fe']
+    linh: ['#10b981','#a7f3d0','#064e3b','#34d399',34,58]
   };
   const spheres = {
     thulinh: [28,'#ffffff','#99f6e4','#0d9488','#134e4a'],

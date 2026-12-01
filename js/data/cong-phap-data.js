@@ -672,7 +672,7 @@ window.CP_SKILL_DATA = {
         "TM_BLOCK_UP": 0.7
       }
     ],
-    "keep": "3 hit toàn địch, 2 hiệp; Đỡ đòn tính theo điểm phần trăm."
+    "keep": "3 hit toàn địch, 2 hiệp; Đỡ đòn cộng trừ theo điểm."
   },
   "20": {
     "name": "Mộc Quế Anh",
@@ -936,7 +936,7 @@ window.CP_SKILL_DATA = {
         "QA_PIERCE_DOWN": 0.5
       }
     ],
-    "keep": "2 hiệp; Đỡ đòn tính theo điểm phần trăm."
+    "keep": "2 hiệp; Đỡ đòn cộng trừ theo điểm."
   },
   "26": {
     "name": "Đường Tăng",
