@@ -154,26 +154,26 @@ window.CP_SKILL_DATA = {
     "fn": "lotusUlt",
     "fields": [
       [
-        "CP_HL",
-        "Hiệu lực hồi máu gốc",
+        "AC_BLOCK_UP",
+        "Đỡ Đòn toàn đội trong 1 hiệp",
         "%"
       ]
     ],
     "tiers": [
       {
-        "CP_HL": 2.8
+        "AC_BLOCK_UP": 0.05
       },
       {
-        "CP_HL": 3.8
+        "AC_BLOCK_UP": 0.1
       },
       {
-        "CP_HL": 4.8
+        "AC_BLOCK_UP": 0.15
       },
       {
-        "CP_HL": 5.8
+        "AC_BLOCK_UP": 0.2
       }
     ],
-    "keep": "Hồi máu toàn đội còn sống theo Công; cộng thêm hiệu lực cấp kỹ năng và phẩm chất."
+    "keep": "Hồi toàn đội theo hiệu lực tuyệt kỹ × (Công + Thủ)."
   },
   "6": {
     "name": "Hoa Mãn Lâu",
@@ -237,19 +237,19 @@ window.CP_SKILL_DATA = {
     "tiers": [
       {
         "PD_HP_PCT": 0.35,
-        "PD_ATK_BUFF": 0.75
+        "PD_ATK_BUFF": 0.55
       },
       {
         "PD_HP_PCT": 0.4,
-        "PD_ATK_BUFF": 1
+        "PD_ATK_BUFF": 0.65
       },
       {
         "PD_HP_PCT": 0.45,
-        "PD_ATK_BUFF": 1.25
+        "PD_ATK_BUFF": 0.75
       },
       {
         "PD_HP_PCT": 0.5,
-        "PD_ATK_BUFF": 1.5
+        "PD_ATK_BUFF": 0.85
       }
     ],
     "keep": "4 hit toàn địch; giảm HP 2 hiệp, buff Công 1 hiệp."
@@ -259,26 +259,26 @@ window.CP_SKILL_DATA = {
     "fn": "waterUlt",
     "fields": [
       [
-        "CP_HL",
-        "Hiệu lực sát thương gốc",
-        "%"
+        "TL_RAGE",
+        "Nộ cộng cho toàn đội",
+        "#"
       ]
     ],
     "tiers": [
       {
-        "CP_HL": 3
+        "TL_RAGE": 52
       },
       {
-        "CP_HL": 3.5
+        "TL_RAGE": 54
       },
       {
-        "CP_HL": 4
+        "TL_RAGE": 56
       },
       {
-        "CP_HL": 4.5
+        "TL_RAGE": 58
       }
     ],
-    "keep": "5 hit toàn địch, đội ta +50 Nộ; cộng thêm hiệu lực cấp kỹ năng và phẩm chất."
+    "keep": "5 hit toàn địch. Hiệu lực sát thương theo chất tướng, cấp kỹ năng và phẩm chất."
   },
   "9": {
     "name": "Đông Phương Cô Nương",
@@ -372,24 +372,24 @@ window.CP_SKILL_DATA = {
     ],
     "tiers": [
       {
+        "VNT_STUN_TOP": 2,
+        "VNT_STUN_OTHERS": 2,
+        "VNT_STUN_OTHER": 1
+      },
+      {
+        "VNT_STUN_TOP": 2,
+        "VNT_STUN_OTHERS": 2,
+        "VNT_STUN_OTHER": 1
+      },
+      {
         "VNT_STUN_TOP": 3,
         "VNT_STUN_OTHERS": 2,
-        "VNT_STUN_OTHER": 3
+        "VNT_STUN_OTHER": 1
       },
       {
         "VNT_STUN_TOP": 3,
-        "VNT_STUN_OTHERS": 4,
+        "VNT_STUN_OTHERS": 3,
         "VNT_STUN_OTHER": 2
-      },
-      {
-        "VNT_STUN_TOP": 3,
-        "VNT_STUN_OTHERS": 4,
-        "VNT_STUN_OTHER": 3
-      },
-      {
-        "VNT_STUN_TOP": 4,
-        "VNT_STUN_OTHERS": 4,
-        "VNT_STUN_OTHER": 3
       }
     ],
     "keep": "Giữ nguyên sát thương cờ và chọn mục tiêu phụ không trùng."
@@ -581,8 +581,27 @@ window.CP_SKILL_DATA = {
   "17": {
     "name": "Vương Trùng Dương",
     "fn": "vtdUlt",
-    "fields": [],
-    "tiers": [{}, {}, {}, {}],
+    "fields": [
+      [
+        "VTD_TOUGH_UP",
+        "Tăng Bền bản thân trong 2 hiệp",
+        "#"
+      ]
+    ],
+    "tiers": [
+      {
+        "VTD_TOUGH_UP": 5
+      },
+      {
+        "VTD_TOUGH_UP": 10
+      },
+      {
+        "VTD_TOUGH_UP": 15
+      },
+      {
+        "VTD_TOUGH_UP": 20
+      }
+    ],
     "keep": "Cấm toàn địch nhận buff trong 3 hiệp."
   },
   "18": {
@@ -886,7 +905,7 @@ window.CP_SKILL_DATA = {
       ],
       [
         "QA_HEAL",
-        "Hồi máu theo Công mỗi hiệp",
+        "Hồi mỗi hiệp theo hiệu lực tuyệt kỹ",
         "%"
       ],
       [
@@ -897,24 +916,24 @@ window.CP_SKILL_DATA = {
     ],
     "tiers": [
       {
-        "QA_BLOCK_UP": 1,
-        "QA_HEAL": 1.5,
-        "QA_PIERCE_DOWN": 0.55
+        "QA_BLOCK_UP": 0.25,
+        "QA_HEAL": 0.85,
+        "QA_PIERCE_DOWN": 0.35
       },
       {
-        "QA_BLOCK_UP": 1,
-        "QA_HEAL": 2,
-        "QA_PIERCE_DOWN": 0.6
+        "QA_BLOCK_UP": 0.3,
+        "QA_HEAL": 0.9,
+        "QA_PIERCE_DOWN": 0.4
       },
       {
-        "QA_BLOCK_UP": 1,
-        "QA_HEAL": 2.5,
-        "QA_PIERCE_DOWN": 0.7
+        "QA_BLOCK_UP": 0.35,
+        "QA_HEAL": 0.95,
+        "QA_PIERCE_DOWN": 0.45
       },
       {
-        "QA_BLOCK_UP": 1,
-        "QA_HEAL": 3,
-        "QA_PIERCE_DOWN": 0.8
+        "QA_BLOCK_UP": 0.4,
+        "QA_HEAL": 1,
+        "QA_PIERCE_DOWN": 0.5
       }
     ],
     "keep": "2 hiệp; Đỡ đòn tính theo điểm phần trăm."
@@ -971,20 +990,20 @@ window.CP_SKILL_DATA = {
     ],
     "tiers": [
       {
-        "LLG_HITS": 3,
+        "LLG_HITS": 4,
+        "LLG_TURNS": 1
+      },
+      {
+        "LLG_HITS": 4,
+        "LLG_TURNS": 2
+      },
+      {
+        "LLG_HITS": 5,
         "LLG_TURNS": 2
       },
       {
         "LLG_HITS": 5,
         "LLG_TURNS": 3
-      },
-      {
-        "LLG_HITS": 5,
-        "LLG_TURNS": 4
-      },
-      {
-        "LLG_HITS": 5,
-        "LLG_TURNS": 5
       }
     ],
     "keep": "Giữ nguyên tổng hiệu lực sát thương."
@@ -1001,16 +1020,16 @@ window.CP_SKILL_DATA = {
     ],
     "tiers": [
       {
-        "NK_ATK_UP": 3.5
+        "NK_ATK_UP": 0.85
       },
       {
-        "NK_ATK_UP": 4
+        "NK_ATK_UP": 0.95
       },
       {
-        "NK_ATK_UP": 4.5
+        "NK_ATK_UP": 1.05
       },
       {
-        "NK_ATK_UP": 5
+        "NK_ATK_UP": 1.15
       }
     ],
     "keep": "Buff 1 hiệp, phân thân tối đa 3 địch, mỗi địch 2 hit và thêm 1 gậy; bỏ qua Thủ."
@@ -1111,20 +1130,20 @@ window.CP_SKILL_DATA = {
     ],
     "tiers": [
       {
-        "BG_DEF_UP": 2,
-        "BG_HEAL": 2
+        "BG_DEF_UP": 0.6,
+        "BG_HEAL": 0.45
       },
       {
-        "BG_DEF_UP": 3,
-        "BG_HEAL": 3
+        "BG_DEF_UP": 0.7,
+        "BG_HEAL": 0.5
       },
       {
-        "BG_DEF_UP": 4,
-        "BG_HEAL": 4
+        "BG_DEF_UP": 0.8,
+        "BG_HEAL": 0.55
       },
       {
-        "BG_DEF_UP": 5,
-        "BG_HEAL": 5
+        "BG_DEF_UP": 1,
+        "BG_HEAL": 0.6
       }
     ],
     "keep": "Buff 3 hiệp, lượt nào cũng Ulti; HP không vượt HP tối đa."
@@ -1146,20 +1165,20 @@ window.CP_SKILL_DATA = {
     ],
     "tiers": [
       {
-        "BCT_HITS": 3,
-        "CP_BCT_CHARM": 2
+        "BCT_HITS": 4,
+        "CP_BCT_CHARM": 1
       },
       {
         "BCT_HITS": 4,
-        "CP_BCT_CHARM": 2
+        "CP_BCT_CHARM": 1
       },
       {
         "BCT_HITS": 5,
-        "CP_BCT_CHARM": 3
+        "CP_BCT_CHARM": 2
       },
       {
         "BCT_HITS": 6,
-        "CP_BCT_CHARM": 4
+        "CP_BCT_CHARM": 2
       }
     ],
     "keep": "Ưu tiên Công kích/Kỹ năng, ép địch tung Ulti đánh đồng đội của nó."
@@ -1192,27 +1211,27 @@ window.CP_SKILL_DATA = {
     "tiers": [
       {
         "LQ_HITS": 5,
-        "LQ_HEAL_UP": 2,
-        "LQ_HEAL_TURNS": 3,
-        "LQ_NOHEAL_TURNS": 3
+        "LQ_HEAL_UP": 0.6,
+        "LQ_HEAL_TURNS": 2,
+        "LQ_NOHEAL_TURNS": 2
       },
       {
         "LQ_HITS": 5,
-        "LQ_HEAL_UP": 3,
+        "LQ_HEAL_UP": 0.7,
+        "LQ_HEAL_TURNS": 2,
+        "LQ_NOHEAL_TURNS": 2
+      },
+      {
+        "LQ_HITS": 6,
+        "LQ_HEAL_UP": 0.8,
         "LQ_HEAL_TURNS": 3,
         "LQ_NOHEAL_TURNS": 3
       },
       {
         "LQ_HITS": 6,
-        "LQ_HEAL_UP": 4,
-        "LQ_HEAL_TURNS": 4,
-        "LQ_NOHEAL_TURNS": 4
-      },
-      {
-        "LQ_HITS": 6,
-        "LQ_HEAL_UP": 5,
-        "LQ_HEAL_TURNS": 5,
-        "LQ_NOHEAL_TURNS": 5
+        "LQ_HEAL_UP": 0.9,
+        "LQ_HEAL_TURNS": 3,
+        "LQ_NOHEAL_TURNS": 3
       }
     ],
     "keep": "Hệ số hồi máu = 1 + mức tăng, toàn đội; cấm hồi máu toàn địch."
@@ -1799,27 +1818,27 @@ window.CP_SKILL_DATA = {
     "tiers": [
       {
         "TLN_HITS": 4,
-        "TLN_ATK_UP": 6,
-        "TLN_DODGE": 550,
-        "TLN_ATK_TURNS": 3
+        "TLN_ATK_UP": 0.95,
+        "TLN_DODGE": 275,
+        "TLN_ATK_TURNS": 1
       },
       {
         "TLN_HITS": 5,
-        "TLN_ATK_UP": 7,
-        "TLN_DODGE": 600,
-        "TLN_ATK_TURNS": 3
+        "TLN_ATK_UP": 1.05,
+        "TLN_DODGE": 300,
+        "TLN_ATK_TURNS": 1
       },
       {
         "TLN_HITS": 6,
-        "TLN_ATK_UP": 8,
-        "TLN_DODGE": 650,
-        "TLN_ATK_TURNS": 3
+        "TLN_ATK_UP": 1.15,
+        "TLN_DODGE": 325,
+        "TLN_ATK_TURNS": 2
       },
       {
         "TLN_HITS": 7,
-        "TLN_ATK_UP": 9,
-        "TLN_DODGE": 700,
-        "TLN_ATK_TURNS": 3
+        "TLN_ATK_UP": 1.25,
+        "TLN_DODGE": 350,
+        "TLN_ATK_TURNS": 2
       }
     ],
     "keep": "Buff Công trước Ulti; Né 2 hiệp; bỏ qua Thủ."

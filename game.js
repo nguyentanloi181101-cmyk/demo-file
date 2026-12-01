@@ -176,7 +176,7 @@ window.GP = (function () {
     emoji: '🪷',
     body: 'quan-am-body.webp?v=1',
     bodyH: 96,
-    stats: { hp: 6000, atk: 500, spd: 1000 },
+    stats: { hp: 6000, atk: 500, spd: 150 },
     combat: { def: 300, dodge: 60, acc: 300, crit: 0, critDmg: 0, tough: 0, pierce: 0, block: 0 },
     tia: 1,
     role: 'sup',
@@ -188,7 +188,7 @@ window.GP = (function () {
       qyIdle: { src: 'quan-am-idle.webp?v=1', cw: 330, ch: 330, n: 20 },
       qyUlt: { src: 'quan-am-ult.webp?v=1', cw: 307, ch: 300, n: 20 }
     },
-    skillConfig: { QA_BLOCK_UP: 1, QA_HEAL: 3, QA_PIERCE_DOWN: 0.5, QY_TURNS: 2 }
+    skillConfig: { QA_BLOCK_UP: 0.2, QA_HEAL: 0.8, QA_PIERCE_DOWN: 0.3, QY_TURNS: 2 }
   });
 
   // === ĐƯỜNG TĂNG (id 26, tướng hỗ trợ): ảnh + âm thanh ở heros/duong-tang/ ===
@@ -258,7 +258,7 @@ window.GP = (function () {
       nkIdle: { src: 'ton-ngo-khong-idle.webp?v=1', cw: 300, ch: 300, n: 20 },   // chuỗi đứng yên (cw/ch tự lấy lại theo kích thước ảnh thật, xem khối ngo-khong bên dưới)
       nkUlt:  { src: 'ton-ngo-khong-ult.webp?v=1',  cw: 300, ch: 300, n: 20 }    // chuỗi ulti: dùng cho 3 phân thân chạy qua địch
     },
-    skillConfig: { NK_ATK_UP: 3, NK_ATK_TURNS: 1, NK_CLONES: 3, NK_HITS: 2, NK_MULT: 1.5, NK_STAFFS: 3, NK_STAFF_MULT: 2.5 }
+    skillConfig: { NK_ATK_UP: 0.75, NK_ATK_TURNS: 1, NK_CLONES: 3, NK_HITS: 2, NK_MULT: 1.5, NK_STAFFS: 3, NK_STAFF_MULT: 2.5 }
   });
 
   // === NA TRA (id 29, tướng công kích): ảnh ở heros/na-tra/ (âm thanh ulti: na-tra-ult.mp3) ===
@@ -329,7 +329,7 @@ window.GP = (function () {
       bgIdle: { src: 'bat-gioi-idle.webp?v=1', cw: 307, ch: 256, n: 20 },   // 6140×256 = 20 khung đứng yên
       bgUlt:  { src: 'bat-gioi-ult.webp?v=1',  cw: 350, ch: 350, n: 20 }    // 7000×350 = 20 khung: 0-7 nhảy lên giơ cào • 8-14 nện xuống • 15-19 đứng lại
     },
-    skillConfig: { BG_DEF_UP: 1, BG_DEF_TURNS: 3, BG_HEAL: 1 }
+    skillConfig: { BG_DEF_UP: 0.5, BG_DEF_TURNS: 3, BG_HEAL: 0.4 }
   });
 
   // === BẠCH CỐT TINH (id 32, tướng công kích): ảnh + âm thanh ở heros/bach-cot-tinh/ ===
@@ -375,7 +375,7 @@ window.GP = (function () {
       lqIdle: { src: 'thai-thuong-lao-quan-idle.webp?v=1', cw: 307, ch: 256, n: 20,"face":"R" },   // 6140×256 = 20 khung đứng yên
       lqUlt:  { src: 'thai-thuong-lao-quan-ult.webp?v=1',  cw: 307, ch: 256, n: 20,"face":"R" }    // 6140×256 = 20 khung: 0-4 chuẩn bị • 5-9 nhảy lên GIƠ ĐỈNH qua đầu • 10 lao xuống • 11-14 NỔ băng + sét (đỉnh chạm đất) • 15-19 thu thế
     },
-    skillConfig: { LQ_HITS: 5, LQ_NOHEAL_TURNS: 3, LQ_HEAL_UP: 1, LQ_HEAL_TURNS: 3, LQ_DING_W: 0.5 }
+    skillConfig: { LQ_HITS: 5, LQ_NOHEAL_TURNS: 2, LQ_HEAL_UP: 0.5, LQ_HEAL_TURNS: 2, LQ_DING_W: 0.5 }
   });
 
   // === DIÊM LA VƯƠNG (id 34, tướng công kích, VÀO TRẬN ĐẦY NỘ → ulti ngay hiệp đầu): ảnh + âm thanh ở heros/diem-la-vuong/ ===
@@ -480,7 +480,7 @@ window.GP = (function () {
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 67926)) window.HERO_DATA.heroes.push({
     id:67926, key:'tuyetde', slug:'tuyet-de', name:'Tuyết Đế', emoji:'❄️', body:'tuyet-de.webp?v=20261129body1', bodyH:96,
-    stats:{hp:6500,atk:700,spd:1600}, combat:{def:320,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
+    stats:{hp:6500,atk:700,spd:155}, combat:{def:320,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'sup', tia:1, constants:{lv:1,star:1,border:'purple',ultName:'Vĩnh Đông Chi Vực'},
     idle:{sheet:'tuyetDeIdle',h:130,ms:1900}, ultFn:'tuyetDeUlt', audio:'tuyet-de-ult.mp3',
     sprites:{tuyetDeIdle:{"src":"tuyet-de-idle.webp?v=20261129body1","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R","directBattleSize":true},tuyetDeUlt:{"src":"tuyet-de-ult.webp?v=20261129body1","cw":315.25,"ch":311.75,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"},tuyetDeSnow:{src:'tuyet-de-snowflake.png?v=20261129heroes9',cw:1254,ch:1254,n:1}},
@@ -488,7 +488,7 @@ window.GP = (function () {
   });
   if (!window.HERO_DATA.heroes.some(h => h.id === 58271)) window.HERO_DATA.heroes.push({
     id:58271,key:'hoade',slug:'hoa-de',name:'Hỏa Đế',emoji:'🔥',body:'hoa-de-body.webp',bodyH:96,
-    stats:{hp:6000,atk:800,spd:1600},combat:{def:300,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
+    stats:{hp:6000,atk:800,spd:160},combat:{def:300,dodge:60,acc:300,crit:0,critDmg:0,tough:0,pierce:0,block:0},
     role:'atk',tia:1,constants:{lv:1,star:1,border:'orange',ultName:'Hỏa Diệm Pháo'},
     idle:{sheet:'hdeIdle',h:130,ms:1900},ultFn:'hoaDeUlt',audio:'hoa-de-ult.mp3',
     sprites:{hdeIdle:{src:'hoa-de-idle.webp',cw:300,ch:256,n:20,face:'R'},hdeUlt:{src:'hoa-de-ult.webp',cw:300,ch:256,n:20,face:'R'}},
@@ -504,7 +504,7 @@ window.GP = (function () {
   if (!window.HERO_DATA.heroes.some(h => h.id === 90770)) window.HERO_DATA.heroes.push({"id":90770,"key":"luctieuphung","slug":"luc-tieu-phung","name":"Lục Tiểu Phụng","emoji":"🪭","role":"skill","body":"luc-tieu-phung.png?v=20261129ltp1","bodyH":96,"stats":{"hp":6000,"atk":700,"spd":120},"combat":{"dodge":60,"acc":300,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"def":300},"tia":1,"constants":{"lv":1,"star":1,"border":"orange","ultName":"Phụng Vĩ Cữu Thiên"},"audio":"luc-tieu-phung-phuong-hoang.ogg?v=20261129ltp6","sprites":{"LTPIdle":{"src":"luc-tieu-phung-idle.png?v=20261129ltp1","cw":443.5,"ch":443.5,"n":8,"face":"R","grid":true,"cols":4,"rows":2,"directBattleSize":true},"LTPCast":{"src":"luc-tieu-phung-ult.png?v=20261129ltp1","cw":512,"ch":512,"n":6,"face":"R","grid":true,"cols":3,"rows":2}},"idle":{"sheet":"LTPIdle","h":120,"ms":800},"ultFn":"luctieuphungUlt","skillConfig":{"LTP_HITS":4,"LTP_DODGE":0.7,"LTP_TURNS":2,"LTP_ATK":0.5}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 97950)) window.HERO_DATA.heroes.push({"id": 97950, "key": "taymonxuytuyet", "slug": "tay-mon-xuy-tuyet", "name": "Tây Môn Xuy Tuyết", "emoji": "⚔️", "role": "skill", "body": "tay-mon-xuy-tuyet-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Nhất Kiếm Tây Lai"}, "sprites": {"TMXTIdle": {"src": "tay-mon-xuy-tuyet-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "TMXTCast": {"src": "tay-mon-xuy-tuyet-ult.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}}, "idle": {"sheet": "TMXTIdle", "h": 120, "ms": 1600}, "ultFn": "taymonxuytuyetUlt", "skillConfig": {"TMXT_HITS": 4, "TMXT_DODGE": 0.7, "TMXT_TURNS": 2, "TMXT_TARGETS": 3, "TMXT_STUN": 1}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 86427)) window.HERO_DATA.heroes.push({"id": 86427, "key": "phongthanhduong", "slug": "phong-thanh-duong", "name": "Phong Thanh Dương", "emoji": "⚔️", "role": "skill", "body":"phong-thanh-duong.webp?v=20261129body2", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Vạn Kiếm Quy Tông"}, "audio": "phong-thanh-duong-ult.mp3", "sprites": {"PTDIdle": {"src":"phong-thanh-duong-idle.webp?v=20261129body2","cw":362,"ch":362,"n":12,"grid":true,"cols":4,"rows":3,"face":"R"}, "PTDCast": {"src":"phong-thanh-duong-ult.webp?v=20261129body2","cw":315.75,"ch":311.5,"n":16,"grid":true,"cols":4,"rows":4,"face":"R"}}, "idle": {"sheet": "PTDIdle", "h": 120, "ms": 1600}, "ultFn": "phongThanhDuongUlt", "skillConfig": {"PTD_HITS": 3, "PTD_TARGETS": 2, "PTD_CRIT": 300, "PTD_CDMG": 300, "PTD_TURNS": 2}});
-  if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}});
+  if (!window.HERO_DATA.heroes.some(h => h.id === 91763)) window.HERO_DATA.heroes.push({"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 0.85, "TLN_ATK_TURNS": 1, "TLN_DODGE": 250, "TLN_DODGE_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 58372)) window.HERO_DATA.heroes.push({"id": 58372, "key": "dongphuongbatbai", "slug": "dong-phuong-bat-bai", "name": "Đông Phương Bất Bại", "emoji": "🌺", "role": "skill", "body": "dong-phuong-bat-bai-body.webp", "bodyH": 96, "stats": {"hp": 6000, "atk": 700, "spd": 120}, "combat": {"dodge": 60, "acc": 1000, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Quỳ Hoa Bảo Điển"}, "audio": "dong-phuong-bat-bai-ult.mp3", "sprites": {"DPBBIdle": {"src": "dong-phuong-bat-bai-idle.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBCast": {"src": "dong-phuong-bat-bai-ult.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}, "DPBBFx": {"src": "dong-phuong-bat-bai-fx.webp", "cw": 128, "ch": 125, "n": 16, "face": "R"}}, "idle": {"sheet": "DPBBIdle", "h": 120, "ms": 1600}, "ultFn": "dongPhuongUlt", "skillConfig": {"DPBB_HITS": 5, "DPBB_TARGETS": 3, "DPBB_PIERCE": 15000, "DPBB_DOWN": 0.5, "DPBB_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 73649)) window.HERO_DATA.heroes.push({"id": 73649, "audio": "duong-qua-ult.mp3", "key": "duongqua", "slug": "duong-qua", "name": "Dương Quá", "emoji": "🦅", "role": "atk", "body": "duong-qua-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ám Nhiên Tiêu Hồn Chưởng"}, "sprites": {"DQIdle": {"src": "duong-qua-idle.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQAtk": {"src": "duong-qua-atk.webp", "cw": 320, "ch": 320, "n": 16, "face": "R"}, "DQCast": {"src": "duong-qua-ult.webp", "cw": 512, "ch": 512, "n": 16, "face": "R"}, "DQTornado": {"src": "duong-qua-tornado.webp?v=20261128dq", "cw": 320, "ch": 320, "n": 20}}, "idle": {"sheet": "DQIdle", "h": 120, "ms": 1760}, "ultFn": "duongQuaUlt", "skillConfig": {"DQ_HITS": 5, "DQ_TARGETS": 3, "DQ_ACC": 300, "DQ_DODGE": 300, "DQ_TURNS": 2}});
   if (!window.HERO_DATA.heroes.some(h => h.id === 47283)) window.HERO_DATA.heroes.push({
@@ -739,6 +739,7 @@ function cpTierText(id, tier) {
     const v=cpValue(id,tier,key,0);
     if(key==='MOON_TAKE') return 'Giảm sát thương '+fmt(1-v,'%');
     if(key==='LQ_HEAL_UP') return 'Hồi máu ×'+(1+v);
+    if(key==='QA_HEAL') return 'Hồi mỗi hiệp '+fmt(v,'%')+' hiệu lực tuyệt kỹ';
     return label+' '+fmt(v,unit);
   });
   return window.CP_STAGE_NAMES[tier]+': '+[fields.join(' · '), d.keep].filter(Boolean).join('. ');
@@ -1128,41 +1129,21 @@ function bdFinish(g, win) {   // ghFinish gọi
 }
 
 // ================= SÁCH KỸ NĂNG (Bí Kíp / Yếu Quyết / Vô Tự Thiên Thư) =================
-// Chỉ rơi ở Danh Tướng Lầu. Cấp kỹ năng 1→2 miễn phí; các cấp sau tốn sách theo bảng. cost[0] = lên cấp 3 … cost[7] = lên cấp 10. Admin chỉnh ở tab "Luận Kiếm & Sách".
+// Chi phí nâng từ cấp 1 lên 2 nằm ở cost[0].
 const SKB_ITEMS = ['Bí Kíp', 'Yếu Quyết', 'Vô Tự Thiên Thư'];
-const SKB_COST_DEF = [{ item: 'Bí Kíp', n: 10 }, { item: 'Bí Kíp', n: 20 }, { item: 'Yếu Quyết', n: 40 }, { item: 'Yếu Quyết', n: 80 }, { item: 'Vô Tự Thiên Thư', n: 100 }, { item: 'Vô Tự Thiên Thư', n: 200 }, { item: 'Vô Tự Thiên Thư', n: 400 }, { item: 'Vô Tự Thiên Thư', n: 1000 }];
+const SKB_COST_DEF = [{ item: 'Bí Kíp', n: 10 }, { item: 'Bí Kíp', n: 20 }, { item: 'Yếu Quyết', n: 40 }, { item: 'Yếu Quyết', n: 80 }, { item: 'Vô Tự Thiên Thư', n: 100 }, { item: 'Vô Tự Thiên Thư', n: 200 }, { item: 'Vô Tự Thiên Thư', n: 400 }, { item: 'Vô Tự Thiên Thư', n: 1000 }, { item: 'Vô Tự Thiên Thư', n: 1000 }];
 const SKB_CFG = cfgSnap('skillbook', { cost: JSON.parse(JSON.stringify(SKB_COST_DEF)) });
-// chi phí để LÊN cấp kỹ năng lv: null = miễn phí
+// Chi phí để lên cấp kỹ năng lv.
 function skbCost(lv) {
-  if (lv <= 2) return null;
-  const i = lv - 3, last = SKB_COST_DEF[SKB_COST_DEF.length - 1];
+  if (lv < 2) return null;
+  const i = lv - 2, last = SKB_COST_DEF[SKB_COST_DEF.length - 1];
   if (i >= SKB_COST_DEF.length) return { item: last.item, n: last.n * Math.pow(2, i - SKB_COST_DEF.length + 1) };   // cấp vượt bảng (nếu admin nâng skillMax)
   const d = SKB_COST_DEF[i], r = (SKB_CFG.cost || [])[i] || {}, n = Math.floor(Number(r.n));
-  return { item: SKB_ITEMS.includes(r.item) ? r.item : d.item, n: n >= 0 && r.n !== '' && r.n != null ? n : d.n };
+  return { item: SKB_ITEMS.includes(r.item) ? r.item : d.item, n: Number.isSafeInteger(n) && n > 0 ? n : d.n };
 }
 const skbQty = name => { const e = (gdSt().kho || {})[name]; return e ? (e.qty | 0) : 0; };
 function skbSpend(name, n) { const s = gdSt(); if (!s.kho[name] || s.kho[name].qty < n) return false; s.kho[name].qty -= n; gdSave(s); return true; }
 function skbGive(name, n) { const s = gdSt(); (s.kho[name] = s.kho[name] || { ico: '📘', qty: 0 }).qty += n; gdSave(s); }
-// Chặn nút "Nâng Kỹ Năng": trừ sách trước, nếu hàm gốc không nâng được thì hoàn lại
-function skbInstall() {
-  const o = window.upgradeHero; if (typeof o !== 'function' || o.__skb) return;
-  const w = function (kind) {
-    if (kind !== 'sk') return o.apply(this, arguments);
-    const id = vmId, p = getProg(id);
-    if (p.sk >= SKILL_MAX) return o.apply(this, arguments);
-    const c = skbCost(p.sk + 1);
-    if (c && c.n > 0) {
-      if (skbQty(c.item) < c.n) return scToast(`Thiếu ${c.item} (${fmtN(skbQty(c.item))}/${fmtN(c.n)})`);
-      skbSpend(c.item, c.n);
-    }
-    const before = getProg(id).sk, r = o.apply(this, arguments);
-    if (c && c.n > 0 && getProg(id).sk <= before) skbGive(c.item, c.n);   // không nâng được → trả sách
-    return r;
-  };
-  w.__skb = 1; window.upgradeHero = w;
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skbInstall); else skbInstall();
-
 // ================= LUẬN KIẾM =================
 // Vào qua cánh cửa không gian, KHÔNG tốn thể lực, không giới hạn số trận. Mỗi trận = đánh 1 lượt với `bosses` boss PVE ngẫu nhiên.
 // Thắng → sang ải kế tiếp, địch mạnh hơn stepPct% so với ải trước; rơi sách. Mỗi ngày đến resetHour giờ thì về ải 1.
@@ -2788,8 +2769,23 @@ function ltSlotHTML(f) {
       return ((HL_BASE[r] != null ? HL_BASE[r] : HL_BASE.atk) + HL_STEP_QUALITY * ql) / 100;   // gốc theo chất + 15%/bậc phẩm chất
     };
     const skillStepOf = lv => (lv <= 1 ? 0 : HL_STEP_SKILL / 100);   // mỗi lần LÊN cấp kỹ năng +7% (cố định, không phụ thuộc loại sách)
-    const skillMultOf = (sk, id, qlo, tier = cpLevel(id)) => { let m = skillBaseOf(id, qlo); const role = roleOf(id); const base = (HL_BASE[role] ?? HL_BASE.atk) / 100; m += cpValue(id, tier, "CP_HL", base) - base; for (let lv = 2; lv <= sk; lv++) m += skillStepOf(lv); return m; };
+    const skillMultOf = (sk, id, qlo) => skillBaseOf(id, qlo) + Math.max(0, sk - 1) * skillStepOf(2);
     const skillMult = id => skillMultOf(getProg(id).sk, id);
+
+    // Ảnh chụp Tỷ Võ cũ lưu hệ số đã cộng Công Pháp. Đội mới lưu cả cấp kỹ năng và phẩm chất.
+    const LEGACY_CP_EFFECT = { 5: [2.8, 3.8, 4.8, 5.8], 8: [3, 3.5, 4, 4.5] };
+    function pvpSnapshotSkill(id, entry) {
+      if (Number.isInteger(entry.skillLevel) && entry.skillLevel >= 1 && Number.isInteger(entry.quality)) {
+        return skillMultOf(Math.min(entry.skillLevel, SKILL_MAX), id, entry.quality);
+      }
+
+      const base = skillBaseOf(id, 0), tier = cpClamp(entry.cpTier);
+      if (!Number.isFinite(entry.sk) || entry.sk <= 0) return base;
+      const former = LEGACY_CP_EFFECT[id]?.[tier - 1];
+      const override = former === undefined ? base : cfgNum('congphap.skills.' + id + '.' + tier + '.CP_HL', former);
+      const legacyBonus = (override >= 0 ? override : former) - base;
+      return Math.max(base, Math.min(skillMultOf(SKILL_MAX, id, QL_MAX), entry.sk - legacyBonus));
+    }
 
     // ---- CHI PHÍ LÊN CẤP TƯỚNG: cấp 2 = 100 bạc + 200 gạo; mỗi cấp sau đắt hơn cấp trước 10% (cấp 3 = cấp 2 + 10%, cấp 4 = cấp 3 + 10%, ...) ----
     let LV_COST_SILVER = 100, LV_COST_RICE = 200, LV_COST_GROWTH = 1.1;
@@ -3172,7 +3168,7 @@ function addAccExp(n) {
 
       else if (id === 23) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. Nhảy lên tung quạt, xoay tròn tạo LỐC XOÁY LỚN giữa đội địch: gây ${TP_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / TP_HITS)}). Toàn địch giảm ${pct(TP_SLOW)}% Tốc trong ${TP_SLOW_TURNS} hiệp; sau khi đánh, ${TP_SILENCE_TARGETS} địch ngẫu nhiên bị CÂM LẶNG ${TP_SILENCE_TURNS} hiệp (không thể dùng tuyệt kỹ).`;
       else if (id === 24) ult = `Cần đầy 100 nộ. TRƯỚC khi ra đòn: bản thân +${fmtN(DY_PIERCE)} Phá giáp trong ${DY_PIERCE_TURNS} hiệp, toàn địch giảm ${pct(DY_BLOCK_DOWN)}% Đỡ đòn trong ${DY_TURNS} hiệp. Rồi lao xuyên đội địch, đánh địch có CÔNG CAO NHẤT ${DY_HITS} lần trong 1 lần ulti; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DY_HITS)}).`;
-      else if (id === 25) ult = `Cần đầy 100 nộ. Ban phúc cho đồng đội: TOÀN đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn và hồi máu liên tục mỗi hiệp ${pct(sk)}% Công của Quan Âm (≈ ${fmtN(st.atk * sk)} mỗi hiệp) trong ${QY_TURNS} hiệp; TOÀN địch giảm ${pct(QA_PIERCE_DOWN)}% Phá giáp trong ${QY_TURNS} hiệp.`;
+      else if (id === 25) ult = `Cần đầy 100 nộ. Ban phúc cho đồng đội: TOÀN đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn và hồi máu liên tục mỗi hiệp ${pct(sk * QA_HEAL)}% Công của Quan Âm (≈ ${fmtN(st.atk * sk * QA_HEAL)} mỗi hiệp) trong ${QY_TURNS} hiệp; TOÀN địch giảm ${pct(QA_PIERCE_DOWN)}% Phá giáp trong ${QY_TURNS} hiệp.`;
       else if (id === 26) ult = `Cần đầy 100 nộ. Chạy qua đội địch, đứng GIỮA đội hình, nện tích trượng xuống: 1 pháp trận dưới đất và 1 pháp trận trên trời úp ngược xuống bao trọn toàn địch. Gây ${DTA_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / DTA_HITS)}); toàn địch giảm ${pct(DTA_ACC_DOWN)}% Chuẩn và ${pct(DTA_DODGE_DOWN)}% Né trong ${DTA_TURNS} hiệp.`;
       else if (id === 27) ult = `Cần đầy 100 nộ. Triệu hồi BẢO THÁP lơ lửng trên đầu đội địch, chiếu ánh sáng lung linh lấp lánh xuống: gây ${LLG_HITS} lần sát thương lên TOÀN địch, tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / LLG_HITS)}). CẦM CHÂN: Tốc toàn địch về 0 trong ${LLG_TURNS} hiệp.`;
       else if (id === 28) ult = `KHÔNG TỐN NỘ – lượt nào cũng ulti được. TRƯỚC khi ra đòn: bản thân tăng ${pct(NK_ATK_UP)}% Công trong ${NK_ATK_TURNS} hiệp. Rồi phân thân chạy sang tối đa ${NK_CLONES} địch ngẫu nhiên (ưu tiên tướng kỹ năng, công kích, trị liệu; mỗi địch 1 phân thân, ít địch hơn thì ít phân thân hơn), mỗi phân thân đánh ${NK_HITS} lần; tổng ${pct(sk)}% Công (≈ ${fmtN(st.atk * sk)}, mỗi lần ≈ ${fmtN(st.atk * sk / NK_HITS)}). Sau đó mỗi địch bị đánh nhận 1 cây gậy khổng lồ từ trời dựng đứng rồi nện ngang xuống (đánh 3 địch = 3 gậy, 2 địch = 2 gậy, 1 địch = 1 gậy), cùng lúc, mỗi cây ${pct(NK_STAFF_MULT * sk)}% Công (≈ ${fmtN(st.atk * NK_STAFF_MULT * sk)}). Mọi sát thương BỎ QUA THỦ của địch, nhưng Đỡ đòn vẫn giảm được.`;
@@ -3246,7 +3242,7 @@ function addAccExp(n) {
 
           case 23: return `Lốc xoáy lớn giữa đội địch, đánh TOÀN địch ${TP_HITS} lần. Toàn địch -${pct(TP_SLOW)}% Tốc ${TP_SLOW_TURNS} hiệp, ${TP_SILENCE_TARGETS} địch ngẫu nhiên bị câm lặng ${TP_SILENCE_TURNS} hiệp.`;
           case 24: return `Lao xuyên địch, đánh địch Công cao nhất ${DY_HITS} lần. Bản thân +${fmtN(DY_PIERCE)} Phá giáp ${DY_PIERCE_TURNS} hiệp, toàn địch -${pct(DY_BLOCK_DOWN)}% Đỡ đòn ${DY_TURNS} hiệp.`;
-          case 25: return `Ban phúc: toàn đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn, hồi máu ${pct(sk)}% Công mỗi hiệp; toàn địch -${pct(QA_PIERCE_DOWN)}% Phá giáp, ${QY_TURNS} hiệp.`;
+          case 25: return `Ban phúc: toàn đội ta +${pct(QA_BLOCK_UP)}% Đỡ đòn, hồi máu ${pct(sk * QA_HEAL)}% Công mỗi hiệp; toàn địch -${pct(QA_PIERCE_DOWN)}% Phá giáp, ${QY_TURNS} hiệp.`;
           case 26: return `Nện tích trượng giữa đội địch, pháp trận trời đất bao trọn: toàn địch ${DTA_HITS} lần sát thương, -${pct(DTA_ACC_DOWN)}% Chuẩn, -${pct(DTA_DODGE_DOWN)}% Né ${DTA_TURNS} hiệp.`;
           case 27: return `Bảo tháp chiếu sáng xuống toàn địch ${LLG_HITS} lần; cầm chân: Tốc toàn địch về 0 trong ${LLG_TURNS} hiệp.`;
           case 28: return `Tăng ${pct(NK_ATK_UP)}% Công ${NK_ATK_TURNS} hiệp, phân thân đánh tối đa ${NK_CLONES} địch (ưu tiên kỹ năng/công kích/trị liệu) ${NK_HITS} lần, rồi mỗi địch bị đánh nhận 1 gậy từ trời nện xuống (3 địch = 3 gậy, 1 địch = 1 gậy). Bỏ qua Thủ.`;
@@ -3384,6 +3380,11 @@ function addAccExp(n) {
     function upgradeHero(kind, n) {
       const cap = { lv:heroCap(vmId), star:starCapOf(getProg(vmId).lv), sk:SKILL_MAX }[kind], p = getProg(vmId);
       if (p[kind] >= cap) return;
+      if (kind === 'sk') {
+        const cost = skbCost(p.sk + 1);
+        if (!skbSpend(cost.item, cost.n)) return scToast(`Thiếu ${cost.item} (${fmtN(skbQty(cost.item))}/${fmtN(cost.n)})`);
+        n = 1;
+      }
       if (kind === 'star') {   // tăng sao tốn mảnh tướng
         const need = starCost(p.star + 1);
         if (shardsOf(vmId) < need) { alert(`Cần ${need} mảnh ${heroById(vmId).name} để lên ★${p.star + 1} (có ${shardsOf(vmId)}).\nQuay Chiêu Mộ để nhận mảnh tướng.`); return; }
@@ -3649,8 +3650,8 @@ function addAccExp(n) {
         cost = maxed ? '<div class="up-max">Phẩm chất đã đạt tối đa (SSS)</div>' : `${starLock ? `<div class="up-max" style="color:#f87171">🔒 Cần tướng đạt ★${qlMinStar()} mới được nâng phẩm chất (hiện ★${p.star})</div>` : ''}<div class="up-max" style="color:#fde68a;margin-bottom:0">Nâng lên <b style="color:${QL_COLOR[p.ql + 1]}">${QL_NAMES[p.ql + 1]}</b> cần:</div><div class="up-cost ql">${need.map(x => `<div class="up-it"><div class="e item-slot">${qlIco(x.k, upgId)}</div><b class="${qlHave(x.k, upgId) >= x.n ? '' : 'bad'}">${fmtN(qlHave(x.k, upgId))}/${fmtN(x.n)}</b><small>${qlName(x.k, upgId)}</small></div>`).join('')}</div>`;
         btns = `<button class="up-go" ${maxed || !ok ? 'disabled' : ''} onclick="qlUpgrade()">Nâng Phẩm Chất</button>`;
       } else {
-        const sc = maxed || typeof skbCost !== 'function' ? null : skbCost(p.sk + 1), have = sc ? skbQty(sc.item) : 0, okSk = !sc || sc.n <= 0 || have >= sc.n;   // sc = null: miễn phí (Lv1 → Lv2)
-        cost = maxed ? '<div class="up-max">Kỹ năng đã tối đa</div>' : (sc && sc.n > 0 ? `<div class="up-cost"><div class="up-it"><div class="e item-slot">${gdIco(sc.item, '📘')}</div><b class="${okSk ? '' : 'bad'}">${fmtN(have)}/${fmtN(sc.n)}</b><small>${sc.item}</small></div></div>` : '<div class="up-max" style="color:#86efac">Nâng kỹ năng miễn phí</div>');
+        const sc = maxed ? null : skbCost(p.sk + 1), have = sc ? skbQty(sc.item) : 0, okSk = !sc || have >= sc.n;
+        cost = maxed ? '<div class="up-max">Kỹ năng đã tối đa</div>' : `<div class="up-cost"><div class="up-it"><div class="e item-slot">${gdIco(sc.item, '📘')}</div><b class="${okSk ? '' : 'bad'}">${fmtN(have)}/${fmtN(sc.n)}</b><small>${sc.item}</small></div></div>`;
         btns = `<button class="up-go" ${maxed || !okSk ? 'disabled' : ''} onclick="upgradeHero('sk',1)">Nâng Kỹ Năng</button>`;
       }
       document.getElementById('upg-body').innerHTML = `
@@ -5519,12 +5520,13 @@ function createTornado3D({x=98,y=152,radius=48,period=8,particles=1800}={}) {
     }
     const acBupImg = (w, extra) => { const o = document.createElement('img'); o.src = AC_DIR + 'bup-sen.webp' + AC_V; o.alt = ''; o.draggable = false; o.style.cssText = 'width:' + w + 'px;height:auto;pointer-events:none;filter:drop-shadow(0 0 6px #f0abfc);' + (extra || ''); return o; };
 
-    // Âu Cơ: hoa sen nở trên đầu (chuỗi hoa-no), rồi búp sen bay tới từng đồng đội và hồi máu = 150% × (công + thủ) của bản thân
+    // Âu Cơ hồi theo hiệu lực tuyệt kỹ × (Công + Thủ). Công Pháp thêm Đỡ Đòn.
     async function lotusUlt(u, tok) {
   // Công Pháp: chụp tham số của người tung chiêu, an toàn qua await/timer.
 
       const base = 'translate(-50%,-50%)', timers = [];
-      const amount = Math.round((u.sk || 1) * (u.atk + (cpUnitLevel(u) ? 0 : u.def)));
+      const amount = Math.round((u.sk || 1) * (u.atk + u.def));
+      const guard = cpParam(u, 'AC_BLOCK_UP', 0);
       const allies = alliesOf(u).filter(h => h.alive);
       const S=SEQ.acCast, cast=seqOverlay(u,S,Math.round(S.cw*SEQ_IDLE[u.id].h/S.ch));
       try {
@@ -5532,7 +5534,11 @@ function createTornado3D({x=98,y=152,radius=48,period=8,particles=1800}={}) {
         for(let i=0;i<S.n;i++) timers.push(setTimeout(()=>{if(tok===battleToken)cast.show(i);},seqT(i*AC_N*75/S.n)));
         timers.push(setTimeout(() => { if (tok === battleToken) healAoeTeam(allies, { min: 260 }); }, seqT(250)));   // HealAOE3D phủ TOÀN ĐỘI (thay chuỗi hoa sen nở + búp sen bay)
         await sleep(900); if (tok !== battleToken) return;
-        allies.forEach(h => { if (h.alive) heal(h, amount, true); });   // true: bỏ icon búp sen
+        allies.forEach(h => {
+          if (!h.alive) return;
+          heal(h, amount, true);
+          if (guard > 0 && !noBuff(h)) blockMod(h, guard, 1, 'buff', 'auco:guard');
+        });   // true: bỏ icon búp sen
         await sleep(AC_N * 75 - 900); if (tok !== battleToken) return;
       } finally {
         timers.forEach(clearTimeout); cast.end();
@@ -6045,6 +6051,7 @@ const LamLong = (() => {
       const W = f.clientWidth, H = f.clientHeight, made = [];
       const es0 = foesOf(u).filter(e => e.alive); if (!es0.length) return;
       const allies = alliesOf(u).filter(h => h.alive);
+      const rage = cpParam(u, 'TL_RAGE', TL_RAGE);
       const nB = Math.max(1, Math.floor(TL_BUBBLES)), nHit = Math.max(1, Math.floor(TL_HITS));
       const per = u.atk * (u.sk || 1) / nHit;                           // tổng HL × Công chia đều cho các lần
       const wait = ms => new Promise(r => setTimeout(r, battleFast ? 0 : ms));
@@ -6158,8 +6165,8 @@ const LamLong = (() => {
         allies.filter(a => a.alive).forEach((a, i) => {
           if (noBuff(a)) { floatText(a, '🚫 KHÓA TĂNG PHÚC'); return; }
           ring(a.x, a.y);
-          if (a.rage != null) gainRage(a, TL_RAGE);
-          setTimeout(() => { if (a.el.isConnected) floatText(a, '+' + TL_RAGE + ' NỘ'); }, seqT(i * 120));
+          if (a.rage != null) gainRage(a, rage);
+          setTimeout(() => { if (a.el.isConnected) floatText(a, '+' + rage + ' NỘ'); }, seqT(i * 120));
         });
         refreshPanel();
         await sleep(400); if (tok !== battleToken) return;
@@ -6736,6 +6743,8 @@ GP.add('heros/tay-doc/tay-doc-toad3d.webp', 2);
     const VTD_BUFF_LOCK_TURNS = 3;
 
     function vtdLockEnemyBuffs(caster) {
+      const tough = cpParam(caster, 'VTD_TOUGH_UP', 0);
+      if (tough > 0 && !noBuff(caster)) addMod(caster, 'tough', tough, 2, 'buff', 'vtd:tough');
       for (const enemy of foesOf(caster)) {
         if (!enemy.alive) continue;
         const debuffs = enemy.dn || (enemy.dn = {});
@@ -7938,7 +7947,7 @@ async function saTangUlt(u, tok) {
 /* === bat-gioi (tuyệt kỹ Bát Giới) === */
 /* BÁT GIỚI (id 31, tướng thủ/tank, alwaysUlt = lượt nào cũng ulti, không tốn Nộ): ULTI TẠI CHỖ (không chạy, không phình to).
    Chuỗi SEQ.bgUlt 20 khung: 0-7 nhảy lên giơ cào • 8-14 nện xuống • 15-19 đứng lại.
-   Thứ tự (luật cộng thêm → …): lúc nện (khung 9) bản thân +BG_DEF_UP (100%) Thủ trong BG_DEF_TURNS hiệp (bị khóa tăng phúc thì bỏ qua)
+   Thứ tự (luật cộng thêm → …): lúc nện (khung 9) bản thân +BG_DEF_UP Thủ trong BG_DEF_TURNS hiệp (bị khóa tăng phúc thì bỏ qua)
    → khung 11 hồi BG_HEAL (100%) HP TỐI ĐA của bản thân (bị cấm/giảm hồi máu vẫn theo luật chung của heal()). Không gây sát thương.
    Tham số: skillConfig (BG_*) hoặc admin → tab Chiêu thức. Âm thanh: heros/bat-gioi/bat-gioi-ult.mp3 (khớp nhịp: nện 0,77s • tăng Thủ 0,85s • hồi máu 1,2s). */
 ['bgIdle', 'bgUlt'].forEach(k => { const s = SEQ[k]; if (!s) return; const im = new Image(); im.onload = () => { if (im.naturalWidth && s.n) { s.cw = im.naturalWidth / s.n; s.ch = im.naturalHeight; } }; im.src = s.src; });
@@ -8028,7 +8037,7 @@ async function bachCotUlt(u, tok) {
 }
 /* === thai-thuong-lao-quan (tuyệt kỹ Thái Thượng Lão Quân) === */
 /* THÁI THƯỢNG LÃO QUÂN (id 33, tướng hỗ trợ): TRƯỚC khi ra đòn (luật: cộng thêm → giảm → sát thương):
-     • toàn đội ta +LQ_HEAL_UP (100% → x2) hiệu quả hồi máu trong LQ_HEAL_TURNS hiệp (u.healMul, nhân trong heal())
+     • toàn đội ta +LQ_HEAL_UP hiệu quả hồi máu trong LQ_HEAL_TURNS hiệp (u.healMul, nhân trong heal())
      • toàn địch CẤM HỒI MÁU LQ_NOHEAL_TURNS hiệp (u.dn.noheal)
    → NHẢY LÊN, GIƠ ĐỈNH khổng lồ (ảnh heros/thai-thuong-lao-quan/thai-thuong-lao-quan-dinh.webp) qua đầu, bay giữa đội địch, NÉM XUỐNG
    → LQ_HITS (5) lần sát thương lên TOÀN địch; tổng HL × Công chia đều. ĐỈNH CHẠM ĐẤT ĐÚNG khung 11 của SEQ.lqUlt (khung bắt đầu nổ băng + sét) và 5 lần đánh nằm ở khung 11-15.
@@ -9351,7 +9360,7 @@ async function linhDanhThueUlt(u, tok) {
   } finally { timers.forEach(clearTimeout); cast.end(); made.forEach(d => d.remove()); u.el.getAnimations().forEach(a => a.cancel()); }
 }
 /* === ngo-khong (tuyệt kỹ Tôn Ngộ Không) === */
-/* TÔN NGỘ KHÔNG (id 28, tướng kỹ năng – lượt nào cũng ulti): TRƯỚC khi ra đòn bản thân +NK_ATK_UP (300%) Công trong NK_ATK_TURNS (1) hiệp
+/* TÔN NGỘ KHÔNG (id 28, tướng kỹ năng – lượt nào cũng ulti): TRƯỚC khi ra đòn bản thân +NK_ATK_UP Công trong NK_ATK_TURNS (1) hiệp
    → PHÂN THÂN làm NK_CLONES (3) bản chạy sang NK_CLONES địch ngẫu nhiên, ƯU TIÊN địch vai trò kỹ năng / công kích / trị liệu; mỗi phân thân đánh NK_HITS (2) lần,
      tổng HL × Công chia đều cho các lần
    → NK_STAFFS (3) cây gậy khổng lồ từ trời giáng THẲNG ĐỨNG xuống CÙNG LÚC (ảnh heros/ngo-khong/ton-ngo-khong-gay.webp), rơi trúng ĐẦU từng địch bị phân thân đánh: nhát gậy là 1 phần trong tổng HL × Công (chia đều với các nhát phân thân, không còn NK_STAFF_MULT). Trong lúc ulti dáng đứng của bản thể ẩn đi, chỉ còn phân thân.
@@ -9507,7 +9516,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
     async function quanAmUlt(u, tok) {
       const block = cpParam(u, 'QA_BLOCK_UP', window.QA_BLOCK_UP);
       const pierce = cpParam(u, 'QA_PIERCE_DOWN', window.QA_PIERCE_DOWN);
-      const per = Math.round(u.atk * cpParam(u, 'QA_HEAL', u.sk || 1));
+      const per = Math.round(u.atk * (u.sk || 1) * cpParam(u, 'QA_HEAL', QA_HEAL));
       await quanAmCast(u, tok);
       if (tok !== battleToken) return;
 
@@ -9995,7 +10004,7 @@ cfgOnApply(() => {
       if (x.locked === true) return null;                   // acc bị admin khóa: không hiện / không đấu
       const stats = (Array.isArray(x.team) ? x.team : []).slice(0, 5).map(m => {
         const h = heroById(m && m.id); if (!h || num(m.hp) <= 0) return null;
-        return { h, hp: Math.round(num(m.hp)), atk: Math.round(num(m.atk)), def: Math.round(num(m.def)), spd: num(m.spd) || h.spd, dodge: num(m.dodge), acc: num(m.acc), crit: num(m.crit), critDmg: num(m.critDmg), tough: num(m.tough), pierce: num(m.pierce), tia: Math.max(1, Math.floor(num(m.tia)) || h.tia || 1), block: num(m.block), heal: Math.max(0, Math.round(num(m.heal))), sk: Math.max(1, num(m.sk)), star: Math.max(1, num(m.star)), cpTier: cpClamp(m.cpTier) };
+        return { h, hp: Math.round(num(m.hp)), atk: Math.round(num(m.atk)), def: Math.round(num(m.def)), spd: num(m.spd) || h.spd, dodge: num(m.dodge), acc: num(m.acc), crit: num(m.crit), critDmg: num(m.critDmg), tough: num(m.tough), pierce: num(m.pierce), tia: Math.max(1, Math.floor(num(m.tia)) || h.tia || 1), block: num(m.block), heal: Math.max(0, Math.round(num(m.heal))), sk: pvpSnapshotSkill(h.id, m), star: Math.max(1, num(m.star)), cpTier: cpClamp(m.cpTier) };
       }).filter(Boolean);
       if (!stats.length) return null;
       return { real: true, beast: ttBeast(x.beast) ? x.beast : '', pt: ttBeast(x.beast) && Array.isArray(x.pt) ? x.pt.slice(0, 20).filter(p => p && TT_PT.includes(p.n)).map(p => ({ n: p.n, v: num(p.v), pts: !!p.pts })) : [], uid: d.id, cap: Number.isInteger(x.cap) ? x.cap : null, rank: pos, steps: 0, heroes: stats.map(s => s.h), stats,
@@ -10575,7 +10584,7 @@ cfgOnApply(() => {
         const h = heroById(id), b = Object.assign({}, h, HERO_DEFAULTS[id]), sc = v => r1((Number(v) || 0) * m);
         return { h, hp: Math.round(hp * m), atk: Math.round(atk * m), def: Math.round(def * m), spd: sc(b.spd), dodge: sc(b.dodge), acc: sc(b.acc), crit: sc(b.crit), critDmg: sc(b.critDmg),
                  tough: sc(b.tough), pierce: sc(b.pierce), block: Math.min(100, sc(b.block)), heal: sc(b.heal), tia: Math.max(1, Math.floor(b.tia || 1)),
-                 sk: cpValue(id, tier, 'CP_HL', 1), cpTier: tier, star: 5 };
+                 sk: 1, cpTier: tier, star: 5 };
       });
     }
     function luanOpp(lv) {
@@ -11663,7 +11672,7 @@ async function clPublishPvp() {
   if (!clUser || !clDb || clReady!==clUser.uid || clSaveConflict || clWiping || clLocked) return;
   const ids = (team || []).filter(id => heroById(id)); if (!ids.length) return;
   const _tt = (typeof ttMine === 'function' && ttMine()) || null, _bn = _tt ? ttBonus(_tt.pt) : {};
-  const tm = ids.map(id => { const s = heroBattleStats(id, true, _bn); return { id, hp: s.hp, atk: s.atk, def: s.def, spd: s.spd, dodge: s.dodge, acc: s.acc, crit: s.crit, critDmg: s.critDmg, tough: s.tough, pierce: s.pierce, tia: s.tia || 1, block: s.block, heal: s.heal || 0, star: getProg(id).star, cpTier: cpLevel(id), sk: skillMult(id) }; });
+  const tm = ids.map(id => { const s = heroBattleStats(id, true, _bn); return { id, hp: s.hp, atk: s.atk, def: s.def, spd: s.spd, dodge: s.dodge, acc: s.acc, crit: s.crit, critDmg: s.critDmg, tough: s.tough, pierce: s.pierce, tia: s.tia || 1, block: s.block, heal: s.heal || 0, star: getProg(id).star, cpTier: cpLevel(id), skillLevel: getProg(id).sk, quality: getProg(id).ql, sk: skillMult(id) }; });
   const ref = clDb.collection('pvp_players').doc(clUser.uid);
   const data = { name: pvName(), lvl: accLevel, wins: pvpState.wins, stale: false, locked: false,
     power: tm.reduce((a, s) => a + unitPower(s), 0), t: Date.now(), team: tm, cap: teamCapId(), beast: _tt ? _tt.beast : '', pt: _tt ? _tt.pt : [] };
@@ -17047,7 +17056,9 @@ const LinhPhu25D = (() => {
       return `<div class="cx-st ${cls}" style="${i < n ? 'border-color:' + t.color : ''}">${itemSlotHTML(ic, 'ic')}<span style="color:${i < n ? t.color : ''}">${t.name}</span><small>${i < n ? '✔ Đã đạt' : (i === n ? 'Sắp nâng' : '🔒')}</small></div>`;
     }).join('');
     let block = '', btn = '';
-    if (max) {
+    if (!window.CP_SKILL_DATA[id]) {
+      block = '<div class="cx-warn">Tướng này chưa có hiệu ứng Công Pháp để nâng.</div>';
+    } else if (max) {
       block = `<div class="up-max">Đã đạt ${K.list[K.list.length - 1].name} — tối đa</div>`;
     } else {
       const need = key==='cph' ? cpCost(n+1) : next.cost, cfgd = Array.isArray(need);
@@ -17070,7 +17081,7 @@ const LinhPhu25D = (() => {
 
   window.cxUpgrade = function (key) {
     if(key==='lyt')return window.ltEat(1);
-    const K = KINDS[key], id = cur[key], p = getProg(id), n = lvOf(K, id); if (n >= K.list.length) return;
+    const K = KINDS[key], id = cur[key], p = getProg(id), n = lvOf(K, id); if (n >= K.list.length || !window.CP_SKILL_DATA[id]) return;
     if (p.star < K.min()) { alert('Tướng cần đạt ★' + K.min() + ' mới nâng được ' + K.title + ' (hiện ★' + p.star + ').'); return; }
     const t = K.list[n], need = key==='cph' ? cpCost(n+1) : t.cost; if (!Array.isArray(need)) { alert('Chưa cấu hình nguyên liệu cho ' + t.name + '.'); return; }
     const miss = need.filter(x => qlHave(x.k, id) < x.n);

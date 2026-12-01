@@ -298,7 +298,7 @@ window.HERO_DATA = {
     "stats": {
       "hp": 5000,
       "atk": 300,
-      "spd": 1000,
+      "spd": 140,
       "startRage": 100,
       "alwaysUlt": true,
       "taunt": true
@@ -420,7 +420,7 @@ window.HERO_DATA = {
     },
     "idle": { "sheet": "vntIdle", "h": 132, "ms": 3200 },
     "ultFn": "goUlt",
-    "skillConfig": { "GO_STONES": 5, "GO_STONE_PCT": 0.06, "VNT_STUN_TOP": 3, "VNT_STUN_OTHER": 2, "VNT_STUN_OTHERS": 2, "VNT_ATK_UP": 0.5, "VNT_ATK_TURNS": 2 },
+    "skillConfig": { "GO_STONES": 5, "GO_STONE_PCT": 0.06, "VNT_STUN_TOP": 2, "VNT_STUN_OTHER": 1, "VNT_STUN_OTHERS": 2, "VNT_ATK_UP": 0.5, "VNT_ATK_TURNS": 2 },
     "skillNote": "Vô Nhai Tử: 5 quân cờ, mỗi quân trúng gây 6% HP hiện tại của địch bị rơi trúng | Vô Nhai Tử: địch Công cao nhất choáng 3 hiệp, 2 địch ngẫu nhiên choáng 2 hiệp; đội ta +50% Công 2 hiệp"
   },
 
@@ -1019,6 +1019,6 @@ window.HERO_DATA = {
     "DPBB_TURNS": 2
   }
 },
-{"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 5, "TLN_ATK_TURNS": 1, "TLN_DODGE": 500, "TLN_DODGE_TURNS": 2}}
+{"id": 91763, "key": "tieulongnu", "slug": "tieu-long-nu", "name": "Tiểu Long Nữ", "emoji": "❄️", "role": "atk", "body": "tieu-long-nu-body.webp", "bodyH": 96, "stats": {"hp": 6200, "atk": 830, "spd": 120}, "combat": {"dodge": 60, "acc": 300, "crit": 0, "critDmg": 0, "tough": 0, "pierce": 0, "block": 0, "def": 300}, "tia": 1, "constants": {"lv": 1, "star": 1, "border": "orange", "ultName": "Ngọc Nữ Kiếm Pháp"}, "audio": "tieu-long-nu-ult.mp3", "sprites": {"TLNIdle": {"src": "tieu-long-nu-idle.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNCast": {"src": "tieu-long-nu-ult.webp", "cw": 128, "ch": 131, "n": 16, "face": "R"}, "TLNFx": {"src": "tieu-long-nu-fx.webp", "cw": 128, "ch": 128, "n": 16, "face": "R"}}, "idle": {"sheet": "TLNIdle", "h": 120, "ms": 1600}, "ultFn": "tieuLongNuUlt", "skillConfig": {"TLN_HITS": 3, "TLN_ATK_UP": 0.85, "TLN_ATK_TURNS": 1, "TLN_DODGE": 250, "TLN_DODGE_TURNS": 2}}
   ]
 };
