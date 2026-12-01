@@ -198,7 +198,7 @@
     #screen-tower { background: #0b1030; }
     .tw-count { font-size: 11px; font-weight: bold; color: #fde68a; padding-right: 10px; }
     .tw-scroll { flex: 1; overflow-y: auto; }
-    .tw-img { position: relative; width: 100%; aspect-ratio: 941 / 1672; background: url(giang-ho/danh-tuong-lau-nen.webp) center / 100% 100% no-repeat; }
+    .tw-img { position: relative; width: 100%; aspect-ratio: 941 / 1672; background: url(giao-dien/nen/danh-tuong-lau-nen.webp) center / 100% 100% no-repeat; }
     .tw-floors { position: absolute; inset: 0; }
     .tw-f { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 24%; height: 3.8%; border: 0; border-radius: 40px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: flex-end; padding: 0 3%; }
     .tw-f:active { background: rgba(253,224,71,.25); }
@@ -209,7 +209,7 @@
 
     /* --- LUẬN KIẾM --- */
     #screen-luankiem { background: #070a22; }
-    .lk-stage { flex: 1; position: relative; background: url(giang-ho/luan-kiem-nen.webp) center / cover no-repeat; overflow: hidden; }
+    .lk-stage { flex: 1; position: relative; background: url(giao-dien/nen/luan-kiem-nen.webp) center / cover no-repeat; overflow: hidden; }
     .lk-portal { position: absolute; left: 50%; top: 47%; width: 46%; height: 52%; transform: translate(-50%, -50%); border: 0; border-radius: 50% / 40%; background: radial-gradient(ellipse, rgba(147,197,253,.18), transparent 70%); cursor: pointer; animation: lkPulse 2.2s infinite; }
     .lk-portal:active { background: radial-gradient(ellipse, rgba(191,219,254,.45), transparent 70%); }
     @keyframes lkPulse { 0%, 100% { box-shadow: 0 0 20px rgba(96,165,250,.25); } 50% { box-shadow: 0 0 46px rgba(167,139,250,.7); } }
@@ -330,7 +330,7 @@
   
     /* ===== SÀN ĐẤU NGANG (mới) ===== */
     #battle-overlay{width:100%;max-width:450px;left:50%;right:auto;transform:translateX(-50%);background:#05070d;justify-content:flex-start}
-    .bf-field{flex:1;position:relative;overflow:hidden;background:#1b2a33 url('giao-dien/nen-dau/nen-dau-trang-vang.webp') center 85%/cover no-repeat}
+    .bf-field{flex:1;position:relative;overflow:hidden;background:#1b2a33 url('giao-dien/nen/nen-dau/nen-dau-trang-vang.webp') center 85%/cover no-repeat}
    /* nền trận đấu đơn giản */
     .bf-floor-view {
       position:absolute;inset:0;overflow:hidden;pointer-events:none;
@@ -490,7 +490,7 @@
 
 #btn-slow.on{background:linear-gradient(#38bdf8,#0369a1);color:#fff}
 
-/* Bục mây cho Thần Thú ra trận (ảnh giao-dien/buc-may.webp). Chỉnh bottom/width nếu muốn thần thú đứng cao/thấp hơn */
+/* Bục mây cho Thần Thú ra trận (ảnh giao-dien/nen/buc-may.webp). Chỉnh bottom/width nếu muốn thần thú đứng cao/thấp hơn */
 .bf-bst-cloud{position:absolute;left:50%;bottom:-59px;width:90%;height:auto;transform:translateX(-50%);z-index:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
 
@@ -1175,7 +1175,7 @@
 #battle-overlay.pvp-mode .bf-acts button.btn-close-battle{flex:0 0 auto;width:96px;padding:14px 8px;margin-right:2px}
 
 /* ===== Nền bảng xếp hạng Tỷ Võ: ảnh pvp-bg.webp (dải lụa đỏ trên cùng, bệ đá dưới cùng) ===== */
-#pvp-body{background:#7fd6dc url('giao-dien/pvp/pvp-bg.webp') center/cover no-repeat}
+#pvp-body{background:#7fd6dc url('giao-dien/nen/pvp-bg.webp') center/cover no-repeat}
 #pvp-body::before{display:none}
 
 /* Bục mây cho tướng đứng ở bảng xếp hạng Tỷ Võ: nằm sau tướng, trước nền. Chỉnh bottom/width nếu muốn */
@@ -1216,7 +1216,7 @@
 
 /* === giang-ho/luan-kiem.css === */
 /* GIANG HỒ — LUẬN KIẾM */
-#screen-luankiem{position:relative;background:#050816 url('giang-ho/luan-kiem-bg.webp') center top/cover no-repeat}
+#screen-luankiem{position:relative;background:#050816 url('giao-dien/nen/luan-kiem-bg.webp') center top/cover no-repeat}
 #screen-luankiem .pvp-head{position:relative;z-index:3;background:linear-gradient(180deg,rgba(5,8,22,.85),rgba(5,8,22,.35));border-bottom:2px solid #a5b4fc}
 #luan-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:6px 8px 10px}
 .luan-top{text-align:center;text-shadow:0 2px 6px #000,0 0 10px #4c1d95}
@@ -1697,7 +1697,7 @@
 }
 
 /* === css/ui/khung-chat.css === */
-/* KHUNG CHAT THẾ GIỚI — dùng ảnh giao-dien/thong-bao/khung-chat.webp (1205x1305)
+/* KHUNG CHAT THẾ GIỚI — dùng ảnh giao-dien/nen/khung-chat.webp (1205x1305)
    Tiêu đề, dòng "Kênh chung...", nút X, ô nhập và nút "Gửi" đã vẽ sẵn trong ảnh,
    nên CSS chỉ đặt các phần tử thật (nút đóng, danh sách tin, ô nhập, nút gửi) trong suốt đè lên đúng vị trí.
    Nạp SAU CÙNG trong index.html (sau battle-bg.css). Cần chỉnh vị trí thì sửa các số % bên dưới. */
@@ -1708,7 +1708,7 @@
   max-width:none !important; max-height:none !important;
   height:auto !important; aspect-ratio:1205/1305;
   padding:0 !important; margin:0 !important;
-  background:url(giao-dien/thong-bao/khung-chat.webp?v=1) center/100% 100% no-repeat !important;
+  background:url(giao-dien/nen/khung-chat.webp?v=1) center/100% 100% no-repeat !important;
   border:0 !important; border-radius:0 !important; box-shadow:none !important;
   overflow:visible !important;
   filter:drop-shadow(0 8px 20px rgba(0,0,0,.6));
@@ -2014,3 +2014,100 @@
 .vg-cnt { position: absolute; right: 3px; bottom: 1px; z-index: 2; font-size: 10px; font-weight: 900; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .vg-cnt.ok { color: #86efac; }
 .vg-info { margin-top: auto; }
+
+/* ===== ICON TIỀN TRÊN TRANG CHỦ (vàng / bạc / gạo / bao lì xì) — to hơn ===== */
+.res-group { gap: 8px; }
+.res-item { font-size: 13px; padding: 1px 10px 1px 4px; gap: 4px; }
+.res-item img.gi-g { height: 28px !important; width: auto !important; max-width: 40px; margin: -5px 0 -5px -3px; vertical-align: middle; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.res-ico { height: 26px; max-width: 36px; margin: -5px 0 -5px -3px; }
+
+/* ===== GIAO DIỆN GHÉP DÙNG CHUNG (.mg) — lưới ô + bảng thông tin + nút Ghép ===== */
+.mg { display: flex; flex-direction: column; gap: 8px; }
+.mg-title { margin: 6px 0 0; font-weight: 900; color: #fde68a; font-size: 15px; }
+.mg-note { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
+.mg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.mg-tile { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; border: 2px solid var(--mgc, #a855f7); background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.14), rgba(15,23,42,.88) 75%); box-shadow: inset 0 0 8px rgba(0,0,0,.6); cursor: pointer; overflow: hidden; transition: transform .12s; }
+.mg-tile:active { transform: scale(.95); }
+.mg-tile.on { outline: 3px solid #fff; outline-offset: -1px; box-shadow: 0 0 12px #fff8, inset 0 0 8px rgba(0,0,0,.6); }
+.mg-tile.can { box-shadow: 0 0 9px var(--mgc, #4ade80), inset 0 0 8px rgba(0,0,0,.6); }
+.mg-ico { position: absolute; inset: 6% 6% 20% 6%; display: flex; align-items: center; justify-content: center; }
+.mg-ico img, .mg-ico .eq-img, .mg-ico .hero-img, .mg-ico .gi { width: 100% !important; height: 100% !important; object-fit: contain; }
+.mg-ico > span, .mg-ico .e { font-size: 28px; line-height: 1; }
+.mg-cnt { position: absolute; right: 3px; top: 1px; z-index: 2; font-size: 11px; font-weight: 900; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.mg-cnt.ok { color: #86efac; }
+.mg-cnt.no { color: #fca5a5; }
+.mg-lv { position: absolute; left: 3px; top: 2px; z-index: 2; font-style: normal; font-size: 9px; font-weight: 900; color: #fff; background: rgba(0,0,0,.65); border-radius: 4px; padding: 0 3px; }
+.mg-nm { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; font-style: normal; font-size: 9px; font-weight: 700; color: #fff; text-align: center; background: rgba(0,0,0,.62); padding: 1px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-panel { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; padding: 8px; margin-top: 4px; border: 2px solid #a16207; border-radius: 12px; background: linear-gradient(180deg, #3b3a36, #24231f); box-shadow: 0 -4px 14px rgba(0,0,0,.55); }
+.mg-pv { width: 64px; height: 64px; border-radius: 10px; border: 2px solid var(--mgc, #a855f7); background: rgba(0,0,0,.45); }
+.mg-pico { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 3px; box-sizing: border-box; }
+.mg-pico img, .mg-pico .eq-img, .mg-pico .hero-img, .mg-pico .gi { width: 100% !important; height: 100% !important; object-fit: contain; }
+.mg-pinfo { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mg-pn { color: #fde68a; font-size: 13px; }
+.mg-pinfo small { color: #cbd5e1; font-size: 10.5px; line-height: 1.25; }
+.mg-rows { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+.mg-rows div { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: #fb923c; background: rgba(0,0,0,.35); padding: 1px 8px; border-radius: 4px; }
+.mg-rows b { color: #fff; }
+.mg-rows b.ok { color: #86efac; }
+.mg-rows b.no { color: #fca5a5; }
+.mg-acts { display: flex; flex-direction: column; gap: 6px; }
+.mg-btn { min-width: 84px; padding: 8px 10px; border: 2px solid #14532d; border-radius: 10px; background: linear-gradient(180deg, #86efac, #22c55e 55%, #15803d); color: #fff; font-weight: 900; font-size: 13px; text-shadow: -1px -1px 0 #14532d, 1px -1px 0 #14532d, -1px 1px 0 #14532d, 1px 1px 0 #14532d; box-shadow: 0 2px 0 #14532d; cursor: pointer; }
+.mg-btn.alt { background: linear-gradient(180deg, #a5f3fc, #38bdf8 55%, #0369a1); border-color: #0c4a6e; text-shadow: -1px -1px 0 #0c4a6e, 1px -1px 0 #0c4a6e, -1px 1px 0 #0c4a6e, 1px 1px 0 #0c4a6e; box-shadow: 0 2px 0 #0c4a6e; }
+.mg-btn:disabled { filter: grayscale(1) brightness(.75); cursor: not-allowed; }
+.mg-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.mg-detail { grid-column: 1 / -1; font-size: 11.5px; color: #e2e8f0; background: rgba(0,0,0,.4); border-radius: 8px; padding: 6px 8px; line-height: 1.45; }
+
+/* ===== Ẩn tên trên khung + ảnh lấp đầy khung (Chọn Võ Hiệp / Ghép Mảnh tướng / Ghép Mảnh Bảo Vật) ===== */
+/* 1) Màn "Chọn Võ Hiệp ..." (pk-card): bỏ tên, ảnh vuông lấp đầy khung */
+.pk-card { padding: 0 0 3px; }
+.pk-card .n { display: none !important; }
+.pk-card .e { height: auto; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 6px 6px 0 0; }
+.pk-card .e img, .pk-card .e .hero-img { width: 100%; height: 100%; max-height: none; max-width: none; object-fit: cover; object-position: center top; border: 0; border-radius: 0; background: none; display: block; }
+
+/* 2) Ô ghép mảnh (tướng + bảo vật + các loại khác dùng mgHTML): bỏ tên, ảnh phủ kín ô */
+.mg-tile { overflow: hidden; }
+.mg-tile .mg-nm { display: none !important; }
+.mg-tile .mg-ico { inset: 0; }
+.mg-tile .mg-ico img, .mg-tile .mg-ico .eq-img, .mg-tile .mg-ico .hero-img, .mg-tile .mg-ico .gi { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center top; border: 0 !important; border-radius: 0 !important; background: none !important; }
+/* chữ số lượng + cấp nằm đè lên ảnh cho dễ đọc */
+.mg-tile .mg-cnt, .mg-tile .mg-lv { z-index: 3; }
+/* khung xem trước phía dưới cũng lấp đầy */
+.mg-pv { overflow: hidden; }
+.mg-pico { padding: 0; }
+.mg-pico img, .mg-pico .eq-img, .mg-pico .hero-img, .mg-pico .gi { object-fit: cover !important; object-position: center top; border: 0 !important; border-radius: 0 !important; background: none !important; }
+
+/* Bảo vật: icon đã có viền riêng → bỏ viền/nền của ô để icon chính là khung (giống game gốc) */
+.mg-tile:has(.eq-img) { border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.mg-tile:has(.eq-img) .mg-ico img, .mg-tile:has(.eq-img) .mg-ico .eq-img { object-fit: contain !important; }
+.mg-tile.can:has(.eq-img) .mg-ico { filter: drop-shadow(0 0 5px var(--mgc, #4ade80)); }
+.mg-pv:has(.eq-img) { border: 0; background: none; }
+.mg-pv:has(.eq-img) .mg-pico img, .mg-pv:has(.eq-img) .mg-pico .eq-img { object-fit: contain !important; }
+
+/* Màn Nâng Kỹ Năng: khung vật phẩm kỹ năng (Bí Tịch / Yếu Quyết / Vô Tự Thiên Thư / Bí Kíp) */
+.skb-show { margin: 10px 12px 0; padding: 8px 6px 6px; border: 2px solid #a16207; border-radius: 12px; background: linear-gradient(180deg, rgba(59,58,54,.9), rgba(36,35,31,.9)); }
+.skb-t { text-align: center; font-size: 12px; font-weight: 900; color: #fde68a; margin-bottom: 6px; }
+.skb-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.skb-it { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.skb-ic { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; border: 2px solid #8a6a3a; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.16), rgba(15,23,42,.9) 75%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.skb-ic img { width: 88%; height: 88%; object-fit: contain; }
+.skb-it b { font-size: 12px; color: #fff; }
+.skb-it small { font-size: 10px; color: #cbd5e1; text-align: center; line-height: 1.15; }
+
+/* Bảng nguyên liệu từng cấp kỹ năng */
+.skb-tbl { display: flex; flex-direction: column; gap: 3px; }
+.skb-r { display: grid; grid-template-columns: 78px 28px 1fr 1.4fr; align-items: center; gap: 6px; padding: 2px 8px; font-size: 11.5px; color: #e2e8f0; background: rgba(0,0,0,.35); border-radius: 6px; }
+.skb-r em { display: block; width: 26px; height: 26px; font-style: normal; }
+.skb-r em img, .skb-r em .gi { width: 100%; height: 100%; object-fit: contain; display: block; }
+.skb-r b { color: #fde68a; text-align: right; }
+.skb-r small { color: #cbd5e1; font-size: 10.5px; }
+.skb-r.now { outline: 2px solid #fde047; background: rgba(250,204,21,.18); }
+.skb-r.done { opacity: .5; }
+/* ô nguyên liệu cần dùng: ảnh vừa khung */
+.up-cost .up-it .e :is(img, .gi) { width: 100%; height: 100%; object-fit: contain; }
+
+/* Bảng nguyên liệu: mỗi cấp có nhiều loại */
+.skb-r { grid-template-columns: 62px 1fr; align-items: center; }
+.skb-c { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.skb-c i { display: inline-flex; align-items: center; gap: 2px; font-style: normal; background: rgba(0,0,0,.35); border-radius: 6px; padding: 1px 4px 1px 2px; }
+.skb-c i img, .skb-c i .gi { width: 22px; height: 22px; object-fit: contain; }
+.skb-c i b { font-size: 11px; color: #fde68a; text-align: left; }

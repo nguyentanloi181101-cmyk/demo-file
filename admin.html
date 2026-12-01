@@ -266,7 +266,7 @@ button{background:#26364a;border-color:#40516a;border-radius:7px;padding:9px 13p
 .gi-pe{flex:0 0 30px;width:30px;text-align:center;font-size:22px;line-height:30px;align-self:center}
 </style>
 <script src="cong-phap-data.js?v=20261130-balance"></script>
-<script src="item-icons.js?v=2"></script>
+<script src="item-icons.js?v=3"></script>
 <script src="game-icon-art.js?v=4"></script>
 <script src="tu-tien-items.js?v=8"></script>
 <script>
@@ -278,7 +278,7 @@ const giCanvasNames = { hammer:'Búa', hoathach:'Hỏa Thạch', tshard:'Thú Ch
 const GI_EMO = { silver:'🥈', rice:'🌾', gold:'🪙', than:'🔮', tien:'🔴', pill:'💊', hammer:'🔨', peach:'🍑', hoathach:'☄️' };
 const GI_NAME = {};
 window.CP_BOOKS.slice(1).forEach(b=>{GI_NAME[b.name]='giao-dien/vat-pham-game/cong-phap/'+b.file;});
-[['Thú Noãn','thu-noan'],['Tử Linh Thạch','tu-linh-thach']].forEach(([name,file]) => GI_NAME[name] = 'vat-pham-game/bang/' + file + '.webp');
+[['Thú Noãn','thu-noan'],['tu-linh-thach']].forEach(([name,file]) => GI_NAME[name] = 'vat-pham-game/bang/' + file + '.webp');
 GI_NAME['Đá Đỏ'] = 'vat-pham-game/da-linh/da-do.webp';
 GI_NAME['Thẻ Chiêu Mộ Sơ Cấp'] = 'vat-pham-game/the-chieu-mo/so-cap.png';
 GI_NAME['Thẻ Chiêu Mộ Cao Cấp'] = 'vat-pham-game/the-chieu-mo/cao-cap.png';
@@ -334,16 +334,16 @@ Object.assign(DEF, {
   luan: { on: 1, resetHour: 5, bossMin: 3, bossMax: 5, growth: 15, hp: 100000, atk: 8000, def: 3000, shardCount: 3 },
   pvp: { rounds: 10, flameWin: 2, flameLose: 1, flameCost: 10, shopShards: 5 },
   misc: { sweepN: 10, bossBeastRage: 20, ttFeed: { 'Thú Hồn': 100, 'Thú Linh': 500 },
-    bagPrice: { 'Viên Thể Lực': 10, 'Thú Noãn': 50, 'Thú Hồn': 100, 'Thú Linh': 500, 'Đá Nữ Oa': 100, 'Dị Linh': 300, 'Đào Tiên': 200, 'Đào Tiên Vương': 1000, 'Tử Linh Thạch': 400, 'Lá Linh': 50, 'Hộp Linh': 200, 'Hộp Tinh': 400, 'Ngọc Tím': 300 } },
+    bagPrice: { 'Viên Thể Lực': 10, 'Thú Noãn': 50, 'Thú Hồn': 100, 'Thú Linh': 500, 'Đá Nữ Oa': 100, 'Dị Linh': 300, 'Đào Tiên': 200} },
   mail: { days: 7, gifts: [{ t: 'gold', n: 10000 }] },
   quest: {
     tasks: [['gh', 'Vượt 10 phó bản Giang Hồ', 10, 10], ['rec', 'Chiêu mộ võ hiệp 1 lần', 1, 10], ['rec2', 'Chiêu Mộ Cao Cấp 1 lần', 1, 15], ['eq', 'Cường hóa trang bị 2 lần', 2, 10], ['pvp', 'Tỷ võ 3 lần', 3, 15],
       ['dtl', 'Vượt ải Danh Tướng Lầu 1 lần', 1, 10], ['bd', 'Bồi dưỡng 10 lần', 10, 10], ['bd2', 'Bồi dưỡng cao cấp 1 lần', 1, 10], ['lk', 'Tham gia Luận Kiếm 1 lần', 1, 10]],
     chests: [
-      { pts: 25, gifts: [{ t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 }, { t: 'item', name: 'Túi Xanh', ico: '👝', n: 2 }, { t: 'item', name: 'Thú Hồn', ico: '🟠', n: 100 }] },
-      { pts: 50, gifts: [{ t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 }, { t: 'item', name: 'Túi Xanh', ico: '👝', n: 2 }, { t: 'item', name: 'Ngọc Tím', ico: '🟣', n: 5 }] },
-      { pts: 75, gifts: [{ t: 'gold', n: 200 }, { t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 }, { t: 'item', name: 'Túi Lam', ico: '👜', n: 1 }] },
-      { pts: 100, gifts: [{ t: 'gold', n: 1000 }, { t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 }, { t: 'item', name: 'Túi Lam', ico: '👜', n: 1 }] }] },
+      { pts: 25, gifts: [{ t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 }, { t: 'item', name: 'Thú Hồn', ico: '🟠', n: 100 }] },
+      { pts: 50, gifts: [{ t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 } ] },
+      { pts: 75, gifts: [{ t: 'gold', n: 200 }, { t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 } ] },
+      { pts: 100, gifts: [{ t: 'gold', n: 1000 }, { t: 'item', name: 'Vải Xanh', ico: '🧵', n: 2 } ] }] },
   events: [{ id: 'free', name: 'Quà Free', ico: '🎁', kind: 'login', rows: [{ gifts: [] }, { gifts: [] }, { gifts: [] }, { gifts: [] }, { gifts: [] }, { gifts: [] }, { gifts: [] }] }, { id: 'e2', name: 'Đổi', ico: '🔁', kind: 'soon' }, { id: 'e3', name: 'Đập Rượu', ico: '🏺', kind: 'soon' },
     { id: 'e4', name: 'Rút Thẻ', ico: '🎴', kind: 'soon' }, { id: 'e5', name: 'Quà Online', ico: '🎀', kind: 'soon' }, { id: 'e6', name: 'Dã Tẩu', ico: '📜', kind: 'soon' }, { id: 'e7', name: 'Tụ Linh Đàn', ico: '🏅', kind: 'soon' },
     { id: 'e8', name: 'Kỳ Cuộc', ico: '🪷', kind: 'soon' }, { id: 'e9', name: 'Thiên Cơ', ico: '🔮', kind: 'soon' }]
@@ -362,8 +362,8 @@ Object.assign(DEF, {
   basin: { full: 1000, silverCost: 100000, silverAdd: 50, goldCost: 50, goldAdd: 300 },
   basinRew: [{ name: 'Thú Hồn', ico: '🟠', n: 20 }, { name: 'Thú Linh', ico: '🔥', n: 5 }, { name: 'Dị Linh', ico: '🎭', n: 1 }, { name: 'Đá Nữ Oa', ico: '🔻', n: 20 }],
   basinFull: [{ t: 'item', name: 'Thú Linh', ico: '🔥', n: 50 }, { t: 'gold', n: 100 }],
-  dropsLow: ['Thú Hồn', 'Thú Linh', 'Thú Noãn', 'Đá Nữ Oa', 'Dị Linh', 'Châu {boss}', 'Đào Tiên', 'Tử Linh Thạch'],
-  dropsHigh: ['Đào Tiên Vương', 'Đá Nữ Oa', 'Châu {boss}', 'Dị Linh', 'Lá Linh', 'Hộp Linh', 'Hộp Tinh', 'Ngọc Tím']
+  dropsLow: ['Thú Hồn', 'Thú Linh', 'Thú Noãn', 'Đá Nữ Oa', 'Dị Linh', 'Châu {boss}', 'Đào Tiên'],
+  dropsHigh: ['Đá Nữ Oa', 'Châu {boss}', 'Dị Linh']
 });
 
 DEF.formation = { 1: [[27, 62]], 2: [[30, 49], [24, 75]], 3: [[33, 62], [21, 46], [21, 78]], 4: [[35, 62], [26, 45], [26, 79], [17, 62]], 5: [[26.5, 62], [36, 44], [36, 80], [17, 44], [17, 80]] };   /* = HERO_POS trong js/battle/engine.js */
@@ -479,12 +479,12 @@ DEF.heroes.push({"id":86314,"uid":86314,"key":"kieuphong","name":"Kiều Phong",
 DEF.heroes.push({"id":67531,"uid":67531,"key":"laclongquan","name":"Lạc Long Quân","role":"atk","s":{"hp":6800,"atk":860,"def":340,"dodge":50,"acc":350,"crit":0,"critDmg":0,"tough":0,"pierce":0,"block":0,"heal":0,"spd":115,"startRage":50}});
 const HEROES = DEF.heroes.map(h => [h.id, h.name]);
 const TREASURES = DEF.ts.map(t => [t.k, t.name]);
-const ITEMS = { 'Thú Noãn':'🥚','Thú Hồn':'👻','Thú Linh':'🔥','Đá Nữ Oa':'💎','Dị Linh':'✨','Đào Tiên':'🍑','Đào Tiên Vương':'🍑','Tử Linh Thạch':'🪨','Lá Linh':'🍃','Hộp Linh':'📦','Hộp Tinh':'🎁','Ngọc Tím':'🟣','Vải Xanh':'🧵','Túi Xanh':'👝','Túi Lam':'👜', 'Linh Phách':'🔮', 'Tiên Phách':'🌸', 'Thần Phách':'⚡', 'Hỏa Thạch':'☄️' };
+const ITEMS = { 'Thú Noãn':'🥚','Thú Hồn':'👻','Thú Linh':'🔥','Đá Nữ Oa':'💎','Dị Linh':'✨','Đào Tiên':'🍑','Vải Xanh':'🧵','Linh Phách':'🔮', 'Tiên Phách':'🌸', 'Thần Phách':'⚡', 'Hỏa Thạch':'☄️' };
 const BEASTS = ['Kỳ Lân','Xích Vũ','Tiên Lộc','Long Quy','Báo Tuyết','Hắc Điêu','Cuồng Ngưu','Lân Sư','Thiên Lân','Xích Tinh','Kim Quy','Thiên Lộc','Mai Hoa Báo','Tử Sắc Điêu','Nham Ngưu','Thiên Niên Thú','Địa Niên Thú','Kim Sư','Tản Viên Thần','Giáp Thìn','Cửu Vỹ Hồ','Hỏa Kỳ Lân','Khổng Tước'].map(x => [x, x]);
 Object.assign(ITEMS, { 'Đá Xanh Lá':'💚','Đá Tím':'💜','Đá Đen':'⚫','Đá Vàng':'💛','Đá Cam':'🧡','Đá Đỏ':'❤️','Đá Trắng':'🤍','Bí Kíp':'📗','Yếu Quyết':'📘','Vô Tự Thiên Thư':'📙' });
 Object.assign(ITEMS, { 'Ngọc HP':'❤️','Ngọc Công':'⚔️','Ngọc Thủ':'🛡️','Ngọc Tốc':'👟','Tiên Phù':'📜','Tôn Phù':'📜','Vương Phù':'📜','Ma Phù':'📜','Thánh Phù':'📜','Hoàng Phù':'📜','Đế Phù':'📜' });   // Ngọc + Linh Phù (game: js/items/gem-phu.js) — thưởng loại "Vật phẩm" đúng tên này
 window.CP_BOOKS.slice(1).forEach(b=>{ITEMS[b.name]='📜';});
-Object.assign(ITEMS,{'Bảo Đan':'💊','Huyền Đan':'💊','Kim Đan':'💊','Đế Đan':'💊'});
+Object.assign(ITEMS,{'Bảo Đan':'💊','Huyền Đan':'💊','Kim Đan':'💊','Đế Đan':'💊','Bồ Đề Đan':'💊','Cửu Âm Huyền Long Đan':'💊'});
 ITEMS['Đai Lưng'] = '🎁';
 ITEMS['Thẻ Chiêu Mộ Sơ Cấp'] = '🎴'; ITEMS['Thẻ Chiêu Mộ Cao Cấp'] = '🎴';   // thẻ nằm trong Túi Đồ, game nhận qua { t:'item', name:'Thẻ Chiêu Mộ ...' }   // quà tặng được Đá Tụ Linh / sách kỹ năng
 const CUSTOM = '__custom';
@@ -1349,7 +1349,7 @@ function gcBuildFull() {
   if (gcChk('gcf-cur')) ['silver', 'rice', 'than', 'tien', 'pill', 'hammer'].forEach(t => L.push({ t, n: nc }));
   if (gcChk('gcf-gold')) L.push({ t: 'gold', n: nc });
   if (gcChk('gcf-item')) Object.keys(ITEMS).forEach(k => L.push({ t: 'item', name: k, ico: ITEMS[k] || '🎁', n: ni }));
-  if (gcChk('gcf-shard')) HEROES.forEach(h => L.push({ t: 'shard', id: h[0], n: ns }));
+  if (gcChk('gcf-shard')) HEROES.forEach(h => { if (h[0] > 0) L.push({ t: 'shard', id: h[0], n: ns }); });   // tạm bỏ Tà Đế (id 0): functions/rewards.js đang từ chối id 0 — bỏ dòng lọc này sau khi sửa rewards.js
   if (gcChk('gcf-ts')) TREASURES.forEach(h => L.push({ t: 'treasure', id: h[0], n: 1 }));
   if (gcChk('gcf-tss')) TREASURES.forEach(h => L.push({ t: 'tsshard', id: h[0], n: ns }));
   if (gcChk('gcf-beast')) BEASTS.forEach(b => L.push({ t: 'beast', name: b[0], n: 1 }));
@@ -1383,7 +1383,14 @@ async function gcCreate() {
   if (rewards.some(r => r.t === 'item' && !r.name)) return say('gc-msg', 'Vật phẩm "Tên khác" chưa có tên.', false);
   if (!rewards.length) return say('gc-msg', 'Hãy thêm ít nhất 1 phần thưởng (số lượng ≥ 1).', false);
   try { window.GiftRewards.validateRewards(rewards); }
-  catch(e) { return say('gc-msg','Phần thưởng không hợp lệ: '+e.message,false); }
+  catch(e) {
+    // Chỉ ra CHÍNH XÁC dòng quà nào bị từ chối (ví dụ tướng nào có ID không hợp lệ) để biết cần sửa ở đâu
+    const bad = [];
+    rewards.forEach(r => { try { window.GiftRewards.validateRewards([r]); } catch (_) { bad.push(r); } });
+    const nameOf = r => r.t === 'shard' ? 'mảnh tướng ' + ((HEROES.find(h => h[0] === r.id) || [])[1] || '?') + ' (id ' + r.id + ')' : rwText(r);
+    console.warn('[gift] dòng quà bị từ chối:', bad);
+    return say('gc-msg','Phần thưởng không hợp lệ: '+e.message + (bad.length ? ' — ' + fmt(bad.length) + ' dòng lỗi, ví dụ: ' + bad.slice(0, 5).map(nameOf).join('; ') : ''),false);
+  }
   const max = ['sale','bound'].includes(kind)?1:Math.max(0,Math.floor(Number($('gc-max').value)||0));
   const expV = $('gc-exp').value, exp = expV ? new Date(expV).getTime() : 0;
   if (expV && !(exp > Date.now())) return say('gc-msg', 'Ngày hết hạn phải ở tương lai.', false);

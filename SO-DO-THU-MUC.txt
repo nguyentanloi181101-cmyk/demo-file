@@ -7494,721 +7494,685 @@ C:.
 |               package.json
 |               readme.md
 |               
-+---giang-ho
-|   |   ai-map-1.webp
-|   |   ai-map-2.webp
-|   |   ai-map-3.webp
-|   |   bao-kho-dao-tien-config.json
-|   |   bao-kho.webp
-|   |   baokho-1.webp
-|   |   baokho-10.webp
-|   |   baokho-2.webp
-|   |   baokho-3.webp
-|   |   baokho-4.webp
-|   |   baokho-5.webp
-|   |   baokho-6.webp
-|   |   baokho-7.webp
-|   |   baokho-8.webp
-|   |   baokho-9.webp
-|   |   danh-tuong-lau-nen.webp
-|   |   danh-tuong-lau.webp
-|   |   dao-tien.webp
-|   |   daotien-1.webp
-|   |   daotien-10.webp
-|   |   daotien-2.webp
-|   |   daotien-3.webp
-|   |   daotien-4.webp
-|   |   daotien-5.webp
-|   |   daotien-6.webp
-|   |   daotien-7.webp
-|   |   daotien-8.webp
-|   |   daotien-9.webp
-|   |   hang-tu-linh.webp
-|   |   luan-kiem-bg.webp
-|   |   luan-kiem-nen.webp
-|   |   luan-kiem.webp
-|   |   than-dan.webp
-|   |   tron.webp
-|   |   
-|   +---ban-do
-|   |       bao-kho.png
-|   |       danh-tuong-lau.png
-|   |       dao-tien.png
-|   |       hang-tu-linh.png
-|   |       luan-kiem.png
-|   |       than-dan.png
-|   |       tron.png
-|   |       
-|   \---than-dan
-|           td-atk.webp
-|           td-heal.webp
-|           td-skill.webp
-|           td-sup.webp
-|           td-tank.webp
-|           
 +---giao-dien
-|   |   buc-may.webp
+|   |   bao-kho-dao-tien-config.json
 |   |   
 |   +---am-thanh-game
 |   |       go-stone.mp3
 |   |       normal-attack.mp3
 |   |       
-|   +---bang-hoi
-|   |   \---thanthu
-|   |       +---anim
-|   |       |       bao-tuyet-idle.webp
-|   |       |       hac-dieu-idle.webp
-|   |       |       hac-dieu.webp
-|   |       |       ky-lan-idle.webp
-|   |       |       ky-lan.webp
-|   |       |       tien-loc-idle.webp
-|   |       |       tien-loc.webp
-|   |       |       
-|   |       +---rig
-|   |       |       bao-tuyet.js
-|   |       |       bao-tuyet.json
-|   |       |       long-quy.js
-|   |       |       long-quy.json
-|   |       |       
-|   |       \---static
-|   |               bao-tuyet.webp
-|   |               hac-dieu.webp
-|   |               ky-lan.webp
-|   |               long-quy.webp
-|   |               tien-loc.webp
-|   |               
-|   +---bao-vat
-|   |       bao-vat.webp
-|   |       manh-bao-vat.webp
-|   |       
-|   +---hang-tu-linh
-|   |       hang-1.webp
-|   |       hang-2.webp
-|   |       hang-3.webp
-|   |       hang-4.webp
-|   |       hang-5.webp
-|   |       hang-6.webp
-|   |       hang-7.webp
-|   |       
-|   +---icon-home
+|   +---icon
 |   |       bang-hoi.png
 |   |       bao-vat.png
+|   |       bao-vat.webp
+|   |       boi_duong.webp
 |   |       Chat.png
 |   |       chieu-mo.png
-|   |       cua-tiem-1.png
+|   |       cong-phap.png
 |   |       cua-tiem.png
-|   |       dao-kiem.png
 |   |       Demo.png
-|   |       diem-danh.png
-|   |       do-than.png
 |   |       doi-ngu.png
+|   |       dot_pha.webp
+|   |       ghep_manh.webp
 |   |       giang-ho.png
+|   |       giang_ho_ky.webp
 |   |       gift-code.png
+|   |       hieu-ung.webp
 |   |       hop-thu.png
+|   |       kham-ngoc.webp
+|   |       kho-ngoc.webp
+|   |       kho-phu.webp
+|   |       kinh_mach.webp
 |   |       ky-ngo.png
+|   |       ky_nang.webp
+|   |       linh-phu.webp
 |   |       linh-thu.png
 |   |       luyen-hoa.png
+|   |       luyen-the.png
+|   |       manh-bao-vat.webp
+|   |       manh_vo_hiep.webp
+|   |       nang_pham_chat.webp
+|   |       ngoc.webp
 |   |       nhiem-vu.png
-|   |       phai-vo-hiep.png
+|   |       phu-linh.webp
 |   |       PVE.png
 |   |       PVP.png
 |   |       ruou.png
 |   |       su-kien.png
 |   |       tang-cap.png
-|   |       thang-cap.png
+|   |       tang-cap.webp
+|   |       tang_sao.webp
 |   |       trang-bi.png
 |   |       trang-chu.png
 |   |       tui-do.png
-|   |       ung-ruou.png
 |   |       vo-hiep.png
 |   |       
-|   +---icon-phuthe
-|   |   +---bạo
-|   |   |       Huyền phẩm - Huyền Kim Trảo.png
-|   |   |       Huyền phẩm - Linh Hoa Trảo.png
-|   |   |       Huyền phẩm - Phá Pháp Trảo.png
-|   |   |       Huyền phẩm - Thí Long Trảo.png
-|   |   |       Huyền phẩm - Tinh Vân Trảo.png
-|   |   |       Linh phẩm - Huyền Kim Trảo.png
-|   |   |       Linh phẩm - Linh Hoa Trảo.png
-|   |   |       Linh phẩm - Phá Pháp Trảo.png
-|   |   |       Linh phẩm - Thí Long Trảo.png
-|   |   |       Linh phẩm - Tinh Vân Trảo.png
-|   |   |       Phàm phẩm - Huyền Kim Trảo.png
-|   |   |       Phàm phẩm - Linh Hoa Trảo.png
-|   |   |       Phàm phẩm - Phá Pháp Trảo.png
-|   |   |       Phàm phẩm - Thí Long Trảo.png
-|   |   |       Phàm phẩm - Tinh Vân Trảo.png
-|   |   |       Thiên phẩm - Huyền Kim Trảo.png
-|   |   |       Thiên phẩm - Linh Hoa Trảo.png
-|   |   |       Thiên phẩm - Phá Pháp Trảo.png
-|   |   |       Thiên phẩm - Thí Long Trảo.png
-|   |   |       Thiên phẩm - Tinh Vân Trảo.png
-|   |   |       Thần phẩm - Huyền Kim Trảo.png
-|   |   |       Thần phẩm - Linh Hoa Trảo.png
-|   |   |       Thần phẩm - Phá Pháp Trảo.png
-|   |   |       Thần phẩm - Thí Long Trảo.png
-|   |   |       Thần phẩm - Tinh Vân Trảo.png
-|   |   |       Tiên phẩm - Huyền Kim Trảo.png
-|   |   |       Tiên phẩm - Linh Hoa Trảo.png
-|   |   |       Tiên phẩm - Phá Pháp Trảo.png
-|   |   |       Tiên phẩm - Thí Long Trảo.png
-|   |   |       Tiên phẩm - Tinh Vân Trảo.png
-|   |   |       Địa phẩm - Huyền Kim Trảo.png
-|   |   |       Địa phẩm - Linh Hoa Trảo.png
-|   |   |       Địa phẩm - Phá Pháp Trảo.png
-|   |   |       Địa phẩm - Thí Long Trảo.png
-|   |   |       Địa phẩm - Tinh Vân Trảo.png
+|   +---nen
+|   |   |   1.webp
+|   |   |   2.webp
+|   |   |   3.webp
+|   |   |   4.webp
+|   |   |   5.webp
+|   |   |   6.webp
+|   |   |   7.webp
+|   |   |   bao-kho.webp
+|   |   |   baokho-1.webp
+|   |   |   baokho-2.webp
+|   |   |   baokho-3.webp
+|   |   |   buc-may.webp
+|   |   |   cua-tiem-1.png
+|   |   |   danh-tuong-lau-nen.webp
+|   |   |   danh-tuong-lau.webp
+|   |   |   dao-kiem.png
+|   |   |   dao-tien.webp
+|   |   |   diem-danh.png
+|   |   |   do-than.png
+|   |   |   hang-tu-linh.webp
+|   |   |   khung-chat.webp
+|   |   |   khung-thang.webp
+|   |   |   khung-thong-bao.webp
+|   |   |   khung-thua.webp
+|   |   |   luan-kiem-bg.webp
+|   |   |   luan-kiem-nen.webp
+|   |   |   luan-kiem.webp
+|   |   |   phai-vo-hiep.png
+|   |   |   pvp-bg.webp
+|   |   |   than-dan.webp
+|   |   |   thang-cap.png
+|   |   |   tron.webp
+|   |   |   ung-ruou.png
+|   |   |   
+|   |   +---ban-do
+|   |   |       bao-kho.png
+|   |   |       danh-tuong-lau.png
+|   |   |       dao-tien.png
+|   |   |       hang-tu-linh.png
+|   |   |       luan-kiem.png
+|   |   |       than-dan.png
+|   |   |       tron.png
 |   |   |       
-|   |   +---bạo sát
-|   |   |       dia-pham-ba-vuong-nhan.png
-|   |   |       dia-pham-diet-phap-nhan.png
-|   |   |       dia-pham-ngoc-lien-nhan.png
-|   |   |       dia-pham-thi-than-nhan.png
-|   |   |       dia-pham-thien-menh-nhan.png
-|   |   |       huyen-pham-ba-vuong-nhan.png
-|   |   |       huyen-pham-diet-phap-nhan.png
-|   |   |       huyen-pham-ngoc-lien-nhan.png
-|   |   |       huyen-pham-thi-than-nhan.png
-|   |   |       huyen-pham-thien-menh-nhan.png
-|   |   |       linh-pham-ba-vuong-nhan.png
-|   |   |       linh-pham-diet-phap-nhan.png
-|   |   |       linh-pham-ngoc-lien-nhan.png
-|   |   |       linh-pham-thi-than-nhan.png
-|   |   |       linh-pham-thien-menh-nhan.png
-|   |   |       pham-pham-ba-vuong-nhan.png
-|   |   |       pham-pham-diet-phap-nhan.png
-|   |   |       pham-pham-ngoc-lien-nhan.png
-|   |   |       pham-pham-thi-than-nhan.png
-|   |   |       pham-pham-thien-menh-nhan.png
-|   |   |       than-pham-ba-vuong-nhan.png
-|   |   |       than-pham-diet-phap-nhan.png
-|   |   |       than-pham-ngoc-lien-nhan.png
-|   |   |       than-pham-thi-than-nhan.png
-|   |   |       than-pham-thien-menh-nhan.png
-|   |   |       thien-pham-ba-vuong-nhan.png
-|   |   |       thien-pham-diet-phap-nhan.png
-|   |   |       thien-pham-ngoc-lien-nhan.png
-|   |   |       thien-pham-thi-than-nhan.png
-|   |   |       thien-pham-thien-menh-nhan.png
-|   |   |       tien-pham-ba-vuong-nhan.png
-|   |   |       tien-pham-diet-phap-nhan.png
-|   |   |       tien-pham-ngoc-lien-nhan.png
-|   |   |       tien-pham-thi-than-nhan.png
-|   |   |       tien-pham-thien-menh-nhan.png
+|   |   +---bao-kho
+|   |   |       baokho-10.webp
+|   |   |       baokho-4.webp
+|   |   |       baokho-5.webp
+|   |   |       baokho-6.webp
+|   |   |       baokho-7.webp
+|   |   |       baokho-8.webp
+|   |   |       baokho-9.webp
 |   |   |       
-|   |   +---chuẩn
-|   |   |       dia-pham-huyen-nhan.png
-|   |   |       dia-pham-linh-nhan.png
-|   |   |       dia-pham-long-nhan.png
-|   |   |       dia-pham-thien-nhan.png
-|   |   |       dia-pham-tinh-nhan.png
-|   |   |       huyen-pham-huyen-nhan.png
-|   |   |       huyen-pham-linh-nhan.png
-|   |   |       huyen-pham-long-nhan.png
-|   |   |       huyen-pham-thien-nhan.png
-|   |   |       huyen-pham-tinh-nhan.png
-|   |   |       linh-pham-huyen-nhan.png
-|   |   |       linh-pham-linh-nhan.png
-|   |   |       linh-pham-long-nhan.png
-|   |   |       linh-pham-thien-nhan.png
-|   |   |       linh-pham-tinh-nhan.png
-|   |   |       pham-pham-huyen-nhan.png
-|   |   |       pham-pham-linh-nhan.png
-|   |   |       pham-pham-long-nhan.png
-|   |   |       pham-pham-thien-nhan.png
-|   |   |       pham-pham-tinh-nhan.png
-|   |   |       than-pham-huyen-nhan.png
-|   |   |       than-pham-linh-nhan.png
-|   |   |       than-pham-long-nhan.png
-|   |   |       than-pham-thien-nhan.png
-|   |   |       than-pham-tinh-nhan.png
-|   |   |       thien-pham-huyen-nhan.png
-|   |   |       thien-pham-linh-nhan.png
-|   |   |       thien-pham-long-nhan.png
-|   |   |       thien-pham-thien-nhan.png
-|   |   |       thien-pham-tinh-nhan.png
-|   |   |       tien-pham-huyen-nhan.png
-|   |   |       tien-pham-linh-nhan.png
-|   |   |       tien-pham-long-nhan.png
-|   |   |       tien-pham-thien-nhan.png
-|   |   |       tien-pham-tinh-nhan.png
+|   |   +---dao-tien
+|   |   |       daotien-1.webp
+|   |   |       daotien-10.webp
+|   |   |       daotien-2.webp
+|   |   |       daotien-3.webp
+|   |   |       daotien-4.webp
+|   |   |       daotien-5.webp
+|   |   |       daotien-6.webp
+|   |   |       daotien-7.webp
+|   |   |       daotien-8.webp
+|   |   |       daotien-9.webp
 |   |   |       
-|   |   +---công
-|   |   |       Huyền phẩm - Chiến Long Kiếm.png
-|   |   |       Huyền phẩm - Pháp Linh Kiếm.png
-|   |   |       Huyền phẩm - Thanh Liên Kiếm.png
-|   |   |       Huyền phẩm - Thiên Cơ Kiếm.png
-|   |   |       Huyền phẩm - Thiên Cương Kiếm.png
-|   |   |       Linh phẩm - Chiến Long Kiếm.png
-|   |   |       Linh phẩm - Pháp Linh Kiếm.png
-|   |   |       Linh phẩm - Thanh Liên Kiếm.png
-|   |   |       Linh phẩm - Thiên Cơ Kiếm.png
-|   |   |       Linh phẩm - Thiên Cương Kiếm.png
-|   |   |       Phàm phẩm - Chiến Long Kiếm.png
-|   |   |       Phàm phẩm - Pháp Linh Kiếm.png
-|   |   |       Phàm phẩm - Thanh Liên Kiếm.png
-|   |   |       Phàm phẩm - Thiên Cơ Kiếm.png
-|   |   |       Phàm phẩm - Thiên Cương Kiếm.png
-|   |   |       Thiên phẩm - Chiến Long Kiếm.png
-|   |   |       Thiên phẩm - Pháp Linh Kiếm.png
-|   |   |       Thiên phẩm - Thanh Liên Kiếm.png
-|   |   |       Thiên phẩm - Thiên Cơ Kiếm.png
-|   |   |       Thiên phẩm - Thiên Cương Kiếm.png
-|   |   |       Thần phẩm - Chiến Long Kiếm.png
-|   |   |       Thần phẩm - Pháp Linh Kiếm.png
-|   |   |       Thần phẩm - Thanh Liên Kiếm.png
-|   |   |       Thần phẩm - Thiên Cơ Kiếm.png
-|   |   |       Thần phẩm - Thiên Cương Kiếm.png
-|   |   |       Tiên phẩm - Chiến Long Kiếm.png
-|   |   |       Tiên phẩm - Pháp Linh Kiếm.png
-|   |   |       Tiên phẩm - Thanh Liên Kiếm.png
-|   |   |       Tiên phẩm - Thiên Cơ Kiếm.png
-|   |   |       Tiên phẩm - Thiên Cương Kiếm.png
-|   |   |       Địa phẩm - Chiến Long Kiếm.png
-|   |   |       Địa phẩm - Pháp Linh Kiếm.png
-|   |   |       Địa phẩm - Thanh Liên Kiếm.png
-|   |   |       Địa phẩm - Thiên Cơ Kiếm.png
-|   |   |       Địa phẩm - Thiên Cương Kiếm.png
+|   |   +---hang-tu-linh
+|   |   |       hang-1.webp
+|   |   |       hang-2.webp
+|   |   |       hang-3.webp
+|   |   |       hang-4.webp
+|   |   |       hang-5.webp
+|   |   |       hang-6.webp
+|   |   |       hang-7.webp
 |   |   |       
-|   |   +---hồi
-|   |   |       dia-pham-bat-tu-duoc.png
-|   |   |       dia-pham-duong-than-duoc.png
-|   |   |       dia-pham-hoi-xuan-duoc.png
-|   |   |       dia-pham-huyet-nguyen-duoc.png
-|   |   |       dia-pham-tu-linh-duoc.png
-|   |   |       huyen-pham-bat-tu-duoc.png
-|   |   |       huyen-pham-duong-than-duoc.png
-|   |   |       huyen-pham-hoi-xuan-duoc.png
-|   |   |       huyen-pham-huyet-nguyen-duoc.png
-|   |   |       huyen-pham-tu-linh-duoc.png
-|   |   |       linh-pham-bat-tu-duoc.png
-|   |   |       linh-pham-duong-than-duoc.png
-|   |   |       linh-pham-hoi-xuan-duoc.png
-|   |   |       linh-pham-huyet-nguyen-duoc.png
-|   |   |       linh-pham-tu-linh-duoc.png
-|   |   |       pham-pham-bat-tu-duoc.png
-|   |   |       pham-pham-duong-than-duoc.png
-|   |   |       pham-pham-hoi-xuan-duoc.png
-|   |   |       pham-pham-huyet-nguyen-duoc.png
-|   |   |       pham-pham-tu-linh-duoc.png
-|   |   |       than-pham-bat-tu-duoc.png
-|   |   |       than-pham-duong-than-duoc.png
-|   |   |       than-pham-hoi-xuan-duoc.png
-|   |   |       than-pham-huyet-nguyen-duoc.png
-|   |   |       than-pham-tu-linh-duoc.png
-|   |   |       thien-pham-bat-tu-duoc.png
-|   |   |       thien-pham-duong-than-duoc.png
-|   |   |       thien-pham-hoi-xuan-duoc.png
-|   |   |       thien-pham-huyet-nguyen-duoc.png
-|   |   |       thien-pham-tu-linh-duoc.png
-|   |   |       tien-pham-bat-tu-duoc.png
-|   |   |       tien-pham-duong-than-duoc.png
-|   |   |       tien-pham-hoi-xuan-duoc.png
-|   |   |       tien-pham-huyet-nguyen-duoc.png
-|   |   |       tien-pham-tu-linh-duoc.png
+|   |   +---nen-dau
+|   |   |       nen-dau-huyet-nguyet.webp
+|   |   |       nen-dau-kim-long.webp
+|   |   |       nen-dau-thanh-nguyet.webp
+|   |   |       nen-dau-trang-lam.webp
+|   |   |       nen-dau-trang-vang.webp
 |   |   |       
-|   |   +---máu
-|   |   |       Huyền phẩm - Huyền Vũ Châu.png
-|   |   |       Huyền phẩm - Linh Nguyên Châu.png
-|   |   |       Huyền phẩm - Long Huyết Châu.png
-|   |   |       Huyền phẩm - Sinh Mệnh Châu.png
-|   |   |       Huyền phẩm - Tinh Nguyên Châu.png
-|   |   |       Linh phẩm - Huyền Vũ Châu.png
-|   |   |       Linh phẩm - Linh Nguyên Châu.png
-|   |   |       Linh phẩm - Long Huyết Châu.png
-|   |   |       Linh phẩm - Sinh Mệnh Châu.png
-|   |   |       Linh phẩm - Tinh Nguyên Châu.png
-|   |   |       Phàm phẩm - Huyền Vũ Châu.png
-|   |   |       Phàm phẩm - Linh Nguyên Châu.png
-|   |   |       Phàm phẩm - Long Huyết Châu.png
-|   |   |       Phàm phẩm - Sinh Mệnh Châu.png
-|   |   |       Phàm phẩm - Tinh Nguyên Châu.png
-|   |   |       Thiên phẩm - Huyền Vũ Châu.png
-|   |   |       Thiên phẩm - Linh Nguyên Châu.png
-|   |   |       Thiên phẩm - Long Huyết Châu.png
-|   |   |       Thiên phẩm - Sinh Mệnh Châu.png
-|   |   |       Thiên phẩm - Tinh Nguyên Châu.png
-|   |   |       Thần phẩm - Huyền Vũ Châu.png
-|   |   |       Thần phẩm - Linh Nguyên Châu.png
-|   |   |       Thần phẩm - Long Huyết Châu.png
-|   |   |       Thần phẩm - Sinh Mệnh Châu.png
-|   |   |       Thần phẩm - Tinh Nguyên Châu.png
-|   |   |       Tiên phẩm - Huyền Vũ Châu.png
-|   |   |       Tiên phẩm - Linh Nguyên Châu.png
-|   |   |       Tiên phẩm - Long Huyết Châu.png
-|   |   |       Tiên phẩm - Sinh Mệnh Châu.png
-|   |   |       Tiên phẩm - Tinh Nguyên Châu.png
-|   |   |       Địa phẩm - Huyền Vũ Châu.png
-|   |   |       Địa phẩm - Linh Nguyên Châu.png
-|   |   |       Địa phẩm - Long Huyết Châu.png
-|   |   |       Địa phẩm - Sinh Mệnh Châu.png
-|   |   |       Địa phẩm - Tinh Nguyên Châu.png
-|   |   |       
-|   |   +---né
-|   |   |       Huyền phẩm - Huyền Linh Y.png
-|   |   |       Huyền phẩm - Huyễn Ảnh Y.png
-|   |   |       Huyền phẩm - Thanh Vũ Y.png
-|   |   |       Huyền phẩm - Tiêu Dao Y.png
-|   |   |       Huyền phẩm - Vô Ảnh Y.png
-|   |   |       Linh phẩm - Huyền Linh Y.png
-|   |   |       Linh phẩm - Huyễn Ảnh Y.png
-|   |   |       Linh phẩm - Thanh Vũ Y.png
-|   |   |       Linh phẩm - Tiêu Dao Y.png
-|   |   |       Linh phẩm - Vô Ảnh Y.png
-|   |   |       Phàm phẩm - Huyền Linh Y.png
-|   |   |       Phàm phẩm - Huyễn Ảnh Y.png
-|   |   |       Phàm phẩm - Thanh Vũ Y.png
-|   |   |       Phàm phẩm - Tiêu Dao Y.png
-|   |   |       Phàm phẩm - Vô Ảnh Y.png
-|   |   |       Thiên phẩm - Huyền Linh Y.png
-|   |   |       Thiên phẩm - Huyễn Ảnh Y.png
-|   |   |       Thiên phẩm - Thanh Vũ Y.png
-|   |   |       Thiên phẩm - Tiêu Dao Y.png
-|   |   |       Thiên phẩm - Vô Ảnh Y.png
-|   |   |       Thần phẩm - Huyền Linh Y.png
-|   |   |       Thần phẩm - Huyễn Ảnh Y.png
-|   |   |       Thần phẩm - Thanh Vũ Y.png
-|   |   |       Thần phẩm - Tiêu Dao Y.png
-|   |   |       Thần phẩm - Vô Ảnh Y.png
-|   |   |       Tiên phẩm - Huyền Linh Y.png
-|   |   |       Tiên phẩm - Huyễn Ảnh Y.png
-|   |   |       Tiên phẩm - Thanh Vũ Y.png
-|   |   |       Tiên phẩm - Tiêu Dao Y.png
-|   |   |       Tiên phẩm - Vô Ảnh Y.png
-|   |   |       Địa phẩm - Huyền Linh Y.png
-|   |   |       Địa phẩm - Huyễn Ảnh Y.png
-|   |   |       Địa phẩm - Thanh Vũ Y.png
-|   |   |       Địa phẩm - Tiêu Dao Y.png
-|   |   |       Địa phẩm - Vô Ảnh Y.png
-|   |   |       
-|   |   +---phá giáp
-|   |   |       dia-pham-doan-khong-thuong.png
-|   |   |       dia-pham-pha-linh-thuong.png
-|   |   |       dia-pham-pha-thanh-thuong.png
-|   |   |       dia-pham-thanh-ngoc-thuong.png
-|   |   |       dia-pham-xuyen-thien-thuong.png
-|   |   |       huyen-pham-doan-khong-thuong.png
-|   |   |       huyen-pham-pha-linh-thuong.png
-|   |   |       huyen-pham-pha-thanh-thuong.png
-|   |   |       huyen-pham-thanh-ngoc-thuong.png
-|   |   |       huyen-pham-xuyen-thien-thuong.png
-|   |   |       linh-pham-doan-khong-thuong.png
-|   |   |       linh-pham-pha-linh-thuong.png
-|   |   |       linh-pham-pha-thanh-thuong.png
-|   |   |       linh-pham-thanh-ngoc-thuong.png
-|   |   |       linh-pham-xuyen-thien-thuong.png
-|   |   |       pham-pham-doan-khong-thuong.png
-|   |   |       pham-pham-pha-linh-thuong.png
-|   |   |       pham-pham-pha-thanh-thuong.png
-|   |   |       pham-pham-thanh-ngoc-thuong.png
-|   |   |       pham-pham-xuyen-thien-thuong.png
-|   |   |       than-pham-doan-khong-thuong.png
-|   |   |       than-pham-pha-linh-thuong.png
-|   |   |       than-pham-pha-thanh-thuong.png
-|   |   |       than-pham-thanh-ngoc-thuong.png
-|   |   |       than-pham-xuyen-thien-thuong.png
-|   |   |       thien-pham-doan-khong-thuong.png
-|   |   |       thien-pham-pha-linh-thuong.png
-|   |   |       thien-pham-pha-thanh-thuong.png
-|   |   |       thien-pham-thanh-ngoc-thuong.png
-|   |   |       thien-pham-xuyen-thien-thuong.png
-|   |   |       tien-pham-doan-khong-thuong.png
-|   |   |       tien-pham-pha-linh-thuong.png
-|   |   |       tien-pham-pha-thanh-thuong.png
-|   |   |       tien-pham-thanh-ngoc-thuong.png
-|   |   |       tien-pham-xuyen-thien-thuong.png
-|   |   |       
-|   |   +---thủ
-|   |   |       Huyền phẩm - Bất Diệt Thuẫn.png
-|   |   |       Huyền phẩm - Càn Khôn Thuẫn.png
-|   |   |       Huyền phẩm - Phá Thiên Thuẫn.png
-|   |   |       Huyền phẩm - Thái Hư Thuẫn.png
-|   |   |       Huyền phẩm - Trường Sinh Thuẫn.png
-|   |   |       Linh phẩm - Bất Diệt Thuẫn.png
-|   |   |       Linh phẩm - Càn Khôn Thuẫn.png
-|   |   |       Linh phẩm - Phá Thiên Thuẫn.png
-|   |   |       Linh phẩm - Thái Hư Thuẫn.png
-|   |   |       Linh phẩm - Trường Sinh Thuẫn.png
-|   |   |       Phàm phẩm - Bất Diệt Thuẫn.png
-|   |   |       Phàm phẩm - Càn Khôn Thuẫn.png
-|   |   |       Phàm phẩm - Phá Thiên Thuẫn.png
-|   |   |       Phàm phẩm - Thái Hư Thuẫn.png
-|   |   |       Phàm phẩm - Trường Sinh Thuẫn.png
-|   |   |       Thiên phẩm - Bất Diệt Thuẫn.png
-|   |   |       Thiên phẩm - Càn Khôn Thuẫn.png
-|   |   |       Thiên phẩm - Phá Thiên Thuẫn.png
-|   |   |       Thiên phẩm - Thái Hư Thuẫn.png
-|   |   |       Thiên phẩm - Trường Sinh Thuẫn.png
-|   |   |       Thần phẩm - Bất Diệt Thuẫn.png
-|   |   |       Thần phẩm - Càn Khôn Thuẫn.png
-|   |   |       Thần phẩm - Phá Thiên Thuẫn.png
-|   |   |       Thần phẩm - Thái Hư Thuẫn.png
-|   |   |       Thần phẩm - Trường Sinh Thuẫn.png
-|   |   |       Tiên phẩm - Bất Diệt Thuẫn.png
-|   |   |       Tiên phẩm - Càn Khôn Thuẫn.png
-|   |   |       Tiên phẩm - Phá Thiên Thuẫn.png
-|   |   |       Tiên phẩm - Thái Hư Thuẫn.png
-|   |   |       Tiên phẩm - Trường Sinh Thuẫn.png
-|   |   |       Địa phẩm - Bất Diệt Thuẫn.png
-|   |   |       Địa phẩm - Càn Khôn Thuẫn.png
-|   |   |       Địa phẩm - Phá Thiên Thuẫn.png
-|   |   |       Địa phẩm - Thái Hư Thuẫn.png
-|   |   |       Địa phẩm - Trường Sinh Thuẫn.png
-|   |   |       
-|   |   +---tốc
-|   |   |       Huyền phẩm - Liên Hoa Ngoa.png
-|   |   |       Huyền phẩm - Lưu Quang Ngoa.png
-|   |   |       Huyền phẩm - Phi Tinh Ngoa.png
-|   |   |       Huyền phẩm - Truy Phong Ngoa.png
-|   |   |       Huyền phẩm - Đạp Vân Ngoa.png
-|   |   |       Linh phẩm - Liên Hoa Ngoa.png
-|   |   |       Linh phẩm - Lưu Quang Ngoa.png
-|   |   |       Linh phẩm - Phi Tinh Ngoa.png
-|   |   |       Linh phẩm - Truy Phong Ngoa.png
-|   |   |       Linh phẩm - Đạp Vân Ngoa.png
-|   |   |       Phàm phẩm - Liên Hoa Ngoa.png
-|   |   |       Phàm phẩm - Lưu Quang Ngoa.png
-|   |   |       Phàm phẩm - Phi Tinh Ngoa.png
-|   |   |       Phàm phẩm - Truy Phong Ngoa.png
-|   |   |       Phàm phẩm - Đạp Vân Ngoa.png
-|   |   |       Thiên phẩm - Liên Hoa Ngoa.png
-|   |   |       Thiên phẩm - Lưu Quang Ngoa.png
-|   |   |       Thiên phẩm - Phi Tinh Ngoa.png
-|   |   |       Thiên phẩm - Truy Phong Ngoa.png
-|   |   |       Thiên phẩm - Đạp Vân Ngoa.png
-|   |   |       Thần phẩm - Liên Hoa Ngoa.png
-|   |   |       Thần phẩm - Lưu Quang Ngoa.png
-|   |   |       Thần phẩm - Phi Tinh Ngoa.png
-|   |   |       Thần phẩm - Truy Phong Ngoa.png
-|   |   |       Thần phẩm - Đạp Vân Ngoa.png
-|   |   |       Tiên phẩm - Liên Hoa Ngoa.png
-|   |   |       Tiên phẩm - Lưu Quang Ngoa.png
-|   |   |       Tiên phẩm - Phi Tinh Ngoa.png
-|   |   |       Tiên phẩm - Truy Phong Ngoa.png
-|   |   |       Tiên phẩm - Đạp Vân Ngoa.png
-|   |   |       Địa phẩm - Liên Hoa Ngoa.png
-|   |   |       Địa phẩm - Lưu Quang Ngoa.png
-|   |   |       Địa phẩm - Phi Tinh Ngoa.png
-|   |   |       Địa phẩm - Truy Phong Ngoa.png
-|   |   |       Địa phẩm - Đạp Vân Ngoa.png
-|   |   |       
-|   |   \---đở đòn
-|   |           dia-pham-chien-hon-ho.png
-|   |           dia-pham-ho-menh-ho.png
-|   |           dia-pham-ho-sinh-ho.png
-|   |           dia-pham-kim-cuong-ho.png
-|   |           dia-pham-ngu-phap-ho.png
-|   |           huyen-pham-chien-hon-ho.png
-|   |           huyen-pham-ho-menh-ho.png
-|   |           huyen-pham-ho-sinh-ho.png
-|   |           huyen-pham-kim-cuong-ho.png
-|   |           huyen-pham-ngu-phap-ho.png
-|   |           linh-pham-chien-hon-ho.png
-|   |           linh-pham-ho-menh-ho.png
-|   |           linh-pham-ho-sinh-ho.png
-|   |           linh-pham-kim-cuong-ho.png
-|   |           linh-pham-ngu-phap-ho.png
-|   |           pham-pham-chien-hon-ho.png
-|   |           pham-pham-ho-menh-ho.png
-|   |           pham-pham-ho-sinh-ho.png
-|   |           pham-pham-kim-cuong-ho.png
-|   |           pham-pham-ngu-phap-ho.png
-|   |           than-pham-chien-hon-ho.png
-|   |           than-pham-ho-menh-ho.png
-|   |           than-pham-ho-sinh-ho.png
-|   |           than-pham-kim-cuong-ho.png
-|   |           than-pham-ngu-phap-ho.png
-|   |           thien-pham-chien-hon-ho.png
-|   |           thien-pham-ho-menh-ho.png
-|   |           thien-pham-ho-sinh-ho.png
-|   |           thien-pham-kim-cuong-ho.png
-|   |           thien-pham-ngu-phap-ho.png
-|   |           tien-pham-chien-hon-ho.png
-|   |           tien-pham-ho-menh-ho.png
-|   |           tien-pham-ho-sinh-ho.png
-|   |           tien-pham-kim-cuong-ho.png
-|   |           tien-pham-ngu-phap-ho.png
+|   |   \---than-dan
+|   |           td-atk.webp
+|   |           td-heal.webp
+|   |           td-skill.webp
+|   |           td-sup.webp
+|   |           td-tank.webp
 |   |           
-|   +---linh-thu
-|   |       cuu-vi-ho.webp
-|   |       linh-thu.webp
-|   |       LT-bach-ho.webp
-|   |       LT-chu-tuoc.webp
-|   |       LT-huyen-vu.webp
-|   |       LT-thanh-long.webp
-|   |       manh-thu.webp
-|   |       thien-lan.webp
-|   |       tien-loc.webp
-|   |       
-|   +---nen-dau
-|   |       nen-dau-huyet-nguyet.webp
-|   |       nen-dau-kim-long.webp
-|   |       nen-dau-thanh-nguyet.webp
-|   |       nen-dau-trang-lam.webp
-|   |       nen-dau-trang-vang.webp
-|   |       
-|   +---pvp
-|   |       pvp-bg.webp
-|   |       
-|   +---thong-bao
-|   |       khung-chat.webp
-|   |       khung-thang.webp
-|   |       khung-thong-bao.webp
-|   |       khung-thua.webp
-|   |       
-|   +---trang-bi
-|   |       1.png
-|   |       1.webp
-|   |       2.webp
-|   |       3cfd8da6-80d7-4b38-835d-2fc3fc52aa9a.webp
-|   |       hieu-ung.webp
-|   |       kham-ngoc.webp
-|   |       kho-ngoc.webp
-|   |       kho-phu.webp
-|   |       linh-phu.webp
-|   |       ngoc.webp
-|   |       phu-linh.webp
-|   |       tang-cap.webp
-|   |       tang-sao.webp
-|   |       
-|   +---tron
-|   |       1.webp
-|   |       2.webp
-|   |       3.webp
-|   |       4.webp
-|   |       5.webp
-|   |       6.webp
-|   |       7.webp
-|   |       
-|   +---tuong
-|   |       boi_duong.webp
-|   |       cong-phap.png
-|   |       dot_pha.webp
-|   |       ghep_manh.webp
-|   |       giang_ho_ky.webp
-|   |       kinh_mach.webp
-|   |       ky_nang.webp
-|   |       luyen-the.png
-|   |       manh_vo_hiep.webp
-|   |       nang_pham_chat.webp
-|   |       tang_sao.webp
-|   |       
 |   \---vat-pham-game
 |       |   bac.png
 |       |   cao-cap.png
 |       |   gao.png
 |       |   hoa-thach.png
+|       |   huyen-ngoc.png
+|       |   linh-phach.png
 |       |   so-cap.png
 |       |   than-dan.png
+|       |   than-phach.png
 |       |   thu-hon.png
 |       |   thu-linh.png
 |       |   tien-dan.png
+|       |   tien-phach.png
 |       |   vang.png
 |       |   vien-the-luc.png
 |       |   
-|       \---bao-vat
-|               ban-co-phu.png
-|               bang-phach-cau.png
-|               bang-tam-chau.png
-|               bang-tam-ngoc.png
-|               bat-bao-ho-lo.png
-|               bat-quai-an.png
-|               bich-van-phien.png
-|               binh-linh-lo.png
-|               can-khon-kich.png
-|               can-khon-kinh.png
-|               can-khon-than-chau.png
-|               can-khon-thap.png
-|               cuu-lien-bao-dai.png
-|               cuu-tieu-kiem.png
-|               dia-tang-bao-kinh.png
-|               hai-than-chau.png
-|               han-bang-kiem.png
-|               han-nguyet-cam.png
-|               hoa-diem-ngoc.png
-|               hoa-long-chau.png
-|               hoa-tinh-chau.png
-|               hon-don-chau.png
-|               hon-don-chung.png
-|               hon-nguyen-dinh.png
-|               hu-khong-kinh.png
-|               hu-khong-ngoc.png
-|               hu-vo-an.png
-|               huyen-minh-chung.png
-|               huyen-thiet-cung.png
-|               huyen-vu-giap.png
-|               huyet-ngoc-chau.png
-|               khung-11.png
-|               khung-20.png
-|               khung-31.png
-|               khung-41.png
-|               khung-43.png
-|               khung-47.png
-|               kim-long-dao.png
-|               kim-o-linh-kinh.png
-|               lam-ngoc-boi.png
-|               linh-dieu-an.png
-|               linh-hoa-lo.png
-|               linh-phong-quat.png
-|               linh-thu-ngoc-boi.png
-|               linh-tuoc-an.png
-|               loi-dinh-kich.png
-|               loi-minh-chuy.png
-|               loi-minh-co.png
-|               long-hon-kiem.png
-|               long-ngam-chau.png
-|               long-ngam-ngoc.png
-|               ngoc-long-an.png
-|               ngoc-nhu-y.png
-|               ngu-hanh-luan.png
-|               ngu-phong-lien.png
-|               nguyet-hoa-lien.png
-|               phong-than-phien.png
-|               phong-van-an.png
-|               phuc-hi-bat-quai.png
-|               phung-vu-phien.png
-|               phung-vu-than-vu.png
-|               phuong-vu-kiem.png
-|               tap-van-ngoc.png
-|               thai-cuc-am-duong-dinh.png
-|               thai-cuc-ngoc.png
-|               thai-duong-an.png
-|               than-long-ho-phu.png
-|               than-moc-linh-truong.png
-|               than-nong-dinh.png
-|               thanh-dong-chuong.png
-|               thanh-lien-bao-an.png
-|               thanh-long-an.png
-|               thanh-long-ngoc.png
-|               thanh-ngoc-ho-lo.png
-|               thien-co-ban.png
-|               thien-co-la-ban.png
-|               thien-dao-bia.png
-|               thien-dao-cung.png
-|               thien-dia-thap.png
-|               thien-lan-giap.png
-|               thien-tam-lo.png
-|               thien-vu-linh-dang.png
-|               thien-vu-vong.png
-|               thiet-ngoc-an.png
-|               tinh-hon-dang.png
-|               tinh-khong-luan.png
-|               tu-dien-chau.png
-|               tu-dien-ngoc.png
-|               tu-kim-phien.png
-|               tu-linh-dinh.png
-|               tu-linh-ho-lo.png
-|               u-minh-dang.png
-|               van-hon-phien.png
-|               van-phap-quyen.png
-|               van-phap-than-kiem.png
-|               van-tuong-dinh.png
-|               van-tuong-gioi.png
-|               vo-cuc-bao-kinh.png
-|               vo-cuc-kiem.png
-|               xi-vuu-chi-trao.png
-|               
+|       +---bao-vat
+|       |       ban-co-phu.png
+|       |       bang-phach-cau.png
+|       |       bang-tam-chau.png
+|       |       bang-tam-ngoc.png
+|       |       bat-bao-ho-lo.png
+|       |       bat-quai-an.png
+|       |       bich-van-phien.png
+|       |       binh-linh-lo.png
+|       |       can-khon-kich.png
+|       |       can-khon-kinh.png
+|       |       can-khon-than-chau.png
+|       |       can-khon-thap.png
+|       |       cuu-lien-bao-dai.png
+|       |       cuu-tieu-kiem.png
+|       |       dia-tang-bao-kinh.png
+|       |       hai-than-chau.png
+|       |       han-bang-kiem.png
+|       |       han-nguyet-cam.png
+|       |       hoa-diem-ngoc.png
+|       |       hoa-long-chau.png
+|       |       hoa-tinh-chau.png
+|       |       hon-don-chau.png
+|       |       hon-don-chung.png
+|       |       hon-nguyen-dinh.png
+|       |       hu-khong-kinh.png
+|       |       hu-khong-ngoc.png
+|       |       hu-vo-an.png
+|       |       huyen-minh-chung.png
+|       |       huyen-thiet-cung.png
+|       |       huyen-vu-giap.png
+|       |       huyet-ngoc-chau.png
+|       |       khung-11.png
+|       |       khung-20.png
+|       |       khung-31.png
+|       |       khung-41.png
+|       |       khung-43.png
+|       |       khung-47.png
+|       |       kim-long-dao.png
+|       |       kim-o-linh-kinh.png
+|       |       lam-ngoc-boi.png
+|       |       linh-dieu-an.png
+|       |       linh-hoa-lo.png
+|       |       linh-phong-quat.png
+|       |       linh-thu-ngoc-boi.png
+|       |       linh-tuoc-an.png
+|       |       loi-dinh-kich.png
+|       |       loi-minh-chuy.png
+|       |       loi-minh-co.png
+|       |       long-hon-kiem.png
+|       |       long-ngam-chau.png
+|       |       long-ngam-ngoc.png
+|       |       ngoc-long-an.png
+|       |       ngoc-nhu-y.png
+|       |       ngu-hanh-luan.png
+|       |       ngu-phong-lien.png
+|       |       nguyet-hoa-lien.png
+|       |       phong-than-phien.png
+|       |       phong-van-an.png
+|       |       phuc-hi-bat-quai.png
+|       |       phung-vu-phien.png
+|       |       phung-vu-than-vu.png
+|       |       phuong-vu-kiem.png
+|       |       tap-van-ngoc.png
+|       |       thai-cuc-am-duong-dinh.png
+|       |       thai-cuc-ngoc.png
+|       |       thai-duong-an.png
+|       |       than-long-ho-phu.png
+|       |       than-moc-linh-truong.png
+|       |       than-nong-dinh.png
+|       |       thanh-dong-chuong.png
+|       |       thanh-lien-bao-an.png
+|       |       thanh-long-an.png
+|       |       thanh-long-ngoc.png
+|       |       thanh-ngoc-ho-lo.png
+|       |       thien-co-ban.png
+|       |       thien-co-la-ban.png
+|       |       thien-dao-bia.png
+|       |       thien-dao-cung.png
+|       |       thien-dia-thap.png
+|       |       thien-lan-giap.png
+|       |       thien-tam-lo.png
+|       |       thien-vu-linh-dang.png
+|       |       thien-vu-vong.png
+|       |       thiet-ngoc-an.png
+|       |       tinh-hon-dang.png
+|       |       tinh-khong-luan.png
+|       |       tu-dien-chau.png
+|       |       tu-dien-ngoc.png
+|       |       tu-kim-phien.png
+|       |       tu-linh-dinh.png
+|       |       tu-linh-ho-lo.png
+|       |       u-minh-dang.png
+|       |       van-hon-phien.png
+|       |       van-phap-quyen.png
+|       |       van-phap-than-kiem.png
+|       |       van-tuong-dinh.png
+|       |       van-tuong-gioi.png
+|       |       vo-cuc-bao-kinh.png
+|       |       vo-cuc-kiem.png
+|       |       xi-vuu-chi-trao.png
+|       |       
+|       +---linh-thu
+|       |       cuu-vi-ho.webp
+|       |       linh-thu.webp
+|       |       LT-bach-ho.webp
+|       |       LT-chu-tuoc.webp
+|       |       LT-huyen-vu.webp
+|       |       LT-thanh-long.webp
+|       |       manh-thu.webp
+|       |       thien-lan.webp
+|       |       tien-loc.webp
+|       |       
+|       \---phu-the
+|           +---bao
+|           |       Huyền phẩm - Huyền Kim Trảo.png
+|           |       Huyền phẩm - Linh Hoa Trảo.png
+|           |       Huyền phẩm - Phá Pháp Trảo.png
+|           |       Huyền phẩm - Thí Long Trảo.png
+|           |       Huyền phẩm - Tinh Vân Trảo.png
+|           |       Linh phẩm - Huyền Kim Trảo.png
+|           |       Linh phẩm - Linh Hoa Trảo.png
+|           |       Linh phẩm - Phá Pháp Trảo.png
+|           |       Linh phẩm - Thí Long Trảo.png
+|           |       Linh phẩm - Tinh Vân Trảo.png
+|           |       Phàm phẩm - Huyền Kim Trảo.png
+|           |       Phàm phẩm - Linh Hoa Trảo.png
+|           |       Phàm phẩm - Phá Pháp Trảo.png
+|           |       Phàm phẩm - Thí Long Trảo.png
+|           |       Phàm phẩm - Tinh Vân Trảo.png
+|           |       Thiên phẩm - Huyền Kim Trảo.png
+|           |       Thiên phẩm - Linh Hoa Trảo.png
+|           |       Thiên phẩm - Phá Pháp Trảo.png
+|           |       Thiên phẩm - Thí Long Trảo.png
+|           |       Thiên phẩm - Tinh Vân Trảo.png
+|           |       Thần phẩm - Huyền Kim Trảo.png
+|           |       Thần phẩm - Linh Hoa Trảo.png
+|           |       Thần phẩm - Phá Pháp Trảo.png
+|           |       Thần phẩm - Thí Long Trảo.png
+|           |       Thần phẩm - Tinh Vân Trảo.png
+|           |       Tiên phẩm - Huyền Kim Trảo.png
+|           |       Tiên phẩm - Linh Hoa Trảo.png
+|           |       Tiên phẩm - Phá Pháp Trảo.png
+|           |       Tiên phẩm - Thí Long Trảo.png
+|           |       Tiên phẩm - Tinh Vân Trảo.png
+|           |       Địa phẩm - Huyền Kim Trảo.png
+|           |       Địa phẩm - Linh Hoa Trảo.png
+|           |       Địa phẩm - Phá Pháp Trảo.png
+|           |       Địa phẩm - Thí Long Trảo.png
+|           |       Địa phẩm - Tinh Vân Trảo.png
+|           |       
+|           +---bao-sat
+|           |       dia-pham-ba-vuong-nhan.png
+|           |       dia-pham-diet-phap-nhan.png
+|           |       dia-pham-ngoc-lien-nhan.png
+|           |       dia-pham-thi-than-nhan.png
+|           |       dia-pham-thien-menh-nhan.png
+|           |       huyen-pham-ba-vuong-nhan.png
+|           |       huyen-pham-diet-phap-nhan.png
+|           |       huyen-pham-ngoc-lien-nhan.png
+|           |       huyen-pham-thi-than-nhan.png
+|           |       huyen-pham-thien-menh-nhan.png
+|           |       linh-pham-ba-vuong-nhan.png
+|           |       linh-pham-diet-phap-nhan.png
+|           |       linh-pham-ngoc-lien-nhan.png
+|           |       linh-pham-thi-than-nhan.png
+|           |       linh-pham-thien-menh-nhan.png
+|           |       pham-pham-ba-vuong-nhan.png
+|           |       pham-pham-diet-phap-nhan.png
+|           |       pham-pham-ngoc-lien-nhan.png
+|           |       pham-pham-thi-than-nhan.png
+|           |       pham-pham-thien-menh-nhan.png
+|           |       than-pham-ba-vuong-nhan.png
+|           |       than-pham-diet-phap-nhan.png
+|           |       than-pham-ngoc-lien-nhan.png
+|           |       than-pham-thi-than-nhan.png
+|           |       than-pham-thien-menh-nhan.png
+|           |       thien-pham-ba-vuong-nhan.png
+|           |       thien-pham-diet-phap-nhan.png
+|           |       thien-pham-ngoc-lien-nhan.png
+|           |       thien-pham-thi-than-nhan.png
+|           |       thien-pham-thien-menh-nhan.png
+|           |       tien-pham-ba-vuong-nhan.png
+|           |       tien-pham-diet-phap-nhan.png
+|           |       tien-pham-ngoc-lien-nhan.png
+|           |       tien-pham-thi-than-nhan.png
+|           |       tien-pham-thien-menh-nhan.png
+|           |       
+|           +---chuan
+|           |       dia-pham-huyen-nhan.png
+|           |       dia-pham-linh-nhan.png
+|           |       dia-pham-long-nhan.png
+|           |       dia-pham-thien-nhan.png
+|           |       dia-pham-tinh-nhan.png
+|           |       huyen-pham-huyen-nhan.png
+|           |       huyen-pham-linh-nhan.png
+|           |       huyen-pham-long-nhan.png
+|           |       huyen-pham-thien-nhan.png
+|           |       huyen-pham-tinh-nhan.png
+|           |       linh-pham-huyen-nhan.png
+|           |       linh-pham-linh-nhan.png
+|           |       linh-pham-long-nhan.png
+|           |       linh-pham-thien-nhan.png
+|           |       linh-pham-tinh-nhan.png
+|           |       pham-pham-huyen-nhan.png
+|           |       pham-pham-linh-nhan.png
+|           |       pham-pham-long-nhan.png
+|           |       pham-pham-thien-nhan.png
+|           |       pham-pham-tinh-nhan.png
+|           |       than-pham-huyen-nhan.png
+|           |       than-pham-linh-nhan.png
+|           |       than-pham-long-nhan.png
+|           |       than-pham-thien-nhan.png
+|           |       than-pham-tinh-nhan.png
+|           |       thien-pham-huyen-nhan.png
+|           |       thien-pham-linh-nhan.png
+|           |       thien-pham-long-nhan.png
+|           |       thien-pham-thien-nhan.png
+|           |       thien-pham-tinh-nhan.png
+|           |       tien-pham-huyen-nhan.png
+|           |       tien-pham-linh-nhan.png
+|           |       tien-pham-long-nhan.png
+|           |       tien-pham-thien-nhan.png
+|           |       tien-pham-tinh-nhan.png
+|           |       
+|           +---cong
+|           |       Huyền phẩm - Chiến Long Kiếm.png
+|           |       Huyền phẩm - Pháp Linh Kiếm.png
+|           |       Huyền phẩm - Thanh Liên Kiếm.png
+|           |       Huyền phẩm - Thiên Cơ Kiếm.png
+|           |       Huyền phẩm - Thiên Cương Kiếm.png
+|           |       Linh phẩm - Chiến Long Kiếm.png
+|           |       Linh phẩm - Pháp Linh Kiếm.png
+|           |       Linh phẩm - Thanh Liên Kiếm.png
+|           |       Linh phẩm - Thiên Cơ Kiếm.png
+|           |       Linh phẩm - Thiên Cương Kiếm.png
+|           |       Phàm phẩm - Chiến Long Kiếm.png
+|           |       Phàm phẩm - Pháp Linh Kiếm.png
+|           |       Phàm phẩm - Thanh Liên Kiếm.png
+|           |       Phàm phẩm - Thiên Cơ Kiếm.png
+|           |       Phàm phẩm - Thiên Cương Kiếm.png
+|           |       Thiên phẩm - Chiến Long Kiếm.png
+|           |       Thiên phẩm - Pháp Linh Kiếm.png
+|           |       Thiên phẩm - Thanh Liên Kiếm.png
+|           |       Thiên phẩm - Thiên Cơ Kiếm.png
+|           |       Thiên phẩm - Thiên Cương Kiếm.png
+|           |       Thần phẩm - Chiến Long Kiếm.png
+|           |       Thần phẩm - Pháp Linh Kiếm.png
+|           |       Thần phẩm - Thanh Liên Kiếm.png
+|           |       Thần phẩm - Thiên Cơ Kiếm.png
+|           |       Thần phẩm - Thiên Cương Kiếm.png
+|           |       Tiên phẩm - Chiến Long Kiếm.png
+|           |       Tiên phẩm - Pháp Linh Kiếm.png
+|           |       Tiên phẩm - Thanh Liên Kiếm.png
+|           |       Tiên phẩm - Thiên Cơ Kiếm.png
+|           |       Tiên phẩm - Thiên Cương Kiếm.png
+|           |       Địa phẩm - Chiến Long Kiếm.png
+|           |       Địa phẩm - Pháp Linh Kiếm.png
+|           |       Địa phẩm - Thanh Liên Kiếm.png
+|           |       Địa phẩm - Thiên Cơ Kiếm.png
+|           |       Địa phẩm - Thiên Cương Kiếm.png
+|           |       
+|           +---do-don
+|           |       dia-pham-chien-hon-ho.png
+|           |       dia-pham-ho-menh-ho.png
+|           |       dia-pham-ho-sinh-ho.png
+|           |       dia-pham-kim-cuong-ho.png
+|           |       dia-pham-ngu-phap-ho.png
+|           |       huyen-pham-chien-hon-ho.png
+|           |       huyen-pham-ho-menh-ho.png
+|           |       huyen-pham-ho-sinh-ho.png
+|           |       huyen-pham-kim-cuong-ho.png
+|           |       huyen-pham-ngu-phap-ho.png
+|           |       linh-pham-chien-hon-ho.png
+|           |       linh-pham-ho-menh-ho.png
+|           |       linh-pham-ho-sinh-ho.png
+|           |       linh-pham-kim-cuong-ho.png
+|           |       linh-pham-ngu-phap-ho.png
+|           |       pham-pham-chien-hon-ho.png
+|           |       pham-pham-ho-menh-ho.png
+|           |       pham-pham-ho-sinh-ho.png
+|           |       pham-pham-kim-cuong-ho.png
+|           |       pham-pham-ngu-phap-ho.png
+|           |       than-pham-chien-hon-ho.png
+|           |       than-pham-ho-menh-ho.png
+|           |       than-pham-ho-sinh-ho.png
+|           |       than-pham-kim-cuong-ho.png
+|           |       than-pham-ngu-phap-ho.png
+|           |       thien-pham-chien-hon-ho.png
+|           |       thien-pham-ho-menh-ho.png
+|           |       thien-pham-ho-sinh-ho.png
+|           |       thien-pham-kim-cuong-ho.png
+|           |       thien-pham-ngu-phap-ho.png
+|           |       tien-pham-chien-hon-ho.png
+|           |       tien-pham-ho-menh-ho.png
+|           |       tien-pham-ho-sinh-ho.png
+|           |       tien-pham-kim-cuong-ho.png
+|           |       tien-pham-ngu-phap-ho.png
+|           |       
+|           +---hoi
+|           |       dia-pham-bat-tu-duoc.png
+|           |       dia-pham-duong-than-duoc.png
+|           |       dia-pham-hoi-xuan-duoc.png
+|           |       dia-pham-huyet-nguyen-duoc.png
+|           |       dia-pham-tu-linh-duoc.png
+|           |       huyen-pham-bat-tu-duoc.png
+|           |       huyen-pham-duong-than-duoc.png
+|           |       huyen-pham-hoi-xuan-duoc.png
+|           |       huyen-pham-huyet-nguyen-duoc.png
+|           |       huyen-pham-tu-linh-duoc.png
+|           |       linh-pham-bat-tu-duoc.png
+|           |       linh-pham-duong-than-duoc.png
+|           |       linh-pham-hoi-xuan-duoc.png
+|           |       linh-pham-huyet-nguyen-duoc.png
+|           |       linh-pham-tu-linh-duoc.png
+|           |       pham-pham-bat-tu-duoc.png
+|           |       pham-pham-duong-than-duoc.png
+|           |       pham-pham-hoi-xuan-duoc.png
+|           |       pham-pham-huyet-nguyen-duoc.png
+|           |       pham-pham-tu-linh-duoc.png
+|           |       than-pham-bat-tu-duoc.png
+|           |       than-pham-duong-than-duoc.png
+|           |       than-pham-hoi-xuan-duoc.png
+|           |       than-pham-huyet-nguyen-duoc.png
+|           |       than-pham-tu-linh-duoc.png
+|           |       thien-pham-bat-tu-duoc.png
+|           |       thien-pham-duong-than-duoc.png
+|           |       thien-pham-hoi-xuan-duoc.png
+|           |       thien-pham-huyet-nguyen-duoc.png
+|           |       thien-pham-tu-linh-duoc.png
+|           |       tien-pham-bat-tu-duoc.png
+|           |       tien-pham-duong-than-duoc.png
+|           |       tien-pham-hoi-xuan-duoc.png
+|           |       tien-pham-huyet-nguyen-duoc.png
+|           |       tien-pham-tu-linh-duoc.png
+|           |       
+|           +---hp
+|           |       Huyền phẩm - Huyền Vũ Châu.png
+|           |       Huyền phẩm - Linh Nguyên Châu.png
+|           |       Huyền phẩm - Long Huyết Châu.png
+|           |       Huyền phẩm - Sinh Mệnh Châu.png
+|           |       Huyền phẩm - Tinh Nguyên Châu.png
+|           |       Linh phẩm - Huyền Vũ Châu.png
+|           |       Linh phẩm - Linh Nguyên Châu.png
+|           |       Linh phẩm - Long Huyết Châu.png
+|           |       Linh phẩm - Sinh Mệnh Châu.png
+|           |       Linh phẩm - Tinh Nguyên Châu.png
+|           |       Phàm phẩm - Huyền Vũ Châu.png
+|           |       Phàm phẩm - Linh Nguyên Châu.png
+|           |       Phàm phẩm - Long Huyết Châu.png
+|           |       Phàm phẩm - Sinh Mệnh Châu.png
+|           |       Phàm phẩm - Tinh Nguyên Châu.png
+|           |       Thiên phẩm - Huyền Vũ Châu.png
+|           |       Thiên phẩm - Linh Nguyên Châu.png
+|           |       Thiên phẩm - Long Huyết Châu.png
+|           |       Thiên phẩm - Sinh Mệnh Châu.png
+|           |       Thiên phẩm - Tinh Nguyên Châu.png
+|           |       Thần phẩm - Huyền Vũ Châu.png
+|           |       Thần phẩm - Linh Nguyên Châu.png
+|           |       Thần phẩm - Long Huyết Châu.png
+|           |       Thần phẩm - Sinh Mệnh Châu.png
+|           |       Thần phẩm - Tinh Nguyên Châu.png
+|           |       Tiên phẩm - Huyền Vũ Châu.png
+|           |       Tiên phẩm - Linh Nguyên Châu.png
+|           |       Tiên phẩm - Long Huyết Châu.png
+|           |       Tiên phẩm - Sinh Mệnh Châu.png
+|           |       Tiên phẩm - Tinh Nguyên Châu.png
+|           |       Địa phẩm - Huyền Vũ Châu.png
+|           |       Địa phẩm - Linh Nguyên Châu.png
+|           |       Địa phẩm - Long Huyết Châu.png
+|           |       Địa phẩm - Sinh Mệnh Châu.png
+|           |       Địa phẩm - Tinh Nguyên Châu.png
+|           |       
+|           +---ne
+|           |       Huyền phẩm - Huyền Linh Y.png
+|           |       Huyền phẩm - Huyễn Ảnh Y.png
+|           |       Huyền phẩm - Thanh Vũ Y.png
+|           |       Huyền phẩm - Tiêu Dao Y.png
+|           |       Huyền phẩm - Vô Ảnh Y.png
+|           |       Linh phẩm - Huyền Linh Y.png
+|           |       Linh phẩm - Huyễn Ảnh Y.png
+|           |       Linh phẩm - Thanh Vũ Y.png
+|           |       Linh phẩm - Tiêu Dao Y.png
+|           |       Linh phẩm - Vô Ảnh Y.png
+|           |       Phàm phẩm - Huyền Linh Y.png
+|           |       Phàm phẩm - Huyễn Ảnh Y.png
+|           |       Phàm phẩm - Thanh Vũ Y.png
+|           |       Phàm phẩm - Tiêu Dao Y.png
+|           |       Phàm phẩm - Vô Ảnh Y.png
+|           |       Thiên phẩm - Huyền Linh Y.png
+|           |       Thiên phẩm - Huyễn Ảnh Y.png
+|           |       Thiên phẩm - Thanh Vũ Y.png
+|           |       Thiên phẩm - Tiêu Dao Y.png
+|           |       Thiên phẩm - Vô Ảnh Y.png
+|           |       Thần phẩm - Huyền Linh Y.png
+|           |       Thần phẩm - Huyễn Ảnh Y.png
+|           |       Thần phẩm - Thanh Vũ Y.png
+|           |       Thần phẩm - Tiêu Dao Y.png
+|           |       Thần phẩm - Vô Ảnh Y.png
+|           |       Tiên phẩm - Huyền Linh Y.png
+|           |       Tiên phẩm - Huyễn Ảnh Y.png
+|           |       Tiên phẩm - Thanh Vũ Y.png
+|           |       Tiên phẩm - Tiêu Dao Y.png
+|           |       Tiên phẩm - Vô Ảnh Y.png
+|           |       Địa phẩm - Huyền Linh Y.png
+|           |       Địa phẩm - Huyễn Ảnh Y.png
+|           |       Địa phẩm - Thanh Vũ Y.png
+|           |       Địa phẩm - Tiêu Dao Y.png
+|           |       Địa phẩm - Vô Ảnh Y.png
+|           |       
+|           +---pha-giap
+|           |       dia-pham-doan-khong-thuong.png
+|           |       dia-pham-pha-linh-thuong.png
+|           |       dia-pham-pha-thanh-thuong.png
+|           |       dia-pham-thanh-ngoc-thuong.png
+|           |       dia-pham-xuyen-thien-thuong.png
+|           |       huyen-pham-doan-khong-thuong.png
+|           |       huyen-pham-pha-linh-thuong.png
+|           |       huyen-pham-pha-thanh-thuong.png
+|           |       huyen-pham-thanh-ngoc-thuong.png
+|           |       huyen-pham-xuyen-thien-thuong.png
+|           |       linh-pham-doan-khong-thuong.png
+|           |       linh-pham-pha-linh-thuong.png
+|           |       linh-pham-pha-thanh-thuong.png
+|           |       linh-pham-thanh-ngoc-thuong.png
+|           |       linh-pham-xuyen-thien-thuong.png
+|           |       pham-pham-doan-khong-thuong.png
+|           |       pham-pham-pha-linh-thuong.png
+|           |       pham-pham-pha-thanh-thuong.png
+|           |       pham-pham-thanh-ngoc-thuong.png
+|           |       pham-pham-xuyen-thien-thuong.png
+|           |       than-pham-doan-khong-thuong.png
+|           |       than-pham-pha-linh-thuong.png
+|           |       than-pham-pha-thanh-thuong.png
+|           |       than-pham-thanh-ngoc-thuong.png
+|           |       than-pham-xuyen-thien-thuong.png
+|           |       thien-pham-doan-khong-thuong.png
+|           |       thien-pham-pha-linh-thuong.png
+|           |       thien-pham-pha-thanh-thuong.png
+|           |       thien-pham-thanh-ngoc-thuong.png
+|           |       thien-pham-xuyen-thien-thuong.png
+|           |       tien-pham-doan-khong-thuong.png
+|           |       tien-pham-pha-linh-thuong.png
+|           |       tien-pham-pha-thanh-thuong.png
+|           |       tien-pham-thanh-ngoc-thuong.png
+|           |       tien-pham-xuyen-thien-thuong.png
+|           |       
+|           +---thu
+|           |       Huyền phẩm - Bất Diệt Thuẫn.png
+|           |       Huyền phẩm - Càn Khôn Thuẫn.png
+|           |       Huyền phẩm - Phá Thiên Thuẫn.png
+|           |       Huyền phẩm - Thái Hư Thuẫn.png
+|           |       Huyền phẩm - Trường Sinh Thuẫn.png
+|           |       Linh phẩm - Bất Diệt Thuẫn.png
+|           |       Linh phẩm - Càn Khôn Thuẫn.png
+|           |       Linh phẩm - Phá Thiên Thuẫn.png
+|           |       Linh phẩm - Thái Hư Thuẫn.png
+|           |       Linh phẩm - Trường Sinh Thuẫn.png
+|           |       Phàm phẩm - Bất Diệt Thuẫn.png
+|           |       Phàm phẩm - Càn Khôn Thuẫn.png
+|           |       Phàm phẩm - Phá Thiên Thuẫn.png
+|           |       Phàm phẩm - Thái Hư Thuẫn.png
+|           |       Phàm phẩm - Trường Sinh Thuẫn.png
+|           |       Thiên phẩm - Bất Diệt Thuẫn.png
+|           |       Thiên phẩm - Càn Khôn Thuẫn.png
+|           |       Thiên phẩm - Phá Thiên Thuẫn.png
+|           |       Thiên phẩm - Thái Hư Thuẫn.png
+|           |       Thiên phẩm - Trường Sinh Thuẫn.png
+|           |       Thần phẩm - Bất Diệt Thuẫn.png
+|           |       Thần phẩm - Càn Khôn Thuẫn.png
+|           |       Thần phẩm - Phá Thiên Thuẫn.png
+|           |       Thần phẩm - Thái Hư Thuẫn.png
+|           |       Thần phẩm - Trường Sinh Thuẫn.png
+|           |       Tiên phẩm - Bất Diệt Thuẫn.png
+|           |       Tiên phẩm - Càn Khôn Thuẫn.png
+|           |       Tiên phẩm - Phá Thiên Thuẫn.png
+|           |       Tiên phẩm - Thái Hư Thuẫn.png
+|           |       Tiên phẩm - Trường Sinh Thuẫn.png
+|           |       Địa phẩm - Bất Diệt Thuẫn.png
+|           |       Địa phẩm - Càn Khôn Thuẫn.png
+|           |       Địa phẩm - Phá Thiên Thuẫn.png
+|           |       Địa phẩm - Thái Hư Thuẫn.png
+|           |       Địa phẩm - Trường Sinh Thuẫn.png
+|           |       
+|           \---toc
+|                   Huyền phẩm - Liên Hoa Ngoa.png
+|                   Huyền phẩm - Lưu Quang Ngoa.png
+|                   Huyền phẩm - Phi Tinh Ngoa.png
+|                   Huyền phẩm - Truy Phong Ngoa.png
+|                   Huyền phẩm - Đạp Vân Ngoa.png
+|                   Linh phẩm - Liên Hoa Ngoa.png
+|                   Linh phẩm - Lưu Quang Ngoa.png
+|                   Linh phẩm - Phi Tinh Ngoa.png
+|                   Linh phẩm - Truy Phong Ngoa.png
+|                   Linh phẩm - Đạp Vân Ngoa.png
+|                   Phàm phẩm - Liên Hoa Ngoa.png
+|                   Phàm phẩm - Lưu Quang Ngoa.png
+|                   Phàm phẩm - Phi Tinh Ngoa.png
+|                   Phàm phẩm - Truy Phong Ngoa.png
+|                   Phàm phẩm - Đạp Vân Ngoa.png
+|                   Thiên phẩm - Liên Hoa Ngoa.png
+|                   Thiên phẩm - Lưu Quang Ngoa.png
+|                   Thiên phẩm - Phi Tinh Ngoa.png
+|                   Thiên phẩm - Truy Phong Ngoa.png
+|                   Thiên phẩm - Đạp Vân Ngoa.png
+|                   Thần phẩm - Liên Hoa Ngoa.png
+|                   Thần phẩm - Lưu Quang Ngoa.png
+|                   Thần phẩm - Phi Tinh Ngoa.png
+|                   Thần phẩm - Truy Phong Ngoa.png
+|                   Thần phẩm - Đạp Vân Ngoa.png
+|                   Tiên phẩm - Liên Hoa Ngoa.png
+|                   Tiên phẩm - Lưu Quang Ngoa.png
+|                   Tiên phẩm - Phi Tinh Ngoa.png
+|                   Tiên phẩm - Truy Phong Ngoa.png
+|                   Tiên phẩm - Đạp Vân Ngoa.png
+|                   Địa phẩm - Liên Hoa Ngoa.png
+|                   Địa phẩm - Lưu Quang Ngoa.png
+|                   Địa phẩm - Phi Tinh Ngoa.png
+|                   Địa phẩm - Truy Phong Ngoa.png
+|                   Địa phẩm - Đạp Vân Ngoa.png
+|                   
 +---heros
 |   |   hero-data.js
 |   |   
