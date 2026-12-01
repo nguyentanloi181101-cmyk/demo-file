@@ -13803,30 +13803,83 @@ cfgOnApply(() => {
 const TT_QPCT = () => [TT_P.pct1, TT_P.pct2, TT_P.pct3, TT_P.pct4, TT_P.pct5, TT_P.pct6, TT_P.pct7];   // % Tốc của bậc 1..7
 const TT_PT = ['Huyết Bạo', 'Ngự Thuẫn', 'Hoạt Khí', 'Cường Công', 'Sát Lục', 'Thần Huyết', 'Tái Sinh', 'Thần Thuẫn', 'Chiến Thuẫn', 'Bá Thuẫn', 'Bạo Nộ', 'Bạo Tức', 'Tinh Chuẩn', 'Cấp Tốc', 'Ẩn Thân', 'Kích Sát', 'Kích Phá', 'Đẩy Lui', 'Trợ Thuẫn', 'Tàn Ảnh', 'Kỳ Thuẫn', 'Thần Tốc', 'Trợ Tốc', 'Hộ Tốc', 'Gia Tốc', 'Hộ Thuẫn'];
 const TT_PT_ICO = ['🩸', '🛡️', '💠', '⚔️', '🗡️', '❤️‍🔥', '💚', '🔰', '🧱', '🐯', '💪', '⚡', '🎯', '🏃', '🌫️', '🔪', '👹', '💨', '🛡️', '👤', '☯️', '👢', '👟', '👞', '🥾', '🛡️'];
-const TT_QC = ['#22c55e', '#3b82f6', '#a855f7', '#f59e0b', '#ef4444', '#cbd5e1', '#facc15'], TT_FEED = { 'Thú Hồn': 100, 'Thú Linh': 500 };
+const TT_QC = ['#C0C0C0', '#22C55E', '#3B82F6', '#A855F7', '#F97316', '#EF4444', '#FFD700'], TT_FEED = { 'Thú Hồn': 100, 'Thú Linh': 500 };
 /* ===== PHỤ THỂ MỚI: 8 loại × 7 bậc = 56 phụ thể (ảnh: giao-dien/icon-phuthe/<slug>-<bậc>.webp) =====
    Bậc 1..7 = viền xanh lá, xanh dương, tím, cam, đỏ, bạc, vàng.
    • 5 loại TỐC (+5%…+35% Tốc, admin: pct1..pct7): Thần Tốc → Kỹ năng • Hộ Tốc → Thủ • Cấp Tốc → Công kích • Trợ Tốc → Hỗ trợ • Gia Tốc → Trị liệu.
    • 3 loại THUẪN (+30%…+300% HP, admin: hpct1..hpct7): Thần Thuẫn → TẤT CẢ • Hộ Thuẫn → Thủ • Trợ Thuẫn → Hỗ trợ.
    Muốn thêm loại mới: thêm 1 dòng vào TT_SLOT_PT + thêm tên vào TT_PT (+ icon) + TT_ROLE_FX (thanthu-battle.js) + bỏ đủ 7 ảnh vào icon-phuthe. */
-const TT_SLOT_PT = [
+const TT_SLOT_PT_OLD = [
   { n: 'Thần Tốc', slug: 'than-toc', role: 'skill', stat: 'spd' }, { n: 'Hộ Tốc', slug: 'ho-toc', role: 'tank', stat: 'spd' }, { n: 'Cấp Tốc', slug: 'cap-toc', role: 'atk', stat: 'spd' },
   { n: 'Trợ Tốc', slug: 'tro-toc', role: 'sup', stat: 'spd' }, { n: 'Gia Tốc', slug: 'gia-toc', role: 'heal', stat: 'spd' },
   { n: 'Thần Thuẫn', slug: 'than-thuan', role: 'all', stat: 'hp' }, { n: 'Hộ Thuẫn', slug: 'ho-thuan', role: 'tank', stat: 'hp' }, { n: 'Trợ Thuẫn', slug: 'tro-thuan', role: 'sup', stat: 'hp' }
 ];
-const TT_QNAME = ['Xanh lá', 'Xanh dương', 'Tím', 'Cam', 'Đỏ', 'Bạc', 'Vàng'];
-const TT_PT_META = {}; TT_SLOT_PT.forEach(x => { TT_PT_META[x.n] = x; });
+/* ===== PHỤ THỂ 385 = 11 chỉ số × 5 hệ × 7 phẩm chất (thay hệ 56 phụ thể cũ) =====
+   • Mỗi ô phụ thể vẫn lưu { n: tên phụ thể, q: bậc 1..7 } như cũ (bản lưu cũ không hỏng). ID đầy đủ: PHU_THE_LIST[i].id = <loại>_<hệ 1-5>_<bậc 1-7>
+   • Phụ thể chỉ cộng % cho tướng ĐÚNG HỆ (Hỗ trợ / Công kích / Trị liệu / Hộ vệ = Thủ / Kỹ năng); % của nhiều phụ thể CỘNG DỒN đủ, không giảm, không nhân chồng (xem ttBonus).
+   • Ảnh: giao-dien/icon-phuthe/<thư mục>/<Phẩm chất> - <Tên>.png  (thiếu ảnh thì tự hiện emoji thay thế, game không lỗi).
+   • Phụ thể cũ (Thần Tốc, Thần Thuẫn...) vẫn đọc được để không mất đồ đã có, nhưng KHÔNG còn xuất hiện khi Tẩy / trong Danh Sách. */
+const PHU_THE_PHAM_CHAT = [
+  { bac: 1, ten: "Phàm phẩm", mau: "#C0C0C0" }, { bac: 2, ten: "Linh phẩm", mau: "#22C55E" }, { bac: 3, ten: "Huyền phẩm", mau: "#3B82F6" },
+  { bac: 4, ten: "Địa phẩm", mau: "#A855F7" }, { bac: 5, ten: "Thiên phẩm", mau: "#F97316" }, { bac: 6, ten: "Tiên phẩm", mau: "#EF4444" }, { bac: 7, ten: "Thần phẩm", mau: "#FFD700" }
+];
+const PHU_THE_HE = ["Hỗ trợ", "Công kích", "Trị liệu", "Hộ vệ", "Kỹ năng"];
+const PHU_THE_HE_ROLE = ['sup', 'atk', 'heal', 'tank', 'skill'];   // hệ -> chất tướng trong hero-roles.js (Hộ vệ = tank = Thủ)
+const PHU_THE_DATA = {
+  cong: { chiSo: "Công", stat: 'atk', thuMuc: "công", ten: ["Thiên Cơ Kiếm", "Chiến Long Kiếm", "Thanh Liên Kiếm", "Thiên Cương Kiếm", "Pháp Linh Kiếm"],
+    thongSo: [[5, 8, 4, 4, 7], [10, 16, 8, 8, 14], [18, 28, 14, 14, 25], [28, 44, 22, 22, 40], [40, 64, 32, 32, 58], [55, 88, 44, 44, 80], [75, 120, 60, 60, 110]] },
+  thu: { chiSo: "Thủ", stat: 'def', thuMuc: "thủ", ten: ["Càn Khôn Thuẫn", "Phá Thiên Thuẫn", "Trường Sinh Thuẫn", "Bất Diệt Thuẫn", "Thái Hư Thuẫn"],
+    thongSo: [[5, 4, 6, 8, 5], [11, 8, 12, 16, 10], [19, 14, 20, 28, 18], [30, 22, 32, 44, 28], [43, 32, 46, 64, 40], [60, 44, 64, 88, 55], [80, 60, 85, 120, 75]] },
+  hp: { chiSo: "HP", stat: 'hp', thuMuc: "máu", ten: ["Tinh Nguyên Châu", "Long Huyết Châu", "Sinh Mệnh Châu", "Huyền Vũ Châu", "Linh Nguyên Châu"],
+    thongSo: [[7, 5, 8, 10, 6], [14, 10, 16, 20, 12], [25, 18, 28, 35, 22], [39, 28, 44, 55, 34], [55, 40, 62, 75, 48], [75, 55, 85, 100, 65], [100, 75, 110, 140, 90]] },
+  toc: { chiSo: "Tốc", stat: 'spd', thuMuc: "tốc", ten: ["Phi Tinh Ngoa", "Truy Phong Ngoa", "Liên Hoa Ngoa", "Đạp Vân Ngoa", "Lưu Quang Ngoa"],
+    thongSo: [[4, 3, 2, 1, 2], [8, 6, 4, 2, 4], [13, 10, 7, 4, 7], [20, 15, 11, 6, 11], [28, 22, 16, 9, 16], [38, 30, 22, 13, 23], [50, 42, 30, 18, 32]] },
+  ne: { chiSo: "Né", stat: 'dodge', thuMuc: "né", ten: ["Tiêu Dao Y", "Vô Ảnh Y", "Thanh Vũ Y", "Huyền Linh Y", "Huyễn Ảnh Y"],
+    thongSo: [[1.5, 1, 1, 0.5, 1], [3, 2, 2, 1, 2], [5, 4, 3, 1.5, 3], [7, 6, 5, 2, 5], [10, 8, 7, 3, 7], [13, 11, 9, 4, 10], [18, 15, 12, 6, 13]] },
+  bao: { chiSo: "Bạo", stat: 'crit', thuMuc: "bạo", ten: ["Tinh Vân Trảo", "Thí Long Trảo", "Linh Hoa Trảo", "Huyền Kim Trảo", "Phá Pháp Trảo"],
+    thongSo: [[0.5, 1.5, 0.5, 0.5, 1], [1, 3, 1, 1, 2], [2, 5, 2, 1.5, 4], [3, 8, 3, 2, 6], [5, 11, 4, 3, 9], [7, 15, 6, 4, 12], [10, 20, 8, 6, 16]] },
+  baoSat: { chiSo: "Bạo Sát", stat: 'critDmg', thuMuc: "bạo sát", ten: ["Thiên Mệnh Nhẫn", "Thí Thần Nhẫn", "Ngọc Liên Nhẫn", "Bá Vương Nhẫn", "Diệt Pháp Nhẫn"],
+    thongSo: [[3, 5, 2, 2, 4], [6, 10, 4, 4, 8], [10, 18, 7, 7, 14], [15, 28, 11, 11, 22], [22, 40, 16, 16, 32], [30, 55, 22, 22, 44], [42, 75, 30, 30, 60]] },
+  chinhXac: { chiSo: "Chính Xác", stat: 'acc', thuMuc: "chính xác", ten: ["Tinh Nhãn", "Long Nhãn", "Linh Nhãn", "Huyền Nhãn", "Thiên Nhãn"],
+    thongSo: [[1.5, 2, 1, 1, 2], [3, 4, 2, 2, 4], [5, 7, 3, 3, 6], [8, 10, 5, 5, 9], [11, 14, 7, 7, 13], [15, 19, 10, 9, 18], [20, 25, 14, 12, 24]] },
+  phaGiap: { chiSo: "Phá Giáp", stat: 'pierce', thuMuc: "phá giáp", ten: ["Đoạn Không Thương", "Xuyên Thiên Thương", "Thanh Ngọc Thương", "Phá Thành Thương", "Phá Linh Thương"],
+    thongSo: [[0.5, 1.5, 0.5, 0.5, 1], [1, 3, 1, 1, 2], [2, 5, 1.5, 1.5, 3], [3, 7, 2, 2, 5], [4, 10, 3, 3, 7], [6, 13, 4, 4, 10], [8, 18, 6, 6, 14]] },
+  hoi: { chiSo: "Hồi", stat: 'heal', thuMuc: "hồi", ten: ["Dưỡng Thần Dược", "Huyết Nguyên Dược", "Hồi Xuân Dược", "Bất Tử Dược", "Tụ Linh Dược"],
+    thongSo: [[4, 2, 5, 3, 2], [8, 4, 10, 6, 4], [14, 6, 18, 10, 7], [22, 9, 28, 16, 11], [32, 13, 40, 24, 16], [44, 18, 55, 34, 22], [60, 25, 75, 48, 30]] },
+  doDon: { chiSo: "Đỡ Đòn", stat: 'block', thuMuc: "đỡ đòn", ten: ["Hộ Mệnh Hộ", "Chiến Hồn Hộ", "Hộ Sinh Hộ", "Kim Cương Hộ", "Ngự Pháp Hộ"],
+    thongSo: [[1, 0.5, 1, 1.5, 0.5], [2, 1, 2, 3, 1], [3, 1.5, 3, 5, 2], [4, 2, 4, 7, 3], [6, 3, 6, 10, 4], [8, 4, 8, 13, 6], [10, 6, 11, 18, 8]] }
+};
+// 385 phụ thể đầy đủ (id, tên, hệ, phẩm chất, giá trị, đường dẫn ảnh) — dùng để tra cứu / hiển thị
+const PHU_THE_LIST = [];
+for (const [key, data] of Object.entries(PHU_THE_DATA)) for (let bac = 0; bac < 7; bac++) for (let he = 0; he < 5; he++) {
+  const pc = PHU_THE_PHAM_CHAT[bac], ten = `${pc.ten} - ${data.ten[he]}`;
+  PHU_THE_LIST.push({ id: `${key}_${he + 1}_${bac + 1}`, loai: key, ten, tenGoc: data.ten[he], he: PHU_THE_HE[he], bac: pc.bac, phamChat: pc.ten, mau: pc.mau, chiSo: data.chiSo, giaTri: data.thongSo[bac][he], donVi: "%",
+    anh: `giao-dien/icon-phuthe/${data.thuMuc}/${ten}.png`, moTa: `Tăng ${data.thongSo[bac][he]}% ${data.chiSo} cho tướng hệ ${PHU_THE_HE[he]}` });
+}
+// 55 loại phụ thể (11 chỉ số × 5 hệ) dùng cho ô phụ thể / Tẩy; giá trị % theo bậc 1..7 nằm ở TT_PT_VAL[tên]
+const TT_SLOT_PT = [], TT_PT_VAL = {};
+Object.keys(PHU_THE_DATA).forEach(key => { const d = PHU_THE_DATA[key]; d.ten.forEach((ten, he) => {
+  TT_SLOT_PT.push({ n: ten, role: PHU_THE_HE_ROLE[he], stat: d.stat, key, he, chiSo: d.chiSo, thuMuc: d.thuMuc });
+  TT_PT_VAL[ten] = d.thongSo.map(r => r[he]);
+}); });
+const TT_QNAME = PHU_THE_PHAM_CHAT.map(x => x.ten);   // phẩm chất bậc 1..7
+const TT_PT_META = {}; TT_SLOT_PT_OLD.forEach(x => { x.legacy = true; TT_PT_META[x.n] = x; }); TT_SLOT_PT.forEach(x => { TT_PT_META[x.n] = x; });   // cũ chỉ để đọc, mới dùng cho Tẩy / Danh Sách
 const TT_QPCT_HP = () => [TT_P.hpct1, TT_P.hpct2, TT_P.hpct3, TT_P.hpct4, TT_P.hpct5, TT_P.hpct6, TT_P.hpct7];   // % HP của bậc 1..7 (loại Thuẫn)
-const ttPct = (n, q) => { const m = TT_PT_META[n], a = (m && m.stat === 'hp') ? TT_QPCT_HP() : TT_QPCT(); return a[Math.min(7, Math.max(1, Math.round(Number(q)) || 1)) - 1]; };   // % của 1 phụ thể theo loại + bậc
-const ttQOf = (n, v) => { const m = TT_PT_META[n], a = (m && m.stat === 'hp') ? TT_QPCT_HP() : TT_QPCT(); let bi = 0; a.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(a[bi] - v)) bi = i; }); return bi + 1; };   // đoán bậc từ % (cho hiệu quả có sẵn của thần thú)
-const ttRoleLabel = r => r === 'all' ? 'tất cả' : ((typeof ROLE_NAME !== 'undefined' && ROLE_NAME[r]) || r);
-const ttStatLabel = n => (TT_PT_META[n] && TT_PT_META[n].stat === 'hp') ? 'HP' : 'Tốc';
+const ttPct = (n, q) => { const i = Math.min(7, Math.max(1, Math.round(Number(q)) || 1)) - 1; if (TT_PT_VAL[n]) return TT_PT_VAL[n][i]; const m = TT_PT_META[n], a = (m && m.stat === 'hp') ? TT_QPCT_HP() : TT_QPCT(); return a[i]; };   // % của 1 phụ thể theo loại + bậc (55 loại mới tra TT_PT_VAL, loại cũ tra bảng cũ)
+const ttQOf = (n, v) => { const m = TT_PT_META[n], a = TT_PT_VAL[n] || ((m && m.stat === 'hp') ? TT_QPCT_HP() : TT_QPCT()); let bi = 0; a.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(a[bi] - v)) bi = i; }); return bi + 1; };   // đoán bậc từ % (cho hiệu quả có sẵn của thần thú)
+const TT_HE_LABEL = { sup: 'Hỗ trợ', atk: 'Công kích', heal: 'Trị liệu', tank: 'Hộ vệ', skill: 'Kỹ năng' };
+const ttRoleLabel = r => r === 'all' ? 'tất cả' : (TT_HE_LABEL[r] || (typeof ROLE_NAME !== 'undefined' && ROLE_NAME[r]) || r);
+const ttStatLabel = n => TT_PT_META[n] && TT_PT_META[n].chiSo ? TT_PT_META[n].chiSo : ((TT_PT_META[n] && TT_PT_META[n].stat === 'hp') ? 'HP' : 'Tốc');
 // Ảnh phụ thể (loại có ảnh mới) hoặc emoji (các hiệu quả cũ của thần thú). em = cỡ theo chữ
+const TT_STAT_EMO = { atk: '⚔️', def: '🛡️', hp: '❤️', spd: '👟', dodge: '🌫️', crit: '💥', critDmg: '🗡️', acc: '🎯', pierce: '🔱', heal: '💚', block: '🔰' };
 function ttPtImg(n, q, em) {
   const m = TT_PT_META[n];
   if (!m) return TT_PT_ICO[TT_PT.indexOf(n)] || '✨';
   const b = Math.min(7, Math.max(1, Math.round(Number(q)) || 1)), z = (em || 1.5) + 'em';
-  return `<img src="giao-dien/icon-phuthe/${m.slug}-${b}.webp" alt="${n}" style="width:${z};height:${z};object-fit:contain;vertical-align:middle;pointer-events:none">`;
+  if (m.legacy) return `<img src="giao-dien/icon-phuthe/${m.slug}-${b}.webp" alt="${n}" style="width:${z};height:${z};object-fit:contain;vertical-align:middle;pointer-events:none">`;
+  // phụ thể mới: ảnh PNG theo thư mục chỉ số; thiếu ảnh thì thay bằng emoji chỉ số
+  const src = 'giao-dien/icon-phuthe/' + encodeURI(m.thuMuc + '/' + PHU_THE_PHAM_CHAT[b - 1].ten + ' - ' + m.n + '.png');
+  return `<img src="${src}" alt="${n}" style="width:${z};height:${z};object-fit:contain;vertical-align:middle;pointer-events:none" onerror="this.outerHTML='<span>${TT_STAT_EMO[m.stat] || '✨'}</span>'">`;
 }
 const TT_FEED_DEF = Object.assign({}, TT_FEED);
 cfgOnApply(() => { Object.assign(TT_FEED, TT_FEED_DEF); const o = cfgGet('misc.ttFeed', {}) || {}; Object.keys(TT_FEED_DEF).forEach(k => { const v = Number(o[k]); if (isFinite(v) && v >= 0) TT_FEED[k] = v; }); });   // EXP mỗi món cho thần thú ăn — admin chỉnh: misc.ttFeed
@@ -14235,6 +14288,8 @@ const TT_FXMAP = { 'Cường Công': 'atk', 'Sát Lục': 'atk', 'Bá Thuẫn': 
 //  • THUẪN (tăng HP): Thần Thuẫn → tất cả • Hộ Thuẫn → Thủ • Trợ Thuẫn → Hỗ trợ
 const TT_ROLE_FX = { 'Thần Tốc': { k: 'spd', r: 'skill' }, 'Hộ Tốc': { k: 'spd', r: 'tank' }, 'Cấp Tốc': { k: 'spd', r: 'atk' }, 'Trợ Tốc': { k: 'spd', r: 'sup' }, 'Gia Tốc': { k: 'spd', r: 'heal' },
   'Thần Thuẫn': { k: 'hp', r: 'all' }, 'Hộ Thuẫn': { k: 'hp', r: 'tank' }, 'Trợ Thuẫn': { k: 'hp', r: 'sup' } };
+TT_SLOT_PT.forEach(x => { TT_ROLE_FX[x.n] = { k: x.stat, r: x.role }; });   // phụ thể mới: chỉ số + hệ tướng được hưởng
+const TT_FRAC1 = new Set(['dodge', 'crit', 'acc', 'critDmg', 'tough', 'block']);
 // danh sách phụ thể đang có: hiệu quả của thần thú + các ô đã lắp  -> [{n, v, pt?}]
 function ttPtList(cur, slotsArr, star) {
   const b = TT_BEASTS.find(x => x[0] === cur); if (!b) return [];
@@ -14269,7 +14324,10 @@ function ttApply(u, bonus, heroId) {
   Object.keys(bonus || {}).forEach(k => {
     const o = bonus[k], v = Number(u[k]) || 0; let pct = o.pct || 0;
     if (o.role) { const r = (Number.isInteger(heroId) && HERO_ROLE[heroId]) || ttUnitRole(u); if (r) pct += o.role[r] || 0; }
-    u[k] = k === 'spd' ? +(v * (1 + pct / 100)).toFixed(2) : Math.round(v * (1 + pct / 100) + (o.pts || 0));
+    if (u[k] === undefined && !o.pts) return;   // đơn vị không có chỉ số này thì bỏ qua (không ghi 0 vào)
+    const raw = v * (1 + pct / 100) + (o.pts || 0);
+    u[k] = k === 'spd' ? +raw.toFixed(2) : TT_FRAC1.has(k) ? Math.round(raw * 10) / 10 : Math.round(raw);   // chỉ số % nhỏ (Né, Bạo, Chuẩn...) giữ 1 số lẻ để +0,5% không bị làm tròn mất
+    if (k === 'block') u[k] = Math.min(100, u[k]);
   });
   return u;
 }
