@@ -198,8 +198,7 @@ window.GP = (function () {
     ultFn: 'thietPhienUlt',
     audio: 'thiet-phien-ult.mp3?v=1',
     sprites: {
-      tpIdle:    { src: 'thiet-phien-idle.webp?v=1',    cw: 307,   ch: 256, n: 20 },   // 6140×256 = 20 khung đứng yên
-      tpAtk:     { src: 'thiet-phien-attack.webp?v=1',  cw: 350,   ch: 350, n: 20 },   // 7000×350 = 20 khung đánh thường
+      tpIdle:    { src: 'thiet-phien-body.webp?v=1', cw: 259, ch: 256, n: 1, staticFallback: true, displayH: 110 },
       tpUlt:     { src: 'thiet-phien-ult.webp?v=2',     cw: 350,   ch: 341, n: 19 },   // 6650×341 = 19 khung 350×341: nhảy lên + xoay trong lốc
       tpTornado: { src: 'thiet-phien-tornado.webp?v=1', cw: 307,   ch: 300, n: 20 }    // 6140×300 = 20 khung lốc xoáy lớn
     },
@@ -316,8 +315,8 @@ window.GP = (function () {
     ultFn: 'ngoKhongUlt',
     audio: 'ton-ngo-khong-ult.mp3?v=1',
     sprites: {
-      nkIdle: { src: 'ton-ngo-khong-idle.webp?v=1', cw: 300, ch: 300, n: 20 },   // chuỗi đứng yên (cw/ch tự lấy lại theo kích thước ảnh thật, xem khối ngo-khong bên dưới)
-      nkUlt:  { src: 'ton-ngo-khong-ult.webp?v=1',  cw: 300, ch: 300, n: 20 }    // chuỗi ulti: dùng cho 3 phân thân chạy qua địch
+      nkIdle: { src: 'ton-ngo-khong-body.webp?v=1', cw: 301, ch: 300, n: 1, staticFallback: true, displayH: 110 },
+      nkUlt:  { src: 'ton-ngo-khong-ult.webp?v=1',  cw: 307, ch: 256, n: 20 }    // chuỗi ulti: dùng cho 3 phân thân chạy qua địch
     },
     skillConfig: { NK_ATK_UP: 0.75, NK_ATK_TURNS: 1, NK_CLONES: 3, NK_HITS: 2, NK_MULT: 1.5, NK_STAFFS: 3, NK_STAFF_MULT: 2.5 }
   });
@@ -681,8 +680,6 @@ window.GP = (function () {
   { const m7 = META.find(m => m.id === 7); if (m7) m7.name = 'Phạm Dao'; }   // id 7 = Phạm Dao (thay Kiều Phong) — chống dữ liệu cũ còn tên Kiều Phong
   // DOT32: use the available sprites, never request retired sheets.
   { const bySlug = s => META.find(m => m.slug === s);
-    const tp = bySlug('thiet-phien'); if (tp) { tp.sprites = Object.assign({}, tp.sprites); delete tp.sprites.tpAtk; tp.sprites.tpIdle = { src:'thiet-phien-body.webp?v=1', cw:259, ch:256, n:1, staticFallback:true }; }
-    const nk = bySlug('ngo-khong'); if (nk) { nk.sprites = Object.assign({}, nk.sprites); nk.sprites.nkIdle = { src:'ton-ngo-khong-body.webp?v=1', cw:301, ch:300, n:1, staticFallback:true }; nk.sprites.nkUlt = Object.assign({}, nk.sprites.nkUlt, {cw:307,ch:256,n:20}); }
     // Measured sheet dimensions, keep intended frame counts and facing.
     const td = bySlug('ta-de'); if (td && td.sprites?.tdeIdle) Object.assign(td.sprites.tdeIdle,{cw:315,ch:311,n:16});
     const dy = bySlug('duong-tien'); if (dy) { if(dy.sprites?.dyIdle) Object.assign(dy.sprites.dyIdle,{cw:307,ch:256,n:20}); if(dy.sprites?.dyUlt) Object.assign(dy.sprites.dyUlt,{cw:350,ch:300,n:25}); }
@@ -2185,6 +2182,7 @@ const danIcoHTML = (name, h) => { const k = name === 'Thần Đan' ? 'than' : na
 const SEQ = HERO_T.seq;
 // Dáng đứng trong trận: id tướng → { sheet, h = chiều cao hiển thị (px), ms = thời gian 1 vòng }
 const SEQ_IDLE = HERO_T.seqIdle;
+window.HBNCanvas?.init({ seq: SEQ, idle: SEQ_IDLE });
 
 
 // HOA MÃN LÂU (id 6): bộ ảnh mới trong heros/hoa-man-lau/ — hoa-man-lau-idle.webp (đứng yên) • hoa-man-lau-ult.webp (tung tuyệt kỹ); mỗi sheet 1 hàng 16 khung 315×311, quay mặt sang PHẢI
@@ -2200,21 +2198,6 @@ const SEQ_IDLE = HERO_T.seqIdle;
 // Chiều cao tham chiếu: Âu Cơ / Bắc Cái / Đông Tà / Tây Độc / Nam Đế = 104px (khung ~201px cao), Thủy Long = 106px (khung 205px cao).
 const HERO_SIZE_ADJ = {}, HERO_SCALE = 1;
 
-/* === DÁNG ĐỨNG BẰNG RIG XƯƠNG (JSON) CHO TƯỚNG ===
-   Tướng nào có tên trong HERO_RIG thì dáng đứng yên trong trận / thẻ tướng / Tỷ Võ được vẽ từ file rig xương (bone-rig-2.5d) thay cho chuỗi ảnh idle.
-   Dùng chung bộ phát ttRig của thần thú (khối "THẦN THÚ: HOẠT HÌNH BẰNG RIG XƯƠNG" ở cuối file). Rig lỗi / thiếu file → TỰ ĐỘNG quay về chuỗi ảnh idle cũ (SEQ_IDLE).
-   Mỗi tướng:  id → { slug: khoá riêng của rig (đừng trùng slug thần thú),  path: đường dẫn file KHÔNG đuôi — 1 chuỗi hoặc MẢNG nhiều đường dẫn thử lần lượt (mỗi cái nạp path + '.js', không có thì path + '.json'),
-                      alias: các tên khoá khác mà file .js có thể gán (rig-to-js lấy khoá theo TÊN FILE nên hay lệch) — game chấp nhận cả những khoá này,
-                      h: chiều cao hiển thị (px) — thấy to/nhỏ hơn các tướng khác thì sửa số này,  ar: tỉ lệ rộng/cao của khung (chỉ ảnh hưởng căn giữa),
-                      speed: nhân tốc độ lắc riêng rig này (1 = như file, 2 = nhanh gấp đôi),  drop: hạ chân xuống (0.05 = 5% chiều cao),  face: 'R' nếu rig gốc quay mặt sang PHẢI (mặc định rig quay TRÁI như mọi chuỗi ảnh) }
-   File .js của rig: (window.TT_RIGS = window.TT_RIGS || {})['<slug>'] = { ...JSON xuất từ trình dựng... };   Chỉnh tốc độ lắc chung: TT_RIG_SPEED • giảm giật máy yếu: TT_RIG_FPS (ở khối thần thú). */
-const HERO_RIG = {
-  28: { slug: 'hero-ngo-khong', path: ['heros/ngo-khong/ngo-khong', 'heros/ngo-khong/ngo-khong-rig'], alias: ['ng-khong', 'ngo-khong'], h: 110, ar: 1.05, drop: 0 },   // Tôn Ngộ Không (idle cũ: nkIdle, vẫn giữ làm dự phòng)
-  23: { slug: 'hero-thiet-phien', path: ['heros/thiet-phien/thiet-phien', 'heros/thiet-phien/thiet-phien-rig'], alias: ['thiet-phien', 'thiet-phien-rig', 'thietphien'], h: 110, ar: 1.05, drop: 0, speed: 2 }   // Thiết Phiến (rig xương như Ngộ Không; idle cũ tpIdle giữ làm dự phòng)
-};
-function heroRigOf(id) {   // cấu hình rig của tướng nếu DÙNG ĐƯỢC (có khai báo + rig chưa lỗi + có chuỗi idle dự phòng), ngược lại null
-  try { const c = HERO_RIG[id]; return (c && SEQ_IDLE[id] && typeof ttRigLoad === 'function' && ttRigUsable(c.slug)) ? c : null; } catch (e) { return null; }
-}
 const PD_IDLE_H = 112;   // Phạm Dao: chiều cao khung đứng yên (px). Trước dùng bodyH=84 nên nhỏ hơn hẳn các tướng khác (khung 280×264 như Độc Cô/Hoa Mãn Lâu ≈ 120–140)
 const HERO_FRAME_MS = 100; // chuẩn Đông Phương Bất Bại
 Object.values(SEQ_IDLE).forEach(c => { if (c && SEQ[c.sheet]) c.ms = SEQ[c.sheet].n * HERO_FRAME_MS; });
@@ -2227,7 +2210,6 @@ GP.onStart(() => {
   const bySlug = {}; (window.HERO_META || []).forEach(m => { bySlug[m.id] = Object.keys(m.sprites || {}).map(k => SEQ[k] && SEQ[k].src); });
   Object.keys(bySlug).forEach(id => GP.add(bySlug[id], own.has(+id) ? 1 : 2));
   Object.keys(SEQ).forEach(k => GP.add(SEQ[k].src, 2));   // lính phụ + sprite còn lại
-  try { Object.keys(HERO_RIG).forEach(id => ttRigLoad(HERO_RIG[id].slug)); } catch (e) {}   // nạp sẵn rig tướng để vào trận không bị trống khung lúc đầu
 });
 
 // Đổi mili-giây theo tốc độ trận (cùng quy tắc với sleep của engine) để khung hình không lệch nhịp khi tua nhanh
@@ -2238,19 +2220,6 @@ const seqT = ms => (typeof battleFast !== 'undefined' && battleFast) ? 0 : ms * 
 const seqFlip = (s, side) => (side === 'hero') !== (s.face === 'R');
 // HTML dáng đứng (thay ảnh thân tĩnh) — gọi từ applyRole trong battle/engine.js
 // Ảnh gốc các chuỗi khung quay mặt sang TRÁI: đội ta (bên trái) phải lật ngang để nhìn sang phải, đội địch (bên phải) giữ nguyên → 2 đội nhìn vào nhau
-function seqIdleHTML(id, hb, side, depth) {   // ưu tiên rig xương (JSON) nếu tướng có trong HERO_RIG, không thì chuỗi ảnh như cũ
-  const rg = heroRigOf(id);
-  return rg ? heroRigIdleHTML(id, hb, side, rg) : seqIdleHTMLSeq(id, hb, side, depth);
-}
-function rigPlaceholderAttr(s) { return s && s.staticFallback ? ' data-rig-placeholder="1"' : ''; }
-function rigPlaceholderStyle(s) { return s && s.staticFallback ? 'background:url(' + s.src + ') center bottom/contain no-repeat;' : ''; }
-function heroRigIdleHTML(id, hb, side, rg) {   // cùng hình học với dáng chuỗi ảnh (cùng .hero-seq, cùng margin) → mọi chỗ căn chân / ẩn khi ulti / hào quang phù vẫn chạy
-  const h = Math.round(rg.h), w = Math.round(h * (rg.ar || 1)), lift = h - ((hb && hb.bodyH) || 76) - Math.round((rg.drop || 0) * h);
-  ttRigLoad(rg.slug); ttRigKick();
-  const fallback = SEQ[SEQ_IDLE[id].sheet];
-  return '<div class="hero-seq hero-rig" data-hid="' + id + '" data-side="' + side + '" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip({ face: rg.face }, side) ? 'transform:scaleX(-1);' : '') + 'animation:none">' +
-    '<canvas data-rig="' + rg.slug + '" data-hero="' + id + '"' + rigPlaceholderAttr(fallback) + ' style="display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;' + rigPlaceholderStyle(fallback) + '"></canvas></div>';
-}
 function seqGridBackground(s) {
   return (s.cols || 4) * 100 + '% ' + (s.rows || 4) * 100 + '%';
 }
@@ -2258,16 +2227,17 @@ function seqGridAnimation(s, ms) {
   const name = s.rows === 2 ? 'seqGridTwoRows' : s.rows === 3 ? 'seqGridThreeRows' : 'seqGrid';
   return name + ' ' + ms + 'ms step-end infinite';
 }
-function seqIdleHTMLSeq(id, hb, side, depth = 1) {
+function seqIdleHTML(id, hb, side, depth = 1) {
   const c = SEQ_IDLE[id]; if (!c) return '';
   const s = SEQ[c.sheet];
-  const h = s.staticFallback && HERO_RIG[id] ? HERO_RIG[id].h : Math.round(c.h * depth);
+  const h = s.displayH ?? Math.round(c.h * depth);
   const w = Math.round(h * s.cw / s.ch);
   const lift = h - Math.round(((hb && hb.bodyH) || 76) * depth) - Math.round((s.drop || 0) * h);
+  const cv = window.HBNCanvas?.active() && !s.staticFallback ? ' data-cvk="' + c.sheet + '" data-hid="' + id + '"' : '';
   if (s.grid) {
-    return '<div class="hero-seq" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + seqGridBackground(s) + ';animation:' + seqGridAnimation(s,c.ms) + '"></div>';
+    return '<div class="hero-seq"' + cv + ' style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + seqGridBackground(s) + ';animation:' + seqGridAnimation(s,c.ms) + '"></div>';
   }
-  return '<div class="hero-seq" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + (w * s.n) + 'px ' + h + 'px;--end:' + (-w * s.n) + 'px;--ms:' + c.ms + 'ms;animation:' + (s.staticFallback ? 'none' : 'seqRun ' + c.ms + 'ms steps(' + s.n + ') infinite') + '"></div>';
+  return '<div class="hero-seq"' + cv + ' style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + (w * s.n) + 'px ' + h + 'px;--end:' + (-w * s.n) + 'px;--ms:' + c.ms + 'ms;animation:' + (s.staticFallback ? 'none' : 'seqRun ' + c.ms + 'ms steps(' + s.n + ') infinite') + '"></div>';
 }
 // Phần tử hiển thị chuỗi khung, rộng w px. d.show(i) = dừng ở khung i; d.loop(ms) = lặp liên tục.
 function seqEl(s, w) {
@@ -2284,10 +2254,26 @@ function seqEl(s, w) {
     if (s.grid) { d.style.animation = seqGridAnimation(s,ms); return; }
     d.style.setProperty('--end', (-w * s.n) + 'px'); d.style.animation = 'seqRun ' + ms + 'ms steps(' + s.n + ') infinite';
   };
-  d.show(0); if(window.HBNPerf) HBNPerf.canvasSprite(d,s,w,h); return d;
+  d.show(0); window.HBNCanvas?.attachEl(d, s); return d;
 }
 // Phủ chuỗi khung lên tướng u (ẩn ảnh thân/dáng đứng trong lúc diễn, căn đáy giữa). end() trả lại như cũ.
 const seqHiddenIdle = new WeakMap();
+const seqOverlayDecodes = new Map();
+function seqDecodeOverlay(src) {
+  const pending = seqOverlayDecodes.get(src);
+  if (pending) return pending;
+  const image = new Image();
+  const ready = new Promise(resolve => {
+    image.onload = () => {
+      if (image.decode) image.decode().then(() => resolve(true), () => resolve(false));
+      else resolve(true);
+    };
+    image.onerror = () => resolve(false);
+    image.src = src;
+  }).finally(() => seqOverlayDecodes.delete(src));
+  seqOverlayDecodes.set(src, ready);
+  return ready;
+}
 function seqOverlay(u, s, w, create = seqEl) {
   const fitCast = create === seqEl && u.el.classList.contains('bf-casting-ult');
   const idleHeight = fitCast ? SEQ_IDLE[u.id]?.h || heroById(u.id)?.bodyH : 0;
@@ -2300,25 +2286,48 @@ function seqOverlay(u, s, w, create = seqEl) {
   }
   if (s.drop) d.style.bottom = (2 - Math.round(s.drop * parseFloat(d.style.height))) + 'px';
   if (seqFlip(s, u.side)) d.style.transform = 'translateX(-50%) scaleX(-1)';
+  if (create === seqEl) d.style.visibility = 'hidden';
   u.el.appendChild(d);
-  const hid = u.el.querySelectorAll('.hero-body, .hero-img, .bf-emo, .bf-sprite .hero-seq'); hid.forEach(b => {
-    let old = seqHiddenIdle.get(b); if (!old) { old = { count: 0, visibility: b.style.visibility, play: b.style.animationPlayState }; seqHiddenIdle.set(b, old); }
-    old.count++; b.style.visibility = 'hidden'; if (b.classList.contains('hero-seq')) b.style.animationPlayState = 'paused';
-  });
   let ended = false;
-  return { el: d, show: i => { if (!ended) d.show(i); }, end() { if (ended) return; ended = true; d.remove(); hid.forEach(b => { const old = seqHiddenIdle.get(b); if (!old || --old.count > 0) return; b.style.visibility = old.visibility; b.style.animationPlayState = old.play; seqHiddenIdle.delete(b); }); } };
+  let hiddenIdle = [];
+  const reveal = () => {
+    if (ended || !d.isConnected) return;
+    hiddenIdle = u.el.querySelectorAll('.hero-body, .hero-img, .bf-emo, .bf-sprite .hero-seq');
+    hiddenIdle.forEach(body => {
+      let old = seqHiddenIdle.get(body);
+      if (!old) {
+        old = { count: 0, visibility: body.style.visibility, play: body.style.animationPlayState };
+        seqHiddenIdle.set(body, old);
+      }
+      old.count++;
+      body.style.visibility = 'hidden';
+      if (body.classList.contains('hero-seq')) body.style.animationPlayState = 'paused';
+    });
+    if (create === seqEl) d.style.visibility = '';
+  };
+  if (create === seqEl) seqDecodeOverlay(s.src).then(ready => { if (ready) reveal(); });
+  else reveal();
+  return {
+    el: d,
+    show: i => { if (!ended) d.show(i); },
+    end() {
+      if (ended) return;
+      ended = true;
+      d.remove();
+      hiddenIdle.forEach(body => {
+        const old = seqHiddenIdle.get(body);
+        if (--old.count > 0) return;
+        body.style.visibility = old.visibility;
+        body.style.animationPlayState = old.play;
+        seqHiddenIdle.delete(body);
+      });
+    }
+  };
 }
 
 // ẢNH ĐẠI DIỆN ĐỘNG: dáng đứng (SEQ_IDLE) dùng làm người đại diện ở Tỷ Võ + thẻ tướng trang chủ. Kích thước theo % nên co giãn theo khung chứa.
 // w: số px hoặc chuỗi CSS (vd '150%'). Trả '' nếu tướng chưa có chuỗi đứng → nơi gọi dùng ảnh tĩnh như cũ.
-function seqAvatarHTML(id, w, extraStyle) {   // ưu tiên rig xương (JSON) nếu tướng có trong HERO_RIG
-  const rg = heroRigOf(id), c = SEQ_IDLE[id];
-  if (!rg || !c) return seqAvatarSeqHTML(id, w, extraStyle);
-  const s = SEQ[c.sheet]; ttRigLoad(rg.slug); ttRigKick();
-  return '<div class="seq-av hero-rig-av" data-hid="' + id + '" data-w="' + w + '" data-ex="' + encodeURIComponent(extraStyle || '') + '" style="width:' + (typeof w === 'number' ? w + 'px' : w) + ';aspect-ratio:' + s.cw + '/' + s.ch + ';animation:none;' + (extraStyle || '') + '">' +
-    '<canvas data-rig="' + rg.slug + '" data-hero="' + id + '"' + rigPlaceholderAttr(s) + ' style="display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;' + rigPlaceholderStyle(s) + '"></canvas></div>';
-}
-function seqAvatarSeqHTML(id, w, extraStyle) {
+function seqAvatarHTML(id, w, extraStyle) {
   const c = SEQ_IDLE[id]; if (!c) return '';
   const s = SEQ[c.sheet];
   if (s.grid) {
@@ -4228,7 +4237,7 @@ function addAccExp(n) {
     const BF_ROLE_BADGE = { sup: '<svg viewBox="0 0 24 24"><rect x="10.6" y="0.8" width="2.8" height="3" rx="1" fill="#a16207"/><path d="M12 3.6c-1.5 0-2.5 1-2.5 2.3 0 .9.5 1.6 1.2 2-1.7.7-2.7 2.1-2.7 3.8 0 1.3.6 2.3 1.6 3-1.9.8-3.1 2.5-3.1 4.6 0 2.9 2.4 5.2 5.5 5.2s5.5-2.3 5.5-5.2c0-2.1-1.2-3.8-3.1-4.6 1-.7 1.6-1.7 1.6-3 0-1.7-1-3.1-2.7-3.8.7-.4 1.2-1.1 1.2-2 0-1.3-1-2.3-2.5-2.3z" fill="#f59e0b" stroke="#92400e" stroke-width="1"/><path d="M9.2 13.8h5.6" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="9.6" cy="18" rx="1.2" ry="2" fill="#fde68a" opacity=".7"/></svg>', heal: '🌿', atk: '🗡️', skill: '☯️', tank: '🛡️' };   // hỗ trợ/trị liệu = hồ lô • công kích = kiếm • kỹ năng = thái cực • thủ = khiên
     function applyRole(u) {
       const r = HERO_ROLE[u.id]; if (!r || !u.el) return;
-      u.el.dataset.role = r; u.el.style.setProperty('--rc', ROLE_COLOR[r]);
+      u.el.dataset.role = r; u.el.dataset.hid = u.id; u.el.style.setProperty('--rc', ROLE_COLOR[r]);
       const sp = u.el.querySelector('.bf-sprite'), hb = heroById(u.id);
       if (u.id === 7 && sp && typeof pdMountIdle === 'function') { pdMountIdle(u, sp, Math.round(PD_IDLE_H * HERO_SCALE * (HERO_SIZE_ADJ[7] || 1))); return; }   // Phạm Dao: dáng đứng yên bằng chuỗi 20 khung hòa mượt (heros/pham-dao/pham-dao.js)
       const directSize = SEQ[SEQ_IDLE[u.id]?.sheet]?.directBattleSize;
@@ -4714,6 +4723,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       u.qRepeat = false; u.qKeep = false; ultTimeScale = 1;
       ultCastSpeed = previousSpeed ?? battleSlow;
       u.el.classList.add('bf-casting-ult');
+      window.BattlePerfDiag?.event('ult start ' + u.side + ' #' + u.id);
       try {
         if (!wasCasting && !battleFast && !u.isSoldier && typeof SkillCutIn !== 'undefined') {
           const hero = heroById(u.id);
@@ -4733,6 +4743,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
         if (tok === battleToken && u.alive) await ultimateOnce(u, tok);
       }
       finally {
+        window.BattlePerfDiag?.event('ult end ' + u.side + ' #' + u.id);
         if (!wasCasting) u.el.classList.remove('bf-casting-ult');
         ultCastSpeed = previousSpeed;
         ultTimeScale = oldScale; u.qRepeat = false; u.qKeep = false;
@@ -5530,6 +5541,7 @@ function createTornado3D({x=98,y=152,radius=48,period=8,particles=1800}={}) {
           tn.seek(el*3);                                                   // quay nhanh gấp 3 so với chu kỳ gốc 8 giây vì chiêu chỉ kéo dài ~2,5 giây
           ctx2.setTransform(1,0,0,1,0,0); ctx2.clearRect(0,0,cv.width,cv.height);
           ctx2.setTransform(DPR,0,0,DPR,0,0); tn.draw(ctx2);
+          window.BattlePerfDiag?.fx(cv, 'Lốc', particles);
           requestAnimationFrame(frame);
         };
         frame(); tor={cv};
@@ -5903,6 +5915,7 @@ function phamDaoSpin(box, made, tok, x, y, radius) {
       ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
       ctx.clearRect(-size / 2, -size / 2, size, size);
       drawPhamDaoSpin(ctx, radius, progress);
+      window.BattlePerfDiag?.fx(canvas, 'Phạm Dao', 0);
       if (progress < 1) requestAnimationFrame(frame);
       else resolve();
     }
@@ -8815,12 +8828,12 @@ function ltpFireFx(g, tok, be) {
     const f0 = Math.max(360, Math.min((spanX + 200) / .58, BH * 1.3)), RW = Math.round(f0 / .9), RH = Math.round(BH);
     const rcv = mkCv(RW, RH, cxp - RW / 2, feet - .76 * RH, 109);
     const rain = new FireRain3D(rcv, { count: low ? 45 : 100, seed: 2718 });
-    run(rcv, dt => rain.update(dt * 1.5));
+    run(rcv, dt => { window.BattlePerfDiag?.fx(rcv, 'Lục Tiểu Phụng/mưa', low ? 45 : 100); return rain.update(dt * 1.5); });
     // phượng hoàng lửa
     const PW = Math.round(Math.min(BW * 1.1, 760)), PH = Math.round(PW * .8);   // phượng to hơn
     const pcv = mkCv(PW, PH, Math.max(Math.min(0, BW - PW), Math.min(Math.max(0, BW - PW), cxp - PW / 2)), be.cy / 100 * BH - BH * .3 - PH * .53, 108);   // bay cao hơn đội địch
     const phx = new PhoenixFX(pcv);
-    run(pcv, dt => { phx.update(dt * 2.4); phx.draw(); return phx.time < phx.duration; });
+    run(pcv, dt => { phx.update(dt * 2.4); phx.draw(); window.BattlePerfDiag?.fx(pcv, 'Lục Tiểu Phụng/phượng', phx.particles.length); return phx.time < phx.duration; });
   } catch (e) {}
 }
 
@@ -9246,7 +9259,7 @@ async function tuyetDeUlt(u,tok) {
           cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
           if(el>=span){cv.remove();return;}
           cv.style.opacity=Math.max(0,Math.min(1,el/180,(span-el)/320));
-          cx.setTransform(DPR,0,0,DPR,0,0); sf.draw(cx); requestAnimationFrame(frame);
+          cx.setTransform(DPR,0,0,DPR,0,0); sf.draw(cx); window.BattlePerfDiag?.fx(cv, 'Tuyết Đế', low ? 45 : 110); requestAnimationFrame(frame);
         };
         frame();
       } catch(e) {}
@@ -10287,8 +10300,7 @@ cfgOnApply(() => {
       const idle = SEQ_IDLE[h.id], sheet = SEQ[idle?.sheet];
       if (sheet) {
         const height = Math.min(144, Math.round(idle.h * 1.05));
-        const art = heroRigOf(h.id) || sheet;
-        const facesRight = h.id === 4 || art.face === 'R';
+        const facesRight = h.id === 4 || sheet.face === 'R';
         const style = 'margin:0 auto -' + Math.round((sheet.drop || 0) * height) + 'px;' + (facesRight ? '' : 'scale:-1 1;');
         return seqAvatarHTML(h.id, Math.round(height * sheet.cw / sheet.ch), style);
       }
@@ -12312,13 +12324,13 @@ function renderDienVo() {
 }
 /* ---- Bang Chiến / Boss ---- */
 const GD_BOSS = [   // [tên, bang cấp, icon, cách đánh, đặc điểm, [4 kỹ năng], tên Chí Tôn]
-  ['Kỳ Lân', 2, '🦄', 'Đơn công', 'Có kỹ năng choáng và miễn dịch', ['Dẫn Lôi', 'Thiết Mã', 'Mã Đề Tiễn', 'Tất Sát'], 'Thiên Lân'],
+  ['Kỳ Lân', 2, '🦄', 'Đơn công', 'Có kỹ năng choáng và miễn dịch', ['Lân Hỏa', 'Thụy Lôi', 'Đạp Vân', 'Giáng Thế'], 'Thiên Lân'],
   ['Xích Vũ', 3, '🦅', 'Đơn công', 'Có kỹ năng né tránh và miễn dịch', ['Hạc Minh', 'Nhàn Vân', 'Hạc Sí', 'Tất Sát'], 'Xích Tinh'],
   ['Tiên Lộc', 4, '🦌', 'Đơn công', 'Có kỹ năng trị liệu và miễn dịch', ['Tùng Lâm', 'Câu Hồn', 'Trường Xuân', 'Tất Sát'], 'Chí Tôn Tiên Lộc'],
   ['Long Quy', 5, '🐢', 'Đơn công', 'Có kỹ năng thôn phệ và miễn dịch', ['Quy Giáp', 'Phong Vân', 'Thôn Phệ', 'Tất Sát'], 'Kim Quy'],
-  ['Báo Tuyết', 7, '🐆', 'Chủ yếu là tấn công đơn', 'Quái vật này có đặc điểm nổi bật là rất xấu và rất mạnh', ['Băng Trảo', 'Tuyết Bão', 'Tàn Ảnh', 'Tất Sát'], 'Chí Tôn Báo Tuyết'],
-  ['Hắc Điêu', 8, '🦅', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Hắc Vũ Tiễn', 'Phong Cuồng', 'Ưng Trảo', 'Tất Sát'], 'Chí Tôn Hắc Điêu'],
-  ['Cuồng Ngưu', 9, '🐂', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Thiết Mã', 'Hạc Minh', 'Tất Sát', 'Mã Đề Tiễn'], 'Chí Tôn Cuồng Ngưu']];
+  ['Báo Tuyết', 7, '🐆', 'Chủ yếu là tấn công đơn', 'Quái vật này có đặc điểm nổi bật là rất xấu và rất mạnh', ['Tuyết Ảnh', 'Tuyết Bão', 'Hàn Băng', 'Tuyết Vương'], 'Chí Tôn Báo Tuyết'],
+  ['Hắc Điêu', 8, '🦅', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Hắc Vũ', 'Phong Cuồng', 'Điêu Ảnh', 'Hắc Điêu'], 'Chí Tôn Hắc Điêu'],
+  ['Cuồng Ngưu', 9, '🐂', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Địa Thích', 'Ngưu Hống', 'Phi Thạch', 'Cuồng Huyết'], 'Chí Tôn Cuồng Ngưu']];
 const GD_BOSS_LV_DEF = GD_BOSS.map(b => b[1]);
 cfgOnApply(() => {
   Object.keys(G2_DEF).forEach(k => { G2[k] = cfgNum('guild2.' + k, G2_DEF[k]); });
@@ -13077,92 +13089,49 @@ function playKyLanLightning(layer, width, height, x, y, tok) {
 }
 
 const KL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Kỳ Lân')[5];
-async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes, icon = '⚡') {
-  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'lightning'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
+async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes, icon = '🦄') {
+  const target = pickTarget(foes);
+  const plans = [[1500, [750], '#fb923c'], [1180, [560], '#a5b4fc'],
+    [1720, [860, 1010, 1160, 1310, 1460], '#bae6fd'], [2000, [1130], '#fde68a']];
+  if (tok !== battleToken || !target || !e.alive || !plans[idx]) return;
+  const [duration, hits, color] = plans[idx];
+  const K = bossFxKit(e, tok, target, 'lightning');
+  const { at, wait, snd, g, raw, tx, ty, glow, sparks, dealHit } = K;
   try {
     floatText(e, icon + ' ' + KL_SKILLS[idx]);
-    if (idx === 0) {   // ===== DẪN LÔI: mây giông + sét đánh trúng mục tiêu + choáng 1 hiệp =====
-      glow('#93c5fd', 900, 18); moveTo(0, -14, 280, 'ease-out'); snd.neigh(); snd.charge(.7); at(200, () => snd.gust(.8));
-      dim(1300, .5);
-      at(250, () => playKyLanLightning(layer, g.W, g.H, tx, ty, tok));
-      for (let i = 0; i < 3; i++) at(250 + i * 90, () => snd.zap());
-      at(280, () => moveTo(0, 0, 300, 'ease-in'));
-      at(750, () => {
-        snd.thunder(); snd.zap(); flash('#e0f2fe', .75, 320); g.ring(target.x, target.y, '#93c5fd'); g.shake();
-        sparks(tx, ty, '#bae6fd', 14, 90); if (dealHit(raw) && target.alive) stunEnemy(target, 1);
-      });
-      at(900, () => { g.ring(target.x, target.y, '#fde047'); snd.chime(); snd.ping(900); });
-      await wait(1500);
-    } else if (idx === 1) {   // ===== THIẾT MÃ: ép mình rồi phi nước đại húc mục tiêu =====
-      glow('#e2e8f0', 1100, 12); moveTo(14, 6, 300, 'ease-in-out', 'scale(.92)'); snd.neigh(); at(120, () => snd.hoof(2));
-      at(320, () => { moveTo(dashDx, dashDy, 230, 'cubic-bezier(.5,0,.9,.6)'); snd.hoof(6); snd.whoosh(); });
-      for (let k = 0; k < 6; k++) at(330 + k * 38, () => ghost('#cbd5e1'));
-      at(560, () => {
-        g.shake(); snd.thud(); snd.slash(); g.ring(target.x, target.y, '#e2e8f0'); sparks(tx, ty, '#f1f5f9', 12, 80); sparks(tx, ty, '#fde047', 6, 60); flash('#f8fafc', .4, 220); dealHit(raw);
-        if (target.el && target.alive) animate(target.el, [{ transform: base }, { transform: 'translate(calc(-50% - 14px),-50%)' }, { transform: base }], { duration: 220 });
-      });
-      at(780, () => moveTo(0, 0, 320, 'ease-in-out'));
-      await wait(1180);
-    } else if (idx === 2) {   // ===== MÃ ĐỀ TIỄN: lồng lên dậm móng, bắn 5 mũi tiễn móng ngựa =====
-      glow('#fde047', 1200, 16); moveTo(0, -22, 300, 'ease-out', 'rotate(-9deg)'); snd.neigh();
-      at(320, () => { moveTo(0, 0, 140, 'ease-in'); });
-      at(460, () => { g.shake(); snd.thud(); snd.hoof(3); g.ring(e.x, e.y + 6, '#fde047'); sparks(ex, ey + 30, '#fde047', 10, 60); });
-      const N = 5, ang = Math.atan2(ty - ey, tx - ex) * 180 / Math.PI;
-      for (let i = 0; i < N; i++) {
-        at(520 + i * 150, () => {
-          const jx = (Math.random() - .5) * 36, jy = (Math.random() - .5) * 36, a = document.createElement('div');
-          a.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:30px;height:30px;margin:-15px;box-sizing:border-box;clip-path:polygon(50% 0,65% 24%,82% 42%,91% 72%,100% 100%,57% 77%,50% 49%,43% 77%,0 100%,9% 72%,18% 42%,35% 24%);background:linear-gradient(105deg,#9a651f,#ffd978 35%,#fff4c7 53%,#f8b945 70%,#9a651f);transform:rotate(${ang + 90}deg)`;
-          layer.appendChild(a); snd.twang(); snd.whoosh();
-          const an = animate(a, [{ transform: `translate(0,0) rotate(${ang + 90}deg) scale(.6)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - ey + jy}px) rotate(${ang + 90}deg) scale(1.15)`, opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' });
-          an.onfinish = () => { a.remove(); };
-          at(340, () => { sparks(tx + jx, ty + jy, '#fde68a', 6, 50); g.ring(target.x, target.y, '#93c5fd'); snd.ping(1100 + i * 140); snd.thud(); dealHit(raw / N); });
-        });
-      }
-      await wait(520 + (N - 1) * 150 + 340 + 260);
-    } else {   // ===== TẤT SÁT: tụ lực (trời tối, hào quang) → lao tới chém chữ X =====
-      dim(2100, .6); glow('#fde047', 900, 26); snd.charge(.95); snd.drone(1.1); at(500, () => snd.neigh());
-      const aura = document.createElement('div'); aura.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:230px;height:230px;margin:-115px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.85),rgba(56,189,248,.55) 45%,transparent 70%)`;
-      layer.appendChild(aura); animate(aura, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(.9)', opacity: .9 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 950, easing: 'ease-out' });
-      for (let i = 0; i < 12; i++) at(i * 55, () => { const a = Math.random() * 6.283, r0 = 130 + Math.random() * 60, d = document.createElement('div'); d.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fde047;box-shadow:0 0 10px #fde047`; layer.appendChild(d); animate(d, [{ transform: `translate(${Math.cos(a) * r0}px,${Math.sin(a) * r0}px)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(0,0)', opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = () => d.remove(); });
-      at(0, () => moveTo(10, 4, 800, 'ease-in-out', 'scale(.9)'));
-      at(950, () => { moveTo(dashDx, dashDy, 170, 'cubic-bezier(.6,0,.9,.5)'); snd.whoosh(); snd.hoof(4); });
-      for (let k = 0; k < 5; k++) at(960 + k * 30, () => ghost('#fde047'));
-      at(1130, () => {
-        flash('#ffffff', .85, 380); g.shake(); snd.boom(); snd.thunder(); snd.slash(); at(110, () => snd.slash()); at(300, () => snd.chime()); g.ring(target.x, target.y, '#fde047'); g.ring(target.x, target.y, '#38bdf8');
-        [45, -45].forEach(rot => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:240px;height:7px;margin:-3px 0 0 -120px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,#fde047,transparent);box-shadow:0 0 16px #fde047,0 0 28px #38bdf8;transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .35 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 480, easing: 'ease-out' }).onfinish = () => s.remove(); });
-        sparks(tx, ty, '#fde047', 18, 120); sparks(tx, ty, '#e0f2fe', 12, 90); dealHit(raw);
-      });
-      at(1400, () => moveTo(0, 0, 380, 'ease-in-out'));
-      await wait(2000);
-    }
-    if (tok !== battleToken) return;
-    dropDeadEffects(foes);
+    glow(color, duration, 20);
+    snd.neigh();
+    playBeastArt('kyLan', idx, K, duration, e, tok);
+    hits.forEach(ms => at(ms, () => {
+      fxShock(K, tx, ty + 20, color);
+      sparks(tx, ty, color, 10, idx === 3 ? 120 : 76);
+      g.ring(target.x, target.y, color);
+      g.shake(); snd.thud();
+      const landed = dealHit(raw / hits.length);
+      if (idx === 0 && landed && target.alive) stunEnemy(target, 1);
+    }));
+    await wait(duration);
+    if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
 /* === HẮC ĐIÊU (BOSS BANG): 4 KỸ NĂNG RIÊNG — Hắc Vũ Tiễn • Phong Cuồng • Ưng Trảo • Tất Sát ===
    Hắc Vũ Tiễn: loạt 6 lông vũ đen • Phong Cuồng: lốc xoáy trúng 3 nhịp • Ưng Trảo: bay vút lên rồi bổ xuống vuốt 3 đường • Tất Sát: tụ hắc khí trên cao rồi lao xuống nổ tung. */
 const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
+const HD_ART = [[1510, [670, 790, 910, 1030, 1150, 1270]], null, [1320, [690]], [2150, [1330]]];
 async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
-  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'feather'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, feather, layer, animate } = K;
-  const PU = '#a78bfa', DK = '#1e1b4b';
-  const lift = parseFloat(getComputedStyle(e.el).getPropertyValue('--hac-dieu-lift')) || 0;
-  const flightY = ey - lift;
-  const diveY = dashDy + Math.max(0, lift - 18);
+  if (idx !== 1) {
+    const plan = HD_ART[idx];
+    if (!plan) return;
+    return castBeastArt(e, tok, idx > 1 ? idx - 1 : idx, foes, 'hacDieu', HD_SKILLS[idx], '🦅', 'feather', plan);
+  }
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, 'feather');
+  const { snd, g, at, wait, raw, tx, ty, moveTo, glow, dim, sparks, dealHit } = K;
   try {
     floatText(e, '🦅 ' + HD_SKILLS[idx]);
-    if (idx === 0) {   // ===== HẮC VŨ TIỄN: vỗ cánh, bắn 6 lông vũ đen =====
-      glow(PU, 1000, 14); moveTo(0, -10, 260, 'ease-out', 'scale(1.06)'); at(300, () => moveTo(0, 0, 200, 'ease-in')); snd.screech(); snd.flap(3);
-      const N = 6, ang = Math.atan2(ty - flightY, tx - ex) * 180 / Math.PI;
-      for (let i = 0; i < N; i++) at(330 + i * 120, () => {
-        const jx = (Math.random() - .5) * 40, jy = (Math.random() - .5) * 40, f = feather(ex, flightY, ang, 46, DK, PU); snd.feather();
-        animate(f, [{ transform: `translate(0,0) rotate(${ang}deg) scale(.7)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - flightY + jy}px) rotate(${ang}deg) scale(1.1)`, opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' }).onfinish = () => f.remove();
-        at(340, () => { sparks(tx + jx, ty + jy, PU, 6, 50); g.ring(target.x, target.y, PU); snd.ping(700 + i * 90); snd.slash(); dealHit(raw / N); });
-      });
-      await wait(330 + (N - 1) * 120 + 340 + 240);
-    } else if (idx === 1) {   // ===== PHONG CUỒNG: vỗ cánh dữ dội, lốc xoáy trúng 3 nhịp =====
+   // ===== PHONG CUỒNG: vỗ cánh dữ dội, lốc xoáy trúng 3 nhịp =====
       glow('#c4b5fd', 1300, 16); moveTo(0, -16, 300, 'ease-out', 'scale(1.1)'); snd.screech(); snd.flap(6);
       dim(1500, .3);
       at(350, () => {
@@ -13172,35 +13141,7 @@ async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
       [450, 750, 1050].forEach((ms, i) => at(ms, () => { snd.gust(.35); snd.thud(); snd.ping(1300 - i * 200); g.shake(); sparks(tx, ty, '#ddd6fe', 8, 70); fxShock(K, tx, ty + 30, '#a78bfa'); dealHit(raw / 3); }));
       at(600, () => moveTo(0, 0, 400, 'ease-in-out'));
       await wait(1500);
-    } else if (idx === 2) {   // ===== ƯNG TRẢO: bay vút lên rồi bổ xuống, vuốt 3 đường =====
-      glow('#fde047', 800, 12); moveTo(30, -170 + lift, 300, 'ease-out', 'scale(.9)'); snd.screech(); snd.whoosh();
-      for (let k = 0; k < 4; k++) at(60 + k * 60, () => ghost(PU));
-      at(500, () => { moveTo(dashDx, diveY, 190, 'cubic-bezier(.6,0,.9,.5)'); snd.dive(); });
-      for (let k = 0; k < 5; k++) at(510 + k * 35, () => ghost('#fde047'));
-      at(690, () => {
-        g.shake(); snd.thud(); snd.slash(); at(70, () => snd.slash()); at(140, () => snd.slash()); flash('#f5f3ff', .5, 240); sparks(tx, ty, '#fde047', 10, 80);
-        [-22, 0, 22].forEach((o, i) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + o}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,#fde047,transparent);box-shadow:0 0 12px #fde047;transform:rotate(-35deg)`; layer.appendChild(s); animate(s, [{ transform: 'rotate(-35deg) scaleX(0)', opacity: 1 }, { transform: 'rotate(-35deg) scaleX(1)', opacity: 1, offset: .4 }, { transform: 'rotate(-35deg) scaleX(1.05)', opacity: 0 }], { duration: 380, delay: i * 50 }).onfinish = () => s.remove(); });
-        dealHit(raw);
-      });
-      at(900, () => moveTo(0, 0, 380, 'ease-in-out'));
-      await wait(1320);
-    } else {   // ===== TẤT SÁT: tụ hắc khí trên cao → lao xuống nổ tung =====
-      dim(2200, .62); glow(PU, 1000, 26); moveTo((tx - ex) * .5, -190 + lift, 500, 'ease-out', 'scale(1.15)'); snd.flap(4); snd.charge(1.1); snd.drone(1.2); at(350, () => snd.screech());
-      const aura = document.createElement('div'); aura.style.cssText = `position:absolute;left:${(ex + tx) / 2}px;top:${ey - 190}px;width:240px;height:240px;margin:-120px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.85),rgba(30,27,75,.7) 50%,transparent 72%)`;
-      layer.appendChild(aura); animate(aura, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 1100, delay: 300, easing: 'ease-out' });
-      for (let i = 0; i < 14; i++) at(300 + i * 50, () => { const a = Math.random() * 360, r0 = 150, f = feather((ex + tx) / 2, ey - 190, a, 32, DK, PU); animate(f, [{ transform: `translate(${Math.cos(a * 0.01745) * r0}px,${Math.sin(a * 0.01745) * r0}px) rotate(${a}deg)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: `translate(0,0) rotate(${a + 200}deg)`, opacity: 0 }], { duration: 450, easing: 'ease-in' }).onfinish = () => f.remove(); });
-      at(1150, () => { moveTo(dashDx, diveY, 180, 'cubic-bezier(.6,0,.9,.5)'); snd.dive(); });
-      for (let k = 0; k < 5; k++) at(1160 + k * 30, () => ghost(PU));
-      at(1330, () => {
-        flash('#ffffff', .85, 420); g.shake(); snd.boom(); snd.screech(); snd.feather(); at(120, () => snd.gust(.7)); g.ring(target.x, target.y, PU); g.ring(target.x, target.y, '#fde047'); g.ring(target.x, target.y, '#1e1b4b');
-        for (let i = 0; i < 16; i++) { const a = i * 22.5, f = feather(tx, ty, a, 40, DK, PU); animate(f, [{ transform: `translate(0,0) rotate(${a}deg)`, opacity: 1 }, { transform: `translate(${Math.cos(a * 0.01745) * 130}px,${Math.sin(a * 0.01745) * 130}px) rotate(${a + 120}deg)`, opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => f.remove(); }
-        sparks(tx, ty, '#fde047', 14, 110); dealHit(raw);
-      });
-      at(1600, () => moveTo(0, 0, 420, 'ease-in-out'));
-      await wait(2150);
-    }
-    if (tok !== battleToken) return;
-    dropDeadEffects(foes);
+    if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
@@ -13324,58 +13265,26 @@ function startBaoTuyetWeather(tok, direction = -1) {
 }
 
 const BT_SKILLS = GD_BOSS.find(boss => boss[0] === 'Báo Tuyết')[5];
+const BT_ART = [[1150, [520]], null, [1820, [390, 690, 990, 1290]], [2200, [1330]]];
 async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
-  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'ice'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
+  if (idx !== 1) {
+    const plan = BT_ART[idx];
+    if (!plan) return;
+    return castBeastArt(e, tok, idx > 1 ? idx - 1 : idx, foes, 'baoTuyet', BT_SKILLS[idx], '🐆', 'ice', plan);
+  }
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, 'ice');
+  const { snd, g, at, wait, raw, tx, ty, moveTo, glow, dim, sparks, dealHit } = K;
   const IC = '#7dd3fc', IW = '#e0f2fe';
-  const claw = (dy, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + dy}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,${IC},transparent);box-shadow:0 0 12px ${IC};transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .4 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 360, delay }).onfinish = () => s.remove(); };
   try {
     floatText(e, '🐆 ' + BT_SKILLS[idx]);
-    if (idx === 0) {   // ===== BĂNG TRẢO =====
-      glow(IC, 900, 14); snd.growl(); moveTo(12, 4, 280, 'ease-in-out', 'scale(.92)');
-      at(300, () => { moveTo(dashDx, dashDy, 200, 'cubic-bezier(.5,0,.9,.6)'); snd.whoosh(); });
-      for (let k = 0; k < 5; k++) at(310 + k * 36, () => ghost(IC));
-      at(520, () => {
-        g.shake(); flash(IW, .4, 220); g.ring(target.x, target.y, IC); sparks(tx, ty, IW, 12, 80); snd.thud(); snd.ice();
-        [-20, 0, 20].forEach((o, i) => { claw(o, -35, i * 60); at(i * 60, () => snd.slash()); });
-        dealHit(raw);
-      });
-      at(800, () => moveTo(0, 0, 320, 'ease-in-out'));
-      await wait(1150);
-    } else if (idx === 1) {   // ===== TUYẾT BÃO =====
+   // ===== TUYẾT BÃO =====
       glow(IW, 1400, 16); snd.growl(); dim(1700, .35); at(250, () => snd.wind(1.2));
       at(350, () => fxTornado(K, tx, ty + 34, { kind: 'snow', bands: 'streak', bodyA: .5, wobble: .05, ring: false, ambient: 50, puffs: 90, h: 250, rTop: 88, rBot: 9, dur: 1250, core: '#ffffff', mid: '#9fd8f5', edge: '#3a6f9a', debris: ['#ffffff', '#f0f9ff', '#dbeafe'] }));
       [650, 950, 1250].forEach(ms => at(ms, () => { g.shake(); sparks(tx, ty, IW, 8, 70); fxShock(K, tx, ty + 30, IC); snd.ice(); snd.chime(); dealHit(raw / 3); }));
       await wait(1700);
-    } else if (idx === 2) {   // ===== TÀN ẢNH: 4 cú lao liên tiếp =====
-      glow(IC, 1500, 12); snd.growl();
-      const offs = [[-30, -28], [40, 24], [-22, 36], [32, -30]];
-      offs.forEach((o, i) => {
-        const t0 = 250 + i * 300;
-        at(t0, () => { moveTo(dashDx + o[0], dashDy + o[1], 130, 'cubic-bezier(.5,0,.9,.6)'); snd.whoosh(); });
-        for (let k = 0; k < 3; k++) at(t0 + 10 + k * 35, () => ghost(i % 2 ? IW : IC));
-        at(t0 + 140, () => { g.shake(); sparks(tx, ty, IW, 8, 60); g.ring(target.x, target.y, IC); claw((i - 1.5) * 12, i % 2 ? 30 : -30, 0); snd.slash(); snd.thud(); dealHit(raw / 4); });
-      });
-      at(1480, () => moveTo(0, 0, 320, 'ease-in-out'));
-      await wait(1820);
-    } else {   // ===== TẤT SÁT: nhảy cao tụ băng, đáp xuống, gai băng trồi lên =====
-      dim(2300, .62); glow(IC, 1000, 26); snd.growl(); at(150, () => snd.wind(1.1)); moveTo((tx - ex) * .5, -190, 500, 'ease-out', 'scale(1.12)');
-      const cx = (ex + tx) / 2, cy = ey - 190;
-      const fr = document.createElement('div'); fr.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;width:220px;height:220px;margin:-110px;border-radius:50%;background:radial-gradient(circle,rgba(224,242,254,.9),rgba(56,189,248,.5) 45%,transparent 72%)`; layer.appendChild(fr);
-      animate(fr, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 1100, delay: 300, easing: 'ease-out' });
-      for (let i = 0; i < 10; i++) at(300 + i * 60, () => { const a = Math.random() * 6.283, d = document.createElement('div'); d.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;width:14px;height:22px;margin:-11px -7px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(180deg,#fff,${IC})`; layer.appendChild(d); animate(d, [{ transform: `translate(${Math.cos(a) * 140}px,${Math.sin(a) * 110}px)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'translate(0,0)', opacity: 0 }], { duration: 480, easing: 'ease-in' }).onfinish = () => d.remove(); if (i % 3 === 0) snd.chime(); });
-      at(1150, () => { moveTo(dashDx, dashDy, 180, 'cubic-bezier(.6,0,.9,.5)'); snd.whoosh(); });
-      for (let k = 0; k < 5; k++) at(1160 + k * 30, () => ghost(IW));
-      at(1330, () => {
-        flash('#ffffff', .85, 420); g.shake(); at(170, () => g.shake()); g.ring(target.x, target.y, IC); g.ring(target.x, target.y, IW); g.ring(target.x, target.y, '#0369a1'); snd.thud(); snd.ice(); at(90, () => snd.ice());
-        fxIceBurst(K, tx, ty + 26);
-        sparks(tx, ty, IW, 16, 110); sparks(tx, ty, IC, 10, 80); dealHit(raw);
-      });
-      at(1600, () => moveTo(0, 0, 420, 'ease-in-out'));
-      await wait(2200);
-    }
-    if (tok !== battleToken) return;
-    dropDeadEffects(foes);
+    if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
@@ -13737,7 +13646,7 @@ async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
   const { at, wait, snd, g, raw, ex, ey, tx, ty, glow, sparks, dealHit, animate } = K;
   const color = '#67e8f9';
   const play = (render, ms) => Promise.all([render(K, tok, ms), wait(ms)]);
-  const body = e.el.querySelector('.bf-sprite .tt-img, .bf-sprite .bf-emo');
+  const body = e.el.querySelector('.bf-sprite .tt-img, .bf-sprite .bf-emo, .bf-sprite .tt-emo');
   const direction = Math.sign(tx - ex) || 1;
   const pose = (duration, steps) => {
     if (!body || battleFast || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -13767,7 +13676,8 @@ async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
       pose(940, [[0, 0, 0, 0], [180, -8, 1, -6], [310, 19, -9, 9], [520, 8, -4, 4], [940, 0, 0, 0]]);
       snd.wind(1.8);
       [LQFX.windHit, LQFX.windHit + 350].forEach(ms => at(ms, () => { impact(); dealHit(raw / 2); }));
-      await play(LQFX.wind, 3200);
+      playBeastArt('longQuy', 0, K, 3200, e, tok);
+      await wait(3200);
     } else if (idx === 2) {   // Thôn Phệ: hố đen xoáy hút — hồi nửa lượng HP thực tế mục tiêu mất
       pose(3200, [[0, 0, 0, 0], [460, 9, -7, 6], [1950, 13, -5, 8], [2700, 17, -7, 9], [2800, -12, -2, -7], [3200, 0, 0, 0]]);
       snd.charge(1.6);
@@ -13776,21 +13686,50 @@ async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
         impact();
         if (dealHit(raw * .85) && target.hp < before) heal(e, Math.round((before - target.hp) * .5));
       });
-      await play(LQFX.vortex, 3300);
+      playBeastArt('longQuy', 1, K, 3300, e, tok);
+      await wait(3300);
     } else {   // Tất Sát: rồng xanh lao tới
       pose(1150, [[0, 0, 0, 0], [310, -13, 5, -8], [430, 24, -11, 10], [690, 10, -3, 5], [1150, 0, 0, 0]]);
       snd.whoosh();
       at(LQFX.dragonHit, () => { impact(26); sparks(tx, ty, '#e2ffbb', 14, 100); dealHit(raw * 1.25); });
-      await play(LQFX.dragon, 3700);
+      playBeastArt('longQuy', 2, K, 3700, e, tok);
+      await wait(3700);
     }
     if (battleFast) await wait(idx === 3 ? 1650 : 1100);
     if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
-function cuongNguuSkill(e, tok, idx, foes) {
-  if (idx === 1) return wingSkill(e, tok, 0, foes, '🐂');
-  return kyLanSkill(e, tok, [1, 0, 3, 2][idx], foes, '🐂');
+function playBeastArt(set, index, K, duration, caster, tok) {
+  window.BeastSkillArt?.play(set, index, K, seqT(duration), () => tok === battleToken && caster.alive);
+}
+
+async function castBeastArt(e, tok, index, foes, set, title, icon, theme, [duration, hits, multiplier = 1]) {
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, theme);
+  try {
+    floatText(e, icon + ' ' + title);
+    playBeastArt(set, index, K, duration, e, tok);
+    hits.forEach(ms => K.at(ms, () => {
+      K.snd.thud();
+      K.dealHit(K.raw * multiplier / hits.length);
+    }));
+    await K.wait(duration);
+    if (tok === battleToken) dropDeadEffects(foes);
+  } finally { K.done(); }
+}
+
+const CN_ART = [[1180, [560]], [1120, [380, 680], .9], [2000, [1130]], [1720, [860, 1010, 1160, 1310, 1460]]];
+function cuongNguuSkill(e, tok, idx, foes = waveUnits.heroes) {
+  if (!CN_ART[idx]) return;
+  return castBeastArt(e, tok, idx, foes, 'cuongNguu', CN_SKILLS[idx], '🐂', 'lightning', CN_ART[idx]);
+}
+
+const KT_SKILLS = ['Vũ Phiến', 'Thất Sắc Hà', 'Khai Bình', 'Thần Quang'];
+function khongTuocDemoSkill(e, tok, idx, foes) {
+  if (!KT_SKILLS[idx]) return;
+  return castBeastArt(e, tok, idx, foes, 'khongTuoc', KT_SKILLS[idx], '🦚', 'feather', [4800, []]);
 }
 
 const BOSS_SKILLS = {
@@ -13974,198 +13913,8 @@ const TT_FEED_DEF = Object.assign({}, TT_FEED);
 cfgOnApply(() => { Object.assign(TT_FEED, TT_FEED_DEF); const o = cfgGet('misc.ttFeed', {}) || {}; Object.keys(TT_FEED_DEF).forEach(k => { const v = Number(o[k]); if (isFinite(v) && v >= 0) TT_FEED[k] = v; }); });   // EXP mỗi món cho thần thú ăn — admin chỉnh: misc.ttFeed
 const TT_SLUG = { 'Kỳ Lân': 'ky-lan', 'Xích Vũ': 'xich-vu', 'Tiên Lộc': 'tien-loc', 'Long Quy': 'long-quy', 'Báo Tuyết': 'bao-tuyet', 'Hắc Điêu': 'hac-dieu', 'Cuồng Ngưu': 'cuong-nguu', 'Lân Sư': 'lan-su', 'Khổng Tước': 'khong-tuoc', 'Cửu Vỹ Hồ': 'cuu-vi-ho', 'Hỏa Kỳ Lân': 'hoa-ky-lan', 'Kim Sư': 'kim-su', 'Thiên Lân': 'thien-lan' };
 // Dáng đứng của Thần Thú đồng hành dùng ảnh tĩnh. Boss Bang giữ hoạt ảnh riêng.
-const TT_STATIC = new Set(['ky-lan', 'tien-loc', 'long-quy', 'bao-tuyet', 'hac-dieu']);
+const TT_STATIC = new Set(['ky-lan', 'tien-loc', 'bao-tuyet', 'hac-dieu']);
 const TT_BOSS_ANIM = new Set(['ky-lan', 'tien-loc', 'bao-tuyet', 'hac-dieu']);
-/* === THẦN THÚ: HOẠT HÌNH BẰNG RIG XƯƠNG (JSON) thay cho chuỗi ảnh — dùng cho MỌI thần thú ===
-   Mỗi thần thú 1 file rig đặt ở giao-dien/bang-hoi/thanthu/rig/<slug>.js (slug theo TT_SLUG: bao-tuyet, long-quy, ky-lan, tien-loc...).
-   File .js tạo từ JSON xuất ra của trình dựng "bone-rig-2.5d" bằng công cụ rig-to-js.html (mở thẳng file, không cần cài gì), nội dung: (window.TT_RIGS = window.TT_RIGS || {})['<slug>'] = {...JSON...};
-   Game tự nạp file đó bằng thẻ <script> (chạy được cả khi mở game bằng file://). Nếu mở qua host (http/https) mà không có .js thì thử tải <slug>.json. Thần thú nào chưa có rig → dùng chuỗi ảnh / ảnh tĩnh như cũ.
-   • Layer có mesh = lưới tam giác bị xương kéo (skinning); layer không mesh (bind null) vẽ tĩnh. Thứ tự vẽ = thứ tự trong JSON.
-   • Mỗi xương lắc theo pose.swing: góc = offset + amp × sin(speed × t + phase) (đảo dấu phần lắc nếu reverse) — đơn vị độ, t tính bằng giây.
-   • Mỗi thần thú dựng 1 lần/khung hình vào canvas chung, rồi chép sang mọi <canvas data-rig> đang hiện (thẻ, danh sách, sân đấu, boss…).
-   Chỉnh nhanh: TT_RIG_ON (tắt hết) • TT_RIG_SPEED (nhân tốc độ lắc: 0.5 chậm một nửa, 2 nhanh gấp đôi) • TT_RIG_FPS • TT_RIG_VER (tăng khi thay file rig mới để trình duyệt tải lại). Hướng mặt vẫn theo TT_FACE_LEFT. */
-const TT_RIG_ON = true, TT_RIG_DIR = 'giao-dien/bang-hoi/thanthu/rig/', TT_RIG_VER = 1, TT_RIG_FPS = 30, TT_RIG_SPEED = 1;
-const TT_RIG_PATH = {};   // slug → đường dẫn file rig (không đuôi) cho rig KHÔNG nằm trong TT_RIG_DIR: rig của tướng (khai ở HERO_RIG, hero-seq.js)
-const TT_RIG_ALIAS = {};   // slug → các khoá thay thế trong window.TT_RIGS
-try { Object.keys(HERO_RIG).forEach(id => { TT_RIG_PATH[HERO_RIG[id].slug] = HERO_RIG[id].path; TT_RIG_ALIAS[HERO_RIG[id].slug] = HERO_RIG[id].alias || []; }); } catch (e) {}
-const ttRigs = {}, ttRigLoop = { raf: 0, empty: 0 };   // ttRigs[slug] = { st: 1 đang tải • 2 sẵn sàng • 3 lỗi/không có, last, b, L, box, S, master, mctx }
-const ttRigDeg = Math.PI / 180;
-function ttRigShape(shape, x) {
-  const s = Math.sin(x);
-  if (shape === 'tri' || shape === 'triangle') return Math.asin(s) * 2 / Math.PI;
-  if (shape === 'square') return s >= 0 ? 1 : -1;
-  if (shape === 'saw') return ((x / (2 * Math.PI)) % 1 + 1) % 1 * 2 - 1;
-  return s;   // 'sin' (mặc định)
-}
-// Ma trận xương: [a,b,c,d,e,f] (kiểu canvas). rot tính theo độ.
-function ttRigMul(p, m) { return [p[0] * m[0] + p[2] * m[1], p[1] * m[0] + p[3] * m[1], p[0] * m[2] + p[2] * m[3], p[1] * m[2] + p[3] * m[3], p[0] * m[4] + p[2] * m[5] + p[4], p[1] * m[4] + p[3] * m[5] + p[5]]; }
-function ttRigLocal(x, y, deg) { const c = Math.cos(deg * ttRigDeg), s = Math.sin(deg * ttRigDeg); return [c, s, -s, c, x, y]; }
-function ttRigInv(m) { const det = m[0] * m[3] - m[1] * m[2]; return [m[3] / det, -m[1] / det, -m[2] / det, m[0] / det, (m[2] * m[5] - m[3] * m[4]) / det, (m[1] * m[4] - m[0] * m[5]) / det]; }
-// Tư thế xương tại thời điểm t (giây): trả về mảng ma trận thế giới theo chỉ số xương. t = null → tư thế gốc (không lắc)
-function ttRigPose(R, t) {
-  const W = new Array(R.bones.length);
-  R.bones.forEach((b, i) => {
-    const p = (R.pose && R.pose[i]) || {}, sw = p.swing;
-    let rot = b.rotation || 0, px = 0, py = 0;
-    if (t !== null) {
-      rot += p.rotation || 0; px = p.x || 0; py = p.y || 0;
-      if (sw && sw.enabled) rot += (sw.offset || 0) + (sw.reverse ? -1 : 1) * (sw.amp || 0) * ttRigShape(sw.shape, (sw.speed || 0) * TT_RIG_SPEED * (R.spdMul || 1) * t + (sw.phase || 0) * ttRigDeg);
-    }
-    const loc = ttRigLocal(b.x + px, b.y + py, rot), par = b.parent == null ? null : R.idx[b.parent];
-    W[i] = par == null ? loc : ttRigMul(W[par], loc);
-  });
-  return W;
-}
-function ttRigSkin(m, v, W) {
-  let x = 0, y = 0; const inf = m.inf[v];
-  if (!inf.length) return [m.v[v * 2], m.v[v * 2 + 1]];
-  for (let k = 0; k < inf.length; k++) { const [bi, w, bx, by] = inf[k], M = W[bi]; x += w * (M[0] * bx + M[2] * by + M[4]); y += w * (M[1] * bx + M[3] * by + M[5]); }
-  return [x, y];
-}
-// Lấy dữ liệu rig của 1 thần thú: window.TT_RIGS[slug] (nạp bằng <script>) → không có và đang chạy qua host thì tải <slug>.json
-function ttRigData(sl) {
-  const D = (window.TT_RIGS = window.TT_RIGS || {});
-  const al = [sl].concat(TT_RIG_ALIAS[sl] || []), pick = () => { for (const k of al) if (D[k]) return D[k]; return null; };
-  if (pick()) return Promise.resolve(pick());
-  const q = '?v=' + TT_RIG_VER, bases = [].concat(TT_RIG_PATH[sl] || (TT_RIG_DIR + sl));
-  const one = base => new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = base + '.js' + q;
-    s.onload = () => { const r = pick(); r ? ok(r) : no(new Error('file ' + base + '.js nạp được nhưng KHÔNG gán window.TT_RIGS["' + sl + '"] (các khoá có trong file: ' + Object.keys(D).join(', ') + ')')); };
-    s.onerror = () => { s.remove(); no(new Error('không có ' + base + '.js')); };
-    document.head.appendChild(s);
-  }).catch(e => (location.protocol === 'file:' || typeof fetch !== 'function') ? Promise.reject(e) : fetch(base + '.json' + q).then(r => { if (!r.ok) throw e; return r.json(); }));
-  let p = Promise.reject(new Error('không có đường dẫn rig'));
-  bases.forEach(b => { p = p.catch(() => one(b)); });   // thử lần lượt từng đường dẫn, cái nào nạp được thì dùng
-  return p;
-}
-function ttRigLoad(sl) {
-  if (ttRigs[sl]) return; const st = ttRigs[sl] = { st: 1, last: 0 };
-  ttRigData(sl).then(R => {
-    if (!R || !Array.isArray(R.bones) || !Array.isArray(R.layers)) throw new Error('rig sai định dạng');
-    R.idx = {}; R.bones.forEach((b, i) => { R.idx[b.name] = i; });
-    try { const hc = Object.keys(HERO_RIG).map(k => HERO_RIG[k]).find(c => c.slug === sl); R.spdMul = (hc && hc.speed) || 1; } catch (e) { R.spdMul = 1; }   // speed riêng từng rig tướng (HERO_RIG), mặc định 1
-    const rest = ttRigPose(R, null), inv = rest.map(ttRigInv), imgs = new Map(), loads = [];
-    const L = R.layers.map(l => {
-      const o = { l, vis: l.visible !== false, img: null, mesh: null };
-      if (l.data) { let im = imgs.get(l.data); if (!im) { im = new Image(); imgs.set(l.data, im); loads.push(new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('ảnh rig lỗi')); })); im.src = l.data; } o.img = im; }
-      const m = l.mesh;
-      if (m && m.vertices && m.weights) {   // gắn mỗi đỉnh với các xương ảnh hưởng: toạ độ đỉnh trong hệ xương lúc nghỉ (bind)
-        const n = m.vertices.length / 2, inf = new Array(n);
-        for (let v = 0; v < n; v++) {
-          const x = m.vertices[v * 2], y = m.vertices[v * 2 + 1];
-          inf[v] = (m.weights[v] || []).map(([bi, w]) => { const iv = inv[bi]; return [bi, w, iv[0] * x + iv[2] * y + iv[4], iv[1] * x + iv[3] * y + iv[5]]; });
-        }
-        o.mesh = { n, inf, uv: m.uvs, tri: m.triangles, v: m.vertices };
-      }
-      return o;
-    });
-    return Promise.all(loads).then(() => {
-      // Khung cắt: gộp vùng có màu của mọi layer trong nhiều tư thế lắc (quét 24 giây) để thần thú không bị cắt khi lắc
-      const al = new Map(), alpha = img => { let a = al.get(img); if (!a) { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); a = { w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data }; al.set(img, a); } return a; };
-      const solid = (o, u, v) => {   // điểm (u,v) trên ảnh có pixel đặc không (lưới thưa)
-        const a = alpha(o.img), px = Math.round(u * a.w), py = Math.round(v * a.h);
-        for (let y = Math.max(0, py - 4); y <= Math.min(a.h - 1, py + 4); y += 2) for (let x = Math.max(0, px - 4); x <= Math.min(a.w - 1, px + 4); x += 2) if (a.d[(y * a.w + x) * 4 + 3] > 40) return true;
-        return false;
-      };
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      const add = (x, y) => { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
-      L.forEach(o => {
-        if (!o.vis || !o.img) return;
-        if (!o.mesh) {   // layer tĩnh: lấy khung chữ nhật của vùng có màu
-          const l = o.l, a = alpha(o.img); let ax0 = a.w, ay0 = a.h, ax1 = -1, ay1 = -1;
-          for (let y = 0; y < a.h; y++) for (let x = 0; x < a.w; x++) if (a.d[(y * a.w + x) * 4 + 3] > 40) { if (x < ax0) ax0 = x; if (x > ax1) ax1 = x; if (y < ay0) ay0 = y; if (y > ay1) ay1 = y; }
-          if (ax1 >= 0) { const sx = (l.width || a.w) / a.w, sy = (l.height || a.h) / a.h; add(l.x + ax0 * sx, l.y + ay0 * sy); add(l.x + (ax1 + 1) * sx, l.y + (ay1 + 1) * sy); }
-          return;
-        }
-        o.solid = Array.from(new Set(o.mesh.tri)).filter(v => solid(o, o.mesh.uv[v * 2], o.mesh.uv[v * 2 + 1]));
-      });
-      for (let t = 0; t < 24; t += 0.2) {
-        const W = ttRigPose(R, t);
-        L.forEach(o => { if (!o.vis || !o.mesh || !o.solid) return; o.solid.forEach(v => { const p = ttRigSkin(o.mesh, v, W); add(p[0], p[1]); }); });
-      }
-      if (x1 < x0) throw new Error('rig rỗng');
-      const pad = 3; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
-      const bw = x1 - x0, bh = y1 - y0, S = Math.max(1, Math.min(2.5, 320 / Math.max(bw, bh)));
-      const mc = document.createElement('canvas'); mc.width = Math.ceil(bw * S); mc.height = Math.ceil(bh * S);
-      Object.assign(st, { b: R, L, box: { x: x0, y: y0, w: bw, h: bh }, S, master: mc, mctx: mc.getContext('2d'), st: 2 });
-      ttRigKick();
-    });
-  }).catch(e => { console.warn('[ttRig] ' + sl + ': không dùng được rig → dùng ảnh cũ (' + (e && e.message || e) + ')'); st.st = 3; ttRigFallback(sl); });
-}
-// Vẽ 1 tư thế vào canvas chung của thần thú
-function ttRigRender(r, t) {
-  const g = r.mctx, B = r.box, S = r.S, W = ttRigPose(r.b, t);
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, r.master.width, r.master.height);
-  g.setTransform(S, 0, 0, S, -B.x * S, -B.y * S);
-  r.L.forEach(o => {
-    if (!o.vis || !o.img) return;
-    const im = o.img, iw = im.naturalWidth, ih = im.naturalHeight;
-    if (!o.mesh) { g.drawImage(im, o.l.x, o.l.y, o.l.width || iw, o.l.height || ih); return; }
-    const m = o.mesh, P = new Array(m.n);
-    for (let v = 0; v < m.n; v++) P[v] = ttRigSkin(m, v, W);
-    const tr = m.tri;
-    for (let i = 0; i < tr.length; i += 3) {
-      const a = tr[i], b = tr[i + 1], c = tr[i + 2], d0 = P[a], d1 = P[b], d2 = P[c];
-      const s0x = m.uv[a * 2] * iw, s0y = m.uv[a * 2 + 1] * ih, s1x = m.uv[b * 2] * iw, s1y = m.uv[b * 2 + 1] * ih, s2x = m.uv[c * 2] * iw, s2y = m.uv[c * 2 + 1] * ih;
-      const ux = s1x - s0x, uy = s1y - s0y, vx = s2x - s0x, vy = s2y - s0y, det = ux * vy - vx * uy; if (Math.abs(det) < 1e-9) continue;
-      const q1x = d1[0] - d0[0], q1y = d1[1] - d0[1], q2x = d2[0] - d0[0], q2y = d2[1] - d0[1];
-      const A = (q1x * vy - q2x * uy) / det, C = (q2x * ux - q1x * vx) / det, Bb = (q1y * vy - q2y * uy) / det, D = (q2y * ux - q1y * vx) / det;
-      const E = d0[0] - A * s0x - C * s0y, F = d0[1] - Bb * s0x - D * s0y;
-      const cx = (d0[0] + d1[0] + d2[0]) / 3, cy = (d0[1] + d1[1] + d2[1]) / 3, ex = 1.2;   // nở tam giác ~1.2 đơn vị để khỏi lộ khe giữa các mảnh
-      const grow = d => { const dx = d[0] - cx, dy = d[1] - cy, L = Math.hypot(dx, dy) || 1; return [d[0] + dx / L * ex, d[1] + dy / L * ex]; };
-      const e0 = grow(d0), e1 = grow(d1), e2 = grow(d2);
-      const bx0 = Math.max(0, Math.floor(Math.min(s0x, s1x, s2x)) - 1), by0 = Math.max(0, Math.floor(Math.min(s0y, s1y, s2y)) - 1);
-      const bx1 = Math.min(iw, Math.ceil(Math.max(s0x, s1x, s2x)) + 1), by1 = Math.min(ih, Math.ceil(Math.max(s0y, s1y, s2y)) + 1);
-      g.save(); g.beginPath(); g.moveTo(e0[0], e0[1]); g.lineTo(e1[0], e1[1]); g.lineTo(e2[0], e2[1]); g.closePath(); g.clip();
-      g.transform(A, Bb, C, D, E, F); g.drawImage(im, bx0, by0, bx1 - bx0, by1 - by0, bx0, by0, bx1 - bx0, by1 - by0); g.restore();
-    }
-  });
-}
-function ttRigFrame(now) {
-  ttRigLoop.raf = 0;
-  if (document.hidden) return;
-  if (ttRigLoop.scanAt != null && now - ttRigLoop.scanAt < 1000 / TT_RIG_FPS - 3) {
-    ttRigLoop.raf = requestAnimationFrame(ttRigFrame); return;
-  }
-  ttRigLoop.scanAt = now;
-  const cs = document.querySelectorAll('canvas[data-rig]');
-  if (!cs.length) { if (++ttRigLoop.empty > 45) return; ttRigLoop.raf = requestAnimationFrame(ttRigFrame); return; }   // hết thẻ nào dùng thì nghỉ sau ~1,5 giây
-  ttRigLoop.empty = 0;
-  if (!document.hidden) {
-    const by = {};
-    cs.forEach(c => { if (c.parentElement?.style.visibility === 'hidden' || c.style.visibility === 'hidden') return; if (c.offsetParent !== null || c.getClientRects().length) (by[c.dataset.rig] = by[c.dataset.rig] || []).push(c); });
-    Object.keys(by).forEach(sl => {
-      const r = ttRigs[sl]; if (!r || r.st !== 2 || now - r.last < 1000 / TT_RIG_FPS - 3) return;
-      r.last = now; ttRigRender(r, now / 1000);
-      const mw = r.master.width, mh = r.master.height;
-      by[sl].forEach(c => { if (c.width !== mw || c.height !== mh) { c.width = mw; c.height = mh; } const g = c.getContext('2d'); g.clearRect(0, 0, mw, mh); g.drawImage(r.master, 0, 0); if (c.dataset.rigPlaceholder) { c.style.background = 'none'; delete c.dataset.rigPlaceholder; } });
-    });
-  }
-  ttRigLoop.raf = requestAnimationFrame(ttRigFrame);
-}
-function ttRigKick() { ttRigLoop.empty = 0; if (!document.hidden && !ttRigLoop.raf) ttRigLoop.raf = requestAnimationFrame(ttRigFrame); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if(ttRigLoop.raf) cancelAnimationFrame(ttRigLoop.raf); ttRigLoop.raf = 0; } else if(document.querySelector('canvas[data-rig]')) ttRigKick(); });
-function ttRigFallback(sl) {   // thần thú này không có rig / rig lỗi: đổi mọi canvas đang có về ảnh chuỗi khung / ảnh tĩnh cũ
-  document.querySelectorAll('canvas[data-rig="' + sl + '"]').forEach(c => {
-    if (c.dataset.hero && c.dataset.rigPlaceholder) { delete c.dataset.rig; return; } // keep same canvas and static body; no overlay race
-    if (c.dataset.hero) {   // canvas của TƯỚNG: thay cả khung bằng dáng đứng chuỗi ảnh cũ (seqIdleHTMLSeq / seqAvatarSeqHTML)
-      try {
-        const id = +c.dataset.hero, box = c.parentElement, t = document.createElement('template');
-        if (box.classList.contains('hero-rig-av')) { const w = box.dataset.w; t.innerHTML = seqAvatarSeqHTML(id, isNaN(+w) ? w : +w, decodeURIComponent(box.dataset.ex || '')); }
-        else t.innerHTML = seqIdleHTMLSeq(id, (window.HEROES || []).find(x => x.id === id), box.dataset.side);
-        box.replaceWith(t.content);
-      } catch (e) { console.warn('[ttRig] không đổi lại được dáng đứng tướng', e); }
-      return;
-    }
-    const t = document.createElement('template'); t.innerHTML = ttImg(c.dataset.n, c.dataset.ct === '1'); const el = c.closest('.ct-wrap') || c; el.replaceWith(t.content); });
-}
-const ttRigUsable = sl => !!sl && TT_RIG_ON && !(ttRigs[sl] && ttRigs[sl].st === 3);
-function ttRigHTML(n, ct) {
-  const sl = TT_SLUG[n]; ttRigLoad(sl); ttRigKick();
-  const r = ttRigs[sl], mw = r && r.master ? r.master.width : 320, mh = r && r.master ? r.master.height : 280;
-  const cv = `<canvas class="tt-img tt-rig${ct ? ' ct' : ''}" data-rig="${sl}" data-n="${n}" data-ct="${ct ? 1 : 0}" width="${mw}" height="${mh}"></canvas>`;
-  return ct ? `<span class="ct-wrap">${cv}<i class="ct-crown">👑</i></span>` : cv;
-}
 function ttImgFail(el) { el.onerror = null; const b = TT_BEASTS.find(x => x[0] === el.alt), sp = document.createElement('span'); sp.className = 'tt-emo'; sp.textContent = b ? b[3] : '❔'; (el.replaceWith(sp)); }   // thiếu ảnh thần thú → hiện icon thay vì ảnh vỡ
 function ttImg(n, ct = false, animated = false) {
   const slug = TT_SLUG[n];
@@ -14177,10 +13926,7 @@ function ttImg(n, ct = false, animated = false) {
     : `<span class="tt-emo" aria-label="${n}">${beast?.[3] || '❔'}</span>`;
   return ct ? `<span class="ct-wrap">${art}<i class="ct-crown">👑</i></span>` : art;
 }
-function ttBossImg(n, ct) {
-  const slug = TT_SLUG[n];
-  return slug === 'long-quy' && ttRigUsable(slug) ? ttRigHTML(n, ct) : ttImg(n, ct, true);
-}
+function ttBossImg(n, ct) { return ttImg(n, ct, true); }
 const ttBeast = n => TT_BEASTS.find(b => b[0] === n);
 function ttSt() {
   const s = gdSt();

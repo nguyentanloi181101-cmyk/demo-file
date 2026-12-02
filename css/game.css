@@ -1850,8 +1850,6 @@
 .hero-card.hero-empty .he-txt{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:12px;color:#e5e7eb;text-shadow:0 1px 3px #000;opacity:.85}
 .bf-dmg.bf-stack{font-size:16px;top:auto;bottom:28px;display:flex;flex-direction:column;align-items:center;animation-duration:1s}
 
-/* Thần thú Báo Tuyết dùng canvas rig xương (JSON) thay chuỗi ảnh: không nhún nhảy CSS, co giãn như ảnh */
-.tt-img[data-rig]{animation:none;object-fit:contain}
 .pi-p canvas.tt-img{max-width:100%;max-height:100%;object-fit:contain}
 .bf-unit.bossu .bf-sprite canvas.tt-img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 
@@ -2130,3 +2128,12 @@
 #tt-slots .tt-sk > i{box-sizing:border-box;height:56px;display:grid;place-items:center;padding:4px;font-size:22px}
 #tt-slots .tt-pt-img{width:100%!important;height:100%!important;max-width:44px;max-height:44px;object-fit:contain}
 #tt-slots .tt-slot-name{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* The original slot still owns positioning, clipping, transforms and z-order. */
+#battle-overlay #battle-arena .hero-seq.hbn-frame-bank {
+  background-image: none !important;
+  animation: none !important;
+  filter: none;
+  will-change: auto;
+}
+#battle-overlay #battle-arena .bf-sprite:has(> .hbn-frame-bank) { filter: none; }

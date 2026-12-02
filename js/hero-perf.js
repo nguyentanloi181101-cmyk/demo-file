@@ -37,10 +37,10 @@ window.HBNPerf=(()=>{
    let resolve;const promise=new Promise(r=>resolve=r);const j={url,key,resolve,promise,priority,mode,epoch,started:false};jobs.set(key,j);queue.push(j);if(!defer)pump();return promise;
  }
  let preparation=null, label=null;
- function release(){window.releaseBattleFxPool?.();if(typeof SkillCutIn!=='undefined')SkillCutIn.release();epoch++;token=null;rosterKey=null;preparation=null;label?.remove();label=null;while(queue.length)queue.shift().resolve(false);for(const cancel of [...running])cancel();jobs.clear();}
+ function release(){window.HBNCanvas?.release();window.releaseBattleFxPool?.();if(typeof SkillCutIn!=='undefined')SkillCutIn.release();epoch++;token=null;rosterKey=null;preparation=null;label?.remove();label=null;while(queue.length)queue.shift().resolve(false);for(const cancel of [...running])cancel();jobs.clear();}
  function rosterUrls(){const units=[...waveUnits.heroes,...waveUnits.enemies];const ids=new Set(units.map(u=>u.id));const a=[];for(const id of ids)a.push(...urls(id));return a;}
  let rosterKey=null;
- function warmRoster(){try{if(document.getElementById('battle-overlay')?.style.display==='none')return;if(token!==battleToken){release();token=battleToken;}const k=JSON.stringify([battleToken,...waveUnits.heroes.map(u=>u.id),'enemy',...waveUnits.enemies.map(u=>u.id)]);if(k===rosterKey)return;for(const u of rosterUrls())enqueue(u,1,'decode',true);rosterKey=k;pump();}catch(e){}}
+ function warmRoster(){try{if(document.getElementById('battle-overlay')?.style.display==='none')return;if(token!==battleToken){release();token=battleToken;}const k=JSON.stringify([battleToken,...waveUnits.heroes.map(u=>u.id),'enemy',...waveUnits.enemies.map(u=>u.id)]);if(k===rosterKey)return;for(const u of rosterUrls())enqueue(u,1,'decode',true);rosterKey=k;window.HBNCanvas?.warmRoster(k,[...waveUnits.heroes,...waveUnits.enemies]);pump();}catch(e){}}
  async function ready(id,tok){if(tok!==battleToken)return;warmRoster();const wanted=urls(id);const p=wanted.map(url=>enqueue(url,0,'decode',true));pump();let timer;try{await Promise.race([Promise.all(p),new Promise(r=>{timer=setTimeout(r,60);})]);}finally{clearTimeout(timer);}}
  async function prepareBattle(tok, futureIds=[], futureBgs=[]){
    if(tok!==battleToken)return;warmRoster();const gen=epoch;
@@ -70,12 +70,10 @@ window.HBNPerf=(()=>{
      else await Promise.all([timeout(2000), ready]);
    }finally{if(label===el){el.remove();label=null;}}
  }
- // Canvas is opt-in until tested on target phones. CSS remains fallback and loop renderer.
- function canvasSprite(d,s,w,h){try{if(new URLSearchParams(location.search).get('canvas')!=='1' && localStorage.getItem('hbnCanvas')!=='1')return;}catch(e){return;}const show=d.show,loop=d.loop;const im=new Image();let frame=0,looping=false;const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w* Math.min(devicePixelRatio||1,2)));c.height=Math.max(1,Math.round(h*Math.min(devicePixelRatio||1,2)));c.style.cssText='width:100%;height:100%;display:block;pointer-events:none';const ctx=c.getContext('2d');if(!ctx)return;function draw(){if(looping||!im.complete||!im.naturalWidth)return;try{ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(im,(s.grid?frame%(s.cols||4):frame)*s.cw,(s.grid?Math.floor(frame/(s.cols||4)):0)*s.ch,s.cw,s.ch,0,0,c.width,c.height);if(!c.parentNode)d.append(c);d.style.backgroundImage='none';}catch(e){}}im.onload=draw;im.src=s.src;d.show=i=>{looping=false;frame=Math.max(0,Math.min(s.n-1,Math.floor(Number(i)||0)));show(i);draw();};d.loop=ms=>{looping=true;c.remove();d.style.backgroundImage='url('+s.src+')';loop(ms);};}
  // Demo has its own exit function; release when its overlay is hidden as well.
  const overlay=document.getElementById('battle-overlay');
  if(overlay && typeof MutationObserver!=='undefined') new MutationObserver(()=>{if(overlay.style.display==='none' && token!==null) release();}).observe(overlay,{attributes:true,attributeFilter:['style']});
  window.addEventListener('battle-quality-change',pump);
  document.addEventListener('visibilitychange',pump);
- return {warmRoster,ready,release,canvasSprite,prepareBattle,stats:()=>({active,queued:queue.length,backgroundActive,known:jobs.size})};
+ return {warmRoster,ready,release,prepareBattle,stats:()=>({active,queued:queue.length,backgroundActive,known:jobs.size})};
 })();
