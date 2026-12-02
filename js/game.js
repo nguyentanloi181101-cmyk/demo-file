@@ -13096,34 +13096,12 @@ async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes, icon = '🦄') {
   if (tok !== battleToken || !target || !e.alive || !plans[idx]) return;
   const [duration, hits, color] = plans[idx];
   const K = bossFxKit(e, tok, target, 'lightning');
-  const { at, wait, snd, g, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, dealHit, dashDx, dashDy } = K;
+  const { at, wait, snd, g, raw, tx, ty, glow, sparks, dealHit } = K;
   try {
     floatText(e, icon + ' ' + KL_SKILLS[idx]);
     glow(color, duration, 20);
     snd.neigh();
-    if (idx === 0) {
-      // Lân Hỏa: lửa tụ dưới chân rồi phóng tới mục tiêu.
-      at(230, () => { sparks(ex, ey + 16, '#fdba74', 10, 86); g.ring(e.x, e.y + 4, color); snd.whoosh(); });
-      at(410, () => moveTo(dashDx, dashDy, 310, 'ease-in'));
-      at(950, () => moveTo(0, 0, 280, 'ease-out'));
-    } else if (idx === 1) {
-      // Thụy Lôi: màn mây tím và sét chụm tại mục tiêu.
-      dim(1050, .32);
-      at(230, () => playKyLanLightning(K.layer, g.W, g.H, tx, ty, tok));
-      at(535, () => { bolt(tx - 50, 0, tx, ty, 4, color); snd.thunder(); });
-    } else if (idx === 2) {
-      // Đạp Vân: năm đợt mây tản khi Kỳ Lân dậm chân.
-      moveTo(0, -33, 330, 'ease-out');
-      at(520, () => moveTo(0, 0, 245, 'ease-in'));
-      hits.forEach(ms => at(ms - 130, () => fxShock(K, tx, ty + 24, color)));
-    } else {
-      // Giáng Thế: hạ từ trên cao theo trụ sáng vàng.
-      dim(1850, .45);
-      moveTo((tx - ex) * .55, -110, 550, 'ease-out');
-      at(905, () => { moveTo(dashDx, dashDy, 225, 'ease-in'); snd.dive(); });
-      at(1130, () => { bolt(tx, 0, tx, ty, 9, color); flash('#fff7d6', .68, 380); snd.boom(); });
-      at(1430, () => moveTo(0, 0, 380, 'ease-out'));
-    }
+    playBeastArt('kyLan', idx, K, duration, e, tok);
     hits.forEach(ms => at(ms, () => {
       fxShock(K, tx, ty + 20, color);
       sparks(tx, ty, color, 10, idx === 3 ? 120 : 76);
