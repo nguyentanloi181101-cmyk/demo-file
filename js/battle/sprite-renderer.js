@@ -70,12 +70,14 @@ window.HBNCanvas = (() => {
       if (bank.closed) { frames?.forEach(frame => frame.close()); return; }
       if (unsupported) { disable(failed); return; }
       if (failed) {
+        bank.failed = true;
         warn(failed);
         bytes -= bank.bytes;
         bank.bytes = 0;
       } else {
         bank.frames = frames;
         bank.ready = true;
+        window.BattlePerfDiag?.event('bank baked ' + bank.s.src + ' ' + frames.length + ' frame');
         record('bake', { src: bank.s.src, w: bank.w, h: bank.h,
           ms: performance.now() - start, finishedAt: performance.now(), workerMs: ms, bytes: bank.bytes });
       }
@@ -411,7 +413,18 @@ window.HBNCanvas = (() => {
     });
   }
 
-  return { init, attachEl, warmRoster, release, active: () => enabled,
+  function diagnostics(since) {
+    const live = [...banks.values()];
+    return {
+      ready: live.filter(bank => bank.ready).length,
+      waiting: live.filter(bank => !bank.ready && !bank.failed).length,
+      failed: live.filter(bank => bank.failed).length,
+      frames: live.reduce((count, bank) => count + bank.frames.length, 0),
+      durations: measurements.renderSpans.filter(span => span.start >= since).map(span => span.duration)
+    };
+  }
+
+  return { init, attachEl, warmRoster, release, diagnostics, active: () => enabled,
     stats: () => ({ bytes, bitmapBytes: [...banks.values()].reduce((n, b) => n + b.frames.length * b.w * b.h * 4, 0),
       bake: measurements.bake.slice(), draw: measurements.draw.slice(), render: measurements.render.slice(), receive: measurements.receive.slice(), renderSpans: measurements.renderSpans.slice(), workerLimit }) };
 })();

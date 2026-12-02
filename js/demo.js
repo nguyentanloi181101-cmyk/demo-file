@@ -5,7 +5,8 @@
    Sau mỗi lần đánh / ulti cảnh tự dựng lại sạch (xóa buff / debuff) để xem lại nhiều lần.
    Riêng Thanh Y Tiên Tử: trước khi ulti, 2 đồng đội giả tự "gục" để thấy hiệu ứng hồi sinh. */
 (function () {
-  const beastNames = Object.keys(BOSS_SKILLS);
+  const demoBeastSkills = { ...BOSS_SKILLS, 'Khổng Tước': { names: KT_SKILLS, fn: khongTuocDemoSkill } };
+  const beastNames = Object.keys(demoBeastSkills);
   const D = { beast: false, idx: 0, enemySide: false, hero: null, allies: [], foes: [], busy: false, open: false, cpTier: null };
   const $ = id => document.getElementById(id);
   const demoPortrait = (h, lazy = false) => h.body
@@ -143,7 +144,7 @@
     const target = makeUnit(targetSide, '🪵', D.enemySide ? 24 : 76, 50, 1e9, 0, true, 'Cọc gỗ');
     D.allies = []; D.foes = [target];
     waveUnits = D.enemySide ? { heroes: D.foes, enemies: [D.hero] } : { heroes: [D.hero], enemies: D.foes };
-    skillRow.querySelectorAll("button").forEach((button, i) => { button.textContent = BOSS_SKILLS[name].names[i]; });
+    skillRow.querySelectorAll("button").forEach((button, i) => { button.textContent = demoBeastSkills[name].names[i]; });
     ctl.querySelector("[data-a=blast]").style.display = "none";
     $("dm-name").textContent = name;
     $("dm-idx").textContent = (D.idx + 1) + "/" + beastNames.length;
@@ -187,7 +188,7 @@
     const tok = battleToken, u = D.hero;
     try {
       if (D.beast) {
-        if (Number.isInteger(kind)) await BOSS_SKILLS[beastNames[D.idx]].fn(u, tok, kind, D.foes);
+        if (Number.isInteger(kind)) await demoBeastSkills[beastNames[D.idx]].fn(u, tok, kind, D.foes);
         else {
           await attack(u, D.foes, 1, u.atk, tok);
           if (tok === battleToken) await sleep(250);

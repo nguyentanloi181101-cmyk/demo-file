@@ -4723,6 +4723,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
       u.qRepeat = false; u.qKeep = false; ultTimeScale = 1;
       ultCastSpeed = previousSpeed ?? battleSlow;
       u.el.classList.add('bf-casting-ult');
+      window.BattlePerfDiag?.event('ult start ' + u.side + ' #' + u.id);
       try {
         if (!wasCasting && !battleFast && !u.isSoldier && typeof SkillCutIn !== 'undefined') {
           const hero = heroById(u.id);
@@ -4742,6 +4743,7 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
         if (tok === battleToken && u.alive) await ultimateOnce(u, tok);
       }
       finally {
+        window.BattlePerfDiag?.event('ult end ' + u.side + ' #' + u.id);
         if (!wasCasting) u.el.classList.remove('bf-casting-ult');
         ultCastSpeed = previousSpeed;
         ultTimeScale = oldScale; u.qRepeat = false; u.qKeep = false;
@@ -5539,6 +5541,7 @@ function createTornado3D({x=98,y=152,radius=48,period=8,particles=1800}={}) {
           tn.seek(el*3);                                                   // quay nhanh gấp 3 so với chu kỳ gốc 8 giây vì chiêu chỉ kéo dài ~2,5 giây
           ctx2.setTransform(1,0,0,1,0,0); ctx2.clearRect(0,0,cv.width,cv.height);
           ctx2.setTransform(DPR,0,0,DPR,0,0); tn.draw(ctx2);
+          window.BattlePerfDiag?.fx(cv, 'Lốc', particles);
           requestAnimationFrame(frame);
         };
         frame(); tor={cv};
@@ -5912,6 +5915,7 @@ function phamDaoSpin(box, made, tok, x, y, radius) {
       ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
       ctx.clearRect(-size / 2, -size / 2, size, size);
       drawPhamDaoSpin(ctx, radius, progress);
+      window.BattlePerfDiag?.fx(canvas, 'Phạm Dao', 0);
       if (progress < 1) requestAnimationFrame(frame);
       else resolve();
     }
@@ -8824,12 +8828,12 @@ function ltpFireFx(g, tok, be) {
     const f0 = Math.max(360, Math.min((spanX + 200) / .58, BH * 1.3)), RW = Math.round(f0 / .9), RH = Math.round(BH);
     const rcv = mkCv(RW, RH, cxp - RW / 2, feet - .76 * RH, 109);
     const rain = new FireRain3D(rcv, { count: low ? 45 : 100, seed: 2718 });
-    run(rcv, dt => rain.update(dt * 1.5));
+    run(rcv, dt => { window.BattlePerfDiag?.fx(rcv, 'Lục Tiểu Phụng/mưa', low ? 45 : 100); return rain.update(dt * 1.5); });
     // phượng hoàng lửa
     const PW = Math.round(Math.min(BW * 1.1, 760)), PH = Math.round(PW * .8);   // phượng to hơn
     const pcv = mkCv(PW, PH, Math.max(Math.min(0, BW - PW), Math.min(Math.max(0, BW - PW), cxp - PW / 2)), be.cy / 100 * BH - BH * .3 - PH * .53, 108);   // bay cao hơn đội địch
     const phx = new PhoenixFX(pcv);
-    run(pcv, dt => { phx.update(dt * 2.4); phx.draw(); return phx.time < phx.duration; });
+    run(pcv, dt => { phx.update(dt * 2.4); phx.draw(); window.BattlePerfDiag?.fx(pcv, 'Lục Tiểu Phụng/phượng', phx.particles.length); return phx.time < phx.duration; });
   } catch (e) {}
 }
 
@@ -9255,7 +9259,7 @@ async function tuyetDeUlt(u,tok) {
           cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
           if(el>=span){cv.remove();return;}
           cv.style.opacity=Math.max(0,Math.min(1,el/180,(span-el)/320));
-          cx.setTransform(DPR,0,0,DPR,0,0); sf.draw(cx); requestAnimationFrame(frame);
+          cx.setTransform(DPR,0,0,DPR,0,0); sf.draw(cx); window.BattlePerfDiag?.fx(cv, 'Tuyết Đế', low ? 45 : 110); requestAnimationFrame(frame);
         };
         frame();
       } catch(e) {}
@@ -12320,13 +12324,13 @@ function renderDienVo() {
 }
 /* ---- Bang Chiến / Boss ---- */
 const GD_BOSS = [   // [tên, bang cấp, icon, cách đánh, đặc điểm, [4 kỹ năng], tên Chí Tôn]
-  ['Kỳ Lân', 2, '🦄', 'Đơn công', 'Có kỹ năng choáng và miễn dịch', ['Dẫn Lôi', 'Thiết Mã', 'Mã Đề Tiễn', 'Tất Sát'], 'Thiên Lân'],
+  ['Kỳ Lân', 2, '🦄', 'Đơn công', 'Có kỹ năng choáng và miễn dịch', ['Lân Hỏa', 'Thụy Lôi', 'Đạp Vân', 'Giáng Thế'], 'Thiên Lân'],
   ['Xích Vũ', 3, '🦅', 'Đơn công', 'Có kỹ năng né tránh và miễn dịch', ['Hạc Minh', 'Nhàn Vân', 'Hạc Sí', 'Tất Sát'], 'Xích Tinh'],
   ['Tiên Lộc', 4, '🦌', 'Đơn công', 'Có kỹ năng trị liệu và miễn dịch', ['Tùng Lâm', 'Câu Hồn', 'Trường Xuân', 'Tất Sát'], 'Chí Tôn Tiên Lộc'],
   ['Long Quy', 5, '🐢', 'Đơn công', 'Có kỹ năng thôn phệ và miễn dịch', ['Quy Giáp', 'Phong Vân', 'Thôn Phệ', 'Tất Sát'], 'Kim Quy'],
-  ['Báo Tuyết', 7, '🐆', 'Chủ yếu là tấn công đơn', 'Quái vật này có đặc điểm nổi bật là rất xấu và rất mạnh', ['Băng Trảo', 'Tuyết Bão', 'Tàn Ảnh', 'Tất Sát'], 'Chí Tôn Báo Tuyết'],
-  ['Hắc Điêu', 8, '🦅', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Hắc Vũ Tiễn', 'Phong Cuồng', 'Ưng Trảo', 'Tất Sát'], 'Chí Tôn Hắc Điêu'],
-  ['Cuồng Ngưu', 9, '🐂', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Thiết Mã', 'Hạc Minh', 'Tất Sát', 'Mã Đề Tiễn'], 'Chí Tôn Cuồng Ngưu']];
+  ['Báo Tuyết', 7, '🐆', 'Chủ yếu là tấn công đơn', 'Quái vật này có đặc điểm nổi bật là rất xấu và rất mạnh', ['Tuyết Ảnh', 'Tuyết Bão', 'Hàn Băng', 'Tuyết Vương'], 'Chí Tôn Báo Tuyết'],
+  ['Hắc Điêu', 8, '🦅', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Hắc Vũ', 'Phong Cuồng', 'Điêu Ảnh', 'Hắc Điêu'], 'Chí Tôn Hắc Điêu'],
+  ['Cuồng Ngưu', 9, '🐂', 'Đơn công', 'Thực lực vượt trội so với BOSS thường', ['Địa Thích', 'Ngưu Hống', 'Phi Thạch', 'Cuồng Huyết'], 'Chí Tôn Cuồng Ngưu']];
 const GD_BOSS_LV_DEF = GD_BOSS.map(b => b[1]);
 cfgOnApply(() => {
   Object.keys(G2_DEF).forEach(k => { G2[k] = cfgNum('guild2.' + k, G2_DEF[k]); });
@@ -13085,92 +13089,71 @@ function playKyLanLightning(layer, width, height, x, y, tok) {
 }
 
 const KL_SKILLS = GD_BOSS.find(boss => boss[0] === 'Kỳ Lân')[5];
-async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes, icon = '⚡') {
-  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'lightning'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, base, layer, animate } = K;
+async function kyLanSkill(e, tok, idx, foes = waveUnits.heroes, icon = '🦄') {
+  const target = pickTarget(foes);
+  const plans = [[1500, [750], '#fb923c'], [1180, [560], '#a5b4fc'],
+    [1720, [860, 1010, 1160, 1310, 1460], '#bae6fd'], [2000, [1130], '#fde68a']];
+  if (tok !== battleToken || !target || !e.alive || !plans[idx]) return;
+  const [duration, hits, color] = plans[idx];
+  const K = bossFxKit(e, tok, target, 'lightning');
+  const { at, wait, snd, g, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, bolt, dealHit, dashDx, dashDy } = K;
   try {
     floatText(e, icon + ' ' + KL_SKILLS[idx]);
-    if (idx === 0) {   // ===== DẪN LÔI: mây giông + sét đánh trúng mục tiêu + choáng 1 hiệp =====
-      glow('#93c5fd', 900, 18); moveTo(0, -14, 280, 'ease-out'); snd.neigh(); snd.charge(.7); at(200, () => snd.gust(.8));
-      dim(1300, .5);
-      at(250, () => playKyLanLightning(layer, g.W, g.H, tx, ty, tok));
-      for (let i = 0; i < 3; i++) at(250 + i * 90, () => snd.zap());
-      at(280, () => moveTo(0, 0, 300, 'ease-in'));
-      at(750, () => {
-        snd.thunder(); snd.zap(); flash('#e0f2fe', .75, 320); g.ring(target.x, target.y, '#93c5fd'); g.shake();
-        sparks(tx, ty, '#bae6fd', 14, 90); if (dealHit(raw) && target.alive) stunEnemy(target, 1);
-      });
-      at(900, () => { g.ring(target.x, target.y, '#fde047'); snd.chime(); snd.ping(900); });
-      await wait(1500);
-    } else if (idx === 1) {   // ===== THIẾT MÃ: ép mình rồi phi nước đại húc mục tiêu =====
-      glow('#e2e8f0', 1100, 12); moveTo(14, 6, 300, 'ease-in-out', 'scale(.92)'); snd.neigh(); at(120, () => snd.hoof(2));
-      at(320, () => { moveTo(dashDx, dashDy, 230, 'cubic-bezier(.5,0,.9,.6)'); snd.hoof(6); snd.whoosh(); });
-      for (let k = 0; k < 6; k++) at(330 + k * 38, () => ghost('#cbd5e1'));
-      at(560, () => {
-        g.shake(); snd.thud(); snd.slash(); g.ring(target.x, target.y, '#e2e8f0'); sparks(tx, ty, '#f1f5f9', 12, 80); sparks(tx, ty, '#fde047', 6, 60); flash('#f8fafc', .4, 220); dealHit(raw);
-        if (target.el && target.alive) animate(target.el, [{ transform: base }, { transform: 'translate(calc(-50% - 14px),-50%)' }, { transform: base }], { duration: 220 });
-      });
-      at(780, () => moveTo(0, 0, 320, 'ease-in-out'));
-      await wait(1180);
-    } else if (idx === 2) {   // ===== MÃ ĐỀ TIỄN: lồng lên dậm móng, bắn 5 mũi tiễn móng ngựa =====
-      glow('#fde047', 1200, 16); moveTo(0, -22, 300, 'ease-out', 'rotate(-9deg)'); snd.neigh();
-      at(320, () => { moveTo(0, 0, 140, 'ease-in'); });
-      at(460, () => { g.shake(); snd.thud(); snd.hoof(3); g.ring(e.x, e.y + 6, '#fde047'); sparks(ex, ey + 30, '#fde047', 10, 60); });
-      const N = 5, ang = Math.atan2(ty - ey, tx - ex) * 180 / Math.PI;
-      for (let i = 0; i < N; i++) {
-        at(520 + i * 150, () => {
-          const jx = (Math.random() - .5) * 36, jy = (Math.random() - .5) * 36, a = document.createElement('div');
-          a.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:30px;height:30px;margin:-15px;box-sizing:border-box;clip-path:polygon(50% 0,65% 24%,82% 42%,91% 72%,100% 100%,57% 77%,50% 49%,43% 77%,0 100%,9% 72%,18% 42%,35% 24%);background:linear-gradient(105deg,#9a651f,#ffd978 35%,#fff4c7 53%,#f8b945 70%,#9a651f);transform:rotate(${ang + 90}deg)`;
-          layer.appendChild(a); snd.twang(); snd.whoosh();
-          const an = animate(a, [{ transform: `translate(0,0) rotate(${ang + 90}deg) scale(.6)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - ey + jy}px) rotate(${ang + 90}deg) scale(1.15)`, opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' });
-          an.onfinish = () => { a.remove(); };
-          at(340, () => { sparks(tx + jx, ty + jy, '#fde68a', 6, 50); g.ring(target.x, target.y, '#93c5fd'); snd.ping(1100 + i * 140); snd.thud(); dealHit(raw / N); });
-        });
-      }
-      await wait(520 + (N - 1) * 150 + 340 + 260);
-    } else {   // ===== TẤT SÁT: tụ lực (trời tối, hào quang) → lao tới chém chữ X =====
-      dim(2100, .6); glow('#fde047', 900, 26); snd.charge(.95); snd.drone(1.1); at(500, () => snd.neigh());
-      const aura = document.createElement('div'); aura.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:230px;height:230px;margin:-115px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.85),rgba(56,189,248,.55) 45%,transparent 70%)`;
-      layer.appendChild(aura); animate(aura, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(.9)', opacity: .9 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 950, easing: 'ease-out' });
-      for (let i = 0; i < 12; i++) at(i * 55, () => { const a = Math.random() * 6.283, r0 = 130 + Math.random() * 60, d = document.createElement('div'); d.style.cssText = `position:absolute;left:${ex}px;top:${ey}px;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fde047;box-shadow:0 0 10px #fde047`; layer.appendChild(d); animate(d, [{ transform: `translate(${Math.cos(a) * r0}px,${Math.sin(a) * r0}px)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(0,0)', opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = () => d.remove(); });
-      at(0, () => moveTo(10, 4, 800, 'ease-in-out', 'scale(.9)'));
-      at(950, () => { moveTo(dashDx, dashDy, 170, 'cubic-bezier(.6,0,.9,.5)'); snd.whoosh(); snd.hoof(4); });
-      for (let k = 0; k < 5; k++) at(960 + k * 30, () => ghost('#fde047'));
-      at(1130, () => {
-        flash('#ffffff', .85, 380); g.shake(); snd.boom(); snd.thunder(); snd.slash(); at(110, () => snd.slash()); at(300, () => snd.chime()); g.ring(target.x, target.y, '#fde047'); g.ring(target.x, target.y, '#38bdf8');
-        [45, -45].forEach(rot => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty}px;width:240px;height:7px;margin:-3px 0 0 -120px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,#fde047,transparent);box-shadow:0 0 16px #fde047,0 0 28px #38bdf8;transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .35 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 480, easing: 'ease-out' }).onfinish = () => s.remove(); });
-        sparks(tx, ty, '#fde047', 18, 120); sparks(tx, ty, '#e0f2fe', 12, 90); dealHit(raw);
-      });
-      at(1400, () => moveTo(0, 0, 380, 'ease-in-out'));
-      await wait(2000);
+    glow(color, duration, 20);
+    snd.neigh();
+    if (idx === 0) {
+      // Lân Hỏa: lửa tụ dưới chân rồi phóng tới mục tiêu.
+      at(230, () => { sparks(ex, ey + 16, '#fdba74', 10, 86); g.ring(e.x, e.y + 4, color); snd.whoosh(); });
+      at(410, () => moveTo(dashDx, dashDy, 310, 'ease-in'));
+      at(950, () => moveTo(0, 0, 280, 'ease-out'));
+    } else if (idx === 1) {
+      // Thụy Lôi: màn mây tím và sét chụm tại mục tiêu.
+      dim(1050, .32);
+      at(230, () => playKyLanLightning(K.layer, g.W, g.H, tx, ty, tok));
+      at(535, () => { bolt(tx - 50, 0, tx, ty, 4, color); snd.thunder(); });
+    } else if (idx === 2) {
+      // Đạp Vân: năm đợt mây tản khi Kỳ Lân dậm chân.
+      moveTo(0, -33, 330, 'ease-out');
+      at(520, () => moveTo(0, 0, 245, 'ease-in'));
+      hits.forEach(ms => at(ms - 130, () => fxShock(K, tx, ty + 24, color)));
+    } else {
+      // Giáng Thế: hạ từ trên cao theo trụ sáng vàng.
+      dim(1850, .45);
+      moveTo((tx - ex) * .55, -110, 550, 'ease-out');
+      at(905, () => { moveTo(dashDx, dashDy, 225, 'ease-in'); snd.dive(); });
+      at(1130, () => { bolt(tx, 0, tx, ty, 9, color); flash('#fff7d6', .68, 380); snd.boom(); });
+      at(1430, () => moveTo(0, 0, 380, 'ease-out'));
     }
-    if (tok !== battleToken) return;
-    dropDeadEffects(foes);
+    hits.forEach(ms => at(ms, () => {
+      fxShock(K, tx, ty + 20, color);
+      sparks(tx, ty, color, 10, idx === 3 ? 120 : 76);
+      g.ring(target.x, target.y, color);
+      g.shake(); snd.thud();
+      const landed = dealHit(raw / hits.length);
+      if (idx === 0 && landed && target.alive) stunEnemy(target, 1);
+    }));
+    await wait(duration);
+    if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
 /* === HẮC ĐIÊU (BOSS BANG): 4 KỸ NĂNG RIÊNG — Hắc Vũ Tiễn • Phong Cuồng • Ưng Trảo • Tất Sát ===
    Hắc Vũ Tiễn: loạt 6 lông vũ đen • Phong Cuồng: lốc xoáy trúng 3 nhịp • Ưng Trảo: bay vút lên rồi bổ xuống vuốt 3 đường • Tất Sát: tụ hắc khí trên cao rồi lao xuống nổ tung. */
 const HD_SKILLS = GD_BOSS.find(boss => boss[0] === 'Hắc Điêu')[5];
+const HD_ART = [[1510, [670, 790, 910, 1030, 1150, 1270]], null, [1320, [690]], [2150, [1330]]];
 async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
-  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'feather'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, feather, layer, animate } = K;
-  const PU = '#a78bfa', DK = '#1e1b4b';
-  const lift = parseFloat(getComputedStyle(e.el).getPropertyValue('--hac-dieu-lift')) || 0;
-  const flightY = ey - lift;
-  const diveY = dashDy + Math.max(0, lift - 18);
+  if (idx !== 1) {
+    const plan = HD_ART[idx];
+    if (!plan) return;
+    return castBeastArt(e, tok, idx > 1 ? idx - 1 : idx, foes, 'hacDieu', HD_SKILLS[idx], '🦅', 'feather', plan);
+  }
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, 'feather');
+  const { snd, g, at, wait, raw, tx, ty, moveTo, glow, dim, sparks, dealHit } = K;
   try {
     floatText(e, '🦅 ' + HD_SKILLS[idx]);
-    if (idx === 0) {   // ===== HẮC VŨ TIỄN: vỗ cánh, bắn 6 lông vũ đen =====
-      glow(PU, 1000, 14); moveTo(0, -10, 260, 'ease-out', 'scale(1.06)'); at(300, () => moveTo(0, 0, 200, 'ease-in')); snd.screech(); snd.flap(3);
-      const N = 6, ang = Math.atan2(ty - flightY, tx - ex) * 180 / Math.PI;
-      for (let i = 0; i < N; i++) at(330 + i * 120, () => {
-        const jx = (Math.random() - .5) * 40, jy = (Math.random() - .5) * 40, f = feather(ex, flightY, ang, 46, DK, PU); snd.feather();
-        animate(f, [{ transform: `translate(0,0) rotate(${ang}deg) scale(.7)`, opacity: .9 }, { transform: `translate(${tx - ex + jx}px,${ty - flightY + jy}px) rotate(${ang}deg) scale(1.1)`, opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.4,0,.8,.7)', fill: 'forwards' }).onfinish = () => f.remove();
-        at(340, () => { sparks(tx + jx, ty + jy, PU, 6, 50); g.ring(target.x, target.y, PU); snd.ping(700 + i * 90); snd.slash(); dealHit(raw / N); });
-      });
-      await wait(330 + (N - 1) * 120 + 340 + 240);
-    } else if (idx === 1) {   // ===== PHONG CUỒNG: vỗ cánh dữ dội, lốc xoáy trúng 3 nhịp =====
+   // ===== PHONG CUỒNG: vỗ cánh dữ dội, lốc xoáy trúng 3 nhịp =====
       glow('#c4b5fd', 1300, 16); moveTo(0, -16, 300, 'ease-out', 'scale(1.1)'); snd.screech(); snd.flap(6);
       dim(1500, .3);
       at(350, () => {
@@ -13180,35 +13163,7 @@ async function hacDieuSkill(e, tok, idx, foes = waveUnits.heroes) {
       [450, 750, 1050].forEach((ms, i) => at(ms, () => { snd.gust(.35); snd.thud(); snd.ping(1300 - i * 200); g.shake(); sparks(tx, ty, '#ddd6fe', 8, 70); fxShock(K, tx, ty + 30, '#a78bfa'); dealHit(raw / 3); }));
       at(600, () => moveTo(0, 0, 400, 'ease-in-out'));
       await wait(1500);
-    } else if (idx === 2) {   // ===== ƯNG TRẢO: bay vút lên rồi bổ xuống, vuốt 3 đường =====
-      glow('#fde047', 800, 12); moveTo(30, -170 + lift, 300, 'ease-out', 'scale(.9)'); snd.screech(); snd.whoosh();
-      for (let k = 0; k < 4; k++) at(60 + k * 60, () => ghost(PU));
-      at(500, () => { moveTo(dashDx, diveY, 190, 'cubic-bezier(.6,0,.9,.5)'); snd.dive(); });
-      for (let k = 0; k < 5; k++) at(510 + k * 35, () => ghost('#fde047'));
-      at(690, () => {
-        g.shake(); snd.thud(); snd.slash(); at(70, () => snd.slash()); at(140, () => snd.slash()); flash('#f5f3ff', .5, 240); sparks(tx, ty, '#fde047', 10, 80);
-        [-22, 0, 22].forEach((o, i) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + o}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,#fde047,transparent);box-shadow:0 0 12px #fde047;transform:rotate(-35deg)`; layer.appendChild(s); animate(s, [{ transform: 'rotate(-35deg) scaleX(0)', opacity: 1 }, { transform: 'rotate(-35deg) scaleX(1)', opacity: 1, offset: .4 }, { transform: 'rotate(-35deg) scaleX(1.05)', opacity: 0 }], { duration: 380, delay: i * 50 }).onfinish = () => s.remove(); });
-        dealHit(raw);
-      });
-      at(900, () => moveTo(0, 0, 380, 'ease-in-out'));
-      await wait(1320);
-    } else {   // ===== TẤT SÁT: tụ hắc khí trên cao → lao xuống nổ tung =====
-      dim(2200, .62); glow(PU, 1000, 26); moveTo((tx - ex) * .5, -190 + lift, 500, 'ease-out', 'scale(1.15)'); snd.flap(4); snd.charge(1.1); snd.drone(1.2); at(350, () => snd.screech());
-      const aura = document.createElement('div'); aura.style.cssText = `position:absolute;left:${(ex + tx) / 2}px;top:${ey - 190}px;width:240px;height:240px;margin:-120px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.85),rgba(30,27,75,.7) 50%,transparent 72%)`;
-      layer.appendChild(aura); animate(aura, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 1100, delay: 300, easing: 'ease-out' });
-      for (let i = 0; i < 14; i++) at(300 + i * 50, () => { const a = Math.random() * 360, r0 = 150, f = feather((ex + tx) / 2, ey - 190, a, 32, DK, PU); animate(f, [{ transform: `translate(${Math.cos(a * 0.01745) * r0}px,${Math.sin(a * 0.01745) * r0}px) rotate(${a}deg)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: `translate(0,0) rotate(${a + 200}deg)`, opacity: 0 }], { duration: 450, easing: 'ease-in' }).onfinish = () => f.remove(); });
-      at(1150, () => { moveTo(dashDx, diveY, 180, 'cubic-bezier(.6,0,.9,.5)'); snd.dive(); });
-      for (let k = 0; k < 5; k++) at(1160 + k * 30, () => ghost(PU));
-      at(1330, () => {
-        flash('#ffffff', .85, 420); g.shake(); snd.boom(); snd.screech(); snd.feather(); at(120, () => snd.gust(.7)); g.ring(target.x, target.y, PU); g.ring(target.x, target.y, '#fde047'); g.ring(target.x, target.y, '#1e1b4b');
-        for (let i = 0; i < 16; i++) { const a = i * 22.5, f = feather(tx, ty, a, 40, DK, PU); animate(f, [{ transform: `translate(0,0) rotate(${a}deg)`, opacity: 1 }, { transform: `translate(${Math.cos(a * 0.01745) * 130}px,${Math.sin(a * 0.01745) * 130}px) rotate(${a + 120}deg)`, opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => f.remove(); }
-        sparks(tx, ty, '#fde047', 14, 110); dealHit(raw);
-      });
-      at(1600, () => moveTo(0, 0, 420, 'ease-in-out'));
-      await wait(2150);
-    }
-    if (tok !== battleToken) return;
-    dropDeadEffects(foes);
+    if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
@@ -13332,58 +13287,26 @@ function startBaoTuyetWeather(tok, direction = -1) {
 }
 
 const BT_SKILLS = GD_BOSS.find(boss => boss[0] === 'Báo Tuyết')[5];
+const BT_ART = [[1150, [520]], null, [1820, [390, 690, 990, 1290]], [2200, [1330]]];
 async function baoTuyetSkill(e, tok, idx, foes = waveUnits.heroes) {
-  const target = pickTarget(foes); if (tok !== battleToken || !target || !e.alive) return;
-  const K = bossFxKit(e, tok, target, 'ice'), { snd, g, at, wait, raw, ex, ey, tx, ty, moveTo, glow, flash, dim, sparks, ghost, dealHit, dashDx, dashDy, layer, animate } = K;
+  if (idx !== 1) {
+    const plan = BT_ART[idx];
+    if (!plan) return;
+    return castBeastArt(e, tok, idx > 1 ? idx - 1 : idx, foes, 'baoTuyet', BT_SKILLS[idx], '🐆', 'ice', plan);
+  }
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, 'ice');
+  const { snd, g, at, wait, raw, tx, ty, moveTo, glow, dim, sparks, dealHit } = K;
   const IC = '#7dd3fc', IW = '#e0f2fe';
-  const claw = (dy, rot, delay) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${tx}px;top:${ty + dy}px;width:150px;height:6px;margin:-3px 0 0 -75px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,${IC},transparent);box-shadow:0 0 12px ${IC};transform:rotate(${rot}deg)`; layer.appendChild(s); animate(s, [{ transform: `rotate(${rot}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) scaleX(1)`, opacity: 1, offset: .4 }, { transform: `rotate(${rot}deg) scaleX(1.05)`, opacity: 0 }], { duration: 360, delay }).onfinish = () => s.remove(); };
   try {
     floatText(e, '🐆 ' + BT_SKILLS[idx]);
-    if (idx === 0) {   // ===== BĂNG TRẢO =====
-      glow(IC, 900, 14); snd.growl(); moveTo(12, 4, 280, 'ease-in-out', 'scale(.92)');
-      at(300, () => { moveTo(dashDx, dashDy, 200, 'cubic-bezier(.5,0,.9,.6)'); snd.whoosh(); });
-      for (let k = 0; k < 5; k++) at(310 + k * 36, () => ghost(IC));
-      at(520, () => {
-        g.shake(); flash(IW, .4, 220); g.ring(target.x, target.y, IC); sparks(tx, ty, IW, 12, 80); snd.thud(); snd.ice();
-        [-20, 0, 20].forEach((o, i) => { claw(o, -35, i * 60); at(i * 60, () => snd.slash()); });
-        dealHit(raw);
-      });
-      at(800, () => moveTo(0, 0, 320, 'ease-in-out'));
-      await wait(1150);
-    } else if (idx === 1) {   // ===== TUYẾT BÃO =====
+   // ===== TUYẾT BÃO =====
       glow(IW, 1400, 16); snd.growl(); dim(1700, .35); at(250, () => snd.wind(1.2));
       at(350, () => fxTornado(K, tx, ty + 34, { kind: 'snow', bands: 'streak', bodyA: .5, wobble: .05, ring: false, ambient: 50, puffs: 90, h: 250, rTop: 88, rBot: 9, dur: 1250, core: '#ffffff', mid: '#9fd8f5', edge: '#3a6f9a', debris: ['#ffffff', '#f0f9ff', '#dbeafe'] }));
       [650, 950, 1250].forEach(ms => at(ms, () => { g.shake(); sparks(tx, ty, IW, 8, 70); fxShock(K, tx, ty + 30, IC); snd.ice(); snd.chime(); dealHit(raw / 3); }));
       await wait(1700);
-    } else if (idx === 2) {   // ===== TÀN ẢNH: 4 cú lao liên tiếp =====
-      glow(IC, 1500, 12); snd.growl();
-      const offs = [[-30, -28], [40, 24], [-22, 36], [32, -30]];
-      offs.forEach((o, i) => {
-        const t0 = 250 + i * 300;
-        at(t0, () => { moveTo(dashDx + o[0], dashDy + o[1], 130, 'cubic-bezier(.5,0,.9,.6)'); snd.whoosh(); });
-        for (let k = 0; k < 3; k++) at(t0 + 10 + k * 35, () => ghost(i % 2 ? IW : IC));
-        at(t0 + 140, () => { g.shake(); sparks(tx, ty, IW, 8, 60); g.ring(target.x, target.y, IC); claw((i - 1.5) * 12, i % 2 ? 30 : -30, 0); snd.slash(); snd.thud(); dealHit(raw / 4); });
-      });
-      at(1480, () => moveTo(0, 0, 320, 'ease-in-out'));
-      await wait(1820);
-    } else {   // ===== TẤT SÁT: nhảy cao tụ băng, đáp xuống, gai băng trồi lên =====
-      dim(2300, .62); glow(IC, 1000, 26); snd.growl(); at(150, () => snd.wind(1.1)); moveTo((tx - ex) * .5, -190, 500, 'ease-out', 'scale(1.12)');
-      const cx = (ex + tx) / 2, cy = ey - 190;
-      const fr = document.createElement('div'); fr.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;width:220px;height:220px;margin:-110px;border-radius:50%;background:radial-gradient(circle,rgba(224,242,254,.9),rgba(56,189,248,.5) 45%,transparent 72%)`; layer.appendChild(fr);
-      animate(fr, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .5 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 1100, delay: 300, easing: 'ease-out' });
-      for (let i = 0; i < 10; i++) at(300 + i * 60, () => { const a = Math.random() * 6.283, d = document.createElement('div'); d.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;width:14px;height:22px;margin:-11px -7px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(180deg,#fff,${IC})`; layer.appendChild(d); animate(d, [{ transform: `translate(${Math.cos(a) * 140}px,${Math.sin(a) * 110}px)`, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'translate(0,0)', opacity: 0 }], { duration: 480, easing: 'ease-in' }).onfinish = () => d.remove(); if (i % 3 === 0) snd.chime(); });
-      at(1150, () => { moveTo(dashDx, dashDy, 180, 'cubic-bezier(.6,0,.9,.5)'); snd.whoosh(); });
-      for (let k = 0; k < 5; k++) at(1160 + k * 30, () => ghost(IW));
-      at(1330, () => {
-        flash('#ffffff', .85, 420); g.shake(); at(170, () => g.shake()); g.ring(target.x, target.y, IC); g.ring(target.x, target.y, IW); g.ring(target.x, target.y, '#0369a1'); snd.thud(); snd.ice(); at(90, () => snd.ice());
-        fxIceBurst(K, tx, ty + 26);
-        sparks(tx, ty, IW, 16, 110); sparks(tx, ty, IC, 10, 80); dealHit(raw);
-      });
-      at(1600, () => moveTo(0, 0, 420, 'ease-in-out'));
-      await wait(2200);
-    }
-    if (tok !== battleToken) return;
-    dropDeadEffects(foes);
+    if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
@@ -13745,7 +13668,7 @@ async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
   const { at, wait, snd, g, raw, ex, ey, tx, ty, glow, sparks, dealHit, animate } = K;
   const color = '#67e8f9';
   const play = (render, ms) => Promise.all([render(K, tok, ms), wait(ms)]);
-  const body = e.el.querySelector('.bf-sprite .tt-img, .bf-sprite .bf-emo');
+  const body = e.el.querySelector('.bf-sprite .tt-img, .bf-sprite .bf-emo, .bf-sprite .tt-emo');
   const direction = Math.sign(tx - ex) || 1;
   const pose = (duration, steps) => {
     if (!body || battleFast || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -13775,7 +13698,8 @@ async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
       pose(940, [[0, 0, 0, 0], [180, -8, 1, -6], [310, 19, -9, 9], [520, 8, -4, 4], [940, 0, 0, 0]]);
       snd.wind(1.8);
       [LQFX.windHit, LQFX.windHit + 350].forEach(ms => at(ms, () => { impact(); dealHit(raw / 2); }));
-      await play(LQFX.wind, 3200);
+      playBeastArt('longQuy', 0, K, 3200, e, tok);
+      await wait(3200);
     } else if (idx === 2) {   // Thôn Phệ: hố đen xoáy hút — hồi nửa lượng HP thực tế mục tiêu mất
       pose(3200, [[0, 0, 0, 0], [460, 9, -7, 6], [1950, 13, -5, 8], [2700, 17, -7, 9], [2800, -12, -2, -7], [3200, 0, 0, 0]]);
       snd.charge(1.6);
@@ -13784,21 +13708,50 @@ async function longQuySkill(e, tok, idx, foes = waveUnits.heroes) {
         impact();
         if (dealHit(raw * .85) && target.hp < before) heal(e, Math.round((before - target.hp) * .5));
       });
-      await play(LQFX.vortex, 3300);
+      playBeastArt('longQuy', 1, K, 3300, e, tok);
+      await wait(3300);
     } else {   // Tất Sát: rồng xanh lao tới
       pose(1150, [[0, 0, 0, 0], [310, -13, 5, -8], [430, 24, -11, 10], [690, 10, -3, 5], [1150, 0, 0, 0]]);
       snd.whoosh();
       at(LQFX.dragonHit, () => { impact(26); sparks(tx, ty, '#e2ffbb', 14, 100); dealHit(raw * 1.25); });
-      await play(LQFX.dragon, 3700);
+      playBeastArt('longQuy', 2, K, 3700, e, tok);
+      await wait(3700);
     }
     if (battleFast) await wait(idx === 3 ? 1650 : 1100);
     if (tok === battleToken) dropDeadEffects(foes);
   } finally { K.done(); }
 }
 
-function cuongNguuSkill(e, tok, idx, foes) {
-  if (idx === 1) return wingSkill(e, tok, 0, foes, '🐂');
-  return kyLanSkill(e, tok, [1, 0, 3, 2][idx], foes, '🐂');
+function playBeastArt(set, index, K, duration, caster, tok) {
+  window.BeastSkillArt?.play(set, index, K, seqT(duration), () => tok === battleToken && caster.alive);
+}
+
+async function castBeastArt(e, tok, index, foes, set, title, icon, theme, [duration, hits, multiplier = 1]) {
+  const target = pickTarget(foes);
+  if (tok !== battleToken || !target || !e.alive) return;
+  const K = bossFxKit(e, tok, target, theme);
+  try {
+    floatText(e, icon + ' ' + title);
+    playBeastArt(set, index, K, duration, e, tok);
+    hits.forEach(ms => K.at(ms, () => {
+      K.snd.thud();
+      K.dealHit(K.raw * multiplier / hits.length);
+    }));
+    await K.wait(duration);
+    if (tok === battleToken) dropDeadEffects(foes);
+  } finally { K.done(); }
+}
+
+const CN_ART = [[1180, [560]], [1120, [380, 680], .9], [2000, [1130]], [1720, [860, 1010, 1160, 1310, 1460]]];
+function cuongNguuSkill(e, tok, idx, foes = waveUnits.heroes) {
+  if (!CN_ART[idx]) return;
+  return castBeastArt(e, tok, idx, foes, 'cuongNguu', CN_SKILLS[idx], '🐂', 'lightning', CN_ART[idx]);
+}
+
+const KT_SKILLS = ['Vũ Phiến', 'Thất Sắc Hà', 'Khai Bình', 'Thần Quang'];
+function khongTuocDemoSkill(e, tok, idx, foes) {
+  if (!KT_SKILLS[idx]) return;
+  return castBeastArt(e, tok, idx, foes, 'khongTuoc', KT_SKILLS[idx], '🦚', 'feather', [4800, []]);
 }
 
 const BOSS_SKILLS = {
