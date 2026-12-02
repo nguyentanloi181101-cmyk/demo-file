@@ -2130,3 +2130,12 @@
 #tt-slots .tt-sk > i{box-sizing:border-box;height:56px;display:grid;place-items:center;padding:4px;font-size:22px}
 #tt-slots .tt-pt-img{width:100%!important;height:100%!important;max-width:44px;max-height:44px;object-fit:contain}
 #tt-slots .tt-slot-name{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* The original slot still owns positioning, clipping, transforms and z-order. */
+#battle-overlay #battle-arena .hero-seq.hbn-frame-bank {
+  background-image: none !important;
+  animation: none !important;
+  filter: none;
+  will-change: auto;
+}
+#battle-overlay #battle-arena .bf-sprite:has(> .hbn-frame-bank) { filter: none; }

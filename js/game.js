@@ -2185,6 +2185,7 @@ const danIcoHTML = (name, h) => { const k = name === 'Thần Đan' ? 'than' : na
 const SEQ = HERO_T.seq;
 // Dáng đứng trong trận: id tướng → { sheet, h = chiều cao hiển thị (px), ms = thời gian 1 vòng }
 const SEQ_IDLE = HERO_T.seqIdle;
+window.HBNCanvas?.init({ seq: SEQ, idle: SEQ_IDLE });
 
 
 // HOA MÃN LÂU (id 6): bộ ảnh mới trong heros/hoa-man-lau/ — hoa-man-lau-idle.webp (đứng yên) • hoa-man-lau-ult.webp (tung tuyệt kỹ); mỗi sheet 1 hàng 16 khung 315×311, quay mặt sang PHẢI
@@ -2264,10 +2265,11 @@ function seqIdleHTMLSeq(id, hb, side, depth = 1) {
   const h = s.staticFallback && HERO_RIG[id] ? HERO_RIG[id].h : Math.round(c.h * depth);
   const w = Math.round(h * s.cw / s.ch);
   const lift = h - Math.round(((hb && hb.bodyH) || 76) * depth) - Math.round((s.drop || 0) * h);
+  const cv = window.HBNCanvas?.active() && !s.staticFallback ? ' data-cvk="' + c.sheet + '" data-hid="' + id + '"' : '';
   if (s.grid) {
-    return '<div class="hero-seq" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + seqGridBackground(s) + ';animation:' + seqGridAnimation(s,c.ms) + '"></div>';
+    return '<div class="hero-seq"' + cv + ' style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + seqGridBackground(s) + ';animation:' + seqGridAnimation(s,c.ms) + '"></div>';
   }
-  return '<div class="hero-seq" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + (w * s.n) + 'px ' + h + 'px;--end:' + (-w * s.n) + 'px;--ms:' + c.ms + 'ms;animation:' + (s.staticFallback ? 'none' : 'seqRun ' + c.ms + 'ms steps(' + s.n + ') infinite') + '"></div>';
+  return '<div class="hero-seq"' + cv + ' style="width:' + w + 'px;height:' + h + 'px;margin:' + (-lift) + 'px 0 0 ' + (-w / 2) + 'px;' + (seqFlip(s, side) ? 'transform:scaleX(-1);' : '') + 'background-image:url(' + s.src + ');background-size:' + (w * s.n) + 'px ' + h + 'px;--end:' + (-w * s.n) + 'px;--ms:' + c.ms + 'ms;animation:' + (s.staticFallback ? 'none' : 'seqRun ' + c.ms + 'ms steps(' + s.n + ') infinite') + '"></div>';
 }
 // Phần tử hiển thị chuỗi khung, rộng w px. d.show(i) = dừng ở khung i; d.loop(ms) = lặp liên tục.
 function seqEl(s, w) {
@@ -2284,10 +2286,26 @@ function seqEl(s, w) {
     if (s.grid) { d.style.animation = seqGridAnimation(s,ms); return; }
     d.style.setProperty('--end', (-w * s.n) + 'px'); d.style.animation = 'seqRun ' + ms + 'ms steps(' + s.n + ') infinite';
   };
-  d.show(0); if(window.HBNPerf) HBNPerf.canvasSprite(d,s,w,h); return d;
+  d.show(0); window.HBNCanvas?.attachEl(d, s); return d;
 }
 // Phủ chuỗi khung lên tướng u (ẩn ảnh thân/dáng đứng trong lúc diễn, căn đáy giữa). end() trả lại như cũ.
 const seqHiddenIdle = new WeakMap();
+const seqOverlayDecodes = new Map();
+function seqDecodeOverlay(src) {
+  const pending = seqOverlayDecodes.get(src);
+  if (pending) return pending;
+  const image = new Image();
+  const ready = new Promise(resolve => {
+    image.onload = () => {
+      if (image.decode) image.decode().then(() => resolve(true), () => resolve(false));
+      else resolve(true);
+    };
+    image.onerror = () => resolve(false);
+    image.src = src;
+  }).finally(() => seqOverlayDecodes.delete(src));
+  seqOverlayDecodes.set(src, ready);
+  return ready;
+}
 function seqOverlay(u, s, w, create = seqEl) {
   const fitCast = create === seqEl && u.el.classList.contains('bf-casting-ult');
   const idleHeight = fitCast ? SEQ_IDLE[u.id]?.h || heroById(u.id)?.bodyH : 0;
@@ -2300,13 +2318,43 @@ function seqOverlay(u, s, w, create = seqEl) {
   }
   if (s.drop) d.style.bottom = (2 - Math.round(s.drop * parseFloat(d.style.height))) + 'px';
   if (seqFlip(s, u.side)) d.style.transform = 'translateX(-50%) scaleX(-1)';
+  if (create === seqEl) d.style.visibility = 'hidden';
   u.el.appendChild(d);
-  const hid = u.el.querySelectorAll('.hero-body, .hero-img, .bf-emo, .bf-sprite .hero-seq'); hid.forEach(b => {
-    let old = seqHiddenIdle.get(b); if (!old) { old = { count: 0, visibility: b.style.visibility, play: b.style.animationPlayState }; seqHiddenIdle.set(b, old); }
-    old.count++; b.style.visibility = 'hidden'; if (b.classList.contains('hero-seq')) b.style.animationPlayState = 'paused';
-  });
   let ended = false;
-  return { el: d, show: i => { if (!ended) d.show(i); }, end() { if (ended) return; ended = true; d.remove(); hid.forEach(b => { const old = seqHiddenIdle.get(b); if (!old || --old.count > 0) return; b.style.visibility = old.visibility; b.style.animationPlayState = old.play; seqHiddenIdle.delete(b); }); } };
+  let hiddenIdle = [];
+  const reveal = () => {
+    if (ended || !d.isConnected) return;
+    hiddenIdle = u.el.querySelectorAll('.hero-body, .hero-img, .bf-emo, .bf-sprite .hero-seq');
+    hiddenIdle.forEach(body => {
+      let old = seqHiddenIdle.get(body);
+      if (!old) {
+        old = { count: 0, visibility: body.style.visibility, play: body.style.animationPlayState };
+        seqHiddenIdle.set(body, old);
+      }
+      old.count++;
+      body.style.visibility = 'hidden';
+      if (body.classList.contains('hero-seq')) body.style.animationPlayState = 'paused';
+    });
+    if (create === seqEl) d.style.visibility = '';
+  };
+  if (create === seqEl) seqDecodeOverlay(s.src).then(ready => { if (ready) reveal(); });
+  else reveal();
+  return {
+    el: d,
+    show: i => { if (!ended) d.show(i); },
+    end() {
+      if (ended) return;
+      ended = true;
+      d.remove();
+      hiddenIdle.forEach(body => {
+        const old = seqHiddenIdle.get(body);
+        if (--old.count > 0) return;
+        body.style.visibility = old.visibility;
+        body.style.animationPlayState = old.play;
+        seqHiddenIdle.delete(body);
+      });
+    }
+  };
 }
 
 // ẢNH ĐẠI DIỆN ĐỘNG: dáng đứng (SEQ_IDLE) dùng làm người đại diện ở Tỷ Võ + thẻ tướng trang chủ. Kích thước theo % nên co giãn theo khung chứa.
@@ -4228,7 +4276,7 @@ function addAccExp(n) {
     const BF_ROLE_BADGE = { sup: '<svg viewBox="0 0 24 24"><rect x="10.6" y="0.8" width="2.8" height="3" rx="1" fill="#a16207"/><path d="M12 3.6c-1.5 0-2.5 1-2.5 2.3 0 .9.5 1.6 1.2 2-1.7.7-2.7 2.1-2.7 3.8 0 1.3.6 2.3 1.6 3-1.9.8-3.1 2.5-3.1 4.6 0 2.9 2.4 5.2 5.5 5.2s5.5-2.3 5.5-5.2c0-2.1-1.2-3.8-3.1-4.6 1-.7 1.6-1.7 1.6-3 0-1.7-1-3.1-2.7-3.8.7-.4 1.2-1.1 1.2-2 0-1.3-1-2.3-2.5-2.3z" fill="#f59e0b" stroke="#92400e" stroke-width="1"/><path d="M9.2 13.8h5.6" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="9.6" cy="18" rx="1.2" ry="2" fill="#fde68a" opacity=".7"/></svg>', heal: '🌿', atk: '🗡️', skill: '☯️', tank: '🛡️' };   // hỗ trợ/trị liệu = hồ lô • công kích = kiếm • kỹ năng = thái cực • thủ = khiên
     function applyRole(u) {
       const r = HERO_ROLE[u.id]; if (!r || !u.el) return;
-      u.el.dataset.role = r; u.el.style.setProperty('--rc', ROLE_COLOR[r]);
+      u.el.dataset.role = r; u.el.dataset.hid = u.id; u.el.style.setProperty('--rc', ROLE_COLOR[r]);
       const sp = u.el.querySelector('.bf-sprite'), hb = heroById(u.id);
       if (u.id === 7 && sp && typeof pdMountIdle === 'function') { pdMountIdle(u, sp, Math.round(PD_IDLE_H * HERO_SCALE * (HERO_SIZE_ADJ[7] || 1))); return; }   // Phạm Dao: dáng đứng yên bằng chuỗi 20 khung hòa mượt (heros/pham-dao/pham-dao.js)
       const directSize = SEQ[SEQ_IDLE[u.id]?.sheet]?.directBattleSize;
