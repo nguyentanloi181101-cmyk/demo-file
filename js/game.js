@@ -304,19 +304,22 @@ window.GP = (function () {
     slug: 'ngo-khong',
     name: 'Tôn Ngộ Không',
     emoji: '🐵',
-    body: 'ton-ngo-khong-body.webp?v=1',
+    body: 'portrait/1.png',
+    portrait: 'portrait/5.png',
     bodyH: 96,
     stats: { hp: 6500, atk: 750, spd: 125 },
     combat: { def: 300, dodge: 60, acc: 300, crit: 0, critDmg: 0, tough: 0, pierce: 0, block: 0 },
     tia: 1,
     role: 'skill',
     constants: { lv: 1, star: 1, border: 'orange', ultName: 'Đại Náo Thiên Cung' },
-    idle: { sheet: 'nkIdle', h: 130, ms: 1800 },
+    idle: { sheet: 'nkIdle', h: 145, ms: 800 },
+    attackSheet: 'nkUlt',
     ultFn: 'ngoKhongUlt',
     audio: 'ton-ngo-khong-ult.mp3?v=1',
     sprites: {
-      nkIdle: { src: 'ton-ngo-khong-body.webp?v=1', cw: 301, ch: 300, n: 1, staticFallback: true, displayH: 110 },
-      nkUlt:  { src: 'ton-ngo-khong-ult.webp?v=1',  cw: 307, ch: 256, n: 20 }    // chuỗi ulti: dùng cho 3 phân thân chạy qua địch
+      nkIdle: { src: 'idle/sheet.png', cw: 280, ch: 250, n: 8, drop: 0.09 },
+      nkUlt: { src: 'ult/sheet.png', cw: 620, ch: 377, n: 14, grid: true, drop: 0.20, matchIdleScale: true,
+        timing: [1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14] }
     },
     skillConfig: { NK_ATK_UP: 0.75, NK_ATK_TURNS: 1, NK_CLONES: 3, NK_HITS: 2, NK_MULT: 1.5, NK_STAFFS: 3, NK_STAFF_MULT: 2.5 }
   });
@@ -685,7 +688,7 @@ window.GP = (function () {
     const dy = bySlug('duong-tien'); if (dy) { if(dy.sprites?.dyIdle) Object.assign(dy.sprites.dyIdle,{cw:307,ch:256,n:20}); if(dy.sprites?.dyUlt) Object.assign(dy.sprites.dyUlt,{cw:350,ch:300,n:25}); }
     const hm = bySlug('hoa-man-lau'); if(hm && hm.sprites?.hmlFan) Object.assign(hm.sprites.hmlFan,{cw:1536,ch:1024,n:1});
   }
-  const T = { combat: {}, tia: {}, startProg: {}, border: {}, ultName: {}, role: {}, sound: {}, seq: {}, seqIdle: {}, skill: {}, ultFn: {} };
+  const T = { combat: {}, tia: {}, startProg: {}, border: {}, ultName: {}, role: {}, sound: {}, seq: {}, seqIdle: {}, seqAttack: {}, skill: {}, ultFn: {} };
   META.forEach(m => {
     const id = m.id;
     T.combat[id] = m.combat; T.tia[id] = 1; T.startProg[id] = { lv: m.constants.lv, star: m.constants.star };
@@ -693,6 +696,7 @@ window.GP = (function () {
     T.ultName[id] = m.constants.ultName; T.role[id] = m.role;
     if (m.audio) T.sound[id] = fix(m.slug, m.audio);
     if (m.idle) T.seqIdle[id] = m.idle;
+    if (m.attackSheet) T.seqAttack[id] = m.attackSheet;
     if (m.ultFn) T.ultFn[id] = m.ultFn;
     Object.keys(m.sprites || {}).forEach(k => { const s = Object.assign({}, m.sprites[k]); s.src = fix(m.slug, s.src); T.seq[k] = s; });
     Object.assign(T.skill, m.skillConfig || {});
@@ -701,7 +705,7 @@ window.GP = (function () {
   // HEROES: đúng các trường như bản cũ (roster.js)
   T.heroes = META.map(m => {
     const body = fix(m.slug, m.body);
-    const h = { id: m.id, name: m.name, emoji: m.emoji, img: body, body };
+    const h = { id: m.id, name: m.name, emoji: m.emoji, img: fix(m.slug, m.portrait) || body, body };
     if (m.bodyH) h.bodyH = m.bodyH;
     Object.assign(h, m.stats);
     const c = m.combat; h.def = c.def; h.dodge = c.dodge; h.acc = c.acc; h.crit = c.crit; h.critDmg = c.critDmg; h.tough = c.tough; h.pierce = c.pierce; h.block = c.block;
@@ -2256,6 +2260,20 @@ function seqEl(s, w) {
   };
   d.show(0); window.HBNCanvas?.attachEl(d, s); return d;
 }
+
+function seqMatchWidth(id, sheet) {
+  const idle = SEQ_IDLE[id];
+  return Math.round(idle.h * sheet.cw / SEQ[idle.sheet].ch);
+}
+
+// Mỗi mục trong timing ứng với một nhịp của WetFrames trong animation.json.
+function seqPlayTiming(sheet, duration, at, show) {
+  const timing = sheet.timing;
+  for (let i = 1; i < timing.length; i++) {
+    if (timing[i] !== timing[i - 1]) at(i * duration / timing.length, () => show(timing[i] - 1));
+  }
+}
+
 // Phủ chuỗi khung lên tướng u (ẩn ảnh thân/dáng đứng trong lúc diễn, căn đáy giữa). end() trả lại như cũ.
 const seqHiddenIdle = new WeakMap();
 const seqOverlayDecodes = new Map();
@@ -2277,10 +2295,10 @@ function seqDecodeOverlay(src) {
 function seqOverlay(u, s, w, create = seqEl) {
   const fitCast = create === seqEl && u.el.classList.contains('bf-casting-ult');
   const idleHeight = fitCast ? SEQ_IDLE[u.id]?.h || heroById(u.id)?.bodyH : 0;
-  const width = fitCast && idleHeight ? Math.min(w, Math.round(idleHeight * s.cw / s.ch)) : w;
+  const width = fitCast && idleHeight && !s.matchIdleScale ? Math.min(w, Math.round(idleHeight * s.cw / s.ch)) : w;
   const d = create(s, width);
   d.classList.add('seq-over');
-  if (fitCast) {
+  if (fitCast || s.matchIdleScale) {
     d.style.scale = u.el.style.getPropertyValue('--dep') || '1';
     d.style.transformOrigin = '50% 100%';
   }
@@ -4529,7 +4547,21 @@ cfgOnApply(applyFormationCfg);   // chạy ngay 1 lần + chạy lại mỗi khi
         playPooledBattleSound(u && u.id === 91763 ? "heros/tieu-long-nu/tieu-long-nu-atk.mp3" : u && u.id === 58372 ? "heros/dong-phuong-bat-bai/dong-phuong-bat-bai-atk.mp3" : u && u.id === 73649 ? "heros/duong-qua/duong-qua-atk.mp3" : NORMAL_ATK_SND, 0.9);
       } catch (e) {}
     }
-    const normalAttack = (u, foes, tok) => { playNormalAtk(u); return attack(u, foes, 1, u.atk, tok); };
+    async function normalAttack(u, foes, tok) {
+      playNormalAtk(u);
+      const sheet = SEQ[HERO_T.seqAttack[u.id]];
+      if (!sheet || battleFast) return attack(u, foes, 1, u.atk, tok);
+      const overlay = seqOverlay(u, sheet, seqMatchWidth(u.id, sheet));
+      const timers = [];
+      const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
+      seqPlayTiming(sheet, 380, at, overlay.show);
+      try {
+        return await attack(u, foes, 1, u.atk, tok);
+      } finally {
+        timers.forEach(clearTimeout);
+        overlay.end();
+      }
+    }
     // (Đã bỏ nhạc/âm mở màn khi vào trận.) stopBgm giữ lại làm hàm rỗng cho các nơi còn gọi.
     function stopBgm() {}
     function stopHeroSounds() { stopPooledBattleSounds(); Object.values(heroSnd).forEach(a => { try { a.pause(); a.removeAttribute('src'); a.load(); } catch(e){} }); }
@@ -6545,7 +6577,7 @@ const Implosion3D = (() => {
 /* ĐOÀN DỰ (id 12): tuyệt kỹ Lăng Ba Vi Bộ
    (tách từ index.html cũ — script) */
 
-    // Đoàn Dự – Lăng Ba Vi Bộ: tung chiêu (SEQ.ddCast) rồi 18 tàn ảnh (SEQ.ddRun) chạy rất nhanh từ đội ta sang đội địch; toàn đội 3 hiệp: +300% Né, +150% Tốc, hồi 300% Máu (của Đoàn Dự)
+    // Đoàn Dự tung chiêu rồi tạo các tàn ảnh lướt sang đội địch.
     function clearLB(u) {
       if (u.lbDodge) { u.dodge -= u.lbDodge; u.lbDodge = 0; }
       if (u.lbSpd) { u.spd -= u.lbSpd; u.lbSpd = 0; }
@@ -6574,26 +6606,25 @@ const Implosion3D = (() => {
       const ex = foes.length ? avg(foes, 'x') + dir * 6 : sx + dir * 40, ey = foes.length ? avg(foes, 'y') : sy;
       // Chỉ số buff tính theo Đoàn Dự (lúc ulti)
       const dodgeB = (u.dodge - (u.lbDodge || 0)) * LB_DODGE_MULT, spdB = (u.spd - (u.lbSpd || 0)) * LB_SPD_MULT, healAmt = Math.round(u.max * LB_HEAL_MULT);
-      const CAST_FR = 70, GW = 180, RUN_MS = 460;                                         // ms mỗi khung tung chiêu; rộng 1 tàn ảnh; thời gian 1 đạo chạy
-      const castW = Math.round(128 / SEQ.ddIdle.ch * SEQ.ddCast.cw);                      // cùng tỉ lệ người với dáng đứng (h = 128)
-      const cast = seqOverlay(u, SEQ.ddCast, castW);
+      const sheet = SEQ.ddCast, CAST_MS = 1120, RUN_MS = 460;
+      const castW = seqMatchWidth(u.id, sheet), GW = Math.round(castW * 0.8);
+      const cast = seqOverlay(u, sheet, castW);
       const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
       try {
         u.el.style.zIndex = 95;
-        // 1. Đứng tại chỗ vung kiếm, nước xoáy quanh người (16 khung)
-        for (let i = 0; i < SEQ.ddCast.n; i++) at(i * CAST_FR, () => cast.show(i));
-        at(SEQ.ddCast.n * CAST_FR, () => cast.end());
+        seqPlayTiming(sheet, CAST_MS, at, cast.show);
+        at(CAST_MS, () => cast.end());
         await sleep(560); if (tok !== battleToken) return;
-        // 2. 18 đạo tàn ảnh (chuỗi SEQ.ddRun, 17 khung) dồn dập chạy từ đội ta sang đội địch; mỗi bóng cách nhau 45ms
-        const GH = Math.round(GW * SEQ.ddRun.ch / SEQ.ddRun.cw);
+        // Mỗi tàn ảnh cách nhau 45 ms.
+        const GH = Math.round(GW * sheet.ch / sheet.cw);
         const runs = [];
         for (let i = 0; i < LB_GHOSTS; i++) {
           runs.push((async () => {
             await sleep(i * 45); if (tok !== battleToken) return;
             const g = document.createElement('div'); g.className = 'bf-lbghost'; g.style.width = GW + 'px'; g.style.height = GH + 'px';
-            const sc = seqEl(SEQ.ddRun, GW); if (dir < 0) sc.style.transform = 'scaleX(-1)';   // ảnh gốc nhìn sang phải; địch ulti thì lật lại
-            sc.style.setProperty('--end', (-GW * (SEQ.ddRun.n - 1)) + 'px');
-            sc.style.animation = 'seqRun ' + RUN_MS + 'ms steps(' + (SEQ.ddRun.n - 1) + ') forwards';
+            const sc = seqEl(sheet, GW);
+            if (seqFlip(sheet, dir > 0 ? 'hero' : 'enemy')) sc.style.transform = 'scaleX(-1)';
+            sc.loop(RUN_MS);
             g.appendChild(sc);
             const oy = (Math.random() - 0.5) * 26;
             g.style.left = sx + '%'; g.style.top = (sy + oy) + '%'; g.style.opacity = 0;
@@ -7680,7 +7711,7 @@ const ArcaneMissiles3D = (() => {
     }
 
 /* === trieu-man (tuyệt kỹ Triệu Mẫn) === */
-/* TRIỆU MẪN (id 19, tướng công kích): tung kiếm khí (SEQ.tmCast khung 0-6) → LAO QUA đội địch (khung 7-14) kéo theo TM_SWORDS thanh kiếm
+/* TRIỆU MẪN (id 19, tướng công kích): tung kiếm khí rồi lao qua đội địch, kéo theo TM_SWORDS thanh kiếm
    từ phía sau đội ta ào ạt bay thành TM_ROWS hàng ngang sang đội địch → đứng sau lưng địch thu thế (khung 15-24) → chạy về chỗ cũ.
    Sát thương: TM_HITS lần lên TOÀN địch (tổng HL × Công). TRƯỚC khi kiếm giáng: địch -TM_BLOCK_DOWN Đỡ đòn, đội ta +TM_BLOCK_UP Đỡ đòn (TM_TURNS hiệp).
    Tham số: heros/hero-data.js → skillConfig của Triệu Mẫn (hoặc admin → tab Chiêu thức). */
@@ -7691,14 +7722,12 @@ GP.add(TM_SWORD_IMG, 2);
   const TM_BLOCK_DOWN=cpParam(u,'TM_BLOCK_DOWN',window.TM_BLOCK_DOWN), TM_BLOCK_UP=cpParam(u,'TM_BLOCK_UP',window.TM_BLOCK_UP);
 
       const g = nt(u), { W, H, base, made } = g, es0 = g.es(), as0 = g.as(); if (!es0.length) return;
-      const S = SEQ.tmCast, I = SEQ.tmIdle, timers = [], oldZ = u.el.style.zIndex, dir = u.side === 'hero' ? 1 : -1;
+      const S = SEQ.tmCast, timers = [], oldZ = u.el.style.zIndex, dir = u.side === 'hero' ? 1 : -1;
       const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
       const nSw = Math.max(1, Math.floor(TM_SWORDS)), nRow = Math.max(1, Math.floor(TM_ROWS)), nHit = Math.max(1, Math.floor(TM_HITS));
       const per = u.atk * (u.sk || 1) / nHit;                       // tổng HL × Công chia đều cho các lần
       const bs = g.box0(as0.length ? as0 : [u]), be = g.box0(es0);
-      const idleH = (SEQ_IDLE[u.id] && SEQ_IDLE[u.id].h) || 120;
-      const castW = Math.round(idleH / I.ch * S.cw);                          // cùng tỉ lệ người với dáng đứng
-      const cast = seqOverlay(u, S, castW);
+      const cast = seqOverlay(u, S, seqMatchWidth(u.id, S));
       const setFace = back => { cast.el.style.transform = 'translateX(-50%)' + ((seqFlip(S, u.side) !== back) ? ' scaleX(-1)' : ''); };   // back = đang chạy ngược về
       const landX = dir > 0 ? Math.min(95, be.maxX + 8) : Math.max(5, be.minX - 8), landY = be.cy;
       const dx = (landX - u.x) * W / 100, dy = (landY - u.y) * H / 100;
@@ -7719,8 +7748,7 @@ GP.add(TM_SWORD_IMG, 2);
         u.el.style.zIndex = 99;
         u.el.animate([{ filter: 'drop-shadow(0 0 0 #c084fc)' }, { filter: 'drop-shadow(0 0 8px #c084fc)' }, { filter: 'drop-shadow(0 0 0 #c084fc)' }], { duration: Math.max(1, seqT(900)) });
         setFace(false);
-        // 1. Lấy đà tại chỗ (khung 0-6)
-        for (let i = 0; i < 7; i++) at(i * (WIND / 7), () => cast.show(i));
+        seqPlayTiming(S, WIND + DASH + 700, at, cast.show);
         // 2. Trước khi kiếm giáng: địch -Đỡ đòn, đội ta +Đỡ đòn
         at(300, () => {
           as0.forEach(a => {
@@ -7730,12 +7758,10 @@ GP.add(TM_SWORD_IMG, 2);
           es0.forEach(e => { blockMod(e, -TM_BLOCK_DOWN, TM_TURNS, 'debuff', 'tm:blkd'); sayLater(e, '🛡️ ĐỠ ĐÒN -' + Math.round(TM_BLOCK_DOWN * 100) + ' điểm', 250); });
           refreshPanel();
         });
-        // 3. Lao qua đội địch (khung 7-14)
+        // Lao qua đội địch.
         at(WIND, () => {
           u.el.animate([{ transform: base }, { transform: land }], { duration: seqT(DASH) || 1, easing: 'cubic-bezier(.45,0,.85,.55)', fill: 'forwards' });
-          for (let i = 0; i < 8; i++) at(i * (DASH / 8), () => cast.show(7 + i));
         });
-        at(WIND + DASH, () => { for (let i = 0; i < 10; i++) at(i * 70, () => cast.show(15 + i)); });   // 4. Đứng sau lưng địch thu thế (khung 15-24)
         // 5. 32 kiếm từ SAU đội ta bay thành các HÀNG NGANG sang đội địch, từng cột 'nRow' thanh một, ào ạt
         for (let i = 0; i < nSw; i++) {
           const col = Math.floor(i / nRow), row = i % nRow, t0 = WIND + 40 + col * STAG + row * 10;
@@ -7762,7 +7788,7 @@ GP.add(TM_SWORD_IMG, 2);
         // 6. Chạy về chỗ cũ (quay đầu)
         u.el.getAnimations().forEach(a => a.cancel());
         u.el.animate([{ transform: land }, { transform: base }], { duration: seqT(420) || 1, easing: 'ease-in-out', fill: 'forwards' });
-        setFace(true); [16, 17, 16, 17].forEach((fr, i) => at(i * 105, () => cast.show(fr)));
+        setFace(true);
         await sleep(460); if (tok !== battleToken) return;
       } finally { timers.forEach(clearTimeout); cast.end(); made.forEach(d => d.remove()); u.el.getAnimations().forEach(a => a.cancel()); u.el.style.zIndex = oldZ; }
     }
@@ -9453,17 +9479,15 @@ async function linhDanhThueUlt(u, tok) {
     const NK_STAFF_IMG = 'heros/ngo-khong/ton-ngo-khong-gay.webp?v=1';
 GP.add(NK_STAFF_IMG, 2);
 const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên; ảnh gậy nằm ngang thì thử 90 hoặc -90; nghiêng bao nhiêu thì xoay ngược lại bấy nhiêu)
-// cw/ch của chuỗi khung = kích thước ảnh thật / số khung (n) → khỏi phải đo tay
-// DOT32: NK body 301x300 and Ulti 6140x256 / 20 verified from BIN; no startup probe.
     async function ngoKhongUlt(u, tok) {
   // Công Pháp: chụp tham số của người tung chiêu, an toàn qua await/timer.
   const NK_ATK_UP=cpParam(u,'NK_ATK_UP',window.NK_ATK_UP);
 
       const g = nt(u), { W, H, base, made } = g, es0 = g.es(); if (!es0.length) return;
-      const S = SEQ.nkUlt, I = SEQ.nkIdle, timers = [], oldZ = u.el.style.zIndex;
+      const S = SEQ.nkUlt, timers = [], oldZ = u.el.style.zIndex;
       const at = (ms, fn) => timers.push(setTimeout(() => { if (tok === battleToken) fn(); }, seqT(ms)));
       const nClone = Math.max(1, Math.floor(NK_CLONES)), nHit = Math.max(1, Math.floor(NK_HITS)), nStaff = Math.max(1, Math.floor(NK_STAFFS));
-      const idleH = (SEQ_IDLE[u.id] && SEQ_IDLE[u.id].h) || 130, castW = Math.round(S.cw * idleH / I.ch);
+      const castW = seqMatchWidth(u.id, S);
       const GOLD = '#fbbf24';
       // Sát thương BỎ QUA THỦ (cộng lại đúng phần thủ bị trừ), Đỡ đòn vẫn giảm như thường
       const hitNoDef = (t, raw) => { if (t && t.alive) skillHit(t, raw + (t.def || 0), u); };
@@ -9489,7 +9513,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
         const clones = picks.map((p, i) => {
           const w = g.mk('bf-seq-fx', '', u.x, u.y); w.style.zIndex = 100 + i;
           const inner = seqEl(S, castW); if (seqFlip(S, u.side)) inner.style.transform = 'scaleX(-1)';
-          w.style.transform = base; w.appendChild(inner); inner.loop(Math.max(1, seqT(700)));
+          w.style.transform = base; w.appendChild(inner);
           flash(u.x, u.y, '#fde68a');
           return { w, p };
         });
@@ -9532,6 +9556,7 @@ const NK_STAFF_ROT = 0;   // độ xoay thêm cho ảnh gậy (0 = giữ nguyên
           refreshPanel();
         });
         const tEnd = DASH + (nHit - 1) * GAP + HOLD;
+        seqPlayTiming(S, tEnd, at, frame => clones.forEach(({ w }) => w.firstElementChild.show(frame)));
         at(tEnd, () => { staffs.forEach(({ d }) => d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: seqT(260) || 1, fill: 'forwards' })); clones.forEach(c => c.w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: seqT(260) || 1, fill: 'forwards' })); });
         await wait(tEnd + 320); if (tok !== battleToken) return;
         staffs.forEach(({ d }) => d.remove()); clones.forEach(c => c.w.remove());

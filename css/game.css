@@ -896,8 +896,7 @@
 .bf-ty-orb .hero-seq{position:absolute;left:0;top:0}
 
 /* === doan-du === */
-/* HIỆU ỨNG TUYỆT KỸ: doan-du
-   Tàn ảnh chạy nay là chuỗi khung SEQ.ddRun (đã xóa ảnh/emoji chạy cũ). */
+/* Hiệu ứng tàn ảnh Lăng Ba Vi Bộ. */
 
     .bf-lbghost{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:93;filter:drop-shadow(0 0 8px #67e8f9) drop-shadow(0 0 6px #22d3ee);opacity:.9}
     .bf-lbghost .hero-seq{position:absolute;left:0;top:0}

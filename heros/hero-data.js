@@ -431,7 +431,8 @@ window.HERO_DATA = {
     "name": "Đoàn Dự",
     "emoji": "🪭",
     "role": "sup",
-    "body": "doan-du-body.webp",
+    "body": "portrait/1.png",
+    "portrait": "portrait/5.png",
     "bodyH": 80,
     "stats": { "hp": 3000, "atk": 300, "spd": 70, "startRage": 100, "noEnemy": true },
     "combat": { "def": 40, "dodge": 30, "acc": 300, "crit": 20, "critDmg": 3, "tough": 10, "pierce": 20, "block": 5 },
@@ -439,11 +440,12 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Lăng Ba Vi Bộ" },
     "audio": "12-doan-du.mp3?v=2",
     "sprites": {
-      "ddIdle": { "src": "doan-du-idle.webp?v=51", "cw": 204, "ch": 225, "n": 21, "drop": 0.03, "face": "R" },
-      "ddCast": { "src": "doan-du-ult.webp?v=50", "cw": 335, "ch": 221, "n": 16, "drop": 0.03 },
-      "ddRun": { "src": "doan-du-run.webp?v=50", "cw": 236, "ch": 181, "n": 17 }
+      "ddIdle": { "src": "idle/sheet.png", "cw": 195, "ch": 146, "n": 8, "drop": 0.03 },
+      "ddCast": { "src": "ult/sheet.png", "cw": 438, "ch": 172, "n": 16, "grid": true, "drop": 0.05, "matchIdleScale": true,
+        "timing": [1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 7, 7, 8, 7, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 15, 15, 16, 16] }
     },
-    "idle": { "sheet": "ddIdle", "h": 128, "ms": 1500 },
+    "attackSheet": "ddCast",
+    "idle": { "sheet": "ddIdle", "h": 112, "ms": 800 },
     "ultFn": "lingBaUlt",
     "skillConfig": { "LB_TURNS": 3, "LB_DODGE_MULT": 0.5, "LB_SPD_MULT": 0.45, "LB_HEAL_MULT": 0.5, "LB_GHOSTS": 18 },
     "skillNote": "Đoàn Dự: 3 hiệp, +50% Né, +45% Tốc, hồi 50% Máu (theo chỉ số của Đoàn Dự), 18 tàn ảnh"
@@ -597,7 +599,8 @@ window.HERO_DATA = {
     "name": "Triệu Mẫn",
     "emoji": "🗡️",
     "role": "atk",
-    "body": "trieu-man-body.webp?v=1",
+    "body": "portrait/1.png",
+    "portrait": "portrait/5.png",
     "bodyH": 80,
     "stats": { "hp": 3000, "atk": 340, "spd": 60 },
     "combat": { "def": 35, "dodge": 15, "acc": 300, "crit": 30, "critDmg": 3, "tough": 8, "pierce": 25, "block": 10 },
@@ -605,10 +608,12 @@ window.HERO_DATA = {
     "constants": { "lv": 70, "star": 5, "border": "purple", "ultName": "Tử Kiếm Quy Tông" },
     "audio": "19-trieu-man.mp3?v=1",
     "sprites": {
-      "tmIdle": { "src": "trieu-man-idle.webp?v=1", "cw": 363, "ch": 242, "n": 20 },
-      "tmCast": { "src": "trieu-man-ult.webp?v=1", "cw": 307, "ch": 220, "n": 25 }
+      "tmIdle": { "src": "idle/sheet.png", "cw": 140, "ch": 145, "n": 8, "drop": 0.04 },
+      "tmCast": { "src": "ult/sheet.png", "cw": 150, "ch": 158, "n": 16, "grid": true, "drop": 0.03, "matchIdleScale": true,
+        "timing": [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16] }
     },
-    "idle": { "sheet": "tmIdle", "h": 120, "ms": 1700 },
+    "attackSheet": "tmCast",
+    "idle": { "sheet": "tmIdle", "h": 104, "ms": 800 },
     "ultFn": "trieuManUlt",
     "skillConfig": { "TM_SWORDS": 32, "TM_ROWS": 4, "TM_HITS": 3, "TM_MULT": 1, "TM_BLOCK_DOWN": 0.3, "TM_BLOCK_UP": 0.5, "TM_TURNS": 2 },
     "skillNote": "Triệu Mẫn (tướng công kích): lao qua đội địch kéo theo 32 thanh kiếm bay hàng ngang từ phía sau đội ta; gây 3 lần sát thương lên toàn địch (tổng 100% Công); toàn địch giảm 30 điểm Đỡ đòn, toàn đội ta tăng 50 điểm Đỡ đòn 2 hiệp"
