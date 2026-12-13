@@ -1,0 +1,4 @@
+{"desc":"Gồm xxxxxxxx","icon":"Tongxiangzi_01.png","id":1,"name":"Quà 25 Tích Cực","requirePoint":25,"rewards":{"3005":{"id":3005,"value":2},"4101":{"id":4101,"value":2},"5003":{"id":5003,"value":100}}}
+{"desc":"Gồm xxxxxxxx","icon":"Yinxiangzi_01.png","id":2,"name":"Quà 50 Tích Cực","requirePoint":50,"rewards":{"3005":{"id":3005,"value":2},"4101":{"id":4101,"value":2},"5004":{"id":5004,"value":5}}}
+{"desc":"Gồm xxxxxxxx","icon":"Jinxiangzi_01.png","id":3,"name":"Quà 75 Tích Cực","requirePoint":75,"rewards":{"21":{"id":21,"value":200},"3005":{"id":3005,"value":2},"4102":{"id":4102,"value":1}}}
+{"desc":"Gồm xxxxxxxx","icon":"Jinxiangzi_01.png","id":4,"name":"Quà 100 Tích Cực","requirePoint":100,"rewards":{"21":{"id":21,"value":1000},"3005":{"id":3005,"value":2},"4102":{"id":4102,"value":1}}}

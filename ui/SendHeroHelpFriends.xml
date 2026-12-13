@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="SendHeroHelpFriends" hideRelease="true">
+    <script include="ui/Constants.lua;ui/CtrlUtilities.lua;ui/Events.lua;ui/Json.lua;ui/SendHeroHelpFriends.lua">
+        
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true" offsetY="0">
+       <!-- list -->
+        <scrollview id="RightPart" hide="false" width="640" height="579" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="238" needClip="true" Horizontal="false" isDrawLine="true" >
+        </scrollview>
+        <view id="helpHero" hide="true" width="640" height="83"  relativeTo="RightPart" relativePoint="bottom" point="top" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" mode="1" width="640" height="83" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/ActivitysWindow/HeroSend/HelpBg.png"/>
+            <button id="SendHero" width="138" height="56" point="right" relativePoint="right" offsetX="-50" offsetY="0" onClick="Addfrend" textImage="png/ui/generalButtons/green_long_btn%s.png" model="down"/>
+        
+        </view>
+        <view id="NoHaveSendHero" hide="true" width="471" height="315" relativeTo="MainWindow" relativePoint="top" point="top" offsetX="50" offsetY="300">
+            <image id="Img" hide="false" width="471" height="115" src="png/ui/frames/rookie_guide.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <RichText id="NoHero" width="380" height="80"  point="right" relativePoint="right" offsetX="-30" offsetY="0" fontName="Default-24" fontSize="24"  align="center" color="FFFFFFFF" ></RichText>
+            <image id="GuideImg" hide="false" width="212" height="199" src="png/ui/tutorial/TutorialGuide.png" point="left" relativePoint="left" offsetX="-130" offsetY="-20" flipH="true" />
+            <button id="SendHero" width="138" height="56" point="bottom" relativePoint="bottom" offsetX="-50" offsetY="-5"  onClick="Addfrend" textImage="png/ui/generalButtons/green_long_btn%s.png" model="down" />
+            <label id="SendHeroLabel" width="138" height="56" point="center" relativePoint="center" offsetX="0" offsetY="0" relativeTo="SendHero" align="center" fontName="Default-30" text="派遣武侠" fontSize="30" touch="false"/>
+        </view>
+        <!-- 左上 -->
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="90" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="128" height="80" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="5" offsetY="20" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+        </view>
+	</view>
+    
+</ui>

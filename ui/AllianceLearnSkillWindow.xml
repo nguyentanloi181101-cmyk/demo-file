@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllianceLearnSkillWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AllianceLearnSkillWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" >
+        <view id="TitleView" hide="false" width="640" height="53" point="top" relativePoint="top" offsetY="10">
+            <image id="BG" hide="false" mode="1" width="640" height="53" relativeTo="TitleView" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/gang_title_bg.png" />
+            <image id="LevelIcon" hide="false" mode="1" width="41" height="48" relativeTo="TitleView" point="topleft" relativePoint="topleft" offsetX="195" offsetY="0" src="png/ui/windows/AllianceHallWindow/gang_level_icon.png"/>
+            <label id="LevelTf" hide="false" width="35" height="20" point="topleft" relativePoint="topleft" relativeTo="LevelIcon" offsetX="3" offsetY="10" align="center" color="ffffffff" fontSize="20" fontName="Default_20" text="10" touch="false"/>
+            
+            <label id="AllianceNameTf" hide="false" width="240" height="30" point="top" relativePoint="top" relativeTo="TitleView" offsetX="20" offsetY="10" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="洪兴帮" touch="false"/>
+        </view>
+        
+        <view id="RightPart" hide="false" width="619" height="722" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="10" offsetY="78" needdClip="true">
+            <image id="BG" hide="false" mode="1" width="619" height="668" relativeTo="RightPart" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/hall_bg.png" />
+            <!--帮贡信息-->
+            <view id="ContributionView" hide="false" width="330" height="38" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="190" offsetY="65" needdClip="true">
+                <image id="Icon" hide="false" mode="1" width="33" height="38" relativeTo="ContributionView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/contrib_icon.png"/>
+                <label id="DetailTf" hide="false" width="260" height="25" point="topleft" relativePoint="topleft" relativeTo="ContributionView" offsetX="40" offsetY="8" align="left" color="FFF7EBD8" fontSize="22" fontName="Default-22" text="当前帮贡：100/1500" touch="false"/>
+            </view>
+            
+            <!--上分割线-->
+            <image id="TopCuttingLine" hide="false" mode="1" width="592" height="5" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="105" src="png/ui/windows/AllianceHallWindow/line.png"/>
+            
+            <!--技能item的Container-->
+            <view id="SkillItemContainer" hide="false" width="508" height="239" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="124" needdClip="true"/>
+            
+            <!--技能描述-->
+            <view id="DescriptionView" hide="false" width="504" height="168" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="375" needdClip="true">
+                <image id="BG" hide="false" mode="1" width="504" height="168" relativeTo="DescriptionView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceLearnSkillWindow/description_background.png"/>
+                <label id="SkillNameTf" hide="false" width="435" height="25" point="topleft" relativePoint="topleft" relativeTo="DescriptionView" offsetX="18" offsetY="10" align="left" color="FFF7EBD8" fontSize="24" fontName="Default_24" text="健体术" touch="false"/>
+                <RichText id="SkillDescription" hide="false" width="435" height="60" relativeTo="DescriptionView" point="topleft" relativePoint="topleft" offsetX="18" offsetY="50" center="false" needClip="true"/>
+                <RichText id="SkillLevelInfo" hide="false" width="435" height="60" relativeTo="DescriptionView" point="topleft" relativePoint="topleft" offsetX="15" offsetY="100" center="false" needClip="true"/>
+            </view>
+            
+            <!--下分割线-->
+            <image id="BottomCuttingLine" hide="false" mode="1" width="592" height="5" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="557" src="png/ui/windows/AllianceHallWindow/line.png"/>
+            
+            <!--技能学习消耗-->
+            <view id="CostView" hide="false" width="460" height="50" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="575" needdClip="true">
+                <label id="CostTitle" hide="false" width="97" height="25" point="topleft" relativePoint="topleft" relativeTo="CostView" offsetX="0" offsetY="10" align="right" color="FF261205" fontSize="22" fontName="Default_22" text="需要消耗" touch="false"/>
+                <image id="ContributionCostBG" hide="false" mode="1" width="153" height="48" relativeTo="CostView" point="topleft" relativePoint="topleft" offsetX="125" offsetY="0" src="png/ui/windows/AllianceLearnSkillWindow/cost_background.png"/>
+                <image id="IconContribution" hide="false" mode="1" width="43" height="50" relativeTo="CostView" point="topleft" relativePoint="topleft" offsetX="105" offsetY="-1" src="png/ui/windows/AllianceLearnSkillWindow/icon_contribution_small.png"/>
+                
+                <label id="ContributionCostTf" hide="false" width="110" height="25" point="topleft" relativePoint="topleft" relativeTo="IconContribution" offsetX="44" offsetY="12" align="right" color="FFFFFFFF" fontSize="24" fontName="Default-24" text="26065" touch="false"/>
+                
+                <image id="LiangshiCostBG" hide="false" mode="1" width="153" height="48" relativeTo="CostView" point="topleft" relativePoint="topleft" offsetX="305" offsetY="0" src="png/ui/windows/AllianceLearnSkillWindow/cost_background.png"/>
+                <image id="IconLiangshi" hide="false" mode="1" width="50" height="50" relativeTo="CostView" point="topleft" relativePoint="topleft" offsetX="285" offsetY="-1" src="png/item/resource/Liang_shi_01.png"/>
+                
+                <label id="LiangshiCostTf" hide="false" width="110" height="25" point="topleft" relativePoint="topleft" relativeTo="IconLiangshi" offsetX="44" offsetY="12" align="right" color="FFFFFFFF" fontSize="24" fontName="Default-24" text="28555" touch="false"/>
+            </view>
+            
+            <!--技能学习按钮-->
+            <view id="LearnSkillButtonContainer" hide="false" width="295" height="69" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="635" needdClip="true">
+                <button id="LearnSkillButton" hide="false" width="295" height="69" point="topleft" relativeTo="LearnSkillButtonContainer" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnLearnSkillButtonPressed" textImage="png/ui/generalButtons/light_green_big_btn%s.png" model="click" />
+                <label id="LearnSkillButtonTf" hide="false" width="200" height="30" point="center" relativePoint="center" relativeTo="LearnSkillButton" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="30" fontName="Default-30" text="学   习" touch="false"/>
+            </view>
+            <!--标签页Container-->
+            <view id="TagContainer" hide="false" width="425" height="70" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <view id="TagSkill" hide="false" width="142" height="70" relativeTo="TagContainer" point="topleft" relativePoint="topleft" offsetX="110" offsetY="0">
+                    <image id="Selected" hide="false" mode="1" width="142" height="70" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn.png"/>
+                    <image id="UnSelected" hide="true" mode="1" width="139" height="56" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="1" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png"/>
+                    <button id="TagSelectedButton" width="142" height="70 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTagSelectedButtonPressed" model="down" />
+                    <label id="TagLabel" hide="false" width="142" height="60" point="top" relativePoint="top" relativeTo="TagSkill" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="技能学习" touch="false"/>
+                </view>
+                
+                <view id="TagOther" hide="true" width="142" height="70" relativeTo="TagSkill" point="topleft" relativePoint="topright" offsetX="0" offsetY="0">
+                    <image id="Selected" hide="true" mode="1" width="142" height="70" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn.png"/>
+                    <image id="UnSelected" hide="false" mode="1" width="139" height="56" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="2" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png"/>
+                    <button id="TagSelectedButton" width="142" height="70 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTagSelectedButtonPressed" model="down" />
+                    <label id="TagLabel" hide="false" width="142" height="60" point="top" relativePoint="top" relativeTo="TagOther" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="技能学习" touch="false"/>
+                </view>
+            </view>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="94" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="10" offsetY="61">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+        </view>
+        <!--<view id="FloatWindow" hide="true" width="640" height="150" point="CENTER" relativePoint="CENTER" >
+            <image id="FrameTop" hide="false" mode="1" width="640" height="29" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/message_frame_top.png"/>
+            <image id="FrameCenter" hide="false" mode="1" width="640" height="99" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <image id="FrameBottom" hide="false" mode="1" width="640" height="22" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="117" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            <RichText id="Content" hide="false" width="600" height="100" point="topleft" relativePoint="topleft" offsetX="20" offsetY="30" center="true"/>
+        </view>
+        <view id="FloatMsgView" hide="true" width="640" height="150" point="CENTER" relativePoint="CENTER" >
+            
+        </view>
+        <group id="BGMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+        <view id="ContiniouseLoginView" hide="true" width="480" height="746" point="CENTER" relativePoint="CENTER">
+            <image id="TitleImage" hide="false" mode="1" width="453" height="83" relativeTo="ContiniouseLoginView" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/MessageLayer/word_continious_login_title.png"/>
+            
+            <image id="Background" hide="false" mode="1" width="480" height="576" relativeTo="ContiniouseLoginView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="90" src="png/ui/windows/MessageLayer/continious_login_background.png"/>
+            
+            <image id="DesImage" hide="false" mode="1" width="435" height="28" relativeTo="Background" point="top" relativePoint="top" offsetX="0" offsetY="40" src="png/ui/windows/MessageLayer/word_continious_login_des.png"/>
+            
+            <view id="Container" hide="false" width="325" height="438" offsetX="0" offsetY="193" point="top" relativePoint="top">
+                <view id="ParticleContainer" hide="false" width="83" height="83" offsetX="0" offsetY="0" point="topleft" relativePoint="topleft"/>
+            </view>
+            
+            <view id="GetRewardButtonContainer" hide="false" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+                <button id="GetRewardButton" hide="false" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnGetRewardButtonPressed" backImage="png/ui/generalButtons/get_reward_btn%s.png" fontName="Default-30" text="领取" fontSize="30"/>
+            </view>
+            
+            <button id="ClostButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="Background" offsetX="0" offsetY="-20" onClick="CloseContiniouseLoginWindow" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>-->
+        
+        
+        <!--[start]武侠详情界面显示“武侠提升”面板[start]-->
+        <!--<button id="CloseImproveButtonViewButton" hide="true" width="640" height="960" point="center" relativeTo="MainView" relativePoint="center" offsetX="0" offsetY="0" onClick="OnUpgradeClicked" backImage="" model="click" />
+        <view id="ImproveButtonView" hide="true" width="624" height="520" relativeTo="MainView" relativePoint="center" point="center" offsetX="0" offsetY="17">
+            <image iid="BGImage" hide="false" mode="1" width="624" height="520" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/improve_hero_panel_background.png"/>
+            
+            <button id="SwallowHeroButton" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="ImproveButtonView" offsetX="25" offsetY="50" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroFullInfoWindow/upgrade_hero_button%s.png" model="click"/>
+            
+            <view id="UpgradeHeroButtonContainer" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="SwallowHeroButton" offsetX="300" offsetY="0">
+                <button id="UpgradeHeroButton" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="UpgradeHeroButton" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/upgradeHeroButton%s.png" model="click"/>
+            </view>
+            <label id="UpgradeHeroButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="UpgradeHeroButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+            <view id="HeroTrainingButtonContainer" width="245" height="119" point="topleft" relativeTo="SwallowHeroButton" relativePoint="topleft" offsetX="0" offsetY="140">
+                <button id="HeroTrainingButton" width="245" height="119" point="topleft" relativeTo="HeroTrainingButtonContainer" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroTrainingButton%s.png" model="click"/>
+            </view>
+            <label id="HeroTrainingButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="HeroTrainingButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+            <view id="HeroBreakThroughButtonContainer" width="245" height="119" point="topleft" relativeTo="HeroTrainingButtonContainer" relativePoint="topleft" offsetX="300" offsetY="0">
+                <button id="HeroBreakThroughButton" width="245" height="119" point="topleft" relativeTo="HeroBreakThroughButtonContainer" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroBreakThroughButton%s.png" model="click"/>
+            </view>
+            <label id="HeroBreakThroughButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="HeroBreakThroughButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+            <view id="TrainXinfaButtonContainer" width="245" height="119" point="topleft" relativeTo="HeroTrainingButtonContainer" relativePoint="topleft" offsetX="0" offsetY="140">
+                <button id="TrainXinfaButton" width="245" height="119" point="topleft" relativeTo="TrainXinfaButtonContainer" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/trainXinfaButton%s.png" model="click"/>
+            </view>
+            <label id="TrainXinfaButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="TrainXinfaButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+            <view id="ChangeTypeButtonContainer" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="TrainXinfaButtonContainer" offsetX="300" offsetY="0">
+                <button id="ChangeTypeButton" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="ChangeTypeButtonContainer" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/changeType
+         Button%s.png" model="click"/>
+            </view>
+            <label id="ChangeTypeButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="ChangeTypeButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+        </view>
+        <button id="ImproveHeroButton" hide="true" width="216" height="93" point="bottomright" relativeTo="ImproveButtonView" relativePoint="topright" offsetX="-2" offsetY="9" onClick="OnUpgradeClicked" backImage="png/ui/windows/HeroFullInfoWindow/improve_hero_button.png" model="click" />-->
+        <!--[end]武侠详情界面显示“武侠提升”面板[end]-->
+    </view>
+</ui>

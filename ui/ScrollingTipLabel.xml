@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ScrollingTipLabel" hideRelease="true" z="893">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/ScrollingTipLabel.lua;ui/CtrlUtilities.lua;ui/Json.lua">
+    </script>
+    <view id="LabelView" hide="false" width="640" height="30" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="352" needClip="true">
+        <label id="TipLabelWidth" hide="true" width="640" height="30" point="topleft" relativePoint="topleft" offsetX="2" offsetY="0" align="left" fontName="Default-20" text="" fontSize="20"/>
+        <RichText id="TipLabel" hide="false" width="1400" height="35" point="topleft" relativePoint="topleft" offsetX="2" offsetY="0"/>
+    </view>
+</ui>

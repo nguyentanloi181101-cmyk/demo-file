@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroPracticInternalWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ActionParser.lua;ui/HeroPracticeInternalWindow.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <image id="bg" hide="false" mode="1" width="640" height="960" src="png/ui/windows/HeroPracticeInternalWindow/bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <view id="PracticeView" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <view id="PracticeInfoView" hide="false" width="640" height="360" point="top" relativePoint="top" offsetX="0" offsetY="245">
+                <view id="GreenView" hide="false" width="101" height="345" point="topleft" relativePoint="topleft" offsetX="22" offsetY="-12">
+                    <image id="GreenBgOff" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/green_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <view id="ParticleView" hide="false" width="101" height="345" point="center" relativePoint="center" offsetX="0" offsetY="5">
+                        <ParticleView id="Particle" hide="false" action="neigong_1" width="101" height="345" point="center" relativePoint="center" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false"/>
+                    </view>
+                    <image id="GreenBgOn" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/green_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-7"/>
+                    <view id="StarView" hide="false" width="35" height="130" point="top" relativePoint="top" offsetX="0" offsetY="190">
+                        <image id="StarOff1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOff2" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOff3" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                        <image id="StarOn1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOn2" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOn3" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                    </view>
+                </view>
+
+                <view id="BlueView" hide="false" width="101" height="345" point="topleft" relativePoint="topleft" offsetX="145" offsetY="-10">
+                    <image id="BlueBgOff" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/blue_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <view id="ParticleView" hide="false" width="101" height="345" point="center" relativePoint="center" offsetX="0" offsetY="10" renderScaleX="1.1">
+                        <ParticleView id="Particle" hide="false" action="neigong_2" width="101" height="345" point="center" relativePoint="center" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false"/>
+                    </view>
+                    <image id="BlueBgOn" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/blue_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-7"/>
+                    <view id="StarView" hide="false" width="35" height="130" point="top" relativePoint="top" offsetX="0" offsetY="210">
+                        <image id="StarOff1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOff2" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOff3" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                        <image id="StarOn1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOn2" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOn3" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                    </view>
+                </view>
+
+                <view id="PurpleView" hide="false" width="101" height="345" point="topleft" relativePoint="topleft" offsetX="268" offsetY="-4">
+                    <image id="PurpleBgOff" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/purple_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <view id="ParticleView" hide="true" width="101" height="345" point="center" relativePoint="center" offsetX="0" offsetY="10" renderScaleX="1.1">
+                        <ParticleView id="Particle" hide="false" action="neigong_3" width="101" height="345" point="center" relativePoint="center" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false"/>
+                    </view>
+                    <image id="PurpleBgOn" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/purple_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-7"/>
+                    <view id="StarView" hide="false" width="35" height="130" point="top" relativePoint="top" offsetX="0" offsetY="210">
+                        <image id="StarOff1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOff2" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOff3" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                        <image id="StarOn1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOn2" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOn3" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                    </view>
+                </view>
+
+                <view id="OrangeView" hide="false" width="101" height="345" point="topleft" relativePoint="topleft" offsetX="391" offsetY="0">
+                    <image id="OrangeBgOff" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/orange_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <view id="ParticleView" hide="false" width="101" height="345" point="center" relativePoint="center" offsetX="0" offsetY="15" renderScaleX="1.1">
+                        <ParticleView id="Particle" hide="false" action="neigong_4" width="101" height="345" point="center" relativePoint="center" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false"/>
+                    </view>
+                    <image id="OrangeBgOn" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/orange_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-7"/>
+                    <view id="StarView" hide="false" width="35" height="130" point="top" relativePoint="top" offsetX="0" offsetY="200">
+                        <image id="StarOff1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOff2" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOff3" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                        <image id="StarOn1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOn2" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOn3" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                    </view>
+                </view>
+
+                <view id="RedView" hide="false" width="101" height="345" point="topleft" relativePoint="topleft" offsetX="514" offsetY="3">
+                    <image id="RedBgOff" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/red_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <view id="ParticleView" hide="false" width="101" height="345" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScaleX="1.1">
+                        <ParticleView id="Particle" hide="false" action="neigong_5" width="101" height="345" point="center" relativePoint="center" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false"/>
+                    </view>
+                    <image id="RedBgOn" hide="false" mode="1" width="101" height="345" src="png/ui/windows/HeroPracticeInternalWindow/red_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-7"/>
+                    <view id="StarView" hide="false" width="35" height="130" point="top" relativePoint="top" offsetX="0" offsetY="180">
+                        <image id="StarOff1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOff2" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOff3" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_off.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                        <image id="StarOn1" hide="false" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                        <image id="StarOn2" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="43"/>
+                        <image id="StarOn3" hide="true" mode="1" width="35" height="33" src="png/ui/windows/HeroPracticeInternalWindow/star_on.png" point="top" relativePoint="top" offsetX="0" offsetY="86"/>
+                    </view>
+                </view>
+
+            </view>
+
+            <view id="HeroView" hide="false" width="270" height="300" point="center" relativePoint="center" offsetX="0" offsetY="200">
+                <image id="HeroBg" hide="false" mode="1" width="246" height="169" src="png/ui/windows/HeroPracticeInternalWindow/hero_bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+            </view>
+
+            <view id="PracticeBottomView" hide="false" width="640" height="220" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+                <button id="AttrButton" hide="false" width="119" height="33" point="top" relativePoint="top" offsetX="0" offsetY="8" onClick="OnAttrButtonPressed" textImage="png/ui/windows/HeroPracticeInternalWindow/attr_btn.png" model="down"/>
+                <label id="AttrButtonLabel" hide="false" width="85" height="33" relativeTo="AttrButton" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="ffffffff" touch="false"/>
+                <view id="StudyView" hide="true" width="640" height="187" point="top" relativePoint="top" offsetX="0" offsetY="33">
+                    <image id="ProgressBg" hide="false" mode="1" width="371" height="40" src="png/ui/windows/HeroPracticeInternalWindow/progress_green_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="10"/>
+                    <image id="ProgressLeft" hide="false" mode="1" width="22" height="23" src="png/ui/windows/HeroPracticeInternalWindow/progress_green_left.png" relativeTo="ProgressBg" point="left" relativePoint="left" offsetX="12" offsetY="0"/>
+                    <image id="ProgressRight" hide="false" mode="1" width="22" height="22" src="png/ui/windows/HeroPracticeInternalWindow/progress_green_right.png" relativeTo="ProgressBg" point="right" relativePoint="right" offsetX="-12" offsetY="0"/>
+                    <image id="ProgressCenter" hide="false" mode="1" width="316" height="23" src="png/ui/windows/HeroPracticeInternalWindow/progress_green_center.png" relativeTo="ProgressBg" point="left" relativePoint="left" offsetX="33" offsetY="0"/>
+                    <image id="ProgressLight" hide="true" mode="1" width="20" height="30" src="png/ui/windows/HeroPracticeInternalWindow/progress_green_light.png" relativeTo="ProgressBg" point="right" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="StudyExpNum" hide="false" width="100" height="30" relativeTo="ProgressBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="0/0" fontSize="22" color="ffffffff" touch="false"/>
+                    <view id="StudyButtonView" hide="false" width="138" height="167" point="left" relativePoint="left" offsetX="400" offsetY="20">
+                        <button id="StudyButton" hide="false" width="138" height="56" point="left" relativePoint="left" offsetX="0" offsetY="0" onClick="OnStudyButtonPressed" backImage="png/ui/generalButtons/green_empty_small_btn.png" model="down" fontName="Default-22" text="" fontSize="22" color="ffffffff"/>
+                        <image id="SilverImage" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yin_bi_01_small.png" relativeTo="StudyButton" point="top" relativePoint="bottom" offsetX="-40" offsetY="5"/>
+                        <label id="SilverLabel" hide="false" width="640" height="33" relativeTo="SilverImage" point="left" relativePoint="right" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="0" fontSize="22" color="ffffffff" touch="false"/>
+                    </view>
+
+                </view>
+
+                <view id="BreakThroughView" hide="true" width="640" height="187" point="top" relativePoint="top" offsetX="0" offsetY="33">
+                    <image id="ProgressBg" hide="false" mode="1" width="371" height="40" src="png/ui/windows/HeroPracticeInternalWindow/progress_red_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="10"/>
+                    <image id="ProgressLeft" hide="false" mode="1" width="22" height="23" src="png/ui/windows/HeroPracticeInternalWindow/progress_red_left.png" relativeTo="ProgressBg" point="left" relativePoint="left" offsetX="12" offsetY="0"/>
+                    <image id="ProgressRight" hide="false" mode="1" width="22" height="22" src="png/ui/windows/HeroPracticeInternalWindow/progress_red_right.png" relativeTo="ProgressBg" point="right" relativePoint="right" offsetX="-12" offsetY="0"/>
+                    <image id="ProgressCenter" hide="false" mode="1" width="316" height="23" src="png/ui/windows/HeroPracticeInternalWindow/progress_red_center.png" relativeTo="ProgressBg" point="left" relativePoint="left" offsetX="31" offsetY="0"/>
+                    <image id="ProgressLight" hide="true" mode="1" width="40" height="30" src="png/ui/windows/HeroPracticeInternalWindow/progress_red_light.png" relativeTo="ProgressBg" point="right" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="BreakThroughNum" hide="false" width="100" height="30" relativeTo="ProgressBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="0/0" fontSize="22" color="ffffffff" touch="false"/>
+                    
+                    <view id="BreakThroughBtnView" hide="false" width="138" height="63" point="left" relativePoint="left" offsetX="400" offsetY="20">
+                        <image id="BreakThroughBtnOff" hide="false" mode="1" width="138" height="63" src="png/ui/generalButtons/red_btn_small_on.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+                        <image id="BreakThroughBtnOn" hide="false" mode="1" width="138" height="63" src="png/ui/generalButtons/red_btn_small.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+                        <button id="BreakThroughButton" hide="false" width="138" height="63" point="left" relativePoint="left" offsetX="0" offsetY="0" onClick="OnBreakThroughButtonPressed" backImage="" model="down" fontName="Default-22" text="" fontSize="22" color="ffffffff"/>
+                    </view>
+                </view>
+
+                <view id="ReachLimitView" hide="true" width="640" height="187" point="top" relativePoint="top" offsetX="0" offsetY="33">
+                    <label id="ReachLimitLabel" hide="false" width="640" height="33" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="ffffffff" touch="false"/>
+                </view>
+            </view>
+            <button id="BackButton" hide="false" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="170" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            <button id="HelpButton" hide="false" width="93" height="69" point="topright" relativePoint="topright" offsetX="-3" offsetY="170" onClick="OnHelpButtonPressed" backImage="png/ui/generalButtons/blue_small_btn%s.png" model="down" fontName="Default-22" text="" fontSize="22" color="ffffffff"/>
+        </view>
+
+        <view id="AttrInfoView" hide="true" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="99000000" lineColor="99000000" roundRect="false">
+            </group>
+            <button id="CloseAttrInfoButton" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnCloseAttrInfoButtonPressed" model="down"/>
+            <view id="AttrView" hide="false" width="496" height="375" point="center" relativePoint="center" offsetX="0" offsetY="50">
+                <image id="AttrBg" hide="false" mode="1" width="496" height="375" src="png/ui/windows/HeroPracticeInternalWindow/attr_info_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <!-- <RichText id="AttrInfo" hide="false" width="460" height="280" point="top" relativePoint="top" offsetX="0" offsetY="60"/> -->
+                <scrollview id="AttrList" width="460" height="295" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="50">
+                </scrollview>
+            </view>
+        </view>
+
+        <view id="QuickSelectedView" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="99000000" lineColor="9000000" roundRect="false">
+            </group>
+            <view id="SelectedView" hide="false" width="640" height="330" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                <image id="FrameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/message_frame_top.png"/>
+                <image id="FrameCenter" hide="false" mode="1" width="640" height="279" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+                <image id="FrameBottom" hide="false" mode="1" width="640" height="22" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300" src="png/ui/generalBackground/message_frame_bottom.png"/>
+                
+                <label id="SelectedTitle" hide="false" width="640" height="24" relativeTo="FrameTop" point="top" relativePoint="top" offsetX="0" offsetY="45" align="center" fontSize="24" fontName="Default-24" text=""/>
+                
+                <image id="SlideBgCenter" hide="false" mode="1" width="430" height="38" relativeTo="FrameTop" point="top" relativePoint="top" offsetX="-50" offsetY="105" src="png/ui/generalBackground/slide_bg_c.png"/>
+                <image id="SlideBgLeft" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgCenter" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+                <image id="SlideBgRright" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgCenter" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>
+                
+                <image id="SlideStripLeft" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgLeft" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>
+                <image id="SlideStripCenter" hide="false" mode="1" width="436" height="29" relativeTo="SlideStripLeft" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_strip_c.png"/>
+                
+                <image id="SlideItem" hide="false" mode="1" width="55" height="67" relativeTo="SlideStripCenter" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/generalButtons/slide_item.png" />
+                <button id="SlideBtn" width="436" height="76" relativeTo="SlideBgLeft" point="left" relativePoint="right" offsetX="0" offsetY="0" onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideValueChanged"/>
+                
+                <label id="SelectedNumTitle" hide="false" width="100" height="38" point="right" relativePoint="left" offsetX="300" offsetY="15" align="right" fontSize="24" fontName="Default-24" text="" color="ff55c72d" />
+                <label id="SelectedNum" hide="false" width="100" height="38" relativeTo="SelectedNumTitle" point="left" relativePoint="right" offsetX="20" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="0" />
+
+                <button id="SelectedOkButton" width="151" height="72" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" onClick="OnSelectedOkBtnPressed" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+                <button id="SelectedCancleButton" width="151" height="72" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" onClick="OnSelectedCancleBtnPressed" textImage="png/ui/generalButtons/cancle_btn%s.png" model="down"/>
+                
+                <label id="SelectedOkBtnLabel" hide="false" width="151" height="72" relativeTo="SelectedOkButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+                <label id="SelectedCancelBtnLabel" hide="false" width="151" height="72" relativeTo="SelectedCancleButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+                
+                <button id="MaxNumButton" width="93" height="69" relativeTo="SlideBgRright" point="left" relativePoint="right" offsetX="25" offsetY="0" onClick="OnMaxNumButtonClicked" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+                <label id="MaxNumButtonLabel" hide="false" width="93" height="69" relativeTo="MaxNumButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            </view>
+        </view>
+
+        <view id="RuleView" hide="true" width="640" height="960" point="center" relativePoint="center" >
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="RuleBg" hide="false" mode="1" width="483" height="570"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceFactoryCopy/rule_bg.png" />
+            <label id="RuleTitle" hide="false" width="640" height="55" point="top" relativePoint="top" offsetX="0" offsetY="2" relativeTo="RuleBg" align="center" color="fffff43c" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            <RichText id="RuleDetail" hide="false" width="450" height="480" relativeTo="RuleBg" point="top" relativePoint="top" offsetX="0" offsetY="70" center="false" needClip="true"/>
+            <button id="RuleCloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativeTo="RuleBg" relativePoint="topright" offsetX="29" offsetY="-27" onClick="OnRuleCloseButtonPressed" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+        </view> 
+
+        <view id="EffectView" hide="true" width="640" height="960" point="center" relativePoint="center" >
+            <!-- <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/> -->
+            <ParticleView id="Effect" hide="false" action="" width="400" height="400" point="center" relativePoint="center" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false"/>
+        </view>      
+    </view>
+</ui>

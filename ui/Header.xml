@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="Header" hideRelease="true" z="890" >
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/Header.lua;">
+    </script>
+    <view id="Header" hide="false" width="640" height="165" point="center" relativePoint="center" offsetY="-398" onUpdate="TimerUpdate">
+        <view id="EnergyStatus" hide="false" width="169" height="26" point="center" relativePoint="center" relativeTo="Header" offsetY="18">
+            <image id="Base" mode="1" width="169" height="26" hide="false" point="center" relativePoint="center" relativeTo="EnergyStatus" src="png/ui/modules/Header/energy_status_base.png"/>
+            <view id="FilterView" width="158" height="18" hide="false" point="center" relativePoint="center" relativeTo="EnergyStatus">
+                <image id="Filter" width="158" height="18" hide="false" point="topleft" relativePoint="topleft" relativeTo="FilterView" src="png/ui/modules/Header/energy_status_filter.png"/>
+                <image id="Mask" mode="1" width="158" height="25" hide="false" point="topleft" relativePoint="topleft" relativeTo="FilterView" offsetX="0" src="png/ui/modules/Header/energy_status_mask.png"/>
+            </view>
+            <label id="CurrentEnergyTxt" hide="false" width="70" height="20" relativeTo="EnergyStatus" point="center" relativePoint="center" align="center" fontName="Default-20" fontSize="20" text="51/53"/>
+            <button id="BuyEnergyButton" width="169" height="26 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnBuyEnergyButtonPressed" textImage="" model="down"/>
+        </view>
+        <image id="base" hide="false" mode="1" width="640" height="177" src="png/ui/modules/Header/header_ui.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <image id="VIPLevelIcon" hide="false" width="35" height="28" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="45" offsetY="2" src="png/arena/v1.png"/>
+        <label id="UserLevel" hide="false" width="95" height="25" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="90" offsetY="5" align="center" fontName="Default-20" text="等级 0"/>
+        <label id="UserName" hide="false" width="160" height="30" relativeTo="Header" point="center" relativePoint="center" offsetX="0" offsetY="-66" align="center" fontName="Default-20" text="今晚打老虎"/>
+        <image id="PKTitleIcon" hide="false" width="28" height="28" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="450" offsetY="2" src="png/arena/OfficalToken.png"/>
+        <label id="ArenaTitle" hide="false" width="125" height="25" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="485" offsetY="5" align="center" fontName="Default-20" text="比武场等级称谓"/>
+        <!--<button id="PKTitleButton" width="220" height="50 " point="topright" relativePoint="topright" relativeTo="Header" offsetX="0" offsetY="0" onClick="OnPKTitleButtonPressed" onTouchEnd="OnPKTitleButtonReleased" textImage="" model="down"/>-->
+        
+        <view id="ExpProgressBar" hide="false" width="596" height="11" point="center" relativePoint="center" relativeTo="Header" offsetY="-37">
+            <image id="LeftPart" hide="false" modeb="1" width="7" height="11" src="png/ui/modules/Header/exp_bar_filter_left.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <image id="CenterPart" hide="false" mode="1" width="584" height="11" src="png/ui/modules/Header/exp_bar_filter_middle.png" point="topleft" relativePoint="topleft" relativeTo="ExpProgressBar" offsetX="7" offsetY="0"/>
+            <image id="RightPart" hide="false" mode="1" width="5" height="11" src="png/ui/modules/Header/exp_bar_filter_right.png" point="topleft" relativePoint="topleft" relativeTo="ExpProgressBar" offsetX="591" offsetY="0"/>
+        </view>
+
+        <label id="EnergyRestoreStatus" hide="false" width="170" height="15" relativeTo="Header" point="center" relativePoint="center" offsetY="-10" align="center" fontSize="18" fontName="Default-18" text="下次体力恢复 0"/>
+        <label id="SilverAmountTxt" hide="false" width="100" height="19" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="65" offsetY="82" align="left" fontsize="20" fontName="Default-20" text="2646916"/>
+        <image id="SilverIcon" hide="false" width="36" height="36" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="20" offsetY="73" src="png/item/resource/Yin_bi_01_small.png"/>
+        <label id="SoulAmountTxt" hide="false" width="100" height="19" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="65" offsetY="117" align="left" fontsize="20" fontName="Default-20" text="4685"/>
+        <image id="SoulIcon" hide="false" width="36" height="36" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="20" offsetY="110" src="png/item/resource/Liang_shi_01_small.png"/>
+        <label id="YuanBaoAmountTxt" hide="false" width="90" height="19" relativeTo="SilverAmountTxt" point="topleft" relativePoint="topleft" offsetX="415" offsetY="0" align="right" fontName="Default-20" fontsize="20" text="0"/>
+
+        <view id="YuanBaoView" hide="false" width="36" height="36" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="586" offsetY="72">
+            <image id="YuanBaoIcon" hide="false" width="36" height="36" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/item/resource/Yuan_bao_01_small.png"/>
+            <ParticleView id="FX" hide="false" action="yuanbao" width="36" height="36" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+            <button id="LevelRechargeButton" hide="false" width="36" height="36 " point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnLevelRechargeButtonButtonPressed" textImage="" model="click"/>
+        </view>
+        
+
+        <label id="PKEnergyAmountTxt" hide="false" width="90" height="19" relativeTo="SoulAmountTxt" point="topleft" relativePoint="topleft" offsetX="415" offsetY="0" align="right" fontName="Default-20" fontsize="20" text="0"/>
+        <image id="PKIcon" hide="false" width="36" height="36" relativeTo="Header" point="topleft" relativePoint="topleft" offsetX="583" offsetY="110" src="png/item/resource/PKIcon_small.png"/>
+        
+        <view id="FightingNum" hide="false" width="116" height="40" relativeTo="Header" point="center" relativePoint="center" offsetX="0" offsetY="57">
+        </view>
+        
+        <view id="FightingNumAddEffect" hide="true" width="116" height="40" relativeTo="Header" point="center" relativePoint="center" offsetX="0" offsetY="57">
+            
+        </view>
+        
+        <view id="FightingNumSubEffect" hide="true" width="116" height="40" relativeTo="Header" point="center" relativePoint="center" offsetX="0" offsetY="57">
+            
+        </view>
+        
+        <view id="PKTitleToolitp" hide="true" width="256" height="110" relativeTo="Header" point="top" relativePoint="top" offsetX="0" offsetY="10">
+            <image id="background" hide="false" width="256" height="110" relativeTo="PKTitleToolitp" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/tip_bg.png"/>
+            <label id="TitleTf" hide="false" width="200" height="20" relativeTo="PKTitleToolitp" point="top" relativePoint="top" offsetX="0" offsetY="10" align="center" fontName="Default-18" fontsize="18" text="官位令牌属性加成"/>
+            <label id="HPAddOnTf" hide="false" width="115" height="19" relativeTo="PKTitleToolitp" point="topleft" relativePoint="topleft" offsetX="10" offsetY="45" align="left" fontName="Default-20" fontsize="20" text="气血 +0"/>
+            <label id="AttackAddOnTf" hide="false" width="115" height="19" relativeTo="HPAddOnTf" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" align="left" fontName="Default-20" fontsize="20" text="攻击 +0"/>
+            <label id="DefenseAddOnTf" hide="false" width="115" height="19" relativeTo="HPAddOnTf" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontName="Default-20" fontsize="20" text="防御 +0"/>
+            <label id="RecoveryAddOnTf" hide="false" width="115" height="19" relativeTo="DefenseAddOnTf" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" align="left" fontName="Default-20" fontsize="20" text="回复 +0"/>
+        </view>
+
+        <!--越南添加1个12+的标志，点击标志提示12岁以下用户要注意游戏时间-->
+        <image id="YNTwelveYearOldImage" hide="true" width="40" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/modules/Header/rateAge.png"/>
+        <button id="YNTwelveYearOldTipButton" hide="true" width="40" height="40 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTwelveYearTipButtonPressed" textImage="" model="down"/>
+        
+        <group id="Mask" width="640" hide="true" height="165" relativePoint="center" relativeTo="Header" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="00000000" >
+        </group>
+
+        <group id="MaskBlack" width="640" hide="true" height="165" relativePoint="center" relativeTo="Header" point="center" offsetX="0" offsetY="0" lineColor="BB000000" fillColor="BB000000" >
+        </group>
+
+        
+    </view>
+     <group id="Mask" width="640" hide="true" height="165" relativePoint="center" relativeTo="Header" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="00000000" >
+        </group>
+
+</ui>

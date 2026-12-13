@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceFirstPayWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceFirstPayWindow.lua;ui/Json.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="466" height="614" point="center" relativePoint="center" offsetX="65" offsetY="5" onUpdate="TimerUpdate" needClip="true">
+        <image id="bg" hide="false" mode="1" width="466" height="614" src="png/ui/windows/OpenServiceActivitysWindow/FirstPay/firstPay_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        <image id="RewardIcon" hide="false" mode="1" width="358" height="83" src="png/ui/windows/OpenServiceActivitysWindow/FirstPay/reward_icon.png" point="top" relativePoint="top" offsetX="0" offsetY="325"/>
+        <view id="RewardView" hide="false" width="466" height="110" point="top" relativePoint="top" offsetX="0" offsetY="420"/>
+        
+        <button id="GetRewardBtn" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" onClick="OnGetReward" backImage="png/ui/generalButtons/green_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        <button id="PayBtn" width="172" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" onClick="OnGoToRecharge" backImage="png/ui/windows/ActivitysWindow/FirstPay/pay_btn%s.png" model="click"/>
+    </view>
+</ui>

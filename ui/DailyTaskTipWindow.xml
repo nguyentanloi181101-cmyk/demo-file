@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="DailyTaskTipWindow" hideRelease="true" z="901">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/DailyTaskTipWindow.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+			<view id="RewardTipBg" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0">
+				<!-- 黑色背景 -->
+				<image id="blackBg" hide="false" mode="1" width="640" height="970" src="png/ui/windows/EquipmentWindow/black_bg.png" relativeTo="RewardTipBg" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+				<!-- 窗口关闭按钮 -->
+				<button id="RewardTipCloseBtn" width="640" height="960" relativeTo="RewardTipBg" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="RewardTipCloseClick" textImage="" model="down"/>
+
+				<view id="RewardTipSmallView" hide="false" width="499" height="275" point="center" relativePoint="center" offsetX="0" offsetY="">
+					<!-- 奖励框 上部分 -->
+					<image id="TipBgImgTop" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/chapter_complete_reward_panel_background_top.png" relativeTo="RewardTipSmallView" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+					<!-- 奖励框 中部分 -->
+					<image id="TipBgImgCenter" hide="false" mode="1" width="499" height="200" src="png/ui/generalBackground/chapter_complete_reward_panel_background_mid.png" relativeTo="TipBgImgTop" point="top" relativePoint="bottom" offsetX="0" offsetY="0"/>
+					<!-- 奖励框 下部分 -->
+					<image id="TipBgImgBottom" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/chapter_complete_reward_panel_background_bottom.png" relativeTo="TipBgImgCenter" point="top" relativePoint="bottom" offsetX="0" offsetY="0"/>
+					<!-- 奖励 顶部标题背景 -->
+					<image id="TitleBg" hide="false" mode="1" width="485" height="43" src="png/ui/generalBackground/chapter_complete_reward_Show_bg.png" relativeTo="TipBgImgTop" point="top" relativePoint="top" offsetX="0" offsetY="18"/>
+					<!-- 奖励框 标题label -->
+					<label id="TipLabel" hide="false" width="485" height="43" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+					<!-- 奖励 container -->
+					<view id="RewardContainer" hide="false" width="479" height="200" relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="20">
+
+					</view>
+
+					<!-- 获得奖励按钮 -->
+					<view id="GetAllRewardButtonContainer" hide="false" width="259" height="69" relativeTo="TipBgImgCenter" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+						<button id="Btn" width="259" height="69" relativeTo="VerifyErrorLabel" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="GetRewardsClick" textImage="png/ui/generalButtons/light_green_big_btn.png" model="down"/>
+						<label id="BtnLabel" hide="false" width="259" height="69" relativeTo="Btn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30" />
+					</view>
+				</view>
+
+
+			</view>
+
+    </view>
+</ui>

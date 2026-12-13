@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="RingFightingInfoWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/CtrlUtilities.lua;ui/Events.lua;ui/RingFightingInfoWindow.lua;ui/Json.lua;">
+    </script>
+    <view id="UIMainFrame" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" >
+        <image id="Bg" width="640" height="1163" src="png/arena/MainBg2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        <view id="Affirmance" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <view id="EnemyTeam" hide="false" width="640" height="240" point="center" relativePoint="center" offsetX="0" offsetY="-110" >
+                <image id="TitleBar" width="421" height="43" src="png/arena/ColorBar.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="TitleText" width="113" height="33" src="png/arena/difangzhenrong.png" point="center" relativePoint="center" relativeTo="TitleBar" offsetX="0" offsetY="1" />
+                <image id="Bg" width="640" height="194" src="png/ui/generalBackground/BottomFrame_1.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-6" />
+                <image id="InfoBarBg" hide="true" width="606" height="32" src="png/arena/InfoBar.png" point="top" relativePoint="top" offsetX="0" offsetY="57" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="bottom" relativeTo="InfoBarBg" offsetX="0" offsetY="5" />
+                
+                <image id="LeaderSkillLabel" hide="true" width="147" height="42" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="-5" offsetY="0" />
+                <image id="LeaderSkillQuality" hide="true" width="31" height="30" src="png/ui/icons/skill_quality_a.png" point="left" relativePoint="left" relativeTo="LeaderSkillLabel" offsetX="10" offsetY="-3" />
+
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="450" height="26" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="150" offsetY="1"/>
+                
+                <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="等级25" width="80" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="8" offsetY="1"/>
+                <label id="Name" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="asdf好帅呀" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="104" offsetY="1"/>
+                <image id="VipLevel" width="35" height="28" src="png/arena/v12.png" point="left" relativePoint="right" relativeTo="Name" offsetX="3" offsetY="0" />
+                
+                <label id="OfficialStageName" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="asdf好帅呀" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="300" offsetY="1"/>
+                <image id="OfficialStageToken" width="28" height="28" src="png/arena/v12.png" point="right" relativePoint="left" relativeTo="OfficialStageName" offsetX="0" offsetY="0" />
+                
+                <label id="BattlePointLabel" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="战 力" width="50" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="444" offsetY="1"/>
+                <label id="BattlePoint" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="234567" width="100" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="503" offsetY="1"/>
+                
+                <view id="1" width="105" height="105" point="left" relativePoint="left" offsetX="60" offsetY="30" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="LeaderMark" hide="true"  width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="1" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="2" width="105" height="105" point="left" relativePoint="right" relativeTo="1" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="2" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="3" width="105" height="105" point="left" relativePoint="right" relativeTo="2" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="3" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="4" width="105" height="105" point="left" relativePoint="right" relativeTo="3" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="4" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="5" width="105" height="105" point="left" relativePoint="right" relativeTo="4" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="5" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+
+                <view id="6" hide="true" width="105" height="105" point="left" relativePoint="right" relativeTo="5" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/orange_bg.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/orange_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="true" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="6" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+            </view>
+            
+            <view id="OurTeam" hide="false" width="640" height="240" point="center" relativePoint="center" offsetX="0" offsetY="150" >
+                <image id="TitleBar" width="421" height="43" src="png/arena/ColorBar1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="TitleText" width="113" height="33" src="png/arena/wofangzhenrong.png" point="center" relativePoint="center" relativeTo="TitleBar" offsetX="0" offsetY="1" />
+                <image id="Bg" width="640" height="194" src="png/ui/generalBackground/BottomFrame_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-6" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="top" offsetX="0" offsetY="50" />
+                <image id="LeaderSkillLabel" hide="true" width="147" height="42" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png" point="left" relativePoint="left" relativeTo="InfoBar2Bg"  offsetX="-5" offsetY="0" />
+                <image id="LeaderSkillQuality" hide="true" width="31" height="30" src="png/ui/icons/skill_quality_a.png" point="left" relativePoint="left" relativeTo="LeaderSkillLabel" offsetX="10" offsetY="-3" />
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="450" height="26" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="150" offsetY="1"/>
+                
+                <view id="OurTeamPages" hide="false" needClip="true" width="640" height="180" point="center" relativePoint="center" offsetX="8" offsetY="54" >
+                </view>
+                
+                <view id="ScrollLeftIndicator" hide="true" width="46" height="45" point="left" relativePoint="left" offsetX="3" offsetY="20">
+                    <image id="3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+                    <image id="2" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+                    <image id="1" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+                </view>
+                <view id="ScrollRightIndicator" hide="true" width="46" height="45" point="right" relativePoint="right" offsetX="-3" offsetY="20">
+                    <image id="3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                    <image id="2" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                    <image id="1" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+                </view>
+                <button id="left" hide="true" width="46" height="110" point="center" relativePoint="center" relativeTo="ScrollLeftIndicator" offsetX="0" offsetY="0" onClick="ShowPrevTeamPage" />
+                <button id="right" hide="true" width="46" height="110" point="center" relativePoint="center" relativeTo="ScrollRightIndicator" offsetX="0" offsetY="0" onClick="ShowNextTeamPage" />
+            </view>
+            
+            <image id="OurTeamInfoBg" width="640" height="90" src="png/ui/generalBackground/message_frame_center.png" point="top" relativePoint="bottom" relativeTo="OurTeam" offsetX="0" offsetY="-6" />
+            <RichText id="OurTeamInfoDesc" width="560" height="72"  point="center" relativePoint="center" relativeTo="OurTeamInfoBg" offsetX="0" offsetY="0" fontName="Default-24"  align="center" color="FFFFFFFF" >
+            </RichText>
+            
+            <button id="Fight" hide="true" width="197" height="93" point="top" relativePoint="bottom" relativeTo="OurTeamInfoBg" offsetX="0" offsetY="-1" onClick="OnPressFightButton" style="1" special1Width="197" special1Height="93" special1FgImage="png/ui/generalButtons/start_war_btn.png"  special1ZoomOutRatio="95" >
+            </button>
+        </view>
+
+        <view id="TopView" hide="false" width="640" height="80" point="top" offsetY="155" relativePoint="top" >
+            <button id="BackButton" width="94" height="72 " point="left" relativePoint="left" offsetX="5" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+        </view>
+    </view>
+</ui>

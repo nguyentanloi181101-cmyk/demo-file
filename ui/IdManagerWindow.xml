@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="IdManagerWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/IdManagerWindow.lua;ui/Json.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+
+        <view id="RightPart" hide="false" width="640" height="715" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="243">
+            <view id="ManagerView" hide="false" width="640" height="715" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                <!-- 背景框 -->
+                <image id="Bg" hide="false" mode="1" width="569" height="610" src="png/ui/windows/IdManagerWindow/Bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <!-- uid 标题 -->
+                <label id="UIDLabel" hide="false" width="350" height="69" relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="30" offsetY="25" align="left" fontName="Default-30" text="UID:" fontSize="30"/>
+                <!-- uid label -->
+                <image id="Line1" hide="false" mode="1" width="555" height="4" src="png/ui/windows/IdManagerWindow/line.png" relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="110" />
+                
+                <!-- 默认账号时 显示 -->
+                <view id="DefaultIdView" hide="false" width="555" height="200" relativeTo="Line1" point="top" relativePoint="bottom" offsetX="0" offsetY="0">
+                    <!-- 账号 label -->
+                    <label id="IdLabel" hide="false" width="350" height="69" relativeTo="DefaultIdView" point="topleft" relativePoint="topleft" offsetX="30" offsetY="30" align="left" fontName="Default-30" text="" fontSize="30"/>
+                    <!-- 密码 label -->
+                    <label id="PwLabel" hide="false" width="350" height="69" relativeTo="IdLabel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="70" align="left" fontName="Default-30" text="" fontSize="30"/>
+                    <!-- 默认账号 提示1 -->
+                    <RichText id="Tip" hide="false" width="260" height="80" relativeTo="DefaultIdView" point="topleft" relativePoint="topleft" offsetX="275" offsetY="27" center="true" needClip="true"/>
+                    <!-- 默认账号 提示2 -->
+                    <RichText id="Tip2" hide="false" width="260" height="80" relativeTo="DefaultIdView" point="topleft" relativePoint="topleft" offsetX="275" offsetY="90" center="true" needClip="true"/>
+                    <!-- 绑定账号 按钮 -->
+                    <button id="Tip2Btn" width="260" height="80" relativeTo="Tip2" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="SetDefaultId" textImage="" model="down"/>
+                </view>
+                <!-- 正常注册账号 显示 -->
+                <view id="NormalIdView" hide="false" width="555" height="200" relativeTo="Line1" point="top" relativePoint="bottom" offsetX="0" offsetY="0">
+                    <!-- 账号 label -->
+                    <label id="IdLabel" hide="false" width="350" height="69" relativeTo="DefaultIdView" point="topleft" relativePoint="topleft" offsetX="30" offsetY="30" align="left" fontName="Default-30" text="" fontSize="30"/>
+                    <!-- 密码 label -->
+                    <label id="PwLabel" hide="false" width="350" height="69" relativeTo="IdLabel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="70" align="left" fontName="Default-30" text="" fontSize="30"/>
+                    <!-- 修改密码 按钮 -->
+                    <button id="ChangePwBtn" width="170" height="69" relativeTo="PwLabel" point="left" relativePoint="left" offsetX="310" offsetY="0" onClick="OnChangePwPressed" textImage="png/ui/generalButtons/green_empty_btn%s.png" model="down"/>
+                    <!-- 修改密码 label -->
+                    <label id="ChangePwBtnLabel" hide="false" width="170" height="69" relativeTo="ChangePwBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+                    
+                </view>
+                <!-- 线 -->
+                <image id="Line2" hide="false" mode="1" width="555" height="4" src="png/ui/windows/IdManagerWindow/line.png" relativeTo="DefaultIdView" point="top" relativePoint="bottom" offsetX="0" offsetY="0" />
+                <!-- 手机 label -->
+                <label id="BindingLabel" hide="false" width="350" height="69" relativeTo="Line2" point="topleft" relativePoint="topleft" offsetX="30" offsetY="30" align="left" fontName="Default-30" text="手机：未绑定" fontSize="30"/>
+                <!-- 手机绑定 按钮 -->
+                <view id="BindingBtn" hide="false" width="170" height="69" relativeTo="BindingLabel" point="left" relativePoint="left" offsetX="310" offsetY="0">
+                    <button id="Btn" width="170" height="69" relativeTo="BindingBtn" point="left" relativePoint="left" offsetX="0" offsetY="0" onClick="EnterBindingView" textImage="png/ui/generalButtons/green_empty_btn%s.png" model="down"/>
+                    <label id="Label" hide="false" width="170" height="69" relativeTo="BindingBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="绑定" fontSize="30"/>
+                </view>
+            </view>
+
+            <!-- 修改密码 view -->
+            <view id="ChangePwView" hide="false" width="640" height="715" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                <image id="Bg" hide="false" mode="1" width="569" height="610" src="png/ui/windows/IdManagerWindow/Bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <!-- 原密码 标题 -->
+                <label id="Label1" hide="false" width="350" height="69" relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="30" offsetY="85" align="left" fontName="Default-30" text="" fontSize="30"/>
+                <!-- 新密码 标题 -->
+                <label id="Label2" hide="false" width="350" height="69" relativeTo="Label1" point="topleft" relativePoint="topleft" offsetX="0" offsetY="85" align="left" fontName="Default-30" text="" fontSize="30"/>
+                <!-- 确认密码 标题 -->
+                <label id="Label3" hide="false" width="350" height="69" relativeTo="Label2" point="topleft" relativePoint="topleft" offsetX="0" offsetY="85" align="left" fontName="Default-30" text="" fontSize="30"/>
+                <!-- 原密码 编辑框 背景 -->
+                <image id="LabelBg1" hide="false" mode="1" width="350" height="43" src="png/ui/windows/IdManagerWindow/input_bg.png" relativeTo="Label1" point="left" relativePoint="left" offsetX="140" offsetY="0" />
+                <!-- 原密码 编辑框 -->
+                <Editor id="OldPwEditor" width="360" height="43" point="left" relativeTo="LabelBg1" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-20" fontSize="20" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="OnSearchNameKeyboardHide" ondone="OnSearchNameKeyboardDone" maxLength="12" done="true" type="password"></Editor>
+                <!-- 新密码 编辑框 背景 -->
+                <image id="LabelBg2" hide="false" mode="1" width="350" height="43" relativeTo="Label2" point="left" relativePoint="left" offsetX="140" offsetY="0" src="png/ui/windows/IdManagerWindow/input_bg.png"/>
+                <!-- 新密码 编辑框 -->
+                <Editor id="NewPwEditor" width="360" height="43" point="left" relativeTo="LabelBg2" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-20" fontSize="20" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="OnSearchNameKeyboardHide" ondone="OnSearchNameKeyboardDone" maxLength="12" done="true" type="password"></Editor>
+                <!-- 密码确认 编辑框 背景 -->
+                <image id="LabelBg3" hide="false" mode="1" width="350" height="43" relativeTo="Label3" point="left" relativePoint="left" offsetX="140" offsetY="0" src="png/ui/windows/IdManagerWindow/input_bg.png"/>
+                <!-- 密码确认 编辑框 -->
+                <Editor id="NewPwEditor2" width="360" height="43" point="left" relativeTo="LabelBg3" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-20" fontSize="20" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="OnSearchNameKeyboardHide" ondone="OnSearchNameKeyboardDone" maxLength="12" done="true" type="password"></Editor>
+
+                <!-- 确定按钮 -->
+                <button id="OkBtn" width="151" height="72 " relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="85" offsetY="370" onClick="OnChangePasswordClick" textImage="png/ui/generalButtons/ok_btn%s.png" model="click"/>
+                <!-- 确定按钮 label -->
+                <label id="OkBtnLabel" hide="false" width="151" height="72" relativeTo="OkBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+                <!-- 取消按钮 -->
+                <button id="CancleBtn" width="151" height="72 " relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="335" offsetY="370" onClick="OnChangePasswordCancleClick" textImage="png/ui/generalButtons/cancle_btn%s.png" model="click"/>
+                <!-- 取消按钮 label -->
+                <label id="CancleBtnLabel" hide="false" width="151" height="72" relativeTo="CancleBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            
+            <!-- 手机绑定 -->
+            <view id="BindingView" hide="false" width="640" height="715" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                <!-- 背景 -->
+                <image id="Bg" hide="false" mode="1" width="569" height="610" src="png/ui/windows/IdManagerWindow/Bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <!-- 手机 标题 -->
+                <label id="Label1" hide="false" width="350" height="69" relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="30" offsetY="85" align="left" fontName="Default-30" text="手机：" fontSize="30"/>
+                <!-- 验证码 标题 -->
+                <label id="Label2" hide="false" width="350" height="69" relativeTo="Label1" point="topleft" relativePoint="topleft" offsetX="0" offsetY="85" align="left" fontName="Default-30" text="验证码：" fontSize="30"/>
+                <!-- 手机号编辑框 背景 -->
+                <image id="LabelBg1" hide="false" mode="1" width="300" height="43" src="png/ui/windows/IdManagerWindow/input_bg.png" relativeTo="Label1" point="left" relativePoint="left" offsetX="110" offsetY="0" />
+                <!-- 手机号编辑框 -->
+                <Editor id="PhoneEditor" width="310" height="43" point="left" relativeTo="LabelBg1" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-20" fontSize="20" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="OnSearchNameKeyboardHide" ondone="OnSearchNameKeyboardDone" maxLength="12" done="true" ></Editor>
+                <!-- 验证码编辑框 背景 -->
+                <image id="LabelBg2" hide="false" mode="1" width="300" height="43" relativeTo="Label2" point="left" relativePoint="left" offsetX="110" offsetY="0" src="png/ui/windows/IdManagerWindow/input_bg.png"/>
+                <!-- 验证码编辑框 -->
+                <Editor id="VerifyEditor" width="310" height="43" point="left" relativeTo="LabelBg2" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-20" fontSize="20" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="OnSearchNameKeyboardHide" ondone="OnSearchNameKeyboardDone" maxLength="12" done="true"></Editor>
+                <!-- 验证码 按钮 背景 -->
+                <image id="LabelBg2" hide="false" mode="1" width="111" height="46" relativeTo="LabelBg1" point="left" relativePoint="right" offsetX="5" offsetY="0" src="png/ui/windows/IdManagerWindow/verify_dark.png"/>
+                <!-- 验证码 按钮 -->
+                <button id="GetVerifyBtn" width="111" height="46 " relativeTo="LabelBg1" point="left" relativePoint="right" offsetX="5" offsetY="0" onClick="OnVerifyBtnClick" textImage="png/ui/windows/IdManagerWindow/verify.png" model="down"/>
+                <!-- 验证码 按钮 label -->
+                <label id="GetVerifyLabel" hide="false" width="106" height="55" relativeTo="GetVerifyBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-18" text="获取验证码" fontSize="18"/>
+                <!-- 绑定 按钮 -->
+                <button id="BandingPhoneBtn" width="151" height="72 " relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="85" offsetY="310" onClick="OnBandingPhoneClick" textImage="png/ui/generalButtons/ok_btn%s.png" model="click"/>
+                <!-- 绑定 按钮 label -->
+                <label id="BandingPhoneLabel" hide="false" width="151" height="72" relativeTo="BandingPhoneBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="绑定" fontSize="30"/>
+                <!-- 取消 按钮 -->
+                <button id="CancleBtn" width="151" height="72 " relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="335" offsetY="310" onClick="BandingPhoneCancleClick" textImage="png/ui/generalButtons/cancle_btn%s.png" model="click"/>
+                <!-- 取消 按钮 label -->
+                <label id="CancleBtnLabel" hide="false" width="151" height="72" relativeTo="CancleBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="取消" fontSize="30"/>
+            </view>
+            
+            <!-- 登出 按钮 -->
+            <button id="LogoutBtn" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" onClick="OnLogoutBtnPressed" textImage="png/ui/generalButtons/red_button_long%s.png" model="down"/>
+            <!-- 取消 按钮 label -->
+            <label id="LogoutBtnLabel" hide="false" width="295" height="69" relativeTo="LogoutBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+        </view>
+        
+        <!-- 左上角 -->
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+                
+                <label id="DescriptionInfo2" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="160" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+    </view>
+</ui>

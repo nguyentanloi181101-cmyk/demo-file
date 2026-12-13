@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="UIMainView" hideRelease="true" z="-1">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/Json.lua;ui/UIMainView.lua;ui/CtrlUtilities.lua">
+    </script>
+    <view id="MainView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true">
+        <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/background/main_base.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        
+        <!--主界面的六个场景-->
+        
+        
+        <!--<view id="HeroWindow" hide="true" width="640" height="490" point="top" relativePoint="top" relativeTo="MainView" offsetY="158">
+         <view id="SceneButtonBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         <view id="HeroBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         </view>
+         
+         <view id="VillageWindow" hide="true" width="640" height="490" point="top" relativePoint="top" relativeTo="MainView" offsetY="158">
+         <view id="SceneButtonBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         <view id="HeroBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         </view>
+         
+         <view id="MarketWindow" hide="true" width="640" height="490" point="top" relativePoint="top" relativeTo="MainView" offsetY="158">
+         <view id="SceneButtonBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         <view id="HeroBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         </view>
+         
+         <view id="CardShopWindow" hide="true" width="640" height="490" point="top" relativePoint="top" relativeTo="MainView" offsetY="158">
+         <view id="SceneButtonBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         <view id="HeroBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         </view>
+         
+         <view id="FriendsWindow" hide="true" width="640" height="490" point="top" relativePoint="top" relativeTo="MainView" offsetY="158">
+         <view id="SceneButtonBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         <view id="HeroBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>
+         </view>-->
+        
+        <!--主界面上下信息栏-->
+        <!--<view id="Header" hide="false" width="644" height="173" point="top" relativePoint="top" >
+            <image id="base" hide="false" mode="1" width="644" height="173" src="png/ui/views/MainView/header_ui.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        </view>-->
+        
+        
+    </view>
+</ui>

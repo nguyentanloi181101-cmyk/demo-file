@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="LoginWindow" hideRelease="true">
+    <script include="ui/Json.lua;ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/LoginWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="false" onUpdate="TimerUpdate">
+        <!-- <image id="LoginBg" hide="false" mode="1" width="640" height="960"  relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/background/elite_battle_background.png"/> -->
+        <image id="LoginBg2" hide="false" mode="1" width="640" height="960"  relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/game_notice_bg.png"/>
+        
+        <image id="Logo" hide="true" mode="1" width="451" height="298"  relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/logo.png"/>
+        
+        <view id="IdManagerView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" mode="1" width="640" height="960"  relativeTo="IdManagerView" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/game_notice_bg.png"/>
+            <image id="Bg" hide="false" mode="1" width="640" height="955"  relativeTo="IdManagerView" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/LoginWindow/login_bg.png"/>
+
+            <!-- 登录界面 -->
+            <view id="IdLoginView" hide="true" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 账号管理图标 -->
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <!-- 登录界面 上方标题背景 -->
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <!-- 登录界面 上方标题-->
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+                <!-- 账号背景框 -->
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="35" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 账号图标 -->
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <!-- 账号输入框 -->
+                <Editor id="AccountEditor" width="235" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditorShow" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <!-- 账号下拉按钮 -->
+                <button id="AccountListBtn" width="57" height="52 " relativeTo="AccountBg" point="right" relativePoint="right" offsetX="0" offsetY="0" onClick="OnAccountListBtnClick" textImage="png/ui/windows/LoginWindow/down_arrow_btn.png" model="down"/>
+                <!-- 密码背景框 -->
+                <image id="PasswordBg" hide="false" mode="1" width="362" height="52"  relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 密码图标 -->
+                <image id="PasswordIcon" hide="false" mode="1" width="71" height="47"  relativeTo="PasswordBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <!-- 密码编辑框 -->
+                <Editor id="PasswordEditor" width="270" height="52" point="left" relativeTo="PasswordIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEditor1Show" willHide="OnPasswordEditorKeyboardHide" ondone="OnPasswordEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                
+                <!-- 登录按钮 -->
+                <button id="LoginBtn" width="366" height="57" relativeTo="PasswordBg" point="top" relativePoint="bottom" offsetX="0" offsetY="65" onClick="OnLoginBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 登录按钮 label -->
+                <label id="LoginBtnLabel" hide="false" width="366" height="57" relativeTo="LoginBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+                <!-- 隐私条约 -->
+                <view id="PrivacyPolicyView" hide="false" width="180" height="57" relativeTo="LoginBtn" point="top" relativePoint="bottom" offsetX="100" offsetY="35">
+                </view>
+                <!-- 获得密码按钮 -->
+                <button id="GetPasswordBtn" width="180" height="57" relativeTo="LoginBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="35" onClick="OnGetPasswordBtnClick" textImage="" model="down"/>
+                <!-- 获得密码按钮 label -->
+                <label id="GetPasswordLabel" hide="false" width="180" height="65" relativeTo="GetPasswordBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="FFF7EBD8"/>
+                <!-- 线 -->
+                <image id="Line1" hide="false" mode="1" width="591" height="5" src="png/ui/windows/LoginWindow/line.png" relativeTo="GetPasswordBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="35"/>
+                <!-- 注册按钮 -->
+                <button id="RegisterBtn" width="366" height="57" relativeTo="Line1" point="top" relativePoint="bottom" offsetX="0" offsetY="35" onClick="ToRegisterView" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 注册按钮label -->
+                <label id="RegisterBtnLabel" hide="false" width="366" height="57" relativeTo="RegisterBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+
+                <!-- 一键注册按钮 -->
+                <button id="QuickRegisterBtn" width="366" height="57" relativeTo="RegisterBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="35" onClick="OnQuickRegisterBtnClick" textImage="png/ui/windows/LoginWindow/long_dark_green_btn.png" model="down"/>
+                <!-- 一键注册按钮 label -->
+                <label id="QuickRegisterBtnLabel" hide="false" width="366" height="57" relativeTo="QuickRegisterBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+                
+                <!-- 绑定按钮 -->
+                <button id="BingdingIdBtn" hide="true" width="366" height="57" relativeTo="QuickRegisterBtn" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="ShowBindingIdView" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 绑定按钮 label -->
+                <label id="BingdingIdBtnLabel" hide="true" width="366" height="57" relativeTo="BingdingIdBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+                <!-- 账号下拉列表 -->
+                <view id="AllIdView" hide="true" width="640" height="960" relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                    <button id="BackBtn" width="640" height="960" relativeTo="AllIdView" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="HideAllIdView" textImage="" model="down"/>
+
+                    <image id="PasswordBg" hide="false" mode="1" width="369" height="141"  relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="240" src="png/ui/windows/LoginWindow/small_tip_bg.png"/>
+
+                    <scrollview id="IdListView" hide="false" width="349" height="121" relativeTo="PasswordBg" relativePoint="center" point="center" offsetX="0" offsetY="0" Horizontal="false" isDrawLine="true">
+                    </scrollview>
+                </view>
+            </view>
+
+            <!-- MKH登录界面 -->
+            <view id="MKHIdLoginView" hide="true" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 登录界面 上方标题背景 -->
+                <image id="TitleBg" hide="false" mode="1" width="463" height="91"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="80" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <!-- 登录界面 上方标题-->
+                <label id="Title1" hide="false" width="463" height="91" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="FFFFFFFF"/>
+
+
+                <!-- 账号背景框 -->
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="35" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <label id="AccountLabel" hide="false" width="151" height="45" relativeTo="AccountBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <!-- 账号图标 -->
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <!-- 账号输入框 -->
+                <Editor id="AccountEditor" width="235" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditorShow" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <!-- 账号下拉按钮 -->
+                <!-- <button id="AccountListBtn" width="57" height="52 " relativeTo="AccountBg" point="right" relativePoint="right" offsetX="0" offsetY="0" onClick="OnAccountListBtnClick" textImage="png/ui/windows/LoginWindow/down_arrow_btn.png" model="down"/> -->
+                <!-- 密码背景框 -->
+                <image id="PasswordBg" hide="false" mode="1" width="362" height="52"  relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <label id="Password1Label" hide="false" width="151" height="45" relativeTo="PasswordBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <!-- 密码图标 -->
+                <image id="PasswordIcon" hide="false" mode="1" width="71" height="47"  relativeTo="PasswordBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <!-- 密码编辑框 -->
+                <Editor id="PasswordEditor" width="270" height="52" point="left" relativeTo="PasswordIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEditor1Show" willHide="OnPasswordEditorKeyboardHide" ondone="OnPasswordEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                
+                <!-- 登录按钮 -->
+                <button id="LoginBtn" width="366" height="57" relativeTo="PasswordBg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" onClick="OnLoginBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 登录按钮 label -->
+                <label id="LoginBtnLabel" hide="false" width="366" height="57" relativeTo="LoginBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" touch="false"/>
+
+                <!-- FB按钮 -->
+                <button id="FBLoginBtn" width="366" height="57" relativeTo="LoginBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="35" onClick="OnFBLogin" textImage="png/ui/windows/LoginWindow/Facebook_btn.png" model="down"/>
+
+
+                <!-- 获得密码按钮 -->
+                <button id="GetPasswordBtn" width="141" height="47" relativeTo="FBLoginBtn" point="top" relativePoint="bottom" offsetX="110" offsetY="35" onClick="OnGetPasswordBtnClick" textImage="png/ui/windows/LoginWindow/small_brown_btn.png" model="down"/>
+                <!-- 获得密码按钮 label -->
+                <label id="GetPasswordLabel" hide="false" width="141" height="47" relativeTo="GetPasswordBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="FFF7EBD8" touch="false"/>
+
+                <!-- 注册按钮 -->
+                <button id="RegisterBtn" width="141" height="47" relativeTo="FBLoginBtn" point="top" relativePoint="bottom" offsetX="-110" offsetY="35" onClick="ToRegisterView" textImage="png/ui/windows/LoginWindow/small_green_btn.png" model="down"/>
+                <!-- 注册按钮label -->
+                <label id="RegisterBtnLabel" hide="false" width="141" height="47" relativeTo="RegisterBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" touch="false"/>
+                
+                <!-- 删除账号按钮 -->
+                <button id="DelAccountBtn" hide="true" width="186" height="57" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-190" onClick="OnDelAccountBtnClicked" textImage="png/ui/generalButtons/gang_red_middle_btn.png" model="down"/>
+                <!-- 删除账号按钮label -->
+                <label id="DelAccountBtnLabel" hide="true" width="186" height="57" relativeTo="DelAccountBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="Xóa Tài Khoản" fontSize="24" touch="false"/>
+                
+
+                <!-- 账号下拉列表 -->
+                <view id="AllIdView" hide="true" width="640" height="960" relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                    <button id="BackBtn" width="640" height="960" relativeTo="AllIdView" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="HideAllIdView" textImage="" model="down"/>
+
+                    <image id="PasswordBg" hide="false" mode="1" width="369" height="141"  relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="240" src="png/ui/windows/LoginWindow/small_tip_bg.png"/>
+
+                    <scrollview id="IdListView" hide="false" width="349" height="121" relativeTo="PasswordBg" relativePoint="center" point="center" offsetX="0" offsetY="0" Horizontal="false" isDrawLine="true">
+                    </scrollview>
+                </view>
+            </view>
+
+            <!-- 注册界面 -->
+            <view id="RegisterView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 背景 -->
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <!-- 背景 -->
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <!-- 注册标题 -->
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+                <!-- 账号背景 -->
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 账号图标 -->
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <!-- 账号编辑框 -->
+                <Editor id="AccountEditor" width="270" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <!-- 账号标题 -->
+                <label id="AccountLabel" hide="false" width="151" height="45" relativeTo="AccountBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <!-- 密码框背景 -->
+                <image id="Password1Bg" hide="false" mode="1" width="362" height="52"  relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 密码图标 -->
+                <image id="Password1Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password1Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <!-- 密码编辑狂 -->
+                <Editor id="Password1Editor" width="270" height="52" point="left" relativeTo="Password1Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor2Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <!-- 密码标题 -->
+                <label id="Password1Label" hide="false" width="151" height="45" relativeTo="Password1Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <!-- 密码确认背景框 -->
+                <image id="Password2Bg" hide="false" mode="1" width="362" height="52"  relativeTo="Password1Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 密码确认图标 -->
+                <image id="Password2Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password2Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <!-- 密码确认编辑框 -->
+                <Editor id="Password2Editor" width="270" height="52" point="left" relativeTo="Password2Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor3Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <!-- 密码确认标题 -->
+                <label id="Password2Label" hide="false" width="151" height="45" relativeTo="Password2Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <!-- 错误label -->
+                <label id="RegisterErrorLabel" hide="true" width="151" height="45" relativeTo="Password2Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="65" align="center" fontName="" text="" fontSize="24" color="FFFC5F40"/>
+                <!-- 注册按钮 -->
+                <button id="RegisterBtn" width="366" height="57" relativeTo="RegisterErrorLabel" point="top" relativePoint="bottom" offsetX="0" offsetY="10" onClick="OnCreateIDBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 注册按钮 label -->
+                <label id="RegisterBtnLabel" hide="false" width="366" height="57" relativeTo="RegisterBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+            </view>
+
+            <!-- MKH注册界面 -->
+            <view id="MKHRegisterView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 背景 -->
+                <image id="TitleBg" hide="false" mode="1" width="463" height="91"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <!-- 注册标题 -->
+                <label id="Title1" hide="false" width="463" height="91" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="FFFFFFFF"/>
+
+                <!-- 账号背景 -->
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 账号图标 -->
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <!-- 账号编辑框 -->
+                <Editor id="AccountEditor" width="270" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AccountInfo" hide="false" width="151" height="45" relativeTo="AccountEditor" point="left" relativePoint="left" offsetX="0" offsetY="0" align="left" fontName="Default-24" text="tối đa 24 ký tự" touch="false" color="FFFC5F40" fontSize="24"/>
+                <!-- 账号标题 -->
+                <label id="AccountLabel" hide="false" width="151" height="45" relativeTo="AccountBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <!-- 密码框背景 -->
+                <image id="Password1Bg" hide="false" mode="1" width="362" height="52"  relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 密码图标 -->
+                <image id="Password1Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password1Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <!-- 密码编辑狂 -->
+                <Editor id="Password1Editor" width="270" height="52" point="left" relativeTo="Password1Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor2Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password1Info" hide="false" width="151" height="45" relativeTo="Password1Editor" point="left" relativePoint="left" offsetX="0" offsetY="0" align="left" fontName="Default-24" text="vui lòng nhập mật khẩu" touch="false" color="FFFC5F40" fontSize="24"/>
+                <!-- 密码标题 -->
+                <label id="Password1Label" hide="false" width="151" height="45" relativeTo="Password1Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <!-- 密码确认背景框 -->
+                <image id="Password2Bg" hide="false" mode="1" width="362" height="52"  relativeTo="Password1Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 密码确认图标 -->
+                <image id="Password2Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password2Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <!-- 密码确认编辑框 -->
+                <Editor id="Password2Editor" width="270" height="52" point="left" relativeTo="Password2Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" text="nhập lại mật khẩu" willShow="OnRegisterEditor3Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password2Info" hide="false" width="151" height="45" relativeTo="Password2Editor" point="left" relativePoint="left" offsetX="0" offsetY="0" align="left" fontName="Default-24" text="nhập lại mật khẩu" touch="false" color="FFFC5F40" fontSize="24"/>
+                <!-- 密码确认标题 -->
+                <label id="Password2Label" hide="false" width="151" height="45" relativeTo="Password2Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+
+                <!-- 电话号码 -->
+                <image id="PhoneBg" hide="false" mode="1" width="362" height="52"  relativeTo="Password2Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 电话号码图标 -->
+                <image id="PhoneIcon" hide="false" mode="1" width="71" height="47"  relativeTo="PhoneBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/phone-icon.png"/>
+                <!-- 电话号码编辑框 -->
+                <Editor id="PhoneEditor" width="270" height="52" point="left" relativeTo="PhoneIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" text="chỉ nhập số, tối đa 11 số" willShow="OnRegisterEditor4Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="PhoneInfo" hide="false" width="151" height="45" relativeTo="PhoneEditor" point="left" relativePoint="left" offsetX="0" offsetY="0" align="left" fontName="Default-24" text="chỉ nhập số, tối đa 11 số" touch="false" color="FFFC5F40" fontSize="24"/>
+                <!-- 电话号码标题 -->
+                <label id="PhoneLabel" hide="false" width="151" height="45" relativeTo="PhoneBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <!-- 注册按钮 -->
+                <button id="RegisterBtn" width="366" height="57" relativeTo="PhoneBg" point="top" relativePoint="bottom" offsetX="0" offsetY="50" onClick="OnCreateIDBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 注册按钮 label -->
+                <label id="RegisterBtnLabel" hide="false" width="366" height="57" relativeTo="RegisterBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+            </view>
+
+            <!-- 选择大区 界面 -->
+            <view id="SelectZoneView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 标题 -->
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/select_zone_title.png"/>
+                <!-- 大区列表 -->
+                <scrollview id="AreaScrollView" hide="false" width="596" height="712" relativeTo="SelectZoneView" relativePoint="top" point="top" offsetX="0" offsetY="105" Horizontal="false" isDrawLine="true">
+                </scrollview>
+            </view> 
+
+            <!-- 找回密码 -->
+            <view id="GetPasswordView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 背景 -->
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <!-- 背景 -->
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <!-- 找回密码标题 -->
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+                <!-- 找回密码 提示 -->
+                <label id="Title2" hide="false" width="151" height="45" relativeTo="Title1" point="top" relativePoint="bottom" offsetX="0" offsetY="23" align="center" fontName="" text="" fontSize="26" color="FFF7EBD8" />
+                <!-- 手机号背景框 -->
+                <image id="PhoneBg" hide="false" mode="1" width="307" height="52"  relativeTo="Title2" point="top" relativePoint="top" offsetX="-50" offsetY="65" src="png/ui/windows/LoginWindow/middle_input_bg.png"/>
+                <!-- 手机号编辑框 -->
+                <Editor id="PhoneEditor" width="307" height="52" point="center" relativeTo="PhoneBg" relativePoint="center" offsetX="10" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPhoneEditorShow" willHide="OnPhoneEditorKeyboardHide" ondone="OnPhoneEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <!-- 验证码按钮 -->
+                <button id="VerifyBtn" width="141" height="47" relativeTo="PhoneBg" point="left" relativePoint="right" offsetX="6" offsetY="0" onClick="OnGetPwVerifyClick" textImage="png/ui/windows/LoginWindow/small_green_btn.png" model="down"/>
+                <!-- 验证码按钮 label -->
+                <label id="VerifyBtnLabel" hide="false" width="141" height="47" relativeTo="VerifyBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />  
+
+                <image id="VerifyBg" hide="false" mode="1" width="197" height="52"  relativeTo="PhoneBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/small_input_bg.png"/>
+                <Editor id="VerifyEditor" width="177" height="52" point="center" relativeTo="VerifyBg" relativePoint="center" offsetX="10" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnVerifyEditorShow" willHide="OnVerifyEditorKeyboardHide" ondone="OnVerifyEditorKeyboardDone" maxLength="14" done="true"></Editor>
+
+                <label id="VerifyErrorLabel" hide="true" width="151" height="45" relativeTo="GetPasswordView" point="top" relativePoint="top" offsetX="0" offsetY="390" align="center" fontName="" text="" fontSize="24" color="FFFC5F40"/>
+                <button id="GetNewPwBtn" width="366" height="57" relativeTo="VerifyErrorLabel" point="top" relativePoint="bottom" offsetX="0" offsetY="10" onClick="OnGetNewPwBtnClick1" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="GetNewPwBtnLabel" hide="false" width="366" height="57" relativeTo="GetNewPwBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+                <image id="Line1" hide="false" mode="1" width="591" height="5" src="png/ui/windows/LoginWindow/line.png" relativeTo="GetNewPwBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="25"/>
+                <label id="Title3" hide="false" width="151" height="45" relativeTo="Line1" point="top" relativePoint="bottom" offsetX="0" offsetY="23" align="center" fontName="" text="" fontSize="26" color="FFF7EBD8" />
+                <label id="Title4" hide="false" width="151" height="45" relativeTo="Line1" point="topleft" relativePoint="topleft" offsetX="125" offsetY="100" align="left" fontName="" text="" fontSize="22" color="FFF7EBD8" />
+                <label id="Title5" hide="true" width="151" height="45" relativeTo="Line1" point="topleft" relativePoint="topleft" offsetX="125" offsetY="160" align="left" fontName="" text="" fontSize="22" color="FFF7EBD8" />
+
+                <label id="Info4" hide="false" width="151" height="45" relativeTo="Title4" point="left" relativePoint="left" offsetX="125" offsetY="0" align="left" fontName="" text="800059067" fontSize="22" color="FFFC5F40" />
+                <label id="Info5" hide="true" width="151" height="45" relativeTo="Title5" point="left" relativePoint="left" offsetX="125" offsetY="0" align="left" fontName="" text="0411-11111" fontSize="22" color="FFFC5F40" />
+            </view>
+
+            <!-- MKH找回密码 -->
+            <view id="MKHGetPasswordView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <!-- 背景 -->
+                <image id="TitleBg" hide="false" mode="1" width="463" height="91"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="70" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <!-- 找回密码标题 -->
+                <label id="Title1" hide="false" width="463" height="91" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="FFFFFFFF"/>
+
+                <!-- 账号背景 -->
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 账号图标 -->
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <!-- 账号编辑框 -->
+                <Editor id="AccountEditor" width="270" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <!-- 账号标题 -->
+                <label id="AccountLabel" hide="false" width="151" height="45" relativeTo="AccountBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <!-- 电话号码 -->
+                <image id="PhoneBg" hide="false" mode="1" width="362" height="52"  relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <!-- 电话号码图标 -->
+                <image id="PhoneIcon" hide="false" mode="1" width="71" height="47"  relativeTo="PhoneBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/phone-icon.png"/>
+                <!-- 电话号码编辑框 -->
+                <Editor id="PhoneEditor" width="270" height="52" point="left" relativeTo="PhoneIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <!-- 电话号码标题 -->
+                <label id="PhoneLabel" hide="false" width="151" height="45" relativeTo="PhoneBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="电话号码" fontSize="24"/>
+
+                <button id="ResetPasswordBtn" width="366" height="57" relativeTo="PhoneBg" point="top" relativePoint="bottom" offsetX="0" offsetY="50" onClick="OnResetPasswordBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <!-- 注册按钮 label -->
+                <label id="OKBtnLabel" hide="false" width="366" height="57" relativeTo="ResetPasswordBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" touch="false"/>
+            </view>
+
+            <!-- 绑定手机界面 -->
+            <view id="BingdingPhoneView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="IdLoginView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+                <label id="Title2" hide="false" width="151" height="45" relativeTo="Title1" point="top" relativePoint="bottom" offsetX="0" offsetY="23" align="center" fontName="" text="" fontSize="22" color="FFF7EBD8" />
+
+                <image id="PhoneBg" hide="false" mode="1" width="307" height="52"  relativeTo="Title2" point="top" relativePoint="top" offsetX="-50" offsetY="65" src="png/ui/windows/LoginWindow/middle_input_bg.png"/>
+                <Editor id="PhoneEditor" width="307" height="52" point="center" relativeTo="PhoneBg" relativePoint="center" offsetX="10" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPhoneEditorShow" willHide="OnPhoneEditorKeyboardHide" ondone="OnPhoneEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <button id="VerifyBtn" width="141" height="47" relativeTo="PhoneBg" point="left" relativePoint="right" offsetX="6" offsetY="0" onClick="OnVerifyBtnClick" textImage="png/ui/windows/LoginWindow/small_green_btn.png" model="down"/>
+                <label id="VerifyBtnLabel" hide="false" width="141" height="47" relativeTo="VerifyBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />  
+
+                <image id="VerifyBg" hide="false" mode="1" width="307" height="52"  relativeTo="PhoneBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/middle_input_bg.png"/>
+                <Editor id="VerifyEditor" width="287" height="52" point="center" relativeTo="VerifyBg" relativePoint="center" offsetX="10" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnVerifyEditorShow" willHide="OnVerifyEditorKeyboardHide" ondone="OnVerifyEditorKeyboardDone" maxLength="14" done="true"></Editor>
+
+                <label id="VerifyErrorLabel" hide="true" width="151" height="45" relativeTo="GetPasswordView" point="top" relativePoint="top" offsetX="0" offsetY="390" align="center" fontName="" text="" fontSize="24" color="FFFC5F40"/>
+                <button id="BingdingPhoneBtn" width="366" height="57" relativeTo="VerifyErrorLabel" point="top" relativePoint="bottom" offsetX="0" offsetY="10" onClick="OnBingdingPhoneBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="BingdingPhoneBtnLabel" hide="false" width="366" height="57" relativeTo="BingdingPhoneBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+            </view>
+
+            <!-- 设置新密码界面 -->
+            <view id="SetNewPasswordView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="SetNewPasswordView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="SetNewPasswordView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+                <image id="Password1Bg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password1Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password1Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password1Editor" width="270" height="52" point="left" relativeTo="Password1Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password1Label" hide="false" width="151" height="45" relativeTo="Password1Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <image id="Password2Bg" hide="false" mode="1" width="362" height="52"  relativeTo="Password1Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password2Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password2Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password2Editor" width="270" height="52" point="left" relativeTo="Password2Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password2Label" hide="false" width="151" height="45" relativeTo="Password2Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <button id="OkBtn" width="366" height="57" relativeTo="Password2Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="100" onClick="OnSetNewPasswordClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="OkBtnLabel" hide="false" width="366" height="57" relativeTo="OkBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+                <button id="BackBtn" width="366" height="57" relativeTo="OkBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="50" onClick="ToGetNewPwView" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="BackBtnLabel" hide="false" width="366" height="57" relativeTo="BackBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+            </view> 
+
+            <!-- MKH设置新密码界面 -->
+            <view id="MKHSetNewPasswordView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="TitleBg" hide="false" mode="1" width="463" height="91"  relativeTo="SetNewPasswordView" point="top" relativePoint="top" offsetX="0" offsetY="70" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="463" height="91" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="FFFFFFFF"/>
+
+                <image id="Password0Bg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password0Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password0Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password0Editor" width="270" height="52" point="left" relativeTo="Password0Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password0Label" hide="false" width="151" height="45" relativeTo="Password0Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <image id="Password1Bg" hide="false" mode="1" width="362" height="52"  relativeTo="Password0Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password1Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password1Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password1Editor" width="270" height="52" point="left" relativeTo="Password1Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password1Label" hide="false" width="151" height="45" relativeTo="Password1Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <image id="Password2Bg" hide="false" mode="1" width="362" height="52"  relativeTo="Password1Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password2Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password2Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password2Editor" width="270" height="52" point="left" relativeTo="Password2Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password2Label" hide="false" width="151" height="45" relativeTo="Password2Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <button id="OkBtn" width="366" height="57" relativeTo="Password2Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="100" onClick="OnMKHSetNewPasswordClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="OkBtnLabel" hide="false" width="366" height="57" relativeTo="OkBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" touch="false"/>
+            </view> 
+
+            <!-- 绑定账号界面 -->
+            <view id="BingdingIdView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="BingdingIdView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="BingdingIdView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+                
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="55" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <Editor id="AccountEditor" width="270" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AccountLabel" hide="false" width="151" height="45" relativeTo="AccountBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <image id="Password1Bg" hide="false" mode="1" width="362" height="52"  relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password1Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password1Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password1Editor" width="270" height="52" point="left" relativeTo="Password1Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password1Label" hide="false" width="151" height="45" relativeTo="Password1Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <image id="Password2Bg" hide="false" mode="1" width="362" height="52"  relativeTo="Password1Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="75" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="Password2Icon" hide="false" mode="1" width="71" height="47"  relativeTo="Password2Bg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/password_icon.png"/>
+                <Editor id="Password2Editor" width="270" height="52" point="left" relativeTo="Password2Icon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true" type="password"></Editor>
+                <label id="Password2Label" hide="false" width="151" height="45" relativeTo="Password2Bg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+
+                <label id="RegisterErrorLabel" hide="true" width="151" height="45" relativeTo="Password2Bg" point="top" relativePoint="bottom" offsetX="0" offsetY="65" align="center" fontName="" text="" fontSize="24" color="FFFC5F40"/>
+                <button id="RegisterBtn" width="366" height="57" relativeTo="RegisterErrorLabel" point="top" relativePoint="bottom" offsetX="0" offsetY="10" onClick="OnResetIDClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="RegisterBtnLabel" hide="false" width="366" height="57" relativeTo="RegisterBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+            </view>     
+
+            <!-- 密报找回界面 输入账号界面 -->
+            <view id="GetPwByQuestAccountView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="BingdingIdView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="BingdingIdView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+                
+                <image id="AccountBg" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="225" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <image id="AccountIcon" hide="false" mode="1" width="71" height="47"  relativeTo="AccountBg" point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/ui/windows/LoginWindow/id_icon.png"/>
+                <Editor id="AccountEditor" width="270" height="52" point="left" relativeTo="AccountIcon" relativePoint="right" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAccountEditor1Show" willHide="OnAccountEditorKeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AccountLabel" hide="false" width="151" height="45" relativeTo="AccountBg" point="bottomleft" relativePoint="topleft" offsetX="5" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+ 
+                <button id="GetPwByQuestBtn" width="366" height="57" relativeTo="AccountBg" point="top" relativePoint="bottom" offsetX="0" offsetY="100" onClick="OnGetPwByQuestBtn1Click" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="GetPwByQuestBtnLabel" hide="false" width="366" height="57" relativeTo="GetPwByQuestBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+            </view> 
+
+            <!-- 密报找回界面 输入密保界面-->
+            <view id="GetPwByQuestAnswerView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="GetPwByQuestAnswerView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="GetPwByQuestAnswerView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+
+                <label id="QuestLabel1" hide="false" width="352" height="52" relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="50" offsetY="85" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+                <label id="QuestTitle1" hide="false" width="57" height="57" relativeTo="QuestLabel1" point="left" relativePoint="left" offsetX="-105" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+
+                <image id="AnswerBg1" hide="false" mode="1" width="362" height="52"  relativeTo="QuestLabel1" point="top" relativePoint="bottom" offsetX="0" offsetY="15" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <Editor id="AnswerEditor1" width="352" height="52" point="left" relativeTo="AnswerBg1" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAnswerEditor1Show" willHide="OnAnswerEditor1KeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AnswerTitle1" hide="false" width="57" height="57" relativeTo="AnswerBg1" point="left" relativePoint="left" offsetX="-100" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8" /> 
+
+
+                <label id="QuestLabel2" hide="false" width="352" height="52" relativeTo="AnswerBg1" point="top" relativePoint="bottom" offsetX="0" offsetY="35" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+                <label id="QuestTitle2" hide="false" width="57" height="57" relativeTo="QuestLabel2" point="left" relativePoint="left" offsetX="-105" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+
+                <image id="AnswerBg2" hide="false" mode="1" width="362" height="52"  relativeTo="QuestLabel2" point="top" relativePoint="bottom" offsetX="0" offsetY="15" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <Editor id="AnswerEditor2" width="352" height="52" point="left" relativeTo="AnswerBg2" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAnswerEditor2Show" willHide="OnAnswerEditor2KeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AnswerTitle2" hide="false" width="57" height="57" relativeTo="AnswerBg2" point="left" relativePoint="left" offsetX="-100" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8" /> 
+
+
+                <button id="GetPwByQuestBtn" width="366" height="57" relativeTo="AnswerBg2" point="top" relativePoint="bottom" offsetX="-50" offsetY="130" onClick="OnGetPwByQuestBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="GetPwByQuestBtnLabel" hide="false" width="366" height="57" relativeTo="GetPwByQuestBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+            </view> 
+
+            <!-- 设置密保界面 -->
+            <view id="SetPwQuestView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="TitleWord" hide="false" mode="1" width="276" height="92"  relativeTo="SetPwQuestView" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/login_title.png"/>
+                <image id="TitleBg" hide="false" mode="1" width="596" height="58"  relativeTo="SetPwQuestView" point="top" relativePoint="top" offsetX="0" offsetY="100" src="png/ui/windows/LoginWindow/login_title_bg.png"/>
+                <label id="Title1" hide="false" width="151" height="45" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="" text="" fontSize="26" color="ffbea68e"/>
+
+                <image id="QuestBg1" hide="false" mode="1" width="362" height="52"  relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="50" offsetY="85" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <label id="QuestLabel1" hide="false" width="352" height="52" relativeTo="QuestBg1" point="left" relativePoint="left" offsetX="10" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+                <button id="QuestListBtn1" width="57" height="52 " relativeTo="QuestBg1" point="right" relativePoint="right" offsetX="0" offsetY="0" onClick="OnQuestListBtn1Click" textImage="png/ui/windows/LoginWindow/down_arrow_btn.png" model="down"/>
+
+                <label id="QuestTitle1" hide="false" width="57" height="57" relativeTo="QuestBg1" point="left" relativePoint="left" offsetX="-100" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+
+                <image id="AnswerBg1" hide="false" mode="1" width="362" height="52"  relativeTo="QuestBg1" point="top" relativePoint="bottom" offsetX="0" offsetY="15" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <Editor id="AnswerEditor1" width="352" height="52" point="left" relativeTo="AnswerBg1" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAnswerEditor1Show" willHide="OnAnswerEditor1KeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AnswerLabel1" hide="false" width="57" height="57" relativeTo="AnswerBg1" point="left" relativePoint="left" offsetX="-100" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8" /> 
+
+
+                <image id="QuestBg2" hide="false" mode="1" width="362" height="52"  relativeTo="AnswerBg1" point="top" relativePoint="bottom" offsetX="0" offsetY="35" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <label id="QuestLabel2" hide="false" width="352" height="52" relativeTo="QuestBg2" point="left" relativePoint="left" offsetX="10" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+                <button id="QuestListBtn2" width="57" height="52 " relativeTo="QuestBg2" point="right" relativePoint="right" offsetX="0" offsetY="0" onClick="OnQuestListBtn2Click" textImage="png/ui/windows/LoginWindow/down_arrow_btn.png" model="down"/>
+                <label id="QuestTitle2" hide="false" width="57" height="57" relativeTo="QuestBg2" point="left" relativePoint="left" offsetX="-100" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/> 
+
+                <image id="AnswerBg2" hide="false" mode="1" width="362" height="52"  relativeTo="QuestBg2" point="top" relativePoint="bottom" offsetX="0" offsetY="15" src="png/ui/windows/LoginWindow/long_input_bg.png"/>
+                <Editor id="AnswerEditor2" width="352" height="52" point="left" relativeTo="AnswerBg2" relativePoint="left" offsetX="5" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnAnswerEditor2Show" willHide="OnAnswerEditor2KeyboardHide" ondone="OnAccountEditorKeyboardDone" maxLength="14" done="true"></Editor>
+                <label id="AnswerLabel2" hide="false" width="57" height="57" relativeTo="AnswerBg2" point="left" relativePoint="left" offsetX="-100" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8" /> 
+
+                <button id="SetPwByQuestBtn" width="366" height="57" relativeTo="AnswerBg2" point="top" relativePoint="bottom" offsetX="-50" offsetY="130" onClick="OnSetPwByQuestBtnClick" textImage="png/ui/windows/LoginWindow/long_green_btn.png" model="down"/>
+                <label id="SetPwByQuestBtnLabel" hide="false" width="366" height="57" relativeTo="SetPwByQuestBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />
+
+
+                <view id="AllQuestView1" hide="true" width="640" height="960" relativeTo="SetPwQuestView" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                    <button id="BackBtn" width="640" height="960" relativeTo="AllQuestView1" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="HideAllQuestView1" textImage="" model="down"/>
+
+                    <image id="AllQuestBg1" hide="false" mode="1" width="369" height="141"  relativeTo="Bg" point="top" relativePoint="top" offsetX="50" offsetY="290" src="png/ui/windows/LoginWindow/small_tip_bg.png"/>
+
+                    <scrollview id="AllQuestListView1" hide="false" width="349" height="121" relativeTo="AllQuestBg1" relativePoint="center" point="center" offsetX="0" offsetY="0" Horizontal="false" isDrawLine="true">
+                    </scrollview>
+                </view>   
+
+                <view id="AllQuestView2" hide="true" width="640" height="960" relativeTo="SetPwQuestView" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                    <button id="BackBtn" width="640" height="960" relativeTo="AllQuestView1" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="HideAllQuestView2" textImage="" model="down"/>
+
+                    <image id="AllQuestBg2" hide="false" mode="1" width="369" height="141"  relativeTo="Bg" point="top" relativePoint="top" offsetX="50" offsetY="444" src="png/ui/windows/LoginWindow/small_tip_bg.png"/>
+
+                    <scrollview id="AllQuestListView2" hide="false" width="349" height="121" relativeTo="AllQuestBg2" relativePoint="center" point="center" offsetX="0" offsetY="0" Horizontal="false" isDrawLine="true">
+                    </scrollview>
+                </view>
+
+            </view>
+            <image id="Line2" hide="false" mode="1" width="591" height="5" src="png/ui/windows/LoginWindow/line.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-135"/>
+            <image id="18" hide="false" mode="1" width="307" height="55" src="png/ui/windows/LoginWindow/18.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-115"/>
+            <button id="BackMainBtn" width="366" height="57" relativeTo="Line2" point="top" relativePoint="bottom" offsetX="0" offsetY="31" onClick="OnBackMainBtnClick" textImage="png/ui/windows/LoginWindow/long_dark_green_btn.png" model="down"/>
+            <label id="BackMainBtnLabel" hide="false" width="366" height="57" relativeTo="BackMainBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" />     
+        </view>
+
+        <!-- 华丽丽的进入游戏界面 -->
+        <view id="EnterGameView" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/windows/LoginWindow/enter_game_bg.png" relativeTo="EnterGameView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+
+            <image id="PiFeng" width="130" height="130"  point="center" relativePoint="center" relativeTo="EnterGameView" offsetX="95" offsetY="-158" src="png/ui/windows/LoginWindow/pifeng1.png"/>
+
+            <view id="EnterGamePIFENGEffectView" hide="false" width="1" height="1" relativeTo="EnterGameView" point="center" relativePoint="center" offsetX="-62" offsetY="-193" DrwaBB="false"/>
+
+            <view id="EnterGameEffectView" hide="false" width="10" height="10" relativeTo="EnterGameView" point="center" relativePoint="center" offsetX="0" offsetY="0" DrwaBB="false"/>
+
+            <image id="RightLogo" hide="false" mode="1" width="224" height="960" src="png/ui/windows/LoginWindow/right_logo.png" relativeTo="EnterGameView" point="right" relativePoint="right" offsetX="0" offsetY="0"/>
+            <!-- 选择大区按钮 -->
+            <button id="SelectZoneBtn" width="79" height="92" relativeTo="RightLogo" point="bottomright" relativePoint="bottomright" offsetX="-3" offsetY="-240" onClick="OnSelectZoneBtnClick" textImage="png/ui/windows/LoginWindow/select_zone_btn.png" model="down"/>
+            <!-- 账号管理按钮 -->
+            <button id="IdManagerBtn" width="78" height="94" relativeTo="SelectZoneBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="45" onClick="OnIdManagerBtnClick" textImage="png/ui/windows/LoginWindow/id_manager_btn.png" model="down"/>
+
+            <!-- 一键登入按钮 -->
+            <button id="QuickStartBtn" hide="true" width="86" height="88" relativeTo="RightLogo" point="bottomright" relativePoint="bottomright" offsetX="-3" offsetY="-250" onClick="OnTWQuickStartBtnClick" textImage="png/ui/windows/LoginWindow/quickStart_btn.png" model="down"/>
+
+            <image id="EnterGameIdBg" hide="false" mode="1" width="303" height="64" src="png/ui/windows/LoginWindow/start_game_info_bg.png" relativeTo="EnterGameView" point="top" relativePoint="bottom" offsetX="20" offsetY="-270"/>
+
+            <image id="EnterGameZoneBg" hide="false" mode="1" width="303" height="64" src="png/ui/windows/LoginWindow/start_game_info_bg.png" relativeTo="EnterGameView" point="top" relativePoint="bottom" offsetX="20" offsetY="-190"/>
+
+            <image id="StartGameBg" hide="false" mode="1" width="223" height="210" src="png/ui/windows/LoginWindow/start_game_bg.png" relativeTo="EnterGameView" point="top" relativePoint="bottom" offsetX="-177" offsetY="-300"/>
+            <image id="EnterGameIcon" hide="false" mode="1" width="138" height="167" src="png/ui/windows/LoginWindow/enter_game_icon.png" relativeTo="StartGameBg" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+
+            <label id="EnterGameIdLabel" hide="false" width="366" height="57" relativeTo="StartGameBg" point="center" relativePoint="center" offsetX="200" offsetY="-40" align="center" fontName="Default-24" text="" fontSize="24" />
+            <label id="EnterGameZoneLabel" hide="false" width="366" height="57" relativeTo="StartGameBg" point="center" relativePoint="center" offsetX="200" offsetY="30" align="center" fontName="Default-24" text="" fontSize="24" />
+
+            <label id="Version" hide="false" width="151" height="45" relativeTo="EnterGameView" point="bottom" relativePoint="bottom" offsetX="-100" offsetY="-50" align="center" fontName="Default-20" text="" fontSize="20" color="FFF7EBD8"/>
+            <label id="Build" hide="false" width="151" height="45" relativeTo="EnterGameView" point="bottom" relativePoint="bottom" offsetX="100" offsetY="-50" align="center" fontName="Default-20" text="" fontSize="20" color="FFF7EBD8"/>
+            <label id="HealthMessage1" hide="true" width="640" height="45" relativeTo="EnterGameView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" align="center" fontName="Default-16" text="" fontSize="16" color="FFF7EBD8"/>
+             <label id="HealthMessage2" hide="true" width="640" height="45" relativeTo="EnterGameView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="10" align="center" fontName="Default-16" text="" fontSize="16" color="FFF7EBD8"/>
+
+            <!-- 账号按钮 label上的-->
+            <button id="IdBtn" width="366" height="57" relativeTo="EnterGameIdLabel" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterGameIdBtnClick" textImage="" model="down"/>
+            <!-- 大全按钮 label上的 -->
+            <button id="ZoneBtn" width="366" height="57" relativeTo="EnterGameZoneLabel" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnSelectZoneBtnClick" textImage="" model="down"/>
+            <!-- 进入游戏按钮 -->
+            <button id="EnterGameBtn" width="150" height="180" relativeTo="StartGameBg" point="topleft" relativePoint="topleft" offsetX="35" offsetY="10" onClick="OnEnterGameBtnClick" textImage="" model="down"/>
+
+            <view id="TencentIdView" hide="true" width="400" height="60" point="topleft" relativePoint="topleft" offsetX="30" offsetY="20">
+                <image id="IdInfo" hide="false" mode="1" width="229" height="32" point="left" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TencentLoginView/name_bg.png"/>
+                 <label id="NickName" hide="false" width="229" height="22" relativeTo="IdInfo" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+                <button id="TencentLogOutBtn" width="80" height="57" point="left" relativePoint="left" offsetX="235" offsetY="0" onClick="OnTencentLogout" backImage="png/ui/windows/TencentLoginView/logout_btn.png" model="click" fontName="Default-24" fontSize="24" text="注销"/>
+            </view>
+
+            <view id="FaceBookLoginView" hide="true" width="342" height="71" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-50">
+                <button id="FaceBookBtn" width="229" height="54" point="center" relativePoint="center" offsetX="25" offsetY="0" onClick="OnFBLogin" textImage="png/ui/windows/LoginWindow/Facebook_btn.png" model="click"/>
+            </view>
+
+            <view id="IDNmmogBall" hide="true" width="50" height="71" point="bottom" relativePoint="bottomleft" offsetX="0" offsetY="0">
+                <button id="mmogBtn" width="60" height="60" point="center" relativePoint="center" offsetX="25" offsetY="0" onClick="OnShowmmogView" textImage="png/ui/windows/LoginWindow/mmog_btn.png" model="down"/>
+            </view>
+        </view>
+
+        <!--人物资源包下载提示-->
+        <view id="ResourceDownloadTipView" hide="true" width="640" height="960" relativeTo="MainWindow" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <group id="BGMask" hide="false" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+            <image id="BG" width="445" height="613" src="png/ui/windows/EndBattleWindow/resource_add_on_tip_background.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <RichText id="Content" hide="false" width="375" height="140" point="top" relativeTo="BG" relativePoint="top" offsetX="0" offsetY="70" center="false "/>
+
+            <button id="ConfirmButton" width="138" height="56" point="top" relativeTo="BG" relativePoint="top" offsetX="0" offsetY="545" onClick="OnConfirmRerouscePackDownLoad" textImage="png/ui/generalButtons/green_empty_small_btn%s.png" model="down"/>
+            <label id="ConfirmButtonLabel" hide="false" width="138" height="40" relativeTo="ConfirmButton" point="top" relativePoint="top" offsetX="0" offsetY="10" align="center" fontName="Default-30" text="" fontSize="30"/>
+
+            <label id="TipLabel" hide="false" width="400" height="30" relativeTo="BG" point="top" relativePoint="top" offsetX="0" offsetY="510" align="center" fontName="Default-18" text="" fontSize="18" color="FFFFF43C" />
+
+            <button id="CancelButton" width="58" height="54" point="topright" relativeTo="BG" relativePoint="topright" offsetX="10" offsetY="-10" onClick="OnCancelRerouscePackDownLoad" textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+        </view>
+        
+    </view>
+
+    
+    <!-- 选人界面 -->
+    <view id="MainWindow2" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+
+        <image id="Bg" hide="false" mode="1" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EquipmentWindow/black_bg.png"/>
+        
+        <view id="BigHeroView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+            <image id="BigHeroContainer" hide="false" mode="1" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src=""/>
+        </view>
+        
+        <image id="Bg2" hide="false" mode="1" width="343" height="84" point="top" relativePoint="top" offsetX="0" offsetY="70" src="png/ui/windows/LoginWindow/select_role_title.png"/>
+        
+        
+        <view id="HeroTypeIcon" hide="false" width="40" height="40" point="top" relativePoint="top" offsetX="-130" offsetY="748" />
+        
+        
+        <view id="CenterView" hide="false" width="1" height="1" relativeTo="MainWindow2" point="center" relativePoint="center" offsetX="-30" offsetY="-30">
+            <view id="RoleView1" hide="false" width="1" height="1" relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+                <view id="EffectView" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="10" offsetY="-20" />
+                <image id="Img" mode="1" hide="false" width="1" height="1" relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="" src=""/>
+            </view>
+            
+            <view id="RoleView2" hide="false" width="1" height="1" relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+
+                <view id="EffectView" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="10" offsetY="-20" />
+                <image id="Img" mode="1" hide="false" width="1" height="1" relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="" src=""/>
+            </view>
+            
+            <view id="RoleView3" hide="false" width="1" height="1" relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+
+                <view id="EffectView" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="10" offsetY="-20" />
+                <image id="Img" mode="1" hide="false" width="1" height="1" relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="" src=""/>
+            </view>
+        </view>
+
+        <view id="EffectView" hide="false" width="640" height="960" relativeTo="MainWindow2" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+        
+        <button id="CenterBtn" width="640" height="535 " relativeTo="CenterView" point="center" relativePoint="center" offsetX="0" offsetY="-10" onSwipeLeft="LeftMove" onSwipeRight="RightMove" textImage="" model="up" />
+        
+        
+        <label id="Title" hide="false" width="350" height="45" relativeTo="Bg" point="top" relativePoint="top" offsetX="10" offsetY="187" align="center" fontName="Default-24" text="" fontSize="24"/>
+        <label id="HeroName" hide="false" width="350" height="45" relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="747" align="center" fontName="Default-30" text="" fontSize="30"/>
+        
+        <label id="Description" hide="true" width="350" height="45" relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="720" align="center" fontName="Default-20" text="" fontSize="20"/>
+        
+        <image id="HeroNameIcon" hide="true" mode="1" width="2" height="2" point="topleft" relativePoint="topleft" offsetX="110" offsetY="400" src=""/>
+        <!--
+         <image id="HeroDesIcon" hide="false" mode="1" width="2" height="2" point="topleft" relativePoint="topleft" offsetX="500" offsetY="190" src=""/>
+         -->
+        <image id="HeroDesIcon" hide="false" mode="1" width="2" height="2" point="topleft" relativePoint="topleft" offsetX="60" offsetY="255" src=""/>
+        
+         <view id="ScrollUpButton" hide="false" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="55" offsetY="748">
+             <image id="UpButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+             <image id="UpButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+             <image id="UpButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+         </view>
+         <view id="ScrollDownButton" hide="false" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="539" offsetY="748">
+             <image id="DownButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+             <image id="DownButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+             <image id="DownButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+         </view>
+         
+        <button id="LeftMoveBtn" width="80" height="80 " relativeTo="ScrollUpButton" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="LeftMove" textImage="" model="down"/>
+        <button id="RightMoveBtn" width="80" height="80 " relativeTo="ScrollDownButton" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="RightMove" textImage="" model="down"/>
+ 
+        <button id="OkBtn" width="151" height="72 " relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="838" onClick="OnSelectHero" textImage="png/ui/generalButtons/ok_btn%s.png" model="click"/>
+        <label id="OkBtnLabel" hide="false" width="151" height="72" relativeTo="OkBtn" point="top" relativePoint="top" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+    </view>
+    <button id="CancelVideoBtn" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" relativeTo="MainWindow" offsetX="0" offsetY="0" onClick="OnPressCancelVideoBtn" model="click"/>
+</ui>
+
+
+
+

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="CompleteMessageView" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/CompleteMessageView.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="795" point="center" relativePoint="center" offsetY="80" needClip="true" DrawBB="false">
+    	<image id="DecorateLeft" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-17" flipV="true"/>
+    	<image id="DecorateRight" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topright" relativePoint="topright" offsetX="0" offsetY="-17" flipV="true" flipH="true"/>
+
+    	<view id="LeftPart" hide="false" white="640" height="70" point="top" relativePoint="top" offsetY="0" needClip="false" DrawBB="false">
+    		<button id="gotAwardBtn" width="94" height="72" point="left" relativePoint="left" offsetX="15" offsetY="8" onClick="onGoBackBtnPress" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+    	</view>
+
+    	<view id="RightPart" hide="false" white="640" height="725" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetY="0" needClip="false" DrawBB="false">
+    		<image id="bgFrame" hide="false" mode="1" width="569" height="710" src="png/ui/windows/completeMessage/CMFrame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+    		<image id="bottomBg" hide="false" mode="1" width="531" height="561" relativeTo="bgFrame" src="png/ui/windows/completeMessage/CMBg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-27"/>
+    		<image id="topBg" hide="false" mode="1" width="545" height="89" relativeTo="bgFrame" src="png/ui/windows/completeMessage/CMTitle.png" point="top" relativePoint="top" offsetX="0" offsetY="12"/>
+
+    		<view id="realNameView" hide="false" width="240" height="85" relativeTo="bottomBg" point="topleft" relativePoint="topleft" offsetX="15" offsetY="20" DrawBB="false">
+    			<label id="realName" hide="false" width="102" height="30" relativeTo="realNameView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="真实姓名:"/>
+    			<image id="editorBg" hide="false" mode="1" width="200" height="45" relativeTo="realNameView" src="png/ui/windows/completeMessage/transparent.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+
+    			<Editor id="realNameEditor" width="197" height="45" point="bottomleft" relativeTo="realNameView" relativePoint="bottomleft" offsetX="3" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="RealNameEditorDone" ondone="" maxLength="16" done="true"></Editor>
+
+    			<image id="errorShow" hide="false" mode="1" width="38" height="37" relativeTo="editorBg" src="png/ui/generalBackground/decline_icon.png" point="right" relativePoint="right" offsetX="38" offsetY="0"/>
+    		</view>
+
+
+    		<view id="usefulQQView" hide="false" width="240" height="85" relativeTo="bottomBg" point="topright" relativePoint="topright" offsetX="-15" offsetY="20" DrawBB="false">
+    			<label id="usefulQQId" hide="false" width="102" height="30" relativeTo="usefulQQView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="常用QQ:"/>
+    			<image id="editorQQBg" hide="false" mode="1" width="200" height="45" relativeTo="usefulQQView" src="png/ui/windows/completeMessage/transparent.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+
+    			<Editor id="usefulQQEditor" width="197" height="45" point="bottomleft" relativeTo="usefulQQView" relativePoint="bottomleft" offsetX="3" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="UsefulQQEditorDone" ondone="" maxLength="16" done="true"></Editor>
+
+    			<image id="errorShow" hide="false" mode="1" width="38" height="37" relativeTo="usefulQQEditor" src="png/ui/generalBackground/decline_icon.png" point="right" relativePoint="right" offsetX="38" offsetY="0"/>
+    		</view>
+
+    		<view id="emailUrlView" hide="false" width="501" height="85" relativeTo="bottomBg" point="topright" relativePoint="topright" offsetX="-15" offsetY="125" DrawBB="false">
+    			<label id="emailUrl" hide="false" width="102" height="30" relativeTo="emailUrlView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="邮箱地址:"/>
+    			<image id="editorEmailUrlBg" hide="false" mode="1" width="463" height="45" relativeTo="emailUrlView" src="png/ui/windows/completeMessage/transparent.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+
+    			<Editor id="emailUrlEditor" width="460" height="45" point="bottomleft" relativeTo="emailUrlView" relativePoint="bottomleft" offsetX="3" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="EmailUrlEditorDone" ondone="" maxLength="64" done="true"></Editor>
+
+    			<image id="errorShow" hide="false" mode="1" width="38" height="37" relativeTo="emailUrlEditor" src="png/ui/generalBackground/decline_icon.png" point="right" relativePoint="right" offsetX="38" offsetY="0"/>
+    		</view>
+
+    		<view id="phoneNumView" hide="false" width="240" height="85" relativeTo="bottomBg" point="topleft" relativePoint="topleft" offsetX="15" offsetY="230" DrawBB="false">
+    			<label id="phoneNumName" hide="false" width="102" height="30" relativeTo="phoneNumView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="手机号:"/>
+    			<image id="phoneNumEditorBg" hide="false" mode="1" width="200" height="45" relativeTo="phoneNumView" src="png/ui/windows/completeMessage/transparent.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+
+    			<Editor id="phoneNumEditor" width="197" height="45" point="bottomleft" relativeTo="phoneNumView" relativePoint="bottomleft" offsetX="3" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="PhoneNumEditorDone" ondone="" maxLength="16" done="true"></Editor>
+
+    			<image id="errorShow" hide="false" mode="1" width="38" height="37" relativeTo="phoneNumEditorBg" src="png/ui/generalBackground/decline_icon.png" point="right" relativePoint="right" offsetX="38" offsetY="0"/>
+    		</view>
+
+    		<view id="identifyingCodeBtnView" hide="false" width="240" height="69" relativeTo="phoneNumView" point="bottomright" relativePoint="bottomright" offsetX="270" offsetY="0" DrawBB="false">
+    			<button id="gotIdentifyingCodeBtn" width="240" height="69" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="gotIdentifyingCodeBtnPress" textImage="" model="click"/>
+    			<label id="gotIdentifyingCode" hide="false" width="240" height="69" relativeTo="phoneNumView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="获取验证码" touch="false"/>
+    		</view>
+
+
+    		<view id="identifyingCodeView" hide="false" width="240" height="85" relativeTo="bottomBg" point="topleft" relativePoint="topleft" offsetX="15" offsetY="335" DrawBB="false">
+    			<label id="identifyingCodeName" hide="false" width="102" height="30" relativeTo="realNameView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="验证码:"/>
+    			<image id="identifyingCodeBg" hide="false" mode="1" width="200" height="45" relativeTo="realNameView" src="png/ui/windows/completeMessage/transparent.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+
+    			<Editor id="identifyingCodeEditor" width="197" height="45" point="bottomleft" relativeTo="realNameView" relativePoint="bottomleft" offsetX="3" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnSearchNameKeyboardShow" willHide="IdentifyingCodeEditorDone" ondone="" maxLength="16" done="true"></Editor>
+
+    			<image id="errorShow" hide="true" mode="1" width="38" height="37" relativeTo="identifyingCodeBg" src="png/ui/generalBackground/decline_icon.png" point="right" relativePoint="right" offsetX="38" offsetY="0"/>
+    		</view>
+
+    		<image id="AwardShowImage" hide="false" mode="1" width="266" height="118" relativeTo="identifyingCodeView" src="png/ui/windows/completeMessage/yuanbao200.png" point="right" relativePoint="right" offsetX="240" offsetY="0"/>
+
+    		<view id="gotAwardView" hide="false" width="240" height="69" relativeTo="bottomBg" point="topleft" relativePoint="topleft" offsetX="120" offsetY="450" DrawBB="false">
+                <label id="LeavingTimes" hide="false" width="240" height="69" relativeTo="gotAwardView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="60" touch="false"/>
+    			<button id="gotAwardBtn" width="240" height="69" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="gotAwardBtnPress" textImage="" model="click"/>
+    			<label id="GotAward" hide="false" width="240" height="69" relativeTo="gotAwardView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" fontSize="30" text="领     取" touch="false"/>
+    		</view>
+
+    	</view>
+
+    </view>
+</ui>

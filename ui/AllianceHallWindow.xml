@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllianceHallWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/AllianceHallWindow.lua;ui/Json.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+
+        <!-- 上方标题 背景 -->
+        <image id="TitleBg" hide="false" mode="1" width="640" height="53" src="png/ui/windows/AllianceHallWindow/gang_title_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="5"/>
+        <!-- 上方标题 帮派等级背景 -->
+        <image id="LevelIcon" hide="false" mode="1" width="41" height="48" src="png/ui/windows/AllianceHallWindow/gang_level_icon.png" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="-110" offsetY="0"/>
+        <!-- 上方标题 等级 label -->
+        <label id="LevelLabel" hide="false" width="41" height="48" relativeTo="LevelIcon" point="center" relativePoint="center" offsetX="0" offsetY="-3" align="center" fontName="" text="99" fontSize="20"/>
+        <!-- 上方标题 帮派名称 -->
+        <label id="TitleLabel" hide="false" width="160" height="53" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="20" offsetY="1" align="center" fontName="Default-24" text="" fontSize="24"/>
+  
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="76" >
+            <!-- 帮派大厅面板 背景 -->
+            <image id="HallBg" hide="false" mode="1" width="619" height="672" src="png/ui/windows/AllianceHallWindow/hall_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="56"/>
+
+            <!-- 上方 帮派主页按钮图片 -->
+            <image id="TopBtnBg1" hide="false" mode="1" width="139" height="56" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="4"/>
+            <!-- 上方 帮派主页按钮图片 按下状态 -->
+            <image id="TopBtnOnImg1" hide="false" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" relativeTo="TopBtnBg1" point="top" relativePoint="top" offsetX="0" offsetY="-2"/>
+            <!-- 上方 帮派主页按钮 label -->
+            <label id="TopBtnLabel1" hide="false" width="139" height="56" relativeTo="TopBtnBg1" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+            <!-- 上方 帮派主页按钮 -->
+            <button id="1" width="139" height="72" relativeTo="TopBtnBg1" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnTopBtnClick" textImage="" model="down"/>
+
+            <!-- 上方 成员列表按钮图片 -->
+            <image id="TopBtnBg2" hide="false" mode="1" width="139" height="56" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png" relativeTo="TopBtnBg1" point="left" relativePoint="right" offsetX="-2" offsetY="0"/>
+            <!-- 上方 成员列表按钮图片 按下状态 -->
+            <image id="TopBtnOnImg2" hide="true" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" relativeTo="TopBtnBg2" point="top" relativePoint="top" offsetX="0" offsetY="-2"/>
+            <!-- 上方 成员列表按钮 label -->
+            <label id="TopBtnLabel2" hide="false" width="139" height="56" relativeTo="TopBtnBg2" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+            <!-- 上方 成员列表按钮 -->
+            <button id="2" width="139" height="72" relativeTo="TopBtnBg2" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnTopBtnClick" textImage="" model="down"/>
+
+            <!-- 上方 帮派消息按钮图片 -->
+            <image id="TopBtnBg3" hide="false" mode="1" width="139" height="56" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png" relativeTo="TopBtnBg2" point="left" relativePoint="right" offsetX="-2" offsetY="0"/>
+            <!-- 上方 帮派消息按钮图片 按下状态 -->
+            <image id="TopBtnOnImg3" hide="true" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" relativeTo="TopBtnBg3" point="top" relativePoint="top" offsetX="0" offsetY="-2"/>
+            <!-- 上方 帮派消息按钮 label -->
+            <label id="TopBtnLabel3" hide="false" width="139" height="56" relativeTo="TopBtnBg3" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+            <!-- 上方 帮派消息按钮 -->
+            <button id="3" width="139" height="72" relativeTo="TopBtnBg3" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnTopBtnClick" textImage="" model="down"/>
+
+
+
+            <!-- 帮派主页 -->
+            <view id="GangMainView" hide="true" width="619" height="672" relativeTo="HallBg" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" >
+
+                <view id="GangMainSubView" hide="false" width="619" height="672" relativeTo="GangMainView" relativePoint="top" point="top" offsetX="0" offsetY="0" >
+                    <!-- 帮派图标 背景 -->
+                    <image id="IconBg" hide="false" mode="1" width="82" height="82" src="png/ui/windows/AllianceHallWindow/gang_icon_bg.png" relativeTo="GangMainSubView" point="topleft" relativePoint="topleft" offsetX="28" offsetY="20"/>
+                    <!-- 帮派图标 -->
+                    <image id="AllianceIcon" hide="false" mode="1" width="72" height="72" src="" relativeTo="IconBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>                    
+                    <!-- 帮派名称 背景 -->
+                    <image id="Bg" hide="false" mode="1" width="393" height="44" src="png/ui/windows/AllianceHallWindow/notice_bg.png" relativeTo="IconBg" point="topleft" relativePoint="topright" offsetX="3" offsetY="0"/>
+                    <!-- 帮派等级 背景 -->
+                    <image id="LevelIcon" hide="false" mode="1" width="41" height="48" src="png/ui/windows/AllianceHallWindow/gang_level_icon.png" relativeTo="IconBg" point="topleft" relativePoint="topright" offsetX="16" offsetY="0"/>
+                    <!-- 帮派等级 label -->
+                    <label id="LevelLabel" hide="false" width="41" height="48" relativeTo="LevelIcon" point="center" relativePoint="center" offsetX="0" offsetY="-3" align="center" fontName="" text="--" fontSize="20"/>
+                    <!-- 帮派名称 -->
+                    <label id="GangNameLabel" hide="false" width="41" height="44" relativeTo="LevelIcon" point="topleft" relativePoint="topright" offsetX="13" offsetY="0" align="left" fontName="Default-24" text="" fontSize="24"/>
+                    <!-- 帮派成员标题 -->
+                    <label id="MemberTitle" hide="false" width="100" height="22" relativeTo="IconBg" point="bottomleft" relativePoint="bottomright" offsetX="18" offsetY="-4" align="left" fontName="" text="" fontSize="22" color="FF000000"/>
+                    <!-- 帮派成员 label -->
+                    <label id="MemberLabel" hide="false" width="100" height="22" relativeTo="IconBg" point="bottomleft" relativePoint="bottomright" offsetX="105" offsetY="-4" align="left" fontName="Default-22" text="" fontSize="22"/>
+                    <!-- 帮派解散按钮 -->
+                    <button id="DisbandBtn" width="136" height="47" relativeTo="GangMainSubView" point="topright" relativePoint="topright" offsetX="-25" offsetY="40" onClick="OnLeaveBtnClick" textImage="png/ui/generalButtons/gang_red_btn%s.png" model="click"/>
+                    <!-- 帮派解散按钮 label -->
+                    <label id="DisbandBtnLabel" hide="false" width="136" height="47" relativeTo="DisbandBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+
+                    <!-- 退出帮派 按钮 -->
+                    <button id="LeaveBtn" width="136" height="47" relativeTo="GangMainSubView" point="topright" relativePoint="topright" offsetX="-25" offsetY="40" onClick="OnLeaveBtnClick" textImage="png/ui/generalButtons/gang_red_btn%s.png" model="click"/>
+                    <!-- 退出帮派 label -->
+                    <label id="LeaveBtnLabel" hide="false" width="136" height="47" relativeTo="LeaveBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                    <!-- 图片 线 -->
+                    <image id="Line1" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="GangMainSubView" point="top" relativePoint="top" offsetX="0" offsetY="115"/>
+
+                    <!-- 中间 灰黄背景图片 -->
+                    <image id="MainSubBg" hide="false" mode="1" width="432" height="421" src="png/ui/windows/AllianceHallWindow/gang_hall_main_bg.png" relativeTo="Line1" point="topleft" relativePoint="topleft" offsetX="0" offsetY="1"/>
+                    <!-- 帮派公告标题 -->
+                    <label id="GangNoticeTitle" hide="false" width="100" height="30" relativeTo="MainSubBg" point="topleft" relativePoint="topleft" offsetX="12" offsetY="16" align="left" fontName="" text="" fontSize="22" color="FF2E0606"/>
+
+                   <!-- 帮派职位标题 -->
+                    <label id="GangPostTitle" hide="false" width="100" height="30" relativeTo="GangNoticeTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="100" align="left" fontName="" text="" fontSize="22" color="ff000000"/>
+
+                    <!-- 帮派贡献标题 -->
+                    <label id="GangContribTitle" hide="false" width="100" height="30" relativeTo="GangPostTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="40" align="left" fontName="" text="" fontSize="22" color="ff000000"/>
+
+                    <!-- 帮派经验标题 -->
+                    <label id="GangExpTitle" hide="false" width="100" height="30" relativeTo="GangContribTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="40" align="left" fontName="" text="" fontSize="22" color="FF000000"/>
+
+                    <!-- 帮派技能标题 -->
+                    <label id="GangSkillTitle" hide="false" width="100" height="30" relativeTo="GangExpTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="40" align="left" fontName="" text="" fontSize="22" color="FF2E0606"/>
+                    
+                     
+                    
+
+                    <!-- 帮派公告 -->
+                    <RichText id="GangNoticeInfo" hide="false" width="300" height="95" relativeTo="GangNoticeTitle" point="topleft" relativePoint="topleft" offsetX="115" offsetY="2" center="false" needClip="true"/>
+                    <!-- 帮派经验 -->
+                    <label id="GangExpLabel" hide="false" width="100" height="30" relativeTo="GangExpTitle" point="topleft" relativePoint="topleft" offsetX="150" offsetY="0" align="left" fontName="Default-22" text="10000/50000" fontSize="22"/>
+                    <!-- 帮派技能view 用来放入技能图标 -->
+                    <view id="GangSkillView" hide="false" width="300" height="160" relativeTo="GangSkillTitle" relativePoint="topleft" point="topleft" offsetX="115" offsetY="2" />
+                    <!-- 帮派中职位 -->
+                    <label id="GangPostLabel" hide="false" width="100" height="30" relativeTo="GangPostTitle" point="topleft" relativePoint="topleft" offsetX="135" offsetY="0" align="left" fontName="Default-22" text="" fontSize="22"/>
+                    <!-- 帮派贡献 -->
+                    <label id="GangContribLabel" hide="false" width="100" height="30" relativeTo="GangContribTitle" point="topleft" relativePoint="topleft" offsetX="135" offsetY="0" align="left" fontName="Default-22" text="1000/2000" fontSize="22"/>
+                    <!-- 图片 线 -->
+                    <image id="Line2" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="MainSubBg" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="-2"/>
+
+                    <!-- 帮派编辑按钮 -->
+                    <button id="EditorBtn" width="136" height="47" relativeTo="LeaveBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="70" onClick="OnEditorBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 帮派编辑按钮 label -->
+                    <label id="EditorBtnLabel" hide="false" width="136" height="47" relativeTo="EditorBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+
+                    <!-- 帮派商店按钮 -->
+                    <button id="ShopBtn" width="136" height="47" relativeTo="EditorBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="40" onClick="OnShopBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 帮派商店按钮 label -->
+                    <label id="ShopBtnLabel" hide="false" width="136" height="47" relativeTo="ShopBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                    <!-- 帮派技能按钮 -->
+                    <button id="SkillBtn" width="136" height="47" relativeTo="ShopBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="10" onClick="OnSkillBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 帮派技能按钮 label -->
+                    <label id="SkillBtnLabel" hide="false" width="136" height="47" relativeTo="SkillBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                    <!-- 建设按钮 -->
+                    <button id="ConstructionBtn" hide="false" width="136" height="47" relativeTo="SkillBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="10" onClick="OnConstructionBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 建设按钮 label -->
+                    <label id="ConstructionBtnLabel" hide="false" width="136" height="47" relativeTo="ConstructionBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+
+                    <!-- 排行榜按钮 -->
+                    <button id="RankBtn" width="136" height="47" relativeTo="ConstructionBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="40" onClick="OnRankBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 排行榜按钮 label -->
+                    <label id="RankBtnLabel" hide="false" width="136" height="47" relativeTo="RankBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+
+                    <!-- 捐献帮贡按钮 -->
+                    <button id="AddContribBtn" width="240" height="69" relativeTo="GangMainSubView" point="bottom" relativePoint="bottom" offsetX="-140" offsetY="-40" onClick="OnAddContribBtnClick" textImage="png/ui/generalButtons/green_long_btn%s.png" model="click"/>
+                    <!-- 捐献帮贡按钮 局部小图标 -->
+                    <image id="AddContribIcon" hide="false" mode="1" width="40" height="46" src="png/ui/windows/AllianceHallWindow/contrib_icon.png" relativeTo="AddContribBtn" point="left" relativePoint="left" offsetX="23" offsetY="1"/>
+                    <!-- 捐献帮贡按钮 label -->
+                    <label id="AddContribBtnLabel" hide="false" width="240" height="69" relativeTo="AddContribBtn" point="center" relativePoint="center" offsetX="20" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30" />
+                    <!-- 强身按钮 -->
+                    <button id="AddEnergeBtn" width="240" height="69" relativeTo="GangMainSubView" point="bottom" relativePoint="bottom" offsetX="140" offsetY="-40" onClick="OnAddEnergeBtnClick" textImage="png/ui/generalButtons/green_long_btn%s.png" model="click"/>
+                    <!-- 强身按钮 局部小图标 -->
+                    <image id="AddEnergeIcon" hide="false" mode="1" width="40" height="46" src="png/ui/windows/AllianceHallWindow/energy_icon.png" relativeTo="AddEnergeBtn" point="left" relativePoint="left" offsetX="23" offsetY="1"/>
+                    <!-- 强身按钮 label -->
+                    <label id="AddEnergeBtnLabel" hide="false" width="240" height="69" relativeTo="AddEnergeBtn" point="center" relativePoint="center" offsetX="20" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30" />
+                    
+                </view>
+
+                <!-- 帮派编辑 -->
+                <view id="GangMainEditorView" hide="false" width="619" height="672" relativeTo="GangMainView" relativePoint="top" point="top" offsetX="0" offsetY="0" >
+                    <!-- 帮派名称 label -->
+                    <label id="GangNameLabel" hide="false" width="139" height="56" relativeTo="GangMainEditorView" point="top" relativePoint="top" offsetX="-35" offsetY="28" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                    <!-- 帮派名称 标题 -->
+                    <label id="GangNameTitle" hide="false" width="139" height="56" relativeTo="GangNameLabel" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                    <!-- 图片 线 -->
+                    <image id="Line1" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="GangMainEditorView" point="top" relativePoint="top" offsetX="0" offsetY="96"/>
+                    <!-- 修改名称按钮 -->
+                    <button id="ChangeNameBtn" width="136" height="47" relativeTo="GangNameLabel" point="left" relativePoint="left" offsetX="196" offsetY="7" onClick="OnChangeNameBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 修改名称按钮 label -->
+                    <label id="ChangeNameBtnLabel" hide="false" width="139" height="47" relativeTo="ChangeNameBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+
+                    <!-- 帮派图标背景 -->
+                    <image id="GangIconBg" hide="false" mode="1" width="82" height="82" src="png/ui/windows/AllianceHallWindow/gang_icon_bg.png" relativeTo="GangNameLabel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="83"/>
+                    <!-- 帮派图标 -->
+                    <image id="AllianceIcon" hide="false" mode="1" width="72" height="72" src="" relativeTo="GangIconBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <!-- 帮派图标 标题-->
+                    <label id="GangIconLabel" hide="false" width="139" height="56" relativeTo="GangIconBg" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                    <!-- 帮派图标 修改按钮 -->
+                    <button id="ChangeIconBtn" width="136" height="47" relativeTo="GangIconBg" point="left" relativePoint="left" offsetX="196" offsetY="0" onClick="OnChangeIconBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 帮派图标 修改按钮 label -->
+                    <label id="ChangeIconBtnLabel" hide="false" width="139" height="47" relativeTo="ChangeIconBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+
+                    <!-- 加入帮派条件 label -->
+                    <label id="JoinConditionLabel" hide="false" width="139" height="56" relativeTo="GangIconBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="105" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                    <!-- 加入帮派条件 标题 -->
+                    <label id="JoinConditionTitle" hide="false" width="139" height="56" relativeTo="JoinConditionLabel" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                    <!-- 加入帮派条件 修改按钮 -->
+                    <button id="ChangeConditionBtn" width="136" height="47" relativeTo="JoinConditionLabel" point="left" relativePoint="left" offsetX="196" offsetY="0" onClick="OnChangeConditionClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                    <!-- 加入帮派条件 修改按钮 label -->
+                    <label id="ChangeConditionBtnLabel" hide="false" width="139" height="47" relativeTo="ChangeConditionBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+
+                    <!-- 帮派公告小背景 -->
+                    <image id="GangNoticeBg" hide="false" mode="1" width="333" height="172" src="png/ui/windows/AllianceHallWindow/gang_editor_bg.png" relativeTo="JoinConditionLabel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="80"/>
+                    <!-- 帮派公告框 -->
+                    <Editor id="GangNoticeEditor" width="313" height="142" point="center" relativeTo="GangNoticeBg" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-22" fontSize="22" color="FFFFFFFF" align="left" returnType="ok" willShow="OnNoticeKeyboardShow" willHide="OnNoticeKeyboardHide" maxLength="75" done="true" multLine="true"/>
+                    <!-- 帮派公告标题 -->
+                    <label id="NoticeTitle" hide="false" width="139" height="24" relativeTo="GangNoticeBg" point="topright" relativePoint="topleft" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                    <!-- 图片 线 -->
+                    <image id="Line2" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="GangMainEditorView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-160"/>
+                    <!-- 保存按钮 -->
+                    <button id="SaveGangInfoBtn" width="295" height="70" relativeTo="Line2" point="top" relativePoint="top" offsetX="0" offsetY="20" onClick="OnChangeAllianceInfoClick" textImage="png/ui/generalButtons/light_green_big_btn%s.png" model="click"/>
+                    <!-- 保存按钮 label -->
+                    <label id="SaveGangInfoBtnLabel" hide="false" width="295" height="70" relativeTo="SaveGangInfoBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30" color="FFFFFFFF"/>
+
+                </view>
+
+                <!-- 帮派风云榜 -->
+                <view id="AllianceRankView" hide="true" width="619" height="605" relativeTo="GangMainView" relativePoint="top" point="top" offsetX="0" offsetY="30" >
+                    <!-- 图片 线 -->
+                    <image id="Line1" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="AllianceRankView" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <!-- 帮派排行列表  -->
+                    <scrollview id="ListView" hide="false" width="599" height="600" relativeTo="AllianceRankView" point="topleft" relativePoint="topleft" offsetX="13" offsetY="2" needClip="true" Horizontal="false" isDrawLine="true" >
+
+                    </scrollview>
+                    <!-- 图片 线 -->
+                    <image id="Line2" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/bottom_line.png" relativeTo="AllianceRankView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                </view>
+
+            </view>
+
+            <!-- 成员列表 -->
+            <view id="MembersView" hide="true" width="619" height="672" relativeTo="HallBg" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" >
+                <!-- 成员数 label -->
+                <label id="MembersLabel" hide="false" width="139" height="56" relativeTo="MembersView" point="topleft" relativePoint="topleft" offsetX="40" offsetY="8" align="left" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+
+                <view id="MembersSubView" hide="false" width="619" height="575" relativeTo="MembersView" relativePoint="top" point="top" offsetX="0" offsetY="60" >
+                    <!-- 图片 线-->
+                    <image id="Line1" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="JoinGangSubView" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                    <!-- 成员列表 list -->
+                    <scrollview id="ListView" hide="false" width="599" height="570" relativeTo="JoinGangSubView" point="topleft" relativePoint="topleft" offsetX="13" offsetY="2" needClip="true" Horizontal="false" isDrawLine="true" >
+
+                    </scrollview>
+                    <!-- 图片 线-->
+                    <image id="Line2" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/bottom_line.png" relativeTo="MembersView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                </view>
+
+
+            </view>
+
+
+            <!-- 帮派消息 -->
+            <view id="AllianceMsgView" hide="true" width="619" height="672" relativeTo="HallBg" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" >
+                <!-- 图片 线-->
+                <image id="Line2" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="AllianceMsgView" point="top" relativePoint="top" offsetX="0" offsetY="595"/>
+                <!-- 帮派消息 灰黄背景 -->
+                <image id="Bg" hide="false" mode="1" width="432" height="535" src="png/ui/windows/AllianceHallWindow/msg_bg.png" relativeTo="AllianceMsgView" point="topleft" relativePoint="topleft" offsetX="13" offsetY="63"/>
+                <!-- 帮派消息 list -->
+                <scrollview id="ListView" hide="false" width="422" height="525" relativeTo="Bg" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true" Horizontal="false" isDrawLine="true" >
+
+                </scrollview>
+                <!-- 图片 线 -->
+                <image id="Line1" hide="false" mode="1" width="592" height="5" src="png/ui/windows/AllianceHallWindow/line.png" relativeTo="AllianceMsgView" point="top" relativePoint="top" offsetX="0" offsetY="60"/>
+                <!-- 入帮申请按下按钮 -->
+                <button id="ApplicationOnBtn" width="136" height="47" relativeTo="AllianceMsgView" point="topleft" relativePoint="topleft" offsetX="458" offsetY="75" onClick="OnApplicationOnBtnClick" textImage="png/ui/windows/AllianceHallWindow/gang_gray_btn.png" model="down"/>
+                <!-- 入帮申请按钮 -->
+                <button id="ApplicationBtn" width="136" height="47" relativeTo="AllianceMsgView" point="topleft" relativePoint="topleft" offsetX="458" offsetY="75" onClick="OnApplicationBtnClick" textImage="png/ui/generalButtons/gang_small_btn.png" model="down"/>
+                <!-- 入帮申请按钮 label -->
+                <label id="ApplicationBtnLabel" hide="false" width="136" height="47" relativeTo="ApplicationBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+
+                 <!-- 入帮一键清理 -->
+                <button id="JoinCleanBtn" width="136" height="47" relativeTo="AllianceMsgView" point="topleft" relativePoint="topleft" offsetX="458" offsetY="130" onClick="OnAllianceJoinClean" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                <!-- 入帮一键清理 label -->
+                <label id="JoinCleanBtnLabel" hide="false" width="136" height="47" relativeTo="JoinCleanBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF" touch="false"/>
+
+                <!-- 贡献详情按下按钮 -->
+                <button id="ContribMsgOnBtn" width="136" height="47" relativeTo="ApplicationBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="160" onClick="OnContribMsgOnBtnClick" textImage="png/ui/windows/AllianceHallWindow/gang_gray_btn.png" model="down"/>
+                <!-- 贡献详情按钮 -->
+                <button id="ContribMsgBtn" width="136" height="47" relativeTo="ApplicationBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="160" onClick="OnContribMsgBtnClick" textImage="png/ui/generalButtons/gang_small_btn.png" model="down"/>
+                <!-- 贡献详情按钮 label -->
+                <label id="ContribMsgBtnLabel" hide="false" width="136" height="47" relativeTo="ContribMsgBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+                
+                <!-- 帮派内政按下按钮 -->
+                <button id="InternalMsgOnBtn" width="136" height="47" relativeTo="ContribMsgBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="15" onClick="OnInternalMsgOnBtnClick" textImage="png/ui/windows/AllianceHallWindow/gang_gray_btn.png" model="down"/>
+                <!-- 帮派内政按钮 -->
+                <button id="InternalMsgBtn" width="136" height="47" relativeTo="ContribMsgBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="15" onClick="OnInternalMsgBtnClick" textImage="png/ui/generalButtons/gang_small_btn.png" model="down"/>
+                <!-- 帮派内政按钮 label -->
+                <label id="InternalMsgBtnLabel" hide="false" width="136" height="47" relativeTo="InternalMsgBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+
+                <!-- 帮战信息按钮 按下 -->
+                <button id="BattleMsgOnBtn" width="136" height="47" relativeTo="InternalMsgOnBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="15" onClick="OnBattleMsgOnBtnClick" textImage="png/ui/windows/AllianceHallWindow/gang_gray_btn.png" model="down"/>
+                <!-- 帮战信息按钮 -->
+                <button id="BattleMsgBtn" width="136" height="47" relativeTo="InternalMsgOnBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="15" onClick="OnBattleMsgBtnClick" textImage="png/ui/generalButtons/gang_small_btn.png" model="down"/>
+                <!-- 帮战信息按钮 label -->
+                <label id="BattleMsgBtnLabel" hide="false" width="136" height="47" relativeTo="BattleMsgBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+
+                <!-- 帮派申请列表 （显示申请加入的玩家） -->
+                <view id="ApplicationView" hide="true" width="432" height="540" relativeTo="AllianceMsgView" relativePoint="topleft" point="topleft" offsetX="13" offsetY="60" >
+                    <!-- 申请列表 背景 -->
+                    <image id="Bg" hide="false" mode="1" width="432" height="540" src="png/ui/windows/AllianceHallWindow/tip_big_bg.png" relativeTo="AllianceMsgView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+
+                    <label id="NoOneApplicationLabel" hide="false" width="136" height="47" relativeTo="ApplicationView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30" color="FFFFFFFF"/>
+
+                    <!-- 申请列表 list -->
+                    <scrollview id="ListView" hide="false" width="420" height="514" relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="7" offsetY="13" needClip="true" Horizontal="false" isDrawLine="true" >
+
+                    </scrollview>
+                </view>
+            </view>
+
+  
+        </view>
+        
+        <!-- 左上部分 -->
+        <view id="LeftPart" hide="false" width="94" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="61">
+            <!-- 返回按钮 -->
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+    </view>
+</ui>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="EditTeamWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/EditTeamWindow.lua;ui/Json.lua;ui/ExtraTeamAttrib.lua;ui/ExtraAllianceSkillAttrib.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="FadeOutImageView" hide="false" width="583" height="113" point="topleft" relativePoint="topleft" offsetX="0" offsetY="155" DrawBB="false">
+            <image id="FadeOutImageBg" mode="1" width="583" height="113" point="center" relativePoint="center" relativeTo="FadeOutImageView" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/fade_bg.png"/>
+        </view>
+        <view id="RightPart" hide="false" width="640" height="830" point="top" relativePoint="top" offsetX="0" offsetY="143">
+            <!-- 选择助威模块 370-->
+            <view id="PartnerViewBgView" hide="false" width="640" height="203" point="top" relativePoint="top" offsetX="0" offsetY="380">
+                <image id="PartnerViewBg" hide="false" mode="1" width="640" height="203" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/parterView_bg_new.png"/>
+                <image id="PartnerFlag" hide="false" mode="1" width="154" height="46" point="topleft" relativePoint="topleft" relativeTo="PartnerViewBgView" offsetX="0" offsetY="55" src="png/ui/windows/EditTeamWindow/partner_flag.png"/>
+                <label id="PartnerEffectDes" hide="false" width="80" height="22" point="topleft" relativePoint="topleft" relativeTo="PartnerViewBgView" offsetX="160" offsetY="68" align="left" fontSize="22" fontName="Default-22" text="" color="FFF7EBD8"/>
+                <view id="PartnerView" hide="false" width="640" height="110" point="top" relativePoint="top" relativeTo="PartnerViewBgView" offsetX="0" offsetY="95">
+                
+                </view>
+            </view>
+
+            <!-- 助威信息模块 -->
+            <view id="PartnerInfo" hide="true" width="640" height="160" point="top" relativePoint="top" relativeTo="LeaderSkillInfo" offsetX="0" offsetY="572">
+                <image id="PartnerInfoBg" hide="false" mode="1" width="640" height="160" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/partnerInfo_bg.png"/>
+                <image id="PartnerIconBg" hide="false" mode="1" width="123" height="34" point="topleft" relativePoint="topleft" offsetX="25" offsetY="17" src="png/ui/windows/ActivitysWindow/title_bg.png"/>
+                <image id="PartnerIcon" hide="false" mode="1" width="96" height="27" point="topleft" relativePoint="topleft" offsetX="37" offsetY="20" src="png/ui/words/partner_icon.png"/>
+                <!-- 血 -->
+                <label id="HpTitle" hide="false" width="50" height="24" point="topleft" relativePoint="topleft" offsetX="180" offsetY="60" align="left" fontSize="24" fontName="AttrName-Bold" text="" color="FF55C72D"/>
+                <label id="HpValue" hide="false" width="80" height="24" point="topleft" relativePoint="topright" relativeTo="HpTitle" offsetX="13" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="1000" color="FFFFFFFF"/>
+                <!-- 攻 -->
+                <label id="AttackTitle" hide="false" width="50" height="24" point="topleft" relativePoint="topright"  relativeTo="HpValue" offsetX="30" offsetY="0" align="left" fontSize="24" fontName="AttrName-Bold" text="" color="FF55C72D"/>
+                <label id="AttackValue" hide="false" width="80" height="24" point="topleft" relativePoint="topright" relativeTo="AttackTitle" offsetX="13" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="1000" color="FFFFFFFF"/>
+                <!-- 防 -->
+                <label id="DefTitle" hide="false" width="50" height="24" point="topleft" relativePoint="bottomleft"  relativeTo="HpTitle" offsetX="0" offsetY="20" align="left" fontSize="24" fontName="AttrName-Bold" text="" color="FF55C72D"/>
+                <label id="DefValue" hide="false" width="80" height="24" point="topleft" relativePoint="topright" relativeTo="DefTitle" offsetX="13" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="1000" color="FFFFFFFF"/>
+                <!-- 回 -->
+                <label id="RecTitle" hide="false" width="50" height="24" point="topleft" relativePoint="topright" relativeTo="DefValue" offsetX="30" offsetY="0" align="left" fontSize="24" fontName="AttrName-Bold" text="" color="FF55C72D"/>
+                <label id="RecValue" hide="false" width="80" height="24" point="topleft" relativePoint="topright" relativeTo="RecTitle" offsetX="13" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="1000" color="FFFFFFFF"/>
+
+                <button id="RuleButton" width="80" height="70" point="topright" relativePoint="topright" offsetX="-20" offsetY="10" onClick="OnCheckRuleInfo" textImage="png/ui/windows/EditTeamWindow/rule_btn.png" model="click"/>
+            </view>
+
+            <!-- 配缘按钮  -20 -->
+            <view id="FateButtonView" hide="false" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="-100" offsetY="-90">
+                <image id="FateButtonOn" mode="1" width="151" height="72" point="bottom" relativePoint="bottom" relativeTo="FateButtonView" offsetX="0" offsetY="0" src="png/ui/generalButtons/ok_btn_on.png"/>
+                <image id="FateButtonFree" mode="1" width="151" height="72" point="center" relativePoint="center" relativeTo="FateButtonView" offsetX="0" offsetY="0" src="png/ui/generalButtons/ok_btn.png"/>
+                <button id="FateButton" width="151" height="72" point="center" relativePoint="center" relativeTo="FateButtonView" offsetX="0" offsetY="0" onClick="OnFateButtonClicked" backImage="" model="click" fontName="Default-30" fontSize="30" text=""/>
+            </view>
+
+            <!-- 属性按钮 -22 -->
+            <view id="PartnerInfoView" hide="false" width="151" height="69" point="bottom" relativePoint="bottom" offsetX="100" offsetY="-92">
+                <image id="AttributeButtonOn" mode="1" width="151" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/generalButtons/blue_empty_btn_on.png"/>
+                <image id="AttributeButtonFree" mode="1" width="151" height="69" point="center" relativePoint="center" relativeTo="PartnerInfoView" offsetX="0" offsetY="0" src="png/ui/generalButtons/blue_empty_btn.png"/>
+                <button id="AttributeButton" width="151" height="69" point="center" relativePoint="center" relativeTo="PartnerInfoView" offsetX="0" offsetY="0" onClick="OnAttriButtonClicked" backImage="" model="click" fontName="Default-30" fontSize="30" text=""/>
+            </view>
+
+            
+            <view id="SetLeaderView" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+                <label id="LeaderTitle" hide="false" width="300" height="24" point="top" relativePoint="top" offsetX="0" offsetY="145" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF"/>
+                <button id="QuiteBtn" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnSetLeader" backImage="" model="click"/>
+            </view>
+            <image id="SkillQuality" hide="true" mode="1" width="31" height="30" point="topleft" relativePoint="topleft" offsetX="8" offsetY="410" src=""/>
+            <image id="LeaderSkillIcon" hide="true" mode="1" width="96" height="28" point="topleft" relativePoint="topleft" offsetX="37" offsetY="412" src="png/ui/words/leader_skill_icon.png"/>
+            <RichText id="LeaderSkillInfo" hide="true" width="500" height="30" point="left" relativePoint="right" relativeTo="LeaderSkillIcon" offsetX="30" offsetY="0" touch="false"/>
+            <button id="SetLeaderBtn" width="137" height="84" point="topright" relativePoint="topright" offsetX="-185" offsetY="25" onClick="OnSetLeader" textImage="png/ui/windows/EditTeamWindow/set_leader_btn%s.png" model="click"/>
+            <button id="PetButton" width="165" height="67" point="topright" relativePoint="topright" offsetX="-10" offsetY="30" onClick="OnPetBtnClicked" backImage="png/ui/windows/EditTeamWindow/pet_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            <view id="TeamView" hide="false" width="640" height="273" point="top" relativePoint="top" offsetX="0" offsetY="125">
+                
+            </view>
+            <image id="LeaderFlag" hide="false" mode="1" width="59" height="51" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/leader_flag.png"/>
+        </view>
+
+        <view id="LeftPart" hide="false" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <view id="FateDesView" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="bg" hide="false" mode="1" width="624" height="481" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_info_bg.png"/>
+            <view id="FateDesInfoView" hide="false" width="580" height="420" point="center" relativePoint="center" relativeTo="bg" offsetX="0" offsetY="0"/>
+            <button id="CloseButton" width="58" height="54" point="topright" relativePoint="topright" relativeTo="bg" offsetX="10" offsetY="-15" onClick="OnClosedFatDesView" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+            <button id="OKBtn" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnClosedFatDesView" backImage="" model="click"/>
+        </view>
+        <view id="RuleInfoView" hide="true" width="640" height="960" relativeTo="MainWindow" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="BG" hide="false" width="524" height="548" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <RichText id="RuleInfo" hide="false" width="458" height="500" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativeTo="BG" relativePoint="topright" offsetX="15" offsetY="-15" onClick="OnHideRuleInfo" textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+            <button id="QuiteBtn" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnHideRuleInfo" backImage="" model="click"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ShowMessageWindow" hideRelease="true" z="999">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ShowMessageWindow.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+        <view id="BgView" hide="false" width="640" height="700" point="top" relativePoint="top" offsetY="160">
+            <image id="TopFrame" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/reward_message_top.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+            <image id="TitleBg" hide="false" mode="1" width="485" height="43" src="png/ui/generalBackground/message_title_bg.png" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="15"/>
+            <label id="Title" hide="false" width="485" height="24" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="22" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+            <image id="CenterFrame" hide="false" mode="1" width="499" height="400" src="png/ui/generalBackground/reward_message_center.png" point="topleft" relativePoint="bottomleft" relativeTo="TopFrame" offsetX="0" offsetY="0"/>
+            <image id="BottomFrame" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/reward_message_bottom.png" point="topleft" relativePoint="bottomleft" relativeTo="CenterFrame" offsetX="0" offsetY="0"/>
+            <RichText id="MessageInfo" hide="false" width="440" height="120" point="top" relativePoint="top" relativeTo="CenterFrame" offsetX="0" offsetY="20" center="true"/>
+            <button id="OKButton" width="151" height="72" point="topleft" relativePoint="topleft" offsetX="149" offsetY="180" onClick="OnOkClicked" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" text="" fontSize="30"/>
+            <button id="CancleButton" width="151" height="72" point="topleft" relativePoint="topleft" offsetX="340" offsetY="180" onClick="OnCancelClicked" backImage="png/ui/generalButtons/cancle_btn%s.png" model="click" fontName="Default-30" text="" fontSize="30"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FateTipWindow" hideRelease="true" z="901">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/FateTipWindow.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+		<view id="FateTipView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0">
+			<image id="blackBg" hide="false" mode="1" width="640" height="970" src="png/ui/windows/EquipmentWindow/black_bg.png" relativeTo="FateTipView" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+
+			<view id="FateTipSmallView" hide="false" width="500" height="428" point="center" relativePoint="center" offsetX="0" offsetY="0">
+				<image id="TipBgImg" hide="false" mode="1" width="500" height="428" src="png/ui/generalBackground/small_bag_bg.png" relativeTo="FateTipSmallView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+				<scrollview id="ListView" hide="false" width="480" height="408" relativeTo="TipBgImg" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true" Horizontal="false" isDrawLine="true" >    
+
+				</scrollview>
+			</view>
+		</view>
+
+		<button id="FateTipCloseBtn" width="90" height="90" relativeTo="FateTipView" point="topleft" relativePoint="topleft" offsetX="520" offsetY="240" onClick="FateTipCloseClick" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+    </view>
+</ui>

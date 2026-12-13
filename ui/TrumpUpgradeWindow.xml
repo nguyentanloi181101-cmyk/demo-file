@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="TrumpUpgradeWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/TrumpUpgradeWindow.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        
+        
+        <view id="RightPart" hide="false" width="640" height="560" point="topleft" relativePoint="topleft" offsetY="248" >
+            <!-- 背景 -->
+            <image id="Bg" hide="false" mode="1" width="572" height="135" src="png/ui/windows/TrumpWindow/dark_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+            <!-- 物品背景 -->
+            <image id="ItemBg" hide="false" mode="1" width="91" height="91" src="png/ui/windows/EquipmentWindow/soul_container.png" relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="27" offsetY="22" />
+            <!-- 宝物名称 -->
+            <label id="ItemName" hide="false" width="91" height="35" relativeTo="ItemBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="70" align="center" fontSize="20" fontName="Default-20" text=""/>
+            <!-- 宝物等级 -->
+            <label id="ItemLevel" hide="false" width="91" height="35" relativeTo="ItemBg" point="topleft" relativePoint="topright" offsetX="10" offsetY="-7" align="left" fontSize="20" fontName="Default-20" text="Lv.00"/>
+            <!-- 经验背景 -->
+            <image id="ExpStripBg" hide="false" mode="1" width="303" height="28" src="png/ui/windows/TrumpWindow/strip_bg.png" relativeTo="ItemLevel" point="left" relativePoint="left" offsetX="60" offsetY="-2" />
+            <!-- 经验条 增加 -->
+            <image id="ExpAddBar" hide="true" mode="1" width="293" height="16" src="png/ui/windows/HeroTrainingWindow/add_bar.png" relativeTo="ExpStripBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <!-- 经验条 -->
+            <image id="ExpBar" hide="false" mode="1" width="293" height="16" src="png/ui/windows/HeroTrainingWindow/progress_bar.png" relativeTo="ExpStripBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            
+            <!-- 宝物属性1 -->
+            <label id="ItemEffect1" hide="false" width="91" height="35" relativeTo="ItemLevel" point="topleft" relativePoint="topleft " offsetX="5" offsetY="27" align="left" fontSize="20" fontName="Default-20" text=" +00"/>
+            <!-- 宝物属性2 -->
+            <label id="ItemEffect2" hide="false" width="91" height="35" relativeTo="ItemEffect1" point="topleft" relativePoint="topleft " offsetX="0" offsetY="25" align="left" fontSize="20" fontName="Default-20" text=" +00"/>
+            <!-- 宝物属性3 -->
+            <label id="ItemEffect3" hide="false" width="91" height="35" relativeTo="ItemEffect2" point="topleft" relativePoint="topleft " offsetX="0" offsetY="25" align="left" fontSize="20" fontName="Default-20" text=" +00"/>
+            <!-- 宝物下一等级 -->
+            <label id="NextLevel" hide="false" width="91" height="35" relativeTo="ExpStripBg" point="left" relativePoint="right" offsetX="10" offsetY="2" align="left" fontSize="20" fontName="Default-20" text="Lv.01"/>
+            <!-- 宝物属性1 小箭头 -->
+            <image id="SmallArrow1" hide="false" mode="1" width="35" height="25" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" relativeTo="ItemEffect1" point="left" relativePoint="left" offsetX="281" offsetY="0" />
+            <!-- 宝物属性2 小箭头 -->
+            <image id="SmallArrow2" hide="false" mode="1" width="35" height="25" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" relativeTo="ItemEffect2" point="left" relativePoint="left" offsetX="281" offsetY="0" />
+            <!-- 宝物属性3 小箭头 -->
+            <image id="SmallArrow3" hide="false" mode="1" width="35" height="25" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" relativeTo="ItemEffect3" point="left" relativePoint="left" offsetX="281" offsetY="0" />
+            
+            <!-- 新属性1 -->
+            <label id="NewEffect1" hide="false" width="91" height="35" relativeTo="SmallArrow1" point="left" relativePoint="left" offsetX="60" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="+00"/>
+            <!-- 新属性2 -->
+            <label id="NewEffect2" hide="false" width="91" height="35" relativeTo="SmallArrow2" point="left" relativePoint="left" offsetX="60" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="+00"/>
+            <!-- 新属性3 -->
+            <label id="NewEffect3" hide="false" width="91" height="35" relativeTo="SmallArrow3" point="left" relativePoint="left" offsetX="60" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="+00"/>
+            
+            <!-- list -->
+            <scrollview id="ListView" hide="false" width="640" height="395" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="135" needClip="true" Horizontal="false" isDrawLine="true" >
+                
+            </scrollview>
+            
+            <!-- 无可吞噬的宝物 tip -->
+            <view id="NoRefiningView" hide="true" width="640" height="150" point="topleft" relativePoint="topleft" offsetX="0" offsetY="250">
+                <image id="farmeTopCenter" hide="false" mode="1" width="640" height="150" src="png/ui/generalBackground/label_base_full_width.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <label id="NoMailHint" hide="false" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="center" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+        </view>
+        
+   
+        
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+
+        <image id="Bg3" hide="false" mode="1" width="640" height="128" src="png/ui/generalBackground/dock_rect_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="770"/>
+        <button id="UpgradeBtn" width="172" height="72 " relativeTo="Bg3" point="center" relativePoint="top" offsetX="0" offsetY="20" onClick="OnUpgradeClick" textImage="png/ui/generalButtons/upgrade_btn%s.png" model="click"/>
+        <view id="BottomItemPanel" hide="false" width="640" height="135" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0">
+            <image id="BottomItemBg" hide="false" mode="1" width="640" height="135" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/shop_tip_bg.png"/>
+            
+            <image id="StrengthenArrow" hide="false" mode="1" width="132" height="33" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="70" offsetY="5" src="png/ui/frames/qianghua_arrow.png"/>
+            <label id="StrengthenIconInfo" hide="false" width="270" height="35" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="133" offsetY="5" align="left" fontSize="18" fontName="Default-18" text="Lv.00"/>
+            
+            <image id="ColorArrow" hide="false" mode="1" width="132" height="42" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/frames/item_arrow.png"/>
+            <label id="ItemName" hide="false" width="98" height="35" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="8" offsetY="4" align="center" fontSize="18" fontName="Default-18" text=""/>
+            <label id="ItemUsage" hide="false" width="273" height="35" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="203" offsetY="7" align="left" fontSize="18" fontName="Default-18" text=""/>
+            
+            
+            <image id="ItemImage" hide="false" mode="1" width="77" height="77" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="16" offsetY="49" src=""/>
+            
+
+            <RichText id="ItemInfo" hide="false" width="510" height="75" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="106" offsetY="51" center="true" needClip="true"/>
+            
+        </view>
+
+
+
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="宝物升级" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

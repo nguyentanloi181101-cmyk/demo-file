@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FirstPayWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/FirstPayWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="RightPart" hide="false" width="640" height="830" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="640" height="655" src="png/ui/windows/ActivitysWindow/FirstPay/firstPay_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="10"/>
+            <label id="Title" width="300" height="24" point="top" relativePoint="top" offsetX="0" offsetY="120" align="center" fontName="Default-24" text="" fontSize="24"/>
+            <label id="PayDes" width="600" height="24" point="top" relativePoint="top" offsetX="0" offsetY="170" align="center" fontName="Default-24" text="" fontSize="24"/>
+            <view id="RewardView" hide="false" width="640" height="655" relativeTo="Bg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            </view>
+            <image id="ProfileImage" hide="false" mode="1" width="207" height="345" src="png/role/gaibangdiziyi2/portrait/1.png" point="topleft" relativePoint="topleft" offsetX="-40" offsetY="300" flipH="true"/>
+            <image id="nameBg" hide="false" mode="1" width="284" height="92" src="png/ui/windows/ActivitysWindow/role_name_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="580" flipH="true"/>
+            <image id="name" hide="false" mode="1" width="96" height="30" src="png/ui/windows/ActivitysWindow/FirstPay/role_name_1.png" relativeTo="nameBg" point="right" relativePoint="right" offsetX="-120" offsetY="-5"/>
+
+            <image id="ProfileImage2" hide="false" mode="1" width="207" height="345" src="png/role/gaibangdiziyi2/portrait/1.png" point="topleft" relativePoint="topleft" offsetX="467" offsetY="300"/>
+            <image id="nameBg2" hide="false" mode="1" width="284" height="92" src="png/ui/windows/ActivitysWindow/role_name_bg.png" point="topright" relativePoint="topright" offsetX="0" offsetY="580"/>
+            <image id="name" hide="false" mode="1" width="96" height="30" src="png/ui/windows/ActivitysWindow/FirstPay/role_name_2.png" relativeTo="nameBg2" point="left" relativePoint="left" offsetX="120" offsetY="-5"/>
+
+            <button id="FirstPayButton" width="172" height="72" point="top" relativePoint="top" offsetX="0" offsetY="500" onClick="OnGotoRecharge" backImage="png/ui/windows/ActivitysWindow/FirstPay/pay_btn%s.png" model="click"/>
+            <button id="FirstPayGetButton" width="151" height="72" point="top" relativePoint="top" offsetX="0" offsetY="500" onClick="OnFirstPayGetRewardClicked" backImage="png/ui/generalButtons/green_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30"/>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="640" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

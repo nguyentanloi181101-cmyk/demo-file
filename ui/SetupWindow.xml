@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="SetupWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/SetupWindow.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        
+        <view id="RightPart" hide="false" width="640" height="710" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <!-- 公告按钮 -->
+			<button id="NoticeButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="110" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            <!-- 官方按钮 -->
+			<button id="OfficialButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="110" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            <!-- 改名按钮 -->
+			<button id="ChangeNameButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="245" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            <!-- 问题反馈按钮 -->
+            <button id="CustomerServiceButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="245" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            <!-- 礼包按钮 -->
+            <button id="GiftButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="380" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            <!-- 邀请按钮 -->
+            <button id="InviteButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="380" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+
+            <!-- 成就按钮 -->
+            <button id="AchievementsButton" hide="true" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="380" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+
+            <!-- 返回按钮 -->
+            <button id="BackLoginButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="380" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+
+            <!-- 平台按钮 -->
+            <button id="PlatformButton" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="515" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            <!-- 完善信息按钮 -->
+            <button id="CompleteMessageButton" hide="true" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="515" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="完善信息" fontSize="30"/>
+
+            <!-- 360实名注册 -->
+            <button id="RegisterNameButton" hide="true" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="515" onClick="OnRegisterClick" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="实名注册" fontSize="30"/>
+            <button id="AntiAddictionButton" hide="true" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="346" offsetY="515" onClick="OnAntiClick" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="防沉迷查询" fontSize="30"/>
+
+            <button id="PrivacyButton" hide="false" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="515" onClick="OnPrivacyButtonClick" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-30" text="隐私条款" fontSize="30"/>
+
+            <button id="ClearButton" hide="true" width="193" height="120" point="topleft" relativePoint="topleft" offsetX="96" offsetY="515" onClick="OnButtonPressed" backImage="png/ui/generalButtons/window_common_btn%s.png" model="down" fontName="Default-24" text="恢复出厂模式" fontSize="24"/>
+		</view>
+        
+
+        <!-- 左上 -->
+        <view id="LeftPart" hide="false" width="640" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <!-- 话费领取 -->
+            <button id="PhoneRateButton" hide="true" width="142" height="69" point="center" relativePoint="center" offsetX="0" offsetY="17" onClick="OnGetPhoneRate" backImage="png/ui/generalButtons/phoneRate%s.png" model="click" fontName="Default-24" text="话费领取" fontSize="24"/>
+
+            <!-- 返回按钮 -->
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="25" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            <!-- 声音关闭按钮 -->
+            <button id="SoundCloseButton" width="94" height="72" point="topright" relativePoint="topright" offsetX="-10" offsetY="25" onClick="ToOpendSound" textImage="png/ui/generalButtons/sound_close_btn.png" model="down"/>
+            <!-- 声音打开按钮 -->
+            <button id="SoundOpenButton" width="94" height="72" point="topright" relativePoint="topright" offsetX="-10" offsetY="25" onClick="ToCloseSound" textImage="png/ui/generalButtons/sound_open_btn.png" model="down"/>
+            
+            <!-- 音乐关闭按钮 -->
+            <button id="MusicCloseButton" width="94" height="72" relativeTo="SoundCloseButton" point="topright" relativePoint="topleft" offsetX="-10" offsetY="0" onClick="ToOpendMusic" textImage="png/ui/generalButtons/music_close_btn.png" model="down"/>
+            <!-- 音乐开启按钮 -->
+            <button id="MusicOpenButton" width="94" height="72" relativeTo="SoundCloseButton" point="topright" relativePoint="topleft" offsetX="-10" offsetY="0" onClick="ToCloseMusic" textImage="png/ui/generalButtons/music_open_btn.png" model="down"/>
+   
+        </view>
+    </view>
+    <view id="MainWindow2" hide="true" width="640" height="960" point="top" relativePoint="top" offsetY="0" needClip="true">
+        <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+        <view id="BgView" hide="false" width="640" height="960" point="top" relativePoint="top" offsetY="0" DrawBB="true">
+            <image id="TopFrame" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/reward_message_top.png" point="top" relativePoint="top" offsetX="0" offsetY="450"/>
+            <image id="TitleBg" hide="false" mode="1" width="485" height="43" src="png/ui/generalBackground/message_title_bg.png" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="15"/>
+            <label id="Title" hide="false" width="485" height="24" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="22" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+            <image id="CenterFrame" hide="false" mode="1" width="499" height="200" src="png/ui/generalBackground/reward_message_center.png" point="topleft" relativePoint="bottomleft" relativeTo="TopFrame" offsetX="0" offsetY="0"/>
+            <image id="BottomFrame" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/reward_message_bottom.png" point="topleft" relativePoint="bottomleft" relativeTo="CenterFrame" offsetX="0" offsetY="0"/>
+            <button id="CloseButton1" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnCloseClicked" model="click" />
+            <RichText id="MessageInfo" hide="false" width="440" height="120" point="top" relativePoint="top" relativeTo="CenterFrame" offsetX="0" offsetY="20" center="true"/>
+            <button id="OKButton" width="440" height="120" point="center" relativePoint="center" relativeTo="MessageInfo" offsetX="0" offsetY="0" onClick="OnOpenUrlClicked" model="click" />
+            <button id="ClostButton2" hide="false" mode="1" width="58" height="55" point="topright" relativeTo="TopFrame" relativePoint="topright" offsetX="15" offsetY="-15" onClick="OnCloseClicked" textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FloatMessage" z="998">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/FloatMessage.lua">
+    </script>
+    
+    <view id="FloatWindow" hide="true" width="640" height="150" point="CENTER" relativePoint="CENTER" touch="false">
+        <image id="FrameTop" hide="false" mode="1" width="640" height="29" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/message_frame_top.png"/>
+        <image id="FrameCenter" hide="false" mode="1" width="640" height="99" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+        <image id="FrameBottom" hide="false" mode="1" width="640" height="22" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="117" src="png/ui/generalBackground/message_frame_bottom.png"/>
+        <label id="Content" align="center" fontName="Default-24" fontSize="24" text="xxxxxxxx" width="600" height="100" point="center" relativePoint="center" color="FFFFFFFF" offsetX="0" offsetY="0"/>
+    </view>
+</ui>

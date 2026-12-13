@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroManagerWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/HeroManagerWindow.lua;ui/CtrlUtilities.lua;ui/Json.lua">
+    </script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+		<image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+		<image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+		<image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+		<image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+		<view id="RightPart" hide="false" width="640" height="710" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <scrollview id="List" width="640" height="524" Horizontal="false" isDrawLine="false" needClip="true" point="top" relativePoint="top" offsetX="0" offsetY="100">
+                <view id="WatchButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="0">
+                    <button id="WatchButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/watchButton%s.png" model="click"/>
+                </view>
+                <view id="CardPiecesButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="340" offsetY="0">
+                    <button id="CardPiecesButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/cardPieceButton%s.png" model="click"/>
+                </view>                
+                <view id="HeroRedPointView" hide="false" width="10" height="10" relativeTo="CardPiecesButtonView" point="topright" relativePoint="topright" offsetX="-27" offsetY="20" touch="false"/>
+                
+                <view id="UpgradeHeroButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="135">
+                    <button id="UpgradeHeroButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/upgradeHeroButton%s.png" model="click"/>
+                </view>                
+                <view id="EditTeamButtonView" hide="true" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="135">
+                    <button id="EditTeamButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/editTeamButton%s.png" model="click"/>
+                </view>                
+                <view id="HeroTrainingButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="340" offsetY="135">
+                    <button id="HeroTrainingButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroTrainingButton%s.png" model="click"/>
+                    <label id="HeroTrainingLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+                
+                <view id="HeroBreakThroughButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="270">
+                    <button id="HeroBreakThroughButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroBreakThroughButton%s.png" model="click"/>
+                    <label id="HeroBreakThroughLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+                <view id="UpgradeSkillButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="340" offsetY="270">
+                    <button id="UpgradeSkillButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/upgradeSkillButton%s.png" model="click"/>
+                    <label id="UpgradeSkillLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+                
+                <view id="TrainXinfaButtonView" hide="true" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="405">
+                    <button id="TrainXinfaButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/trainXinfaButton%s.png" model="click"/>
+                    <label id="TrainXinfaLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>            
+                <view id="ChangeTypeButtonView" hide="true" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="340" offsetY="405">
+                    <button id="ChangeTypeButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/changeTypeButton%s.png" model="click"/>
+                    <label id="ChangeTypeLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+                
+                <view id="SoulStoneActionsView" hide="true" width="30" height="30" relativeTo="TrainXinfaButton" point="topleft" relativePoint="topleft" offsetX="220" offsetY="10" touch="false">
+                    <image id="SoulStoneActionsBg" hide="false" mode="1" width="30" height="30" src="png/ui/icons/topleft_red.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                    <label id="SoulStoneActionsLabel" hide="false" width="30" height="30" point="topleft" relativePoint="topleft" offsetX="0" offsetY="1" align="center" fontName="Default-20" text="" fontSize="20"/>
+                </view>
+                <view id="HeroAwakenButtonView" hide="true" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="405">
+                <!-- <view id="HeroAwakenButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="340" offsetY="245"> -->
+                    <button id="HeroAwakenButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroAwake%s.png" model="click"/>
+                    <label id="HeroAwakenLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+
+                <view id="JiangHuJiButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="340" offsetY="405">
+                    <button id="JiangHuJiButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/JiangHuJi/ghk_btn.png" model="click"/>
+                    <label id="JiangHuJiButtonLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+
+                <view id="PracticeInternalButtonView" hide="true" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="43" offsetY="540">
+                    <button id="PracticeInternalButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnButtonPressed" textImage="png/ui/windows/HeroManagerWindow/practiceInternalButton%s.png" model="click"/>
+                    <label id="PracticeInternalLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+                </view>
+
+                
+            </scrollview>            
+		</view>
+		<view id="LeftPart" hide="false" width="610" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+			<!--<image id="DescriptionBg" hide="false" mode="1" width="583" height="80" point="topleft" relativePoint="topleft" offsetX="0" offsetY="24" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png"/>-->
+			<label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+			<button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+		</view>
+	</view>
+</ui>

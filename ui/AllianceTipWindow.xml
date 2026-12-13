@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllianceTipWindow" hideRelease="true" z="901">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AllianceTipWindow.lua;ui/ExtraTeamAttrib.lua;ui/ExtraAllianceSkillAttrib.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+		<!-- 修改帮派名称 -->
+		<view id="ChangeNameBgView" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0">
+			<!-- 修改帮派名称 黑色背景 -->
+			<image id="blackBg" hide="false" mode="1" width="640" height="970" src="png/ui/windows/EquipmentWindow/black_bg.png" relativeTo="ChangeNameBgView" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+
+			<!-- 修改帮派名称 中间view -->
+			<view id="ChangeNameSmallView" hide="false" width="464" height="298" point="center" relativePoint="center" offsetX="0" offsetY="-100">
+				<!-- 修改帮派名称 面板图片 -->
+				<image id="TipBgImg" hide="false" mode="1" width="464" height="298" src="png/ui/windows/AllianceHallWindow/tip_small_bg.png" relativeTo="ChangeNameSmallView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+				<!-- 修改名称框  背景 -->
+				<image id="EditorBg" hide="false" mode="1" width="332" height="52" src="png/ui/windows/AllianceHallWindow/create_gang_bg.png" relativeTo="ChangeNameSmallView" point="topleft" relativePoint="topleft" offsetX="66" offsetY="75"/>
+				<!-- 修改名称框 -->
+				<Editor id="ChangeNameEditor" width="302" height="52" relativeTo="EditorBg" point="center" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnCreateNameEditor1Show" willHide="OnCreateNameEditor1Hide" ondone="OnCreateNameEditor1Done" maxLength="20" done="true"></Editor>
+				<!-- 修改名称 花费label -->
+				<label id="CostLabel" hide="false" width="464" height="30" relativeTo="ChangeNameSmallView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="160" align="center" fontName="Default-22" text="需要消耗 :        x 1" fontSize="22" color="FFF7EBD8"/>
+				<!-- 修改名称 所需道具 -->
+				<image id="ItemIcon" hide="false" mode="1" width="41" height="47" src="png/ui/windows/AllianceHallWindow/change_name_item.png" relativeTo="ChangeNameSmallView" point="topleft" relativePoint="topleft" offsetX="245" offsetY="146"/>
+				<!-- 修改名称 按钮 -->
+				<button id="btn" width="186" height="57" relativeTo="ChangeNameSmallView" point="topleft" relativePoint="topleft" offsetX="139" offsetY="210" onClick="ChangeGangNameBtnClick" textImage="png/ui/generalButtons/gang_middle_btn%s.png" model="click"/>
+				<!-- 修改名称 按钮 label -->
+				<label id="btnLabel" hide="false" width="186" height="57" relativeTo="btn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="更  名" fontSize="24" color="FFF7EBD8"/>
+			</view>
+
+			<!-- 关闭按钮 -->
+			<button id="ChangeNameCloseBtn" width="90" height="90" relativeTo="ChangeNameBgView" point="topleft" relativePoint="topleft" offsetX="495" offsetY="200" onClick="ChangeNameCloseClick" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+
+		</view>
+
+
+		<!-- 解散帮派 -->
+		<view id="DissolveAllianceBgView" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0">
+			<!-- 黑色背景 -->
+			<image id="blackBg" hide="false" mode="1" width="640" height="970" src="png/ui/windows/EquipmentWindow/black_bg.png" relativeTo="ChangeNameBgView" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+
+			<!-- 解散帮派 中间view -->
+			<view id="DissolveAllianceSmallView" hide="false" width="464" height="298" point="center" relativePoint="center" offsetX="0" offsetY="-100">
+				<!-- 解散帮派 中间面板背景 -->
+				<image id="TipBgImg" hide="false" mode="1" width="464" height="298" src="png/ui/windows/AllianceHallWindow/tip_small_bg.png" relativeTo="DissolveAllianceSmallView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+				<!-- 解散帮派 输入框背景 -->
+				<image id="EditorBg" hide="false" mode="1" width="332" height="52" src="png/ui/windows/AllianceHallWindow/create_gang_bg.png" relativeTo="DissolveAllianceSmallView" point="topleft" relativePoint="topleft" offsetX="66" offsetY="75"/>
+				<!-- 解散帮派 -->
+				<Editor id="VerifyEditor" width="302" height="52" relativeTo="EditorBg" point="center" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnCreateNameEditor1Show" willHide="OnCreateNameEditor1Hide" ondone="OnCreateNameEditor1Done" maxLength="20" done="true"></Editor>
+				<!-- 解散帮派 验证label -->
+				<label id="VerifyLabel" hide="false" width="464" height="30" relativeTo="DissolveAllianceSmallView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="160" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+				<!-- 解散按钮 -->
+				<button id="btn" width="186" height="57" relativeTo="DissolveAllianceSmallView" point="topleft" relativePoint="topleft" offsetX="139" offsetY="210" onClick="DissolveAllianceBtnClick" textImage="png/ui/generalButtons/gang_middle_btn%s.png" model="click"/>
+				<!-- 解散按钮 label -->
+				<label id="btnLabel" hide="false" width="186" height="57" relativeTo="btn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="解  散" fontSize="24" color="FFF7EBD8"/>
+			</view>
+
+			<!-- 关闭按钮 -->
+			<button id="DissolveAllianceCloseBtn" width="90" height="90" relativeTo="DissolveAllianceBgView" point="topleft" relativePoint="topleft" offsetX="495" offsetY="200" onClick="DissolveAllianceCloseClick" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+
+		</view>
+    </view>
+</ui>

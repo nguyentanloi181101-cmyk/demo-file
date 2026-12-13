@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="PassiveSkillBuyMultiAwardWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/PassiveSkillBuyMultiAwardWindow.lua;ui/ActionParser.lua">
+    </script>
+    <view id="MainView" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onUpdate="TimerUpdate">
+        <!-- passiveskillMulti -->
+        <view id="PassiveSkillAwardView" hide="false" width="640" height="960" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0">
+            <group id="Mask" hide="false" width="640" height="960" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0" lineColor="BB000000" fillColor="BB000000" roundRect="false">
+            </group>
+
+            <button id="BackButton" hide="false" mode="1" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="10" offsetY="10" onClick="OnBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+
+            <RichText id="RichTipLabel" hide="false" width="500" height="55" relativeTo="BackButton" point="left" relativePoint="right" offsetX="20" offsetY="0" center="false" needClip="true"/>
+
+            <image id="BG" hide="false" mode="1" width="616" height="856" point="top" relativePoint="top" offsetX="0" offsetY="85" src="png/ui/windows/MythicalAnimalsWindow/passiveSkill_multi_bg.png" />
+            
+            <scrollview id="PassiveSkillList" width="550" height="300" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="150">  
+            </scrollview>
+            
+            <view id="PassiveSkillView" hide="false" width="640" height="370" point="top" relativePoint="center" offsetX="0" offsetY="-5" DrawBB="false"> 
+                <image id="TitleBgCurrent" hide="false" mode="1" width="176" height="46"  point="top" relativePoint="top" offsetX="-140" offsetY="5" src="png/ui/windows/MythicalAnimalsWindow/font_frame.png" />
+                <label id="TitleLabelCurrent" hide="false" width="176" height="46" point="center" relativePoint="center" relativeTo="TitleBgCurrent" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="当前技能" touch="false"/>
+
+                <image id="PassiveSkillBgCurrent" hide="false" mode="1" width="232" height="308"  point="top" relativePoint="top" offsetX="-140" offsetY="56" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_gray_bg.png" />
+                <image id="SkillIconBgCurrent" hide="false" mode="1" width="85" height="85"  point="top" relativePoint="top" relativeTo="PassiveSkillBgCurrent" offsetX="0" offsetY="20" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                <image id="SkillIconCurrent" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" relativeTo="PassiveSkillBgCurrent" offsetX="0" offsetY="26" src="" />
+                <label id="SkillNameCurrent" hide="false" width="176" height="46" point="top" relativePoint="bottom" relativeTo="SkillIconCurrent" offsetX="0" offsetY="2" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <RichText id="SkillInfoCurrent" hide="false" width="176" height="170" relativeTo="PassiveSkillBgCurrent" point="top" relativePoint="top" offsetX="0" offsetY="160" center="false" needClip="true"/>
+
+                <view id="ParticalCurrent" hide="false" width="85" height="85" point="top" relativePoint="top" relativeTo="PassiveSkillBgCurrent" offsetX="0" offsetY="20" DrawBB="false">
+                </view>
+                           
+                <image id="LearnTitleBg" hide="false" mode="1" width="176" height="46"  point="top" relativePoint="top" offsetX="140" offsetY="5" src="png/ui/windows/MythicalAnimalsWindow/font_frame.png" />
+                <label id="LearnTitleLabel" hide="false" width="176" height="46" point="center" relativePoint="center" relativeTo="LearnTitleBg" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="选择技能" touch="false"/>
+
+                <image id="LearnPassiveSkillBg" hide="false" mode="1" width="232" height="308"  point="top" relativePoint="top" offsetX="140" offsetY="56" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_gray_bg.png" />
+                <image id="LearnSkillIconBg" hide="false" mode="1" width="85" height="85"  point="top" relativePoint="top" relativeTo="LearnPassiveSkillBg" offsetX="0" offsetY="20" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                <image id="LearnSkillIcon" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" relativeTo="LearnPassiveSkillBg" offsetX="0" offsetY="26" src="" />
+                <label id="LearnSkillName" hide="false" width="176" height="46" point="top" relativePoint="bottom" relativeTo="LearnSkillIcon" offsetX="0" offsetY="2" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="技能技能" touch="false"/>
+                <RichText id="LearnSkillInfo" hide="false" width="176" height="170" relativeTo="LearnPassiveSkillBg" point="top" relativePoint="top" offsetX="0" offsetY="160" center="false" needClip="true"/>
+
+                <view id="LearnPartical" hide="false" width="85" height="85" point="top" relativePoint="top" relativeTo="LearnPassiveSkillBg" offsetX="0" offsetY="20" DrawBB="false">
+                </view>
+            </view>        
+
+           <!--确认学习-->
+            <button id="LearnPassviewSkillButton" hide="false" mode="1" width="170" height="78" point="bottomright" relativePoint="bottomright" relativeTo="BG"  offsetX="-20" offsetY="-10" onClick="OnLearnPassviewSkillButtonPressed" textImage="png/ui/generalButtons/red_btn_long%s.png" model="click"/>
+            <label id="LearnPassviewSkillLabel" hide="false" width="170" height="78" point="center" relativePoint="center" relativeTo="LearnPassviewSkillButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="确认学习" touch="false"/>
+
+            <!-- 再买一次-->        
+            <button id="BuyOnceButton" hide="false" mode="1" width="150" height="69" point="bottom" relativePoint="bottom" relativeTo="BG" offsetX="-200" offsetY="-15" onClick="OnBuyOnceButtonClick" textImage="png/ui/generalButtons/yellow_small_btn%s.png" model="click"/>
+            <image id="BuyOnceYuanBaoIcon" hide="false" mode="1" width="30" height="30"  point="top" relativePoint="top" relativeTo="BuyOnceButton" offsetX="-20" offsetY="5" src="png/item/resource/Yuan_bao_01_small.png" touch="false"/>
+            <label id="BuyOnceYuanBaoLabel" hide="false" width="50" height="36" point="left" relativePoint="right" relativeTo="BuyOnceYuanBaoIcon" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="20" touch="false"/>
+            <label id="BuyOnceButtonLabel" hide="false" width="50" height="36" point="bottom" relativePoint="bottom" relativeTo="BuyOnceButton" offsetX="0" offsetY="-5" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="再买一次" touch="false"/>
+
+            <!-- 再买十次-->
+            <button id="BuyMultiButton" hide="false" mode="1" width="172" height="69" point="bottom" relativePoint="bottom" relativeTo= "BG" offsetX="0" offsetY="-15" onClick="OnBuyMultiButtonClick" textImage="png/ui/generalButtons/yellow_mid_btn%s.png" model="click"/>
+            <label id="BuyMultiButtonLabel" hide="false" width="50" height="36" point="right" relativePoint="right" relativeTo="BuyMultiButton" offsetX="-1" offsetY="0" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="再买十次" touch="false"/>
+            <image id="BuyMultiYuanBaoIcon" hide="false" mode="1" width="36" height="36"  point="center" relativePoint="center" relativeTo="BuyMultiButton" offsetX="-20" offsetY="0" src="png/item/resource/Yuan_bao_01_small.png" touch="false"/>
+            <label id="BuyMultiYuanBaoLabel" hide="false" width="50" height="36" point="right" relativePoint="left" relativeTo="BuyMultiYuanBaoIcon" offsetX="-5" offsetY="0" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="800" touch="false"/>
+
+            <image id="BarginBg" hide="false" mode="1" width="73" height="67"  point="bottom" relativePoint="topright" relativeTo="BuyMultiButton" offsetX="-1" offsetY="35" src="png/ui/windows/MythicalAnimalsWindow/value_bg.png"/>
+            <label id="BarginLabel" hide="false" width="73" height="67" point="center" relativePoint="center" relativeTo="BarginBg" offsetX="0" offsetY="-2" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="超值" touch="false"/>
+        </view>
+
+        <view id="ShowMessageView" hide="true" width="640" height="960" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0">
+            <group id="Mask" hide="false" width="640" height="960" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0" lineColor="BB000000" fillColor="BB000000" roundRect="false">
+            </group>
+
+            <image id="MessageTop" hide="false" mode="1" width="499" height="42"  point="center" relativePoint="center"  offsetX="0" offsetY="-142" src="png/ui/generalBackground/reward_message_top.png" />
+            <image id="MessageCenter" hide="false" mode="1" width="499" height="270"  point="top" relativePoint="bottom" relativeTo="MessageTop" offsetX="0" offsetY="0" src="png/ui/generalBackground/reward_message_center.png" />
+            <image id="MessageBottom" hide="false" mode="1" width="499" height="18"  point="top" relativePoint="bottom" relativeTo="MessageCenter" offsetX="0" offsetY="-2" src="png/ui/generalBackground/reward_message_bottom.png"/>
+            <image id="MessageTitleBg" hide="false" mode="1" width="485" height="40"  point="top" relativePoint="top" relativeTo="MessageTop" offsetX="0" offsetY="7" src="png/ui/generalBackground/message_title_bg.png" touch="false"/>
+
+            <label id="MessageTipLabel" hide="false" width="140" height="43" point="center" relativePoint="center" relativeTo="MessageTitleBg" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+            <RichText id="MessageInfo" hide="false" width="450" height="90" relativeTo="MessageCenter" point="top" relativePoint="top" offsetX="0" offsetY="15" center="false" needClip="true"/>
+
+            <checkbox id="CheckBox" hide="false" mode="1" width="47" height="45" point="center" relativePoint="center" relativeTo="MessageCenter" offsetX="-100" offsetY="0" normalImage="png/ui/windows/MythicalAnimalsWindow/check_bg.png" checkedImage="png/ui/windows/AllianceHallWindow/allow_icon.png" checked="false" onChecked="onCheckedHintPressed">
+            </checkbox>
+
+            <label id="HintLabel" hide="false" width="140" height="30" point="left" relativePoint="right" relativeTo="CheckBox" offsetX="20" offsetY="0" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="本次登陆不再提示" touch="false"/>
+
+            <!-- 确定按钮 -->
+            <button id="OkButton" width="151" height="72" point="center" relativePoint="center" relativeTo="MessageCenter" offsetX="-100" offsetY="90" onClick="OnOkButtonPressed" textImage="png/ui/generalButtons/ok_btn%s.png" model="click"/>
+            <!-- 取消按钮 -->
+            <button id="CancleButton" width="151" height="72"  point="center" relativePoint="center" relativeTo="MessageCenter" offsetX="100" offsetY="90" onClick="OnCancelButtonPressed" textImage="png/ui/generalButtons/cancle_btn%s.png" model="click"/>
+            
+            <!-- 确定label -->
+            <label id="OkLabel" hide="false" width="151" height="72" point="center" relativePoint="center" relativeTo="OkButton" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="确认" touch="false"/>
+            <!-- 取消label -->
+            <label id="CancleLabel" hide="false" width="151" height="72" point="center" relativePoint="center" relativeTo="CancleButton" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="取消" touch="false"/>
+
+        </view>
+
+    </view>
+</ui>
+
+
+
+
+
+
+
+
+
+
+
+

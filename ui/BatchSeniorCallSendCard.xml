@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="BatchSeniorCallSendCard" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/BatchSeniorCallSendCard.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <!-- 显示内容 -->
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="618" height="629" src="png/ui/windows/VipWeeklyGifts/ActivityLightBlueBg.png" point="topleft" relativePoint="topleft" offsetX="11" offsetY="30"/>
+            <label id="Title" hide="false" width="300" height="24" point="top" relativePoint="top" offsetX="0" offsetY="43" align="center" fontName="Default-24"  fontSize="24" text="连续充值" />
+            <!-- <RichText id="Des" hide="false" width="500" height="40" point="topleft" relativePoint="topleft" offsetX="170" offsetY="45" /> -->
+            <RichText id="RuleInfo" hide="false" width="350" height="60" point="topleft" relativePoint="topleft" offsetX="130" offsetY="85" />
+            <RichText id="ActivityInfo" hide="false" width="500" height="60" point="topleft" relativePoint="topleft" offsetX="75" offsetY="160" />
+            <!-- <label id="ActivityInfo" hide="false" width="350" height="60" point="topleft" relativePoint="topleft" offsetX="125" offsetY="150"  align="center" fontName="Default-24"  fontSize="24" text="今日十连抽次数"/> -->
+            <label id="CallHeroInfo" hide="false" width="300" height="24" point="topleft" relativePoint="topleft" offsetX="170" offsetY="240" align="center" fontName="Default-24"  fontSize="24" text="今日十连抽次数"/>
+            <view id="RewardListView" width="640" height="600" needClip="true" relativePoint="topleft" relativeTo="TopRightPanel" point="topleft" offsetX="0" offsetY="300">
+            </view>
+        </view>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <!-- 返回按钮 -->
+        <view id="LeftPart" hide="false" width="94" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="3" offsetY="198">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" special1FgImage="png/ui/generalButtons/back_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" />
+        </view>
+        <button id="BackButton" width="150" height="69 " point="bottom" relativePoint="bottom" offsetX="0" offsetY="-220" onClick="OnShowAllVipGifts" special1FgImage="png/ui/generalButtons/blue_empty_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" align="center" fontName="Default-24"  fontSize="24" text="去十连抽"  />
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+    </view>
+</ui>

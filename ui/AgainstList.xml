@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AgainstList" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AgainstList.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" onUpdate="TimerUpdate">
+        <scrollview id="PreciousItemContainer" hide="false" width="640" height="960"  point="center" Horizontal="true"   relativePoint="center" offsetX="0" offsetY="0" needdClip="true"/> 
+        <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="20" offsetY="35" onClick="OnGoBackButton" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+    </view>
+</ui>

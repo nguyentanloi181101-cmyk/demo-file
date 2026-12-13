@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceActivitysWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceActivitysWindow.lua;ui/Json.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="150" height="960" point="center" relativePoint="center" offsetX="-243" offsetY="0" needClip="false">
+        <image id="bg" hide="false" mode="1" width="497" height="646" src="png/ui/windows/OpenServiceActivitysWindow/activity_bg.png" point="topleft" relativePoint="topleft" offsetX="135" offsetY="162"/>
+        <view id="ButtonsView" hide="false" width="145" height="580" point="topleft" relativePoint="topleft" offsetX="5" offsetY="205">
+            
+        </view>
+    </view>
+</ui>

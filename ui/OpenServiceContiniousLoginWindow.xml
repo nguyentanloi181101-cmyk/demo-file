@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceContiniousLoginWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceContiniousLoginWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="466" height="614" point="center" relativePoint="center" offsetX="65" onUpdate="TimerUpdate" offsetY="5" needClip="true">
+        <image id="bg" hide="false" mode="1" width="466" height="614" src="png/ui/windows/OpenServiceActivitysWindow/ContiniousLoginWindow/continious_login_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        <view id="ContiniouseLoginView" hide="true" width="480" height="614" point="CENTER" relativePoint="CENTER">
+            <image id="TitleImage" hide="false" mode="1" width="353" height="64" relativeTo="ContiniouseLoginView" point="top" relativePoint="top" offsetX="0" offsetY="15" src="png/ui/windows/MessageLayer/word_continious_login_title.png"/>
+            
+            <!--<image id="DesImage" hide="false" mode="1" width="435" height="28" relativeTo="Background" point="top" relativePoint="top" offsetX="0" offsetY="90" src="png/ui/windows/MessageLayer/word_continious_login_des.png"/>-->
+            <label id="DesLabel" hide="false" width="400" height="30" point="topleft" relativeTo="ContiniouseLoginViewr" relativePoint="topleft" offsetX="0" offsetY="90" align="right" fontName="Default-24" fontSize="24" text="连续登录七天，可领取极品史诗武侠" touch="false"/>
+            <label id="DesLabel2" hide="false" width="60" height="30" point="topleft" relativeTo="DesLabel" relativePoint="topright" offsetX="5" offsetY="0" align="left" fontName="Default-30" fontSize="30" color="FFFFF43C" text="龙儿" touch="false"/>
+            
+            <view id="Container" hide="false" width="325" height="400" offsetX="0" offsetY="130" point="top" relativePoint="top">
+                <view id="ParticleContainer" hide="false" width="83" height="83" offsetX="0" offsetY="0" point="topleft" relativePoint="topleft"/>
+            </view>
+            
+            <view id="GetRewardButtonContainer" hide="false" width="1770" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10">
+                <button id="GetRewardButton" hide="false" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnGetRewardButtonPressed" backImage="png/ui/generalButtons/green_empty_btn%s.png" fontName="Default-30" text="领取" fontSize="30"/>
+            </view>
+            
+        </view>
+    </view>
+</ui>

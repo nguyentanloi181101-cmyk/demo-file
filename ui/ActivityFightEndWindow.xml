@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ActivityFightEnd" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ActionParser.lua;ui/ActivityFightEndWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="0" onUpdate="TimerUpdate">
+        <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/background/hero_full_info_background_orange.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        <view id="FightEndView" hide="false" width="640" height="654" point="top" relativePoint="top" offsetX="0" offsetY="165" needClip="false" DrawBB="false">
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="10" offsetY="8" onClick="OnGoBackBtnPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            <button id="RuleButton" width="80" height="70" point="topright" relativePoint="topright" offsetX="-10" offsetY="8" onClick="OnRuleBtnPressed" textImage="png/ui/windows/EditTeamWindow/rule_btn.png" model="click"/>
+            <image id="FightEndTitle" hide="false" mode="1" width="206" height="54" src="png/ui/windows/ActivityFightEndWindow/title.png" point="top" relativePoint="top" offsetX="0" offsetY="8"/>
+            <label id="FightEndActivityInfo" hide="false" width="400" height="30" point="top" relativePoint="top" offsetX="0" offsetY="70" align="center" fontName="Default-22" text="活动期间抽取宝物若干次即可获得丰厚奖励" fontSize="22" touch="false"/>
+            <label id="FightEndActivityTime" hide="false" width="200" height="30" point="top" relativePoint="top" offsetX="0" offsetY="100" align="center" fontName="Default-22" text="活动时间000" fontSize="22" touch="false"/>
+            <view id="FightEndLeftView" hide="false" width="326" height="302" point="topleft" relativePoint="topleft" offsetX="0" offsetY="212" needClip="false" DrawBB="false">
+                <image id="RankBg" hide="false" mode="1" width="326" height="302" src="png/ui/windows/ActivityFightEndWindow/rankBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <view id="RankView" hide="false" width="310" height="245" point="top" relativePoint="top" offsetX="3" offsetY="5" needClip="false" DrawBB="false">
+                    <image id="RankInfoBg" hide="false" mode="1" width="290" height="32" src="png/ui/windows/ActivityFightEndWindow/rankTitleBg.png" point="top" relativePoint="top" offsetX="0" offsetY="13" touch="false"/>
+                    <RichText id="RankLimitInfo" hide="false" width="290" height="32" point="center" relativePoint="center" relativeTo="RankInfoBg" offsetX="0" offsetY="0" center="true" needClip="true" text=""/>
+                    <scrollview id="RankList" width="305" height="204" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="50">
+                    </scrollview>
+                    <label id="RankEmptyInfo" hide="true" width="310" height="30" point="center" relativePoint="center"  offsetX="0" offsetY="0" align="center" fontName="Default-26" text="暂无排行" fontSize="26" touch="false"/>
+                </view>
+
+                <view id="RankRewardView" hide="true" width="310" height="245" point="top" relativePoint="top" offsetX="1" offsetY="10" needClip="false" DrawBB="false">
+                    <scrollview id="RankRewardList" width="305" height="240" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="5">
+                    </scrollview>
+                </view>
+               <RichText id="ActivityTimeCountDownLabel" hide="false" width="320" height="30" point="bottom" relativePoint="bottom" offsetX="3" offsetY="-8" center="false" needClip="true" text=""/>
+            </view>
+
+            <view id="RankBtnView" hide="false" width="280" height="56" point="topleft" relativePoint="topleft" offsetX="23" offsetY="156" needClip="false" DrawBB="false">
+                <button id="RankButton" width="139" height="56" point="right" relativePoint="center" offsetX="-1" offsetY="0" onClick="OnRankButtonPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                <image id="RankBtnOn" hide="false" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="RankButton" offsetX="0" offsetY="0" touch="false"/>
+                <label id="RankBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="RankButton" offsetX="0" offsetY="0" align="center" fontName="Default-26" text="排行榜" fontSize="26" touch="false"/>
+
+                <button id="RankRewardButton" width="139" height="56" point="left" relativePoint="center" offsetX="1" offsetY="0" onClick="OnRankRewardButtonPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                <image id="RankRewardBtnOn" hide="true" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="RankRewardButton" offsetX="0" offsetY="0" touch="false"/>
+                <label id="RankRewardBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="RankRewardButton" offsetX="0" offsetY="0" align="center" fontName="Default-26" text="排行奖励" fontSize="26" touch="false"/>
+            </view>
+
+            <view id="FightEndRightView" hide="false" width="314" height="302" point="topright" relativePoint="topright" offsetX="0" offsetY="212" needClip="false" DrawBB="false">
+                <image id="RankInfoBg" hide="false" mode="1" width="202" height="181" src="png/ui/windows/ActivitysWindow/HeroSend/SendPlatform.png" point="center" relativePoint="center" offsetX="0" offsetY="25" touch="false"/>
+                <view id="HeroView" hide="false" width="314" height="150" point="top" relativePoint="top" offsetX="0" offsetY="40" needClip="false" DrawBB="false">
+                </view>
+                <view id="SpecialItemView" hide="false" width="314" height="90" point="top" relativePoint="top" offsetX="0" offsetY="0" needClip="false" DrawBB="false">
+                    <image id="ItemBg" hide="false" mode="1" width="90" height="90" src="png/ui/frames/item_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false"/>
+                    <image id="SpecialItem" hide="false" mode="1" width="85" height="85" src="" point="center" relativePoint="center" offsetX="3" offsetY="3" touch="false"/>
+                </view>
+                <view id="RightRewardItemView" hide="false" width="310" height="90" point="top" relativePoint="center" offsetX="2" offsetY="-25" needClip="false" DrawBB="false">
+                    <image id="RankInfoBg" hide="false" mode="1" width="310" height="90" src="png/ui/windows/ActivityFightEndWindow/rightRewardBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false"/>
+                    <label id="RightRewardInfo" hide="false" width="120" height="24" point="topleft" relativePoint="topleft"  offsetX="3" offsetY="2" align="left" fontName="Default-18" text="可能获得" fontSize="18" color="ff20ebe5" touch="false"/>
+                    <view id="RightRewardItemPanel" hide="false" width="310" height="60" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-8" needClip="false" DrawBB="false">
+                    </view>
+                </view>
+
+                <view id="BuyButtonView" hide="false" width="310" height="90" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" needClip="false" DrawBB="false">
+                    <view id="ChargeBuyButtonView" hide="true" width="310" height="90" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-3" needClip="false" DrawBB="false">
+                        <RichText id="FreeTimeCountDownInfo" hide="false" width="310" height="30" point="topleft" relativePoint="topleft" offsetX="5" offsetY="8" center="false" needClip="true" text=""/>
+                        <button id="BuyOnceBtn" width="149" height="55" point="bottomright" relativePoint="bottom" offsetX="-5" offsetY="0" onClick="OnBuyOnceBtnPressed" textImage="png/ui/windows/ActivityFightEndWindow/freeBtnBg.png" model="click"/>
+                        <image id="BuyOnceYuanbaoIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="topleft" relativePoint="topleft" relativeTo="BuyOnceBtn" offsetX="15" offsetY="-5" touch="false"/>
+                        <label id="BuyOncePrice" hide="false" width="35" height="20" point="topleft" relativePoint="topleft" relativeTo="BuyOnceBtn" offsetX="10" offsetY="30" align="left" fontName="Default-20" text="50" fontSize="20" color="ffffffff" touch="false"/>
+                        <label id="BuyOnceBtnLabel" hide="false" width="100" height="30" point="left" relativePoint="left" relativeTo="BuyOnceBtn" offsetX="45" offsetY="0" align="center" fontName="Default-20" text="" fontSize="20" color="ffffffff" touch="false"/>
+                    </view>
+                    <view id="FreeBuyButtonView" hide="false" width="149" height="55" point="bottom" relativePoint="bottom" offsetX="-5" offsetY="-3" needClip="false" DrawBB="false">
+                        <button id="FreeBuyButton" width="149" height="55" point="bottomright" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnFreeBuyBtnPressed" backImage="png/ui/windows/ActivityFightEndWindow/freeBtnBg.png" model="down" fontName="Default-22" text="免费一次" fontSize="22"/>
+                    </view>
+
+                    <button id="BuyMultiBtn" width="149" height="55" point="bottomleft" relativePoint="bottom" offsetX="1" offsetY="-3" onClick="OnBuyMultiBtnPressed" textImage="png/ui/windows/ActivityFightEndWindow/buyBtnBg.png" model="click"/>
+                    <image id="BuyMultiYuanbaoIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="topleft" relativePoint="topleft" relativeTo="BuyMultiBtn" offsetX="15" offsetY="-5" touch="false"/>
+                    <label id="BuyMultiPrice" hide="false" width="35" height="20" point="topleft" relativePoint="topleft" relativeTo="BuyMultiBtn" offsetX="10" offsetY="30" align="right" fontName="Default-20" text="50" fontSize="20" color="ffffffff" touch="false"/>
+                    <label id="BuyMultiBtnLabel" hide="false" width="100" height="30" point="left" relativePoint="left" relativeTo="BuyMultiBtn" offsetX="45" offsetY="0" align="center" fontName="Default-20" text="" fontSize="20" color="ffffffff" touch="false"/>
+                </view>
+
+                <view id="ActivityEndView" hide="false" width="310" height="80" point="top" relativePoint="center" offsetX="0" offsetY="200" needClip="false" DrawBB="false">
+                    <label id="ActivityEndLabel" hide="false" width="200" height="30" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="活动已结束" fontSize="24" color="ffffffff" touch="false"/>
+                </view>
+            </view>
+
+            <view id="FightEndBoxView" hide="false" width="640" height="140" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" needClip="false" DrawBB="false">
+                <image id="BoxBg" hide="false" mode="1" width="640" height="140" src="png/ui/windows/ActivityFightEndWindow/boxBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <RichText id="UserRankInfo" hide="false" width="600" height="30" point="topleft" relativePoint="topleft" offsetX="20" offsetY="10" center="false" needClip="true" text=""/>
+                <image id="ProgressBg" hide="false" mode="1" width="588" height="20" src="png/ui/windows/ActivityDuoBaoWindow/progressBg.png" point="center" relativePoint="center" offsetX="0" offsetY="20" touch="false"/>
+                <image id="Progress" hide="false" mode="1" width="580" height="10" src="png/ui/windows/ActivityDuoBaoWindow/progress.png" point="left" relativePoint="left" relativeTo="ProgressBg" offsetX="4" offsetY="0" touch="false"/>
+            </view>
+        </view>
+        <view id="BoxRewardView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0"> 
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <view id="RewardView" hide="false" width="559" height="400" point="center" relativePoint="center" offsetY="60" needClip="true">
+                <image id="Bg" hide="false" mode="1" width="559" height="400" src="png/ui/windows/ActivityDuoBaoWindow/rewardBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <label id="BoxRewardTitle" hide="false" width="200" height="40" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" fontName="Default-26" text="" fontSize="26" touch="false"/>
+                <label id="BoxRewardInfo" hide="false" width="500" height="30" point="top" relativePoint="top" offsetX="0" offsetY="50" align="center" fontName="Default-20" text="" fontSize="20" color="ffffffff" touch="false"/>
+                <scrollview id="BoxItemList" width="500" height="190" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="105">
+                </scrollview>
+                <button id="BoxRewardEnterBtn" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" onClick="OnCloseBoxRewardBtnPressed" backImage="png/ui/generalButtons/ok_btn.png" model="down" fontName="Default-28" text="确定" fontSize="28"/>
+                <button id="CloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnCloseBoxRewardBtnPressed" textImage="png/ui/generalButtons/close_btn.png" model="click"/>
+            </view>
+        </view>
+        <view id="RuleInfoView" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <button id="QuiteBtn" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnCloseRuleInfoBtnPressed" backImage="" model="click"/>
+            <image id="Bg" hide="false" width="524" height="548" point="center" relativePoint="center" offsetX="0" offsetY="90" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <button id="CloseRuleInfoBtn" hide="false" mode="1" width="58" height="55" point="topright" relativeTo="Bg" relativePoint="topright" offsetX="15" offsetY="-15" onClick="OnCloseRuleInfoBtnPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+            <RichText id="RuleInfo" hide="false" width="458" height="500" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="40"/>            
+        </view>
+    </view>
+</ui>

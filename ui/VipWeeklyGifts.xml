@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="VipWeeklyGifts" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/VipWeeklyGifts.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <!-- 显示内容 -->
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="618" height="629" src="png/ui/windows/VipWeeklyGifts/ActivityLightBlueBg.png" point="topleft" relativePoint="topleft" offsetX="11" offsetY="30"/>
+            <label id="Title" hide="false" width="300" height="24" point="top" relativePoint="top" offsetX="0" offsetY="45" align="center" fontName="Default-24"  fontSize="24" text="ViP每周礼包" />
+            <!-- <RichText id="Des" hide="false" width="500" height="40" point="topleft" relativePoint="topleft" offsetX="70" offsetY="85"  /> -->
+            <RichText id="RuleInfo" hide="false" width="350" height="60" point="top" relativePoint="top" offsetX="0" offsetY="90" />
+            <view id="RewardView" width="473" height="327" needClip="true" relativePoint="top" relativeTo="TopRightPanel" point="top" offsetX="0" offsetY="220">
+                <image id="BG" hide="false" width="473" height="327"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/VipWeeklyGifts/AllGiftsBg.png"/>
+                <view id="RewardListView" width="473" height="287" needClip="true" relativePoint="top"  point="top" offsetX="170" offsetY="40">
+                </view>
+                <view id="BuyView" hide="false" width="127" height="69" point="bottom" relativePoint="bottom"  offsetX="0" offsetY="-20" >
+                    <button id="buy" hide="false" width="127" height="69" point="bottom" relativePoint="bottom"  offsetX="0" offsetY="0" onClick="OnBuyGifts" style="1" special1Width="127" special1Height="72" special1FgImage="png/ui/generalButtons/buy_btn_big.png"  special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+                </view>
+            </view>
+        </view>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <!-- 返回按钮 -->
+        <view id="LeftPart" hide="false" width="94" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="3" offsetY="198">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" special1FgImage="png/ui/generalButtons/back_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" />
+        </view>
+        <button id="BackButton" width="240" height="69 " point="bottom" relativePoint="bottom" offsetX="0" offsetY="-190" onClick="OnShowAllVipGifts" special1FgImage="png/ui/generalButtons/yellow_long_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" align="center" fontName="Default-24"  fontSize="24" text=""  />
+        <!-- <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/> -->
+        <!-- VIp特权礼包详情View -->
+        <view id="VipBoxInfoView" hide="true" width="640" height="960" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0">
+            <view id="InfoView" hide="false" width="524" height="558" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+                <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+                <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="" color="FFF7EBD8" touch="false" />
+                <scrollview id="Info" hide="false" width="460" height="380" point="top" relativePoint="top" offsetX="0" offsetY="85" Horizontal="false" isDrawLine="true" needClip="true">
+                </scrollview>
+                <button id="IKnow" hide="false" width="127" height="69" point="bottom" relativePoint="bottom"  offsetX="0" offsetY="-20" onClick="OnHideAllVipGifts" style="1" special1Width="127" special1Height="72" special1FgImage="png/ui/generalButtons/blue_normal_btn.png"  special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+            </view>
+        </view>
+    </view>
+</ui>

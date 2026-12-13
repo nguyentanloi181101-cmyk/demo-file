@@ -1,0 +1,16 @@
+{"buyCountLimitPerTime":1,"countCap":0,"dailyCountCap":2,"itemId":22513,"point":"30","requireLevel":1,"sortId":2,"unlockLevel":1}
+{"buyCountLimitPerTime":1,"countCap":0,"dailyCountCap":2,"itemId":22515,"point":"60","requireLevel":1,"sortId":10,"unlockLevel":3}
+{"buyCountLimitPerTime":1,"countCap":0,"dailyCountCap":2,"itemId":22517,"point":"120","requireLevel":1,"sortId":13,"unlockLevel":5}
+{"buyCountLimitPerTime":10,"countCap":10,"dailyCountCap":0,"itemId":3301,"point":"10","requireLevel":20,"sortId":1,"unlockLevel":2}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":0,"itemId":4120,"point":"10","requireLevel":1,"sortId":3,"unlockLevel":1}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":5,"itemId":4201,"point":"15","requireLevel":1,"sortId":4,"unlockLevel":1}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":5,"itemId":4202,"point":"25","requireLevel":1,"sortId":6,"unlockLevel":2}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":5,"itemId":4203,"point":"75","requireLevel":1,"sortId":8,"unlockLevel":3}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":5,"itemId":4211,"point":"30","requireLevel":1,"sortId":5,"unlockLevel":1}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":5,"itemId":4212,"point":"50","requireLevel":1,"sortId":7,"unlockLevel":2}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":5,"itemId":4213,"point":"150","requireLevel":1,"sortId":9,"unlockLevel":3}
+{"buyCountLimitPerTime":10,"countCap":0,"dailyCountCap":0,"itemId":5003,"point":"3","requireLevel":22,"sortId":11,"unlockLevel":2}
+{"buyCountLimitPerTime":1,"countCap":0,"dailyCountCap":5,"itemId":5004,"point":"750","requireLevel":23,"sortId":12,"unlockLevel":3}
+{"buyCountLimitPerTime":10,"countCap":0,"dailyCountCap":50,"itemId":99011,"point":"10","requireLevel":20,"sortId":14,"unlockLevel":2}
+{"buyCountLimitPerTime":10,"countCap":0,"dailyCountCap":30,"itemId":99012,"point":"30","requireLevel":30,"sortId":15,"unlockLevel":3}
+{"buyCountLimitPerTime":5,"countCap":0,"dailyCountCap":15,"itemId":99013,"point":"100","requireLevel":40,"sortId":16,"unlockLevel":4}

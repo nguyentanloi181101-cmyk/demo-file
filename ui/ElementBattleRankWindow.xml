@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ElementBattleRankWindow">
+    <script include="ui/Json.lua;ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/ElementBattleRankWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate">
+		<image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+		<image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+		<view id="TopRightPanel" hide="false" width="640" height="817" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+            <view id="RankView" hide="false" width="613" height="680" relativeTo="TopRightPanel" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-15">
+                <image id="BG" hide="false" mode="1" width="613" height="680" src="png/ui/windows/ElementBattleRankWindow/background.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <scrollview id="ListContainer" width="571" height="505" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" relativeTo="RankView" point="top" offsetX="0" offsetY="125">
+                </scrollview>
+                
+                <view id="ElementBar" hide="false" width="430" height="120" relativeTo="RankView" relativePoint="top" point="top" offsetX="0" offsetY="27">
+                    <image id="ElementFire" hide="false" mode="1" width="86" height="86" src="png/ui/windows/ElementActivityWindow/element_icon_fire.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="7"/>
+                    <label id="DateTf1" hide="true" width="110" height="20" relativeTo="ElementFire" point="top" relativePoint="top" offsetX="0" offsetY="-25" align="center" fontSize="20" fontName="Default-20" text="2014-6-5"/>
+                    <button id="ElementFireButton" width="86" height="86" point="topleft" relativeTo="ElementFire" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnElementButtonPressed" textImage="" model="down"/>
+                    
+                    <image id="ElementWater" hide="false" mode="1" width="86" height="86" relativeTo="ElementFire" src="png/ui/windows/ElementActivityWindow/element_icon_water.png" point="topleft" relativePoint="topright" offsetX="0" offsetY="0"/>
+                    <label id="DateTf2" hide="true" width="110" height="20" relativeTo="ElementWater" point="top" relativePoint="top" offsetX="0" offsetY="-25" align="center" fontSize="20" fontName="Default-20" text="2014-6-6"/>
+                    <button id="ElementWaterButton" width="86" height="86" point="topleft" relativeTo="ElementWater" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnElementButtonPressed" textImage="" model="down"/>
+                    
+                    <image id="ElementThunder" hide="false" mode="1" width="86" height="86" relativeTo="ElementWater" src="png/ui/windows/ElementActivityWindow/element_icon_thunder.png" point="topleft" relativePoint="topright" offsetX="0" offsetY="0"/>
+                    <label id="DateTf3" hide="true" width="110" height="20" relativeTo="ElementThunder" point="top" relativePoint="top" offsetX="0" offsetY="-25" align="center" fontSize="20" fontName="Default-20" text="2014-6-7"/>
+                    <button id="ElementThunderButton" width="86" height="86" point="topleft" relativeTo="ElementThunder" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnElementButtonPressed" textImage="" model="down"/>
+                    
+                    <image id="ElementLight" hide="false" mode="1" width="86" height="86" relativeTo="ElementThunder" src="png/ui/windows/ElementActivityWindow/element_icon_light.png" point="topleft" relativePoint="topright" offsetX="0" offsetY="0"/>
+                    <label id="DateTf4" hide="true" width="110" height="20" relativeTo="ElementLight" point="top" relativePoint="top" offsetX="0" offsetY="-25" align="center" fontSize="20" fontName="Default-20" text="2014-6-8"/>
+                    <button id="ElementLightButton" width="86" height="86" point="topleft" relativeTo="ElementLight" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnElementButtonPressed" textImage="" model="down"/>
+                    
+                    <image id="ElementDark" hide="false" mode="1" width="86" height="86" relativeTo="ElementLight" src="png/ui/windows/ElementActivityWindow/element_icon_dark.png" point="topleft" relativePoint="topright" offsetX="0" offsetY="0"/>
+                    <label id="DateTf5" hide="true" width="110" height="20" relativeTo="ElementDark" point="top" relativePoint="top" offsetX="0" offsetY="-25" align="center" fontSize="20" fontName="Default-20" text="2014-6-9"/>
+                    <button id="ElementDarkButton" width="86" height="86" point="topleft" relativeTo="ElementDark" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnElementButtonPressed" textImage="" model="down"/>
+                    
+                    <image id="SelectedTag1" hide="true" mode="1" width="97" height="120" src="png/ui/windows/ElementBattleRankWindow/tag_selected.png" point="top" relativePoint="top" relativeTo="ElementFire" offsetX="-1" offsetY="-7"/>
+                    <image id="SelectedTag2" hide="true" mode="1" width="97" height="120" src="png/ui/windows/ElementBattleRankWindow/tag_selected.png" point="top" relativePoint="top" relativeTo="ElementWater" offsetX="0" offsetY="-7"/>
+                    <image id="SelectedTag3" hide="true" mode="1" width="97" height="120" src="png/ui/windows/ElementBattleRankWindow/tag_selected.png" point="top" relativePoint="top" relativeTo="ElementThunder" offsetX="0" offsetY="-7"/>
+                    <image id="SelectedTag4" hide="true" mode="1" width="97" height="120" src="png/ui/windows/ElementBattleRankWindow/tag_selected.png" point="top" relativePoint="top" relativeTo="ElementLight" offsetX="0" offsetY="-7"/>
+                    <image id="SelectedTag5" hide="true" mode="1" width="97" height="120" src="png/ui/windows/ElementBattleRankWindow/tag_selected.png" point="top" relativePoint="top" relativeTo="ElementDark" offsetX="0" offsetY="-7"/>
+                </view>
+                
+            </view>
+		</view>
+        
+		<view id="TopLeftPanel" hide="false" width="300" height="90" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+			<button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+			<label id="Title" hide="false" width="180" height="72" relativeTo="BackButton" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" align="left" fontSize="30" fontName="Default-30" text="元素神坛历史排名"/>
+		</view>
+        
+    </view>
+</ui>

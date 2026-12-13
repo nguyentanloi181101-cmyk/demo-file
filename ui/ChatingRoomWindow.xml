@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ChatingRoomWindow" hideRelease="true" z="895">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/ChatingRoomWindow.lua;ui/Json.lua">
+    </script>
+
+    <!-- 聊天按钮何小红点 -->
+    <view id="ChatingButtonView" hide="false" width="80" height="75" point="left" relativePoint="left" offsetY="0" offsetX="450" needClip="false" DrawBB="false" onUpdate="TimerUpdate">
+        <button id="ChattingButton" hide="false" width="80" height="75" relativeTo="ChatingButtonView" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="" textImage="png/ui/windows/ChatingSystem/ChatingButton%s.png" model="click"/>
+        <image id="redRoundBg" hide="true" mode="1" width="40" height="32" src="png/ui/icons/red_point_big.png" relativeTo="ChatingButtonView" point="center" relativePoint="topright" offsetX="-10" offsetY="10"/>
+        <label id="redRoundLabel" hide="false" width="20" height="17" relativeTo="redRoundBg" point="center" relativePoint="center" offsetX="1" offsetY="-2" align="center" fontName="Default-20" text="" fontSize="20" color="FFF7EBD8"/>
+    </view>
+    <group id="BG" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="aa000000" lineColor="ff000000" roundRect="false" />
+    <!-- 聊天界面 -->
+    <view id="ChatingView" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <!-- 背景 -->
+        <image id="ChatingBg" hide="false" mode="1" width="640" height="866" src="png/ui/windows/ChatingSystem/chatingBg.png" relativeTo="ChatingView" point="top" relativePoint="top" offsetX="0" offsetY="2"/>
+        
+        <!-- 聊天内容ListView -->
+        <view id="ChatingScorllViewContainer" hide="false" width="640" height="788" point="top" relativePoint="top" offsetY="0" needClip="true" DrawBB="false">
+            <scrollview id="WorldChatingScorllView" hide="false" width="640" height="788" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="center" relativeTo="ChatingScorllViewContainer" point="center" offsetX="0" offsetY="0">
+                
+            </scrollview>
+
+            <scrollview id="GuildChatingScorllView" hide="true" width="640" height="788" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="center" relativeTo="ChatingScorllViewContainer" point="center" offsetX="0" offsetY="0">
+                
+            </scrollview>
+
+            <scrollview id="PersonChatingScorllView" hide="true" width="640" height="788" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="center" relativeTo="ChatingScorllViewContainer" point="center" offsetX="0" offsetY="0">
+                  
+            </scrollview>
+        </view>
+
+        <!-- 世界，公会，私人按钮 -->
+        <view id="ChatingMethodView" hide="false" width="640" height="172" point="bottom" relativePoint="bottom" offsetY="0" needClip="true" DrawBB="false">
+        	<view id="WorldChatingView" hide="false" width="136" height="61" point="topleft" relativePoint="topleft" offsetX="40" offsetY="0" needClip="true">
+        		<image id="bg" hide="false" mode="1" width="136" height="61" src="png/ui/windows/ChatingSystem/yanzhan.png" relativeTo="WorldChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        		<label id="worldLabel" hide="false" width="136" height="61" relativeTo="WorldChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="世界" fontSize="30" color="FFF7EBD8"/>
+        		<button id="worldButton" hide="false" width="136" height="61" relativeTo="WorldChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="WorldChatingButtonPressed" textImage="" model="click"/>
+        	</view>
+        	<view id="GuildChatingView" hide="false" width="136" height="61" point="topleft" relativePoint="topleft" offsetY="0" offsetX="187" needClip="true">
+        		<image id="bg" hide="false" mode="1" width="136" height="61" src="png/ui/windows/ChatingSystem/yanzhan.png" relativeTo="GuildChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        		<label id="GuildLabel" hide="false" width="136" height="61" relativeTo="GuildChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="公会" fontSize="30" color="FFF7EBD8"/>
+        		<button id="GuildButton" hide="false" width="136" height="61" relativeTo="GuildChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="GuildChatingButtonPressed" textImage="" model="click"/>
+        	</view>
+         	<view id="PrivateChatingView" hide="false" width="136" height="61" point="topleft" relativePoint="topleft" offsetY="0" offsetX="333" needClip="true">
+        		<image id="bg" hide="false" mode="1" width="136" height="61" src="png/ui/windows/ChatingSystem/yanzhan.png" relativeTo="PrivateChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        		<label id="PrivateLabel" hide="false" width="136" height="61" relativeTo="PrivateChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="私聊" fontSize="30" color="FFF7EBD8"/>
+        		<button id="PrivateButton" hide="false" width="136" height="61" relativeTo="PrivateChatingView" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="PrivateChatingButtonPressed" textImage="" model="click"/>
+        	</view>
+
+            <!-- 返回 -->
+        	<button id="backButton" hide="false" width="80" height="51" relativeTo="ChatingMethodView" point="topright" relativePoint="topright" offsetX="-20" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/windows/ChatingSystem/back.png" model="click"/>
+        </view>
+        
+        <!-- 边框 -->
+        <image id="ChatingBgFrame" hide="false" mode="1" width="640" height="960" src="png/ui/windows/ChatingSystem/bigFrame.png" relativeTo="ChatingView" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+
+        <!-- 聊天内容的输入框及发送按钮 -->
+        <view id="EditorView" hide="false" width="640" height="81" point="bottom" relativePoint="bottom" offsetY="-30" offsetX="0" needClip="false" DrawBB="false">
+        	<image id="bg" hide="false" mode="1" width="493" height="51" src="png/ui/windows/ChatingSystem/chatingFrame.png" relativeTo="EditorView" point="left" relativePoint="left" offsetX="20" offsetY="0"/>
+
+            <Editor id="messageEditor" hide="true" width="487" height="51" point="center" relativeTo="bg" relativePoint="center" offsetX="3" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnChatingMessageKeyboardShow" willHide="OnChatingMessageKeyboardHide" ondone="" maxLength="50" done="true"></Editor>
+            <label id="pointOutLab" hide="true" width="487" height="51" relativeTo="bg" point="center" relativePoint="center" offsetX="3" offsetY="0" align="left" fontName="Default-30" text="点击这里说话，最多50字" fontSize="30" color="FFF7EBD8" touch="false" />
+
+            <view id="PersonalEditorView" hide="false" width="487" height="51" point="center" relativeTo="bg" relativePoint="center" offsetX="3" offsetY="0" needClip="true" DrawBB="false">
+                <label id="NameLabel" hide="false" width="87" height="51" relativeTo="PersonalEditorView" point="left" relativePoint="left" offsetX="3" offsetY="0" align="left" fontName="Default-30" text="请选择私聊对象" fontSize="30" color="FFF7EBD8" touch="false" />
+
+                <Editor id="PersonalMessageEditor" width="400" height="51" point="right" relativeTo="PersonalEditorView" relativePoint="right" offsetX="0" offsetY="0" fontName="Default-30" fontSize="30" color="FFEEEEEE" align="left" returnType="ok" willShow="OnChatingMessageKeyboardShow" willHide="OnChatingMessageKeyboardHide" ondone="" maxLength="50" done="true"></Editor>
+            </view>
+            
+
+           
+            <view id="WorldChatBtnView" hide="false" width="111" height="81" relativeTo="ChatingMethodView" point="right" relativePoint="right" offsetX="-10" sffsetY="0">
+                <button id="WorldChatButton" hide="false" width="111" height="81" relativeTo="ChatingMethodView" point="right" relativePoint="right" offsetX="0" offsetY="0" onClick="OnSendButtonPressed" textImage="png/ui/windows/ChatingSystem/ChatBtn%s.png" model="click"/>
+                <image id="yuanbaoBg" hide="true" mode="1" width="31" height="24" src="png/ui/windows/ChatingSystem/YuanBao.png" relativeTo="WorldChatBtnView" point="left" relativePoint="left" offsetX="20" offsetY="-15" touch="false"/>
+                <!-- <label id="FreeLabel" hide="false" width="31" height="24" relativeTo="WorldChatBtnView" point="left" relativePoint="left" offsetX="20" offsetY="-15" align="left" fontName="Default-19" text="免费" fontSize="19" color="FF0b0b0b" touch="false" />
+                <label id="CountLabel" hide="false" width="31" height="24" relativeTo="WorldChatBtnView" point="right" relativePoint="right" offsetX="-20" offsetY="-15" align="left" fontName="Default-19" text="10" fontSize="19" color="FF0b0b0b" touch="false" /> -->
+            </view>
+
+        	<button id="ChatButton" hide="true" width="111" height="81" relativeTo="ChatingMethodView" point="right" relativePoint="right" offsetX="-10" offsetY="0" onClick="OnSendButtonPressed" textImage="png/ui/windows/ChatingSystem/ChatBtn%s.png" model="click"/>
+            <!-- <label id="sendLabel" hide="false" width="93" height="69" relativeTo="backButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="发送" fontSize="30" color="FFF7EBD8" touch="false"/> -->
+       </view>
+
+
+       <!--添加好友,私聊面板-->
+       <view id="AddFriendView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetY="0" offsetX="0" needClip="true" DrawBB="false">
+            <button id="backBgButton" hide="false" width="640" height="960" relativeTo="AddFriendView" point="right" relativePoint="right" offsetX="-20" offsetY="0" onClick="OnHideBgButtonPressed" model="click"/>
+
+        <view id="FrameView" hide="false" width="334" height="112" point="center" relativePoint="center" offsetY="0" offsetX="-30" needClip="true" DrawBB="false">
+                <image id="bg" hide="false" mode="1" width="334" height="112" src="png/ui/windows/ChatingSystem/frameBg2.png" relativeTo="FrameView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+
+                <button id="PersonalChattingButton" hide="false" width="128" height="52" relativeTo="FrameView" point="left" relativePoint="left" offsetX="15" offsetY="10" onClick="OnPersonalButtonPressed" textImage="png/ui/windows/ChatingSystem/button.png" model="click"/>
+                <label id="PersonalChattingLabel" hide="false" width="128" height="52" relativeTo="FrameView" point="left" relativePoint="left" offsetX="15" offsetY="10" align="center" fontName="Default-24" text="私  聊" fontSize="24" color="FFF7EBD8" touch="false"/>
+
+                <button id="SetBlackChattingButton" hide="true" width="128" height="52" relativeTo="FrameView" point="center" relativePoint="center" offsetX="0" offsetY="10" onClick="OnSetBlackButtonPressed" textImage="png/ui/windows/ChatingSystem/button.png" model="click"/>
+                <label id="SetBlackLabel" hide="true" width="128" height="52" relativeTo="FrameView" point="center" relativePoint="center" offsetX="0" offsetY="10" align="center" fontName="Default-24" text="拉  黑" fontSize="24" color="FFF7EBD8" touch="false"/>
+
+                <button id="AddFriendButton" hide="false" width="128" height="52" relativeTo="FrameView" point="right" relativePoint="right" offsetX="-15" offsetY="10" onClick="OnFriendButtonPressed" textImage="png/ui/windows/ChatingSystem/button.png" model="click"/>
+                <label id="AddFriendLabel" hide="false" width="128" height="52" relativeTo="FrameView" point="right" relativePoint="right" offsetX="-15" offsetY="10" align="center" fontName="Default-24" text="加为好友" fontSize="24" color="FFF7EBD8" touch="false"/>
+
+                <view id="OfflinePVPButtonView" hide="true" width="128" height="52" point="topleft" relativePoint="topleft" offsetX="350" offsetY="40">
+                    <button id="Button" hide="false" width="128" height="52" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnOfflinePVPButtonPressed" textImage="png/ui/windows/ChatingSystem/button.png" model="down"/>
+                    <label id="Content" hide="false" align="center" fontName="Default-24" fontSize="24" text="" width="128" height="52" point="center" relativePoint="center" offsetX="0" offsetY="-2"/>
+                </view>
+
+            </view>
+       </view>
+    </view>
+</ui>

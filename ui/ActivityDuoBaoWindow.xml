@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ActivityDuoBaoWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ActivityDuoBaoWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="0">
+       <view id="DuoBaoView" hide="false" width="640" height="654" point="top" relativePoint="top" offsetY="165" needClip="false" DrawBB="false">
+            <image id="Bg" hide="false" mode="1" width="640" height="654" src="png/ui/windows/ActivityDuoBaoWindow/bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="10" offsetY="8" onClick="OnGoBackBtnPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            <image id="DuoBaoTitle" hide="false" mode="1" width="211" height="56" src="png/ui/windows/ActivityDuoBaoWindow/duoBaoTitle.png" point="top" relativePoint="top" offsetX="0" offsetY="8"/>
+            <label id="DuoBaoActivityInfo" hide="false" width="400" height="30" point="top" relativePoint="top" offsetX="0" offsetY="70" align="center" fontName="Default-22" text="" fontSize="22" touch="false"/>
+            <label id="DuoBaoActivityTime" hide="false" width="200" height="30" point="top" relativePoint="top" offsetX="0" offsetY="100" align="center" fontName="Default-22" text="" fontSize="22" touch="false"/>
+
+            <view id="DrawItemView" hide="false" width="640" height="364" point="top" relativePoint="top" offsetX="0" offsetY="138">
+                <view id="LuckInfoView" hide="false" width="374" height="173" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="4">
+                    <image id="LuckEnergy" hide="false" mode="1" width="90" height="120" src="png/ui/windows/ActivityDuoBaoWindow/energyBg.png" point="topleft" relativePoint="topleft" offsetX="55" offsetY="87"/>
+                    <image id="LuckBg" hide="false" mode="1" width="374" height="173" src="png/ui/windows/ActivityDuoBaoWindow/luckBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <image id="LuckInfoBg" hide="true" mode="1" width="101" height="23" src="png/ui/windows/ActivityDuoBaoWindow/luckInfo.png" point="topleft" relativePoint="topleft" offsetX="45" offsetY="78"/>
+                    <label id="CurrentLuckNumLabel" hide="false" width="120" height="20" point="topleft" relativePoint="topleft" offsetX="190" offsetY="15" align="right" fontName="Default-20" text="" color="ffffffff" fontSize="20" touch="false"/>
+                    <label id="CurrentLuckNum" hide="false" width="70" height="20" point="topleft" relativePoint="topleft" offsetX="310" offsetY="15" align="left" fontName="Default-20" text="000" fontSize="20" color="FFFFF43C" touch="false"/>
+                    <RichText id="LuckInfoDesc" hide="false" width="180" height="50" point="topleft" relativePoint="topleft" offsetX="190" offsetY="40" center="false" needClip="true"/>
+                    <button id="BuyOnceBtn" width="182" height="69" point="bottomright" relativePoint="bottom" offsetX="-5" offsetY="-3" onClick="OnBuyOnceBtnPressed" textImage="png/ui/windows/ActivityDuoBaoWindow/green_btn.png" model="click"/>
+                    <image id="BuyOnceYuanbaoIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="topleft" relativePoint="topleft" relativeTo="BuyOnceBtn" offsetX="15" offsetY="0" touch="false"/>
+                    <label id="BuyOncePrice" hide="false" width="70" height="20" point="topleft" relativePoint="topleft" relativeTo="BuyOnceBtn" offsetX="20" offsetY="35" align="left" fontName="Default-20" text="50" fontSize="20" color="ffffffff" touch="false"/>
+                    <label id="BuyOnceBtnLabel" hide="false" width="130" height="30" point="left" relativePoint="left" relativeTo="BuyOnceBtn" offsetX="40" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="ffffffff" touch="false"/>
+
+                    <button id="BuyMultiBtn" width="182" height="69" point="bottomleft" relativePoint="bottom" offsetX="5" offsetY="-3" onClick="OnBuyMultiBtnPressed" textImage="png/ui/windows/ActivityDuoBaoWindow/yellow_btn.png" model="click"/>
+                    <image id="BuyOnceYuanbaoIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="topleft" relativePoint="topleft" relativeTo="BuyMultiBtn" offsetX="15" offsetY="0" touch="false"/>
+                    <label id="BuyMultiPrice" hide="false" width="70" height="20" point="topleft" relativePoint="topleft" relativeTo="BuyMultiBtn" offsetX="20" offsetY="35" align="left" fontName="Default-20" text="50" fontSize="20" color="ffffffff" touch="false"/>
+                    <label id="BuyMultiBtnLabel" hide="false" width="130" height="30" point="left" relativePoint="left" relativeTo="BuyMultiBtn" offsetX="40" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="ffffffff" touch="false"/>
+                </view>
+            </view>
+
+            <view id="BoxView" hide="false" width="640" height="145" point="bottom" relativePoint="bottom" needClip="true" offsetX="0" offsetY="-5">
+                <label id="ActivityBuyNumLabel" hide="false" width="150" height="30" point="topleft" relativePoint="topleft" offsetX="20" offsetY="5" align="left" fontName="Default-24" text="" fontSize="24" color="ffffffff" touch="false"/>
+                <label id="ActivityBuyNum" hide="false" width="60" height="30" point="topleft" relativePoint="topleft" offsetX="173" offsetY="5" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFF43C" touch="false"/>
+                <image id="ProgressBg" hide="false" mode="1" width="588" height="20" src="png/ui/windows/ActivityDuoBaoWindow/progressBg.png" point="center" relativePoint="center" offsetX="0" offsetY="30" touch="false"/>
+                <image id="Progress" hide="false" mode="1" width="580" height="10" src="png/ui/windows/ActivityDuoBaoWindow/progress.png" point="left" relativePoint="left" relativeTo="ProgressBg" offsetX="4" offsetY="0" touch="false"/>
+            </view>
+
+        </view>
+
+        <view id="BoxRewardView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0"> 
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <view id="RewardView" hide="false" width="559" height="450" point="center" relativePoint="center" offsetY="60" needClip="true">
+                <image id="Bg" hide="false" mode="1" width="559" height="450" src="png/ui/windows/ActivityDuoBaoWindow/rewardBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <label id="BoxRewardTitle" hide="false" width="200" height="40" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" fontName="Default-28" text="" fontSize="28" touch="false"/>
+                <label id="BoxRewardInfo1" hide="false" width="500" height="30" point="top" relativePoint="top" offsetX="0" offsetY="50" align="center" fontName="Default-20" text="" fontSize="20" color="ffffffff" touch="false"/>
+                <label id="BoxRewardInfo2" hide="false" width="500" height="30" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" fontName="Default-20" text="" fontSize="20" color="ffffffff" touch="false"/>
+                <scrollview id="BoxItemList" width="500" height="200" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="135">
+                </scrollview>
+
+                <!-- 再买 -->
+                <button id="BuyAgainButton" hide="false" mode="1" width="209" height="69" point="bottom" relativePoint="bottom" offsetX="-100" offsetY="-30" onClick="OnBoxBuyAgainBtnPressed" textImage="png/ui/generalButtons/yellow_mid_btn.png" model="click"/>
+                <image id="YuanbaoIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="center" relativePoint="center" relativeTo="BuyAgainButton" offsetX="-40" offsetY="0"/>
+                <label id="BuyAgainPrice" hide="false" width="80" height="30" point="right" relativeTo="YuanbaoIcon" relativePoint="left" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="888" fontSize="20" color="ffffffff" touch="false"/>
+                <label id="BuyAgainBtnLabel" hide="false" width="80" height="30" point="left" relativeTo="YuanbaoIcon" relativePoint="right" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="" fontSize="22" color="ffffffff" touch="false"/>
+                <button id="BoxGoCompleteBtn" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="130" offsetY="-30" onClick="OnCloseBoxRewardBtnPressed" backImage="png/ui/generalButtons/ok_btn.png" model="down" fontName="Default-28" text="" fontSize="28"/>
+                <button id="CloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnCloseBoxRewardBtnPressed" textImage="png/ui/generalButtons/close_btn.png" model="click"/>
+            </view>
+        </view>
+            
+        <!-- 抽奖奖励-->
+        <view id="DrawRewardView" hide="true" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0" > 
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <view id="RewardsView" hide="false" width="640" height="475" point="center" relativePoint="center" offsetY="60">
+                <image id="TopFrame" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/reward_message_top.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <image id="TitleBg" hide="true" mode="1" width="485" height="43" src="png/ui/generalBackground/message_title_bg.png" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="15"/>
+                <image id="CenterFrame" hide="false" mode="1" width="499" height="400" src="png/ui/generalBackground/reward_message_center.png" point="topleft" relativePoint="bottomleft" relativeTo="TopFrame" offsetX="0" offsetY="0"/>
+                <image id="BottomFrame" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/reward_message_bottom.png" point="topleft" relativePoint="bottomleft" relativeTo="CenterFrame" offsetX="0" offsetY="0"/>
+                <image id="TitleIcon" hide="false" mode="1" width="321" height="89" src="png/ui/words/show_rewards_title.png" point="top" relativePoint="top" offsetX="0" offsetY="-35"/>
+
+                <scrollview id="DrawRewardsList" width="440" height="250" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="80">
+                </scrollview>
+                <button id="BuyAgainButton" hide="false" mode="1" width="209" height="69" point="bottom" relativePoint="bottom" offsetX="-100" offsetY="-30" onClick="OnDrawBuyAgainBtnPressed" textImage="png/ui/generalButtons/yellow_mid_btn.png" model="click"/>
+                <image id="YuanBaoIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="center" relativePoint="center" relativeTo="BuyAgainButton" offsetX="-40" offsetY="0"/>
+                <label id="DrawBuyAgainPrice" hide="false" width="80" height="30" point="right" relativeTo="YuanBaoIcon" relativePoint="left" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="888" fontSize="20" color="ffffffff" touch="false"/>
+                <label id="DrawBuyAgainBtnLabel" hide="false" width="80" height="30" point="left" relativeTo="YuanBaoIcon" relativePoint="right" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="" fontSize="22" color="ffffffff" touch="false"/>
+                <button id="RewardOkBtn" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="120" offsetY="-30" onClick="OnDrawRewardOkBtnPressed" backImage="png/ui/generalButtons/ok_btn.png" model="down" fontName="Default-28" text="" fontSize="28"/>
+            </view>              
+        </view>
+    </view>
+</ui>

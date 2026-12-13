@@ -1,0 +1,13 @@
+{"backEndDatakey":"achievement_task","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5105,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_task&&achievement"}
+{"backEndDatakey":"active_point","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5107,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_task"}
+{"backEndDatakey":"attr","clearData":1,"deleteDataEvent":0,"getNewDataEvent":0,"judgeDeleteKey":"BASE_ID","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_attr"}
+{"backEndDatakey":"cardlist","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5102,"judgeDeleteKey":"id","judgeDeleteType":4,"setDataCenterKey":"UserArchive&&card_list"}
+{"backEndDatakey":"daily_task","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5106,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_task&&daily"}
+{"backEndDatakey":"equipments","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5101,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_equipment"}
+{"backEndDatakey":"equipments2","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5109,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_equipment2"}
+{"backEndDatakey":"gems","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5104,"judgeDeleteKey":"count","judgeDeleteType":1,"setDataCenterKey":"UserArchive&&user_gem"}
+{"backEndDatakey":"items","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5100,"judgeDeleteKey":"count","judgeDeleteType":1,"setDataCenterKey":"UserArchive&&user_item"}
+{"backEndDatakey":"lingshous","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5112,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_lingshou"}
+{"backEndDatakey":"mails","clearData":1,"deleteDataEvent":5111,"getNewDataEvent":5111,"judgeDeleteKey":"id","judgeDeleteType":1,"setDataCenterKey":"UserArchive&&user_mail"}
+{"backEndDatakey":"msgs","clearData":1,"deleteDataEvent":0,"getNewDataEvent":5103,"judgeDeleteKey":"id","judgeDeleteType":2,"setDataCenterKey":"UserArchive&&user_msg"}
+{"backEndDatakey":"notices","clearData":1,"deleteDataEvent":0,"getNewDataEvent":0,"judgeDeleteKey":"id","judgeDeleteType":4,"setDataCenterKey":"UserArchive&&user_notice"}

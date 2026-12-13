@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ActivityPayEarly" hideRelease="true" z="998">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ActivityPayEarly.lua">
+    </script>
+    
+    <view id="MainView" hide="false" width="640" height="795" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="80">
+       <view id="LeftPart" hide="false" white="640" height="70" point="top" relativePoint="top" offsetY="0" needClip="false" DrawBB="false">
+            <button id="backButton" width="94" height="72" point="left" relativePoint="left" offsetX="15" offsetY="8" onClick="onGoBackBtnPress" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            <button id="RechargeBtn" width="172" height="72" point="right" relativePoint="right" offsetX="-25" offsetY="8" onClick="onRechargeBtnPress" textImage="png/ui/windows/ActivitysWindow/FirstPay/pay_btn%s.png" model="click"/>
+        </view>
+
+        <view id="RightPart" hide="false" width="569" height="710" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetY="0" needClip="false" DrawBB="false">
+            <image id="FrameRight" hide="false" mode="1" width="569" height="710" src="png/ui/windows/FreePhoneRate/Frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+            <image id="TopBg" hide="false" mode="1" width="545" height="89" src="png/ui/windows/ActivityPayEarly/Title.png" point="top" relativePoint="top" offsetX="0" offsetY="13"/>
+
+            <view id="RightPart1" hide="false" width="534" height="121" point="top" relativePoint="bottom" relativeTo="TopBg" offsetY="10" needClip="false" DrawBB="false">
+                <image id="Bg" hide="false" mode="1" width="534" height="104" src="png/ui/windows/ActivityPayEarly/detail_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="5"/>
+                <image id="lineBg" hide="false" mode="1" width="556" height="5" src="png/ui/windows/ActivityPayEarly/line2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+
+                <label id="RechargeBtnLabel" hide="false" width="510" height="30" point="top" relativePoint="top" offsetX="0" offsetY="10" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="" touch="false"/>
+                <RichText id="ActivityInfo" hide="false" width="510" height="70" point="top" relativePoint="top" offsetX="0" offsetY="50"/>
+            </view>
+
+            <view id="RightPart2" hide="false" width="532" height="454" point="top" relativePoint="bottom" relativeTo="RightPart1" offsetY="5" needClip="false" DrawBB="false">
+                <image id="Bg" hide="false" mode="1" width="532" height="454" src="png/ui/windows/ActivityPayEarly/bottom_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <scrollview id="ItemList" width="532" height="420" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="center" point="center" offsetX="0" offsetY="-2">
+                </scrollview>
+            </view>
+        </view>
+    </view>
+</ui>

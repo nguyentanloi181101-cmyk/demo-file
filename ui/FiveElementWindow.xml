@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FiveElementWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/FiveElementWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="BagImage" hide="false" mode="1" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/background/five_elements_background.png"/>
+        <view id="TopLeftPanel" hide="false" width="640" height="90" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+
+            <button id="ruleBtn" width="80" height="70" point="topright" relativePoint="topright" offsetX="-5" offsetY="23" onClick="OnRuleBtnClick" backImage="png/ui/windows/EditTeamWindow/rule_btn.png" model="click"/>
+        </view>
+        <!-- 标签页按钮 -->
+        <view id="TabBattonPart" hide="false" width="640" height="60" point="top" relativePoint="top" offsetX="0" offsetY="237">
+            
+            <!-- 暗 -->
+            <view id="item1" hide="false" width="120" height="57" point="topleft" relativePoint="topleft" offsetX="15" offsetY="0" DrawBB="false">
+                <image id="downBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <image id="upBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn_bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <label id="label" hide="false" width="80" height="50" point="center" relativePoint="center" relativeTo="upBg" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="ffFFFFFF"/>
+                <button id="1" width="120" height="57" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnItemButtonPress" model="click"/>                
+            </view>
+
+            <!-- 光 -->
+            <view id="item2" hide="false" width="120" height="57" point="bottomleft" relativePoint="bottomright" relativeTo="item1" offsetX="3" DrawBB="false">
+                <image id="downBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <image id="upBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn_bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <label id="label" hide="false" width="80" height="50" point="center" relativePoint="center" relativeTo="upBg" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="ffFFFFFF"/>
+                <button id="2" width="120" height="57" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnItemButtonPress" model="click"/>
+            </view>
+
+            <!-- 水-->
+            <view id="item3" hide="false" width="120" height="57" point="bottomleft" relativePoint="bottomright" relativeTo="item2" offsetX="3" DrawBB="false">
+                <image id="downBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <image id="upBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn_bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <label id="label" hide="false" width="80" height="50" point="center" relativePoint="center" relativeTo="upBg" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="ffFFFFFF"/>
+               <button id="3" width="120" height="57" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnItemButtonPress" model="click"/>
+            </view>
+
+            
+            <!-- 火 -->
+            <view id="item4" hide="false" width="120" height="57" point="bottomleft" relativePoint="bottomright" relativeTo="item3" offsetX="3" DrawBB="false">
+                <image id="downBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <image id="upBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn_bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <label id="label" hide="false" width="80" height="50" point="center" relativePoint="center" relativeTo="upBg" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="ffFFFFFF"/>
+                <button id="4" width="120" height="57" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnItemButtonPress" model="click"/>
+            </view>
+
+            <!-- 雷 -->
+            <view id="item5" hide="false" width="120" height="57" point="bottomleft" relativePoint="bottomright" relativeTo="item4" offsetX="3" DrawBB="false">
+                <image id="downBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <image id="upBg" hide="false" mode="1" width="120" height="57" src="png/ui/generalButtons/top_btn_bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <label id="label" hide="false" width="80" height="50" point="center" relativePoint="center" relativeTo="upBg" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="ffFFFFFF"/>
+                <button id="5" width="120" height="57" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnItemButtonPress" model="click"/>
+            </view>
+            
+        </view>
+
+        <view id="CenterPart" hide="false" width="640" height="510" point="top" relativePoint="bottom" relativeTo="TabBattonPart" offsetX="0" offsetY="0">
+            <image id="HeroBag" hide="false" mode="1" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="-130" src="png/ui/frames/hero_frame_empty.png"/>
+            <view id="SelectHero" hide="false" width="145" height="145" point="center" relativePoint="center" offsetX="0" offsetY="-130">
+              
+            </view>
+            <view id="RewardView" hide="false" width="640" height="250" point="top" relativePoint="bottom" relativeTo="SelectHero" offsetX="0" offsetY="20">
+              
+            </view>
+            
+            <button id="addCard" width="105" height="105" point="center" relativePoint="center" relativeTo="HeroBag" offsetX="0" offsetY="0" onClick="OnAddCardBtnClick" backImage="" model="click"/>
+
+            <button id="PracticeBtn" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" onClick="OnExchangeBtnClick" backImage="png/ui/generalButtons/ok_btn_on.png" model="click"/>
+            <label id="PracticeLabel" hide="false" width="72" height="50" point="center" relativePoint="center" relativeTo="PracticeBtn" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="ffFFFFFF" touch="false"/>
+        </view>
+
+        <view id="RuleInfoView" hide="true" width="640" height="960" relativeTo="MainWindow" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="BG" hide="false" width="616" height="460" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_info_bg.png"/>
+            <label id="RuleTitle" hide="false" width="524" height="30" point="top" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="10" align="center" fontName="EZBM-30" text="" fontSize="30" color="FFFFFFFF"/>
+            <RichText id="RuleInfo" hide="false" width="480" height="380" point="center" relativePoint="center" offsetX="30" offsetY="0"/>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativeTo="BG" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnHideRuleInfo" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+            <!-- <button id="QuiteBtn" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnHideRuleInfo" backImage="" model="click"/> -->
+        </view>
+
+        <view id="EffectView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">  
+        </view>
+    </view>
+</ui>

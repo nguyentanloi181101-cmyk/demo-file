@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceRankingWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceRankingWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate" needClip="true">
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="bg" hide="false" mode="1" width="613" height="710" src="png/ui/windows/OpenServiceActivitysWindow/RankingWindow/ranking_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="100"/>
+            <image id="PKTitle" hide="false" mode="1" width="294" height="63" src="png/ui/windows/OpenServiceActivitysWindow/RankingWindow/pk_title.png" point="top" relativePoint="top" offsetX="0" offsetY="35"/>
+            <image id="LVTitle" hide="false" mode="1" width="218" height="61" src="png/ui/windows/OpenServiceActivitysWindow/LVRanking/ranking_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="35"/>
+            <label id="DataRefreshHint" hide="false" width="640" height="24" point="top" relativePoint="top" relativeTo="bg" offsetX="0" offsetY="30" align="center" fontName="Default-24" text="" fontSize="24"/>
+            <scrollview id="RankingView" width="571" height="620" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" relativeTo="bg" offsetX="0" offsetY="60"/>
+            <view id="NoDataView" hide="true" width="640" height="150" point="topleft" relativePoint="topleft" offsetX="0" offsetY="350">
+                <image id="farmeTopCenter" hide="false" mode="1" width="640" height="150" src="png/ui/generalBackground/label_base_full_width.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <label id="NoDataHint" hide="false" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="center" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+        </view>
+        
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="110" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

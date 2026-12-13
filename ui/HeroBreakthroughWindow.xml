@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroBreakthroughWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/HeroBreakthroughWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="557" height="481" src="png/ui/windows/HeroTrainingWindow/training_bg.png" point="topleft" relativePoint="topleft" offsetX="42" offsetY="100"/>
+            <image id="DockRectBg" hide="false" mode="1" width="640" height="128" point="topleft" relativePoint="topleft" offsetX="0" offsetY="605" src="png/ui/generalBackground/dock_rect_bg.png"/>
+            <view id="HeroInfoView" hide="false" width="640" height="360" point="topleft" relativePoint="topleft" offsetX="0" offsetY="121">
+                <image id="HeroIconBG" mode="1" width="100" height="100" src="png/ui/frames/purple_bg.png" point="topleft" relativePoint="topleft" offsetX="131" offsetY="2"/>
+                <image id="HeroIcon" mode="1" width="97" height="97" src="" point="center" relativePoint="center" relativeTo="HeroIconBG" offsetX="0" offsetY="0"/>
+                <image id="HeroFrameIcon" mode="1" width="105" height="105" src="png/ui/frames/purple_frame.png" point="topleft" relativePoint="topleft" offsetX="129" offsetY="0"/>
+                <image id="HeroTypeIcon" hide="false" mode="1" width="22" height="22" src="png/ui/icons/element_fire.png" point="topleft" relativePoint="topleft" offsetX="133" offsetY="4"/>
+                <label id="NameLabel" width="105" height="24" point="topleft" relativePoint="topleft" offsetX="129" offsetY="106" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="LevelLabel" width="105" height="24" point="topleft" relativePoint="topleft" offsetX="129" offsetY="135" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                
+                <image id="Arrow" hide="false" mode="1" width="71" height="52" src="png/ui/windows/EquipmentWindow/dark_right_arrow.png" point="topleft" relativePoint="topleft" offsetX="285" offsetY="13"/>
+                <label id="AdvancePercentHint" width="200" height="24" point="topleft" relativePoint="topleft" offsetX="220" offsetY="75" align="center" fontName="Default-24" text="" fontSize="24" color="FF55C72D"/>
+                
+                <image id="NewHeroIconBG" mode="1" width="100" height="100" src="png/ui/frames/purple_bg.png" point="topleft" relativePoint="topleft" offsetX="405" offsetY="2"/>
+                <image id="NewHeroIcon" mode="1" width="97" height="97" src="" point="center" relativePoint="center" relativeTo="NewHeroIconBG" offsetX="0" offsetY="0"/>
+                <image id="NewHeroFrameIcon" mode="1" width="105" height="105" src="png/ui/frames/purple_frame.png" point="topleft" relativePoint="topleft" offsetX="403" offsetY="0"/>
+                <image id="NewHeroTypeIcon" hide="false" mode="1" width="22" height="22" src="png/ui/icons/element_fire.png" point="topleft" relativePoint="topleft" offsetX="407" offsetY="4"/>
+                <label id="NewNameLabel" width="105" height="24" point="topleft" relativePoint="topleft" offsetX="403" offsetY="106" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="NewLevelLabel" width="105" height="24" point="topleft" relativePoint="topleft" offsetX="403" offsetY="135" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                
+                <label id="HPLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="130" offsetY="175" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="AttackLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="130" offsetY="215" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="DefLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="130" offsetY="255" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="RecoverLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="130" offsetY="295" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="SpeedLabel" hide="true" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="130" offsetY="295" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                
+                <label id="NextHPLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="420" offsetY="175" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="NextAttackLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="420" offsetY="215" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="NextDefLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="420" offsetY="255" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="NextRecoverLabel" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="420" offsetY="295" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                <label id="NextSpeedLabel" hide="true" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="420" offsetY="295" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+                
+                <label id="NeedMaterialLabel" width="200" height="24" point="topleft" relativePoint="topleft" offsetX="220" offsetY="150" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFF43C"/>
+                <image id="MaterialBg" mode="1" width="83" height="83" src="png/ui/generalBackground/reward_item_background.png" point="topleft" relativePoint="topleft" offsetX="278" offsetY="185"/>
+                <image id="MaterialIcon" mode="1" width="72" height="72" src="" point="center" relativePoint="center" relativeTo="MaterialBg" offsetX="0" offsetY="0"/>
+                <label id="MaterialNameLabel" width="200" height="22" point="topleft" relativePoint="topleft" offsetX="220" offsetY="271" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+                <label id="MaterialCountLabel" width="200" height="22" point="topleft" relativePoint="topleft" offsetX="220" offsetY="300" align="center" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+                <button id="MaterialBtn" width="83" height="90" point="topleft" relativePoint="topleft" offsetX="278" offsetY="200" onClick="OnMaterialClick" textImage="" model="down"/>
+            </view>
+            <view id="TrainingInfoView" width="640" height="209" point="topleft" relativePoint="topleft" offsetX="0" offsetY="457">
+                <image id="BG" mode="1" width="517" height="100" src="png/ui/windows/HeroBreakthroughWindow/breakthrough_bg.png" point="topleft" relativePoint="topleft" offsetX="62" offsetY="0"/>
+                <label id="HintLabel" width="640" height="24" point="topleft" relativePoint="topleft" offsetX="0" offsetY="8" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                
+                <label id="MaxHP" width="100" height="24" point="topleft" relativePoint="topleft" offsetX="116" offsetY="45" align="left" fontName="Default-20" text="气血 9999" fontSize="20" color="FFF7EBD8"/>
+                <image id="Arrow1" mode="1" width="28" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="MaxHP" offsetX="2" offsetY="0"/>
+                <label id="NewMaxHP" width="60" height="24" point="topleft" relativePoint="topright" relativeTo="Arrow1" offsetX="2" offsetY="0" align="center" fontName="Default-20" text="9999" fontSize="20" color="FFF7EBD8"/>
+                
+                <label id="MaxAttack" width="100" height="24" point="topleft" relativePoint="topleft" offsetX="348" offsetY="45" align="left" fontName="Default-20" text="攻击 9999" fontSize="20" color="FFF7EBD8"/>
+                <image id="Arrow2" mode="1" width="28" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="MaxAttack" offsetX="2" offsetY="0"/>
+                <label id="NewMaxAttack" width="60" height="24" point="topleft" relativePoint="topright" relativeTo="Arrow2" offsetX="2" offsetY="0" align="center" fontName="Default-20" text="9999" fontSize="20" color="FFF7EBD8"/>
+                
+                <label id="MaxDef" width="100" height="24" point="topleft" relativePoint="topleft" offsetX="116" offsetY="70" align="left" fontName="Default-20" text="防御 9999" fontSize="20" color="FFF7EBD8"/>
+                <image id="Arrow3" mode="1" width="28" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="MaxDef" offsetX="2" offsetY="0"/>
+                <label id="NewMaxDef" width="60" height="24" point="topleft" relativePoint="topright" relativeTo="Arrow3" offsetX="2" offsetY="0" align="center" fontName="Default-20" text="9999" fontSize="20" color="FFF7EBD8"/>
+                
+                <label id="MaxRecover" width="100" height="24" point="topleft" relativePoint="topleft" offsetX="348" offsetY="70" align="left" fontName="Default-20" text="回复 9999" fontSize="20" color="FFF7EBD8"/>
+                <image id="Arrow4" mode="1" width="28" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="MaxRecover" offsetX="2" offsetY="0"/>
+                <label id="NewMaxRecover" width="60" height="24" point="topleft" relativePoint="topright" relativeTo="Arrow4" offsetX="2" offsetY="0" align="center" fontName="Default-20" text="9999" fontSize="20" color="FFF7EBD8"/>
+            </view>
+            <button id="SaveBtn" width="150" height="72" point="topleft" relativePoint="topleft" offsetX="245" offsetY="588" onClick="OnAdcanceHero" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            
+            <button id="TrainingButton" width="150" height="69" point="topright" relativePoint="topright" offsetX="-20" offsetY="23" onClick="OnGotoTraining" backImage="png/ui/generalButtons/blue_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <view id="ResultView" hide="false" width="640" height="960" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="BG" mode="1" width="409" height="428" src="png/ui/generalBackground/small_bag_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+            <image id="Title" mode="1" width="191" height="53" src="png/ui/windows/HeroBreakthroughWindow/breakthrough_success.png" point="center" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="0"/>
+            
+            <image id="HeroIconBG" mode="1" width="100" height="100" src="png/ui/frames/purple_bg.png" point="top" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="32"/>
+            <image id="HeroIcon" mode="1" width="97" height="97" src="" point="center" relativePoint="center" relativeTo="HeroIconBG" offsetX="0" offsetY="0"/>
+            <image id="HeroFrameIcon" mode="1" width="105" height="105" src="png/ui/frames/purple_frame.png" point="top" relativePoint="top"  relativeTo="BG" offsetX="0" offsetY="30"/>
+            <image id="HeroTypeIcon" hide="false" mode="1" width="22" height="22" src="png/ui/icons/element_fire.png" point="topleft" relativePoint="topleft" relativeTo="HeroFrameIcon" offsetX="4" offsetY="4"/>
+            <label id="NameLabel" width="105" height="20" point="top" relativePoint="bottom" relativeTo="HeroFrameIcon" offsetX="0" offsetY="5" align="center" fontName="Default-20" text="" fontSize="20" color="FFF7EBD8"/>
+            
+            <label id="HPTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="40" offsetY="170" align="left" fontName="Default-22" text="" fontSize="22" color="FFDE6B26"/>
+            <label id="HPLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="HPTitle" offsetX="48" offsetY="0" align="left" fontName="Default-22" text="血 9999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow1" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="HPLabel" offsetX="5" offsetY="0"/>
+            <label id="NextHPLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow1" offsetX="20" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FFF7EBD8"/>
+            <label id="HPAdd" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextHPLabel" offsetX="5" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FF55C72D"/>
+            
+            <label id="AttackTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="40" offsetY="205" align="left" fontName="Default-22" text="" fontSize="22" color="FFDE6B26"/>
+            <label id="AttackLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="AttackTitle" offsetX="48" offsetY="0" align="left" fontName="Default-22" text="攻 9999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow2" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="AttackLabel" offsetX="5" offsetY="0"/>
+            <label id="NextAttackLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow2" offsetX="20" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FFF7EBD8"/>
+            <label id="AttackAdd" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextAttackLabel" offsetX="5" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FF55C72D"/>
+            
+            <label id="DefTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="40" offsetY="240" align="left" fontName="Default-22" text="" fontSize="22" color="FFDE6B26"/>
+            <label id="DefLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="DefTitle" offsetX="48" offsetY="0" align="left" fontName="Default-22" text="防 9999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow3" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="DefLabel" offsetX="5" offsetY="0"/>
+            <label id="NextDefLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow3" offsetX="20" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FFF7EBD8"/>
+            <label id="DefAdd" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextDefLabel" offsetX="5" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FF55C72D"/>
+            
+            <label id="RecoverTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="40" offsetY="275" align="left" fontName="Default-22" text="" fontSize="22" color="FFDE6B26"/>
+            <label id="RecoverLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="RecoverTitle" offsetX="48" offsetY="0" align="left" fontName="Default-22" text="回 9999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow4" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="RecoverLabel" offsetX="5" offsetY="0"/>
+            <label id="NextRecoverLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow4" offsetX="20" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FFF7EBD8"/>
+            <label id="RecoverAdd" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextRecoverLabel" offsetX="5" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FF55C72D"/>
+            
+            <label id="SpeedTitle" hide="true" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="40" offsetY="290" align="left" fontName="Default-22" text="" fontSize="22" color="FFDE6B26"/>
+            <label id="SpeedLabel" hide="true" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="SpeedTitle" offsetX="48" offsetY="0" align="left" fontName="Default-22" text="速 9999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow5" hide="true" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="SpeedLabel" offsetX="5" offsetY="0"/>
+            <label id="NextSpeedLabel" hide="true" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow5" offsetX="20" offsetY="0" align="left" fontName="Default-22" text="9999" fontSize="22" color="FFF7EBD8"/>
+            <label id="SpeedAdd" hide="true" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextSpeedLabel" offsetX="5" offsetY="0" align="left" fontName="Default-22" text="" fontSize="22" color="FF55C72D"/>
+            <label id="ResultLabel" hide="true" width="200" height="22" point="center" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="330" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+            
+            <button id="OKBtn" width="150" height="72" point="bottom" relativePoint="bottom" relativeTo="BG" offsetX="0" offsetY="-8" onClick="OnConfirmResult" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+    </view>
+</ui>

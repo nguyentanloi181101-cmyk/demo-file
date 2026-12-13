@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AwaitingUI" hideRelease="true">
+    <script include="ui/Events.lua;ui/AwaitingUI.lua">
+    </script>
+    
+    <view id="MainFrame" needClip="false" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onUpdate="TimerUpdate">
+        <group id="Bg" width="640" height="300" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="77000000" roundRect="false" ></group>
+        <view id="Role" needClip="false" hide="false" width="640" height="300" point="center" relativePoint="center" offsetX="0" offsetY="-20" relativeTo="Bg">
+            <view id="RoleBg" hide="false" width="260" height="260" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+                <image id="Img" width="260" height="260" src="png/arena/RoleBgRed.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+        </view>
+        <label id="Desc" align="LEFT" fontName="AttrName-Bold" fontSize="26" text="通信中..." width="100" height="26" point="bottom" relativePoint="bottom" relativeTo="Role" offsetX="-10" offsetY="5"/>
+        
+        <RichText id="DebugInfo" hide="true" width="640" height="300"  point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" fontName="attrName-Bold"  align="center" color="FFFFFFFF" />
+        
+    </view>
+    
+</ui>
+
+
+
+
+
+
+
+
+
+
+
+              

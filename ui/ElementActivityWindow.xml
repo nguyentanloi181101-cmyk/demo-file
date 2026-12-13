@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ElementActivityWindow">
+    <script include="ui/Json.lua;ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/ElementActivityWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate">
+        
+		<view id="TopRightPanel" hide="false" width="640" height="817" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+            <view id="TaskInfoContainer" hide="false" width="640" height="688" relativeTo="TopRightPanel" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-20">
+                <image id="BG" hide="false" mode="1" width="630" height="688" src="png/ui/windows/ElementActivityWindow/background.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                <!--关卡信息-->
+                <image id="CurrentElementTaskBG" hide="false" mode="1" width="602" height="297" src="png/ui/windows/ElementActivityWindow/element_background_fire.png" point="top" relativePoint="top" relativeTo="TaskInfoContainer" offsetX="0" offsetY="18"/>
+                <image id="CurrentELementTypeBG" hide="false" mode="1" width="122" height="190" src="png/ui/windows/ElementActivityWindow/current_element_type_background.png" point="topleft" relativePoint="topleft" relativeTo="TaskInfoContainer" offsetX="20" offsetY="-3"/>
+                <image id="CurrentELementType" hide="false" mode="1" width="86" height="86" src="png/ui/windows/HeroFullInfoWindow/element_icon_fire.png" point="top" relativePoint="top" relativeTo="CurrentELementTypeBG" offsetX="0" offsetY="71"/>
+                
+                <label id="BattleDescriptionTf" hide="false" width="450" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="155" offsetY="117" align="left" fontSize="20" fontName="Default-20" text="火系武侠伤害加成400%"/>
+                <RichText id="RecommandRichText" hide="false" width="360" height="40" point="topleft" relativePoint="topleft" offsetX="155" offsetY="150" center="false"/>
+                <button id="RuleButton" width="107" height="53" point="topleft" relativePoint="topleft" relativeTo="TaskInfoContainer" offsetX="503" offsetY="25" onClick="OnRuleButtonPressed" textImage="png/ui/windows/ElementActivityWindow/button_rule%s.png" model="down"/>
+                
+                <!--队伍信息-->
+                <view id="CurrentTeamView" hide="false" width="546" height="104"  relativePoint="top" point="top" offsetX="0" offsetY="195">
+                </view>
+                <label id="ClickToEditTeamTf"  hide="false" width="210" height="30" relativeTo="CurrentTeamView" point="center" relativePoint="center" offsetX="0" offsetY="-5" align="left" fontSize="24" fontName="Default-24" text="点击可编辑队伍" color="FFF7EBD8"/>
+                <button id="ClickToEditTeamButton" width="546" height="104" point="topleft" relativePoint="topleft" relativeTo="CurrentTeamView" offsetX="0" offsetY="0" onClick="OnEditTeamButtonPressed" textImage="" model="down"/>
+                
+                <!--今日成绩-->
+                <label id="TodayTaskWinnedTfLeftPart" hide="false" width="97" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="77" offsetY="358" align="left" fontSize="24" fontName="Default-24" text="成功挑战"/>
+                <label id="TodayTaskWinnedTfCenterPart" hide="false" width="65" height="30" relativeTo="TodayTaskWinnedTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="107" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="0"/>
+                <label id="TodayTaskWinnedTfRightPart" hide="false" width="35" height="25" relativeTo="TodayTaskWinnedTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="167" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="关"/>
+                
+                <label id="TodayStarWinnedTfLeftPart" hide="false" width="97" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="77" offsetY="393" align="left" fontSize="24" fontName="Default-24" text="获得评价"/>
+                <label id="TodayStarWinnedTfCenterPart" hide="false" width="65" height="30" relativeTo="TodayStarWinnedTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="107" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="0"/>
+                <image id="StarIcon" hide="false" mode="1" width="35" height="35" src="png/ui/icons/battle_level_star.png" point="bottomleft" relativePoint="bottomleft" relativeTo="TodayStarWinnedTfLeftPart" offsetX="165" offsetY="3"/>
+                
+                <label id="TodayRankTfLeftPart" hide="false" width="97" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="77" offsetY="428" align="left" fontSize="24" fontName="Default-24" text="当前排名"/>
+                <label id="TodayRankTfCenterPart" hide="false" width="65" height="30" relativeTo="TodayRankTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="107" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="0"/>
+                <label id="TodayRankTfRightPart" hide="false" width="35" height="25" relativeTo="TodayRankTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="167" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="位"/>
+                
+                <!--最好成绩-->
+                <label id="BestTaskWinnedTfLeftPart" hide="false" width="97" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="370" offsetY="358" align="left" fontSize="24" fontName="Default-24" text="成功挑战"/>
+                <label id="BestTaskWinnedTfCenterPart" hide="false" width="65" height="30" relativeTo="BestTaskWinnedTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="107" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="0"/>
+                <label id="BestTaskWinnedTfRightPart" hide="false" width="35" height="25" relativeTo="BestTaskWinnedTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="167" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="关"/>
+                
+                <label id="BestStarWinnedTfLeftPart" hide="false" width="97" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="370" offsetY="393" align="left" fontSize="24" fontName="Default-24" text="获得评价"/>
+                <label id="BestStarWinnedTfCenterPart" hide="false" width="65" height="30" relativeTo="BestStarWinnedTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="407" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="0"/>
+                <image id="StarIconBest" hide="false" mode="1" width="35" height="35" src="png/ui/icons/battle_level_star.png" point="bottomleft" relativePoint="bottomleft" relativeTo="BestStarWinnedTfLeftPart" offsetX="165" offsetY="3"/>
+                
+                <label id="BestRankTfLeftPart" hide="false" width="97" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="370" offsetY="428" align="left" fontSize="24" fontName="Default-24" text="当前排名"/>
+                <label id="BestRankTfCenterPart" hide="false" width="65" height="30" relativeTo="BestRankTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="107" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="0"/>
+                <label id="BestsRankTfRightPart" hide="false" width="35" height="25" relativeTo="BestRankTfLeftPart" point="bottomleft" relativePoint="bottomleft" offsetX="167" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="位"/>
+                
+                <!--当前奖励-->
+                
+                <label id="CurrentTaskWinnedRewardTitle" hide="false" width="110" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="46" offsetY="508" align="right" fontSize="20" fontName="Default-20" text="挑战奖励："/>
+                <label id="CurrentTaskWinnedRewardContent" hide="false" width="430" height="25" relativeTo="CurrentTaskWinnedRewardTitle" point="topleft" relativePoint="topleft" offsetX="110" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="配置的文本信息"/>
+                
+                <label id="CurrentRankRewardTitle" hide="false" width="110" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="46" offsetY="553" align="right" fontSize="20" fontName="Default-20" text="排名奖励："/>
+                <label id="CurrentRankRewardContent" hide="false" width="430" height="25" relativeTo="CurrentRankRewardTitle" point="topleft" relativePoint="topleft" offsetX="110" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="配置的文本信息"/>
+                
+                
+                <label id="BestRecordTf" hide="false" width="166" height="25" relativeTo="TaskInfoContainer" point="topleft" relativePoint="topleft" offsetX="44" offsetY="602" align="left" fontSize="24" fontName="Default-24" text=""/>
+                <label id="ChallengeStartTaskTf" hide="false" width="55" height="25" relativeTo="BestRecordTf" point="topleft" relativePoint="topleft" offsetX="20" offsetY="30" align="left" fontSize="24" fontName="Default-24" text=""/>
+                
+                <button id="StartBattleBtn" width="295" height="69" point="topleft" relativePoint="topleft" offsetX="300" offsetY="606" onClick="OnStartBattleBtnPressed" textImage="png/ui/generalButtons/red_button_long%s.png" model="down"/>
+                <label id="StartBattleBtnContent" hide="false" width="295" height="25" relativeTo="StartBattleBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="我要挑战" touch="false" />
+            </view>
+            
+            
+            <view id="GoToRankButtonView" hide="false" width="151" height="72" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="476" offsetY="33">
+                <button id="GoToRankButton" width="151" height="72" point="topleft" relativePoint="topleft" relativeTo="GoToRankButtonView" offsetX="0" offsetY="0" onClick="OnGoToRankButtonPressed" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+                <label id="GoToRankButtonText" hide="false" width="151" height="30" point="center" relativePoint="center" relativeTo="GoToRankButton" offsetX="0" offsetY="0" fontSize="24" fontName="Default-24" align="center" text="排行榜" touch="false" />
+            </view>
+		</view>
+        
+		<view id="TopLeftPanel" hide="false" width="300" height="90" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+			<button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            
+			<label id="Title" hide="false" width="180" height="72" relativeTo="BackButton" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" align="left" fontSize="30" fontName="Default-30" text="元素神坛"/>
+		</view>
+        
+        
+        <group id="BG" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+        <view id="RulePanelView" hide="true" width="524" height="548" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+            <image id="BG" hide="false" width="524" height="548" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <scrollview id="RuleContainer" width="504" height="524" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="center" relativeTo="RulePanelView" point="center" offsetX="0" offsetY="0">
+            </scrollview>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="OnClostRulePanelButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+        
+    </view>
+</ui>

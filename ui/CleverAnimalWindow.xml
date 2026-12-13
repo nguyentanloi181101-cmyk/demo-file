@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="CleverAnimalWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/CleverAnimalWindow.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        
+        
+        <view id="RightPart" hide="false" width="640" height="691" point="topleft" relativePoint="topleft" offsetY="248" >
+            <!-- 宝物提示 -->
+            <RichText id="TitleRichText" hide="false" width="570" height="80" relativeTo="BottomInfoPanel" point="top" relativePoint="top" offsetX="0" offsetY="0" center="true" needClip="true"/>
+            <!-- list -->
+            <scrollview id="ListView" hide="false" width="640" height="591" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="80" needClip="true" Horizontal="false" isDrawLine="true" >
+                
+            </scrollview>
+
+            <!-- 无宝物提示 -->
+            <view id="NoRefiningView" hide="true" width="640" height="150" point="topleft" relativePoint="topleft" offsetX="0" offsetY="250">
+                <image id="farmeTopCenter" hide="false" mode="1" width="640" height="150" src="png/ui/generalBackground/label_base_full_width.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <label id="NoMailHint" hide="false" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="center" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            
+        </view>
+        
+   
+        <!-- 底部条 -->
+        <image id="Billboard" hide="false" mode="1" width="640" height="52" src="png/ui/generalBackground/Billboard.png" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+
+        <!-- 左上 -->
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            
+            <!-- 宝物碎片按钮 -->
+            <button id="PieceButton" width="150" height="69" point="topleft" relativePoint="topleft" offsetX="476" offsetY="25" onClick="OnPieceButtonPieces" backImage="png/ui/generalButtons/blue_empty_btn%s.png" model="down" fontName="Default-24" text="" fontSize="24"/>
+            <label id="PieceButtonLabel" hide="false" width="150" height="69" relativeTo="PieceButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24"/>
+        </view>
+    </view>
+</ui>

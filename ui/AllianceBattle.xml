@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllianceBattle" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AllianceBattle.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" onUpdate="TimerUpdate">
+        
+        <view id="TitleView" hide="false" width="640" height="53" point="top" relativePoint="top" offsetY="10">
+            <image id="BG" hide="false" mode="1" width="640" height="53" relativeTo="TitleView" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/gang_title_bg.png" />
+            <image id="LevelIcon" hide="false" mode="1" width="41" height="48" relativeTo="TitleView" point="topleft" relativePoint="topleft" offsetX="195" offsetY="0" src="png/ui/windows/AllianceHallWindow/gang_level_icon.png"/>
+            <label id="LevelTf" hide="false" width="35" height="20" point="topleft" relativePoint="topleft" relativeTo="LevelIcon" offsetX="3" offsetY="10" align="center" color="ffffffff" fontSize="20" fontName="Default_20" text="7" touch="false"/>
+            <label id="AllianceNameTf" hide="false" width="240" height="30" point="top" relativePoint="top" relativeTo="TitleView" offsetX="20" offsetY="10" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+        </view>
+        
+        <view id="RightPart" hide="false" width="619" height="722"  point="center" relativePoint="center" offsetX="0" offsetY="-40" needdClip="true">
+
+            <!-- 背景照片 -->
+            <image id="BG" hide="false" mode="1" width="619" height="668" relativeTo="RightPart" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/hall_bg.png" />
+
+            <!-- 桃园争霸战 --> 
+            <view id="PeachInfo" hide="false" mode="1" width="593" height="900" point="center" relativePoint="center" offsetX="0" offsetY="-260">
+                <image id="bg" hide="false" mode="1" width="300" height="60" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/Today_War_Report.png"/>
+                <label id="TodayReport" hide="false" width="278" height="52" point="center" relativePoint="center" offsetX="0" offsetY="0" text="" fontSize="30" fontName="Default-30" align="center"/>
+
+                <!-- 对战信息 --> 
+                <!-- 本帮派 -->
+                <image id="LeftAllianceBG" hide="false" mode="1" width="320" height="44" point="left" relativePoint="left" offsetX="0" offsetY="80" src="png/ui/windows/AllianceHallWindow/notice_bg.png"/>
+                <label id="LeftAllianceLable" hide="false" mode="1" width="320" height="44" point="left" relativePoint="left" offsetX="-40" offsetY="80" text="" fontSize="24" fontName="Default-24" align="center"/>
+
+                <image id="LeftLevelIcon" hide="false" mode="1" width="48" height="48"  point="left" relativePoint="left" offsetX="0" offsetY="80" src="png/ui/windows/AllianceHallWindow/gang_level_icon.png"/>
+               
+
+                <!-- vs -->
+                <image id="VS" hide="false" mode="1" width="91" height="75" point="center" relativePoint="center" offsetX="0" offsetY="80" src="png/arena/VS.png"/>
+
+                <!-- 对手 -->
+                <image id="RightAllianceBG" hide="false" mode="1" width="320" height="44" point="right" relativePoint="right" offsetX="0" offsetY="80" flipH="true" src="png/ui/windows/AllianceHallWindow/notice_bg.png"/>
+                <label id="RightAllianceLable" hide="false" mode="1" width="320" height="44" point="right" relativePoint="right" offsetX="40" offsetY="80" text="" fontSize="24" fontName="Default-24" align="center"/>
+
+                <image id="RightLevelIcon" hide="false" mode="1" width="48" height="48"  point="right" relativePoint="right" offsetX="0" offsetY="80" src="png/ui/alliance/allianceIcon/icon_10.png"/>
+                
+
+                <!-- 对战信息 -->
+                <label id="BattleInfo" hide="false" mode="1" width="320" height="44" point="center" relativePoint="center" offsetX="-130" offsetY="150" text="" fontSize="28" fontName="Default-28" align="center" color="FF660000" />
+                <label id="BattleTime" hide="false" mode="1" width="320" height="44" point="center" relativePoint="center" offsetX="130" offsetY="150" text="" fontSize="28" fontName="Default-28" align="center" color="FFFFFF00"/>
+
+                <!-- 点击查看本周战况 -->
+                <image id="BattleDetailsImage" hide="false" mode="1" width="310" height="45" point="center" relativePoint="center" offsetX="0" offsetY="220" src="png/ui/windows/AllianceBattle/Battle_Details_BG.png"/>
+                <label id="BattleDetailsLabel" hide="false" width="278" height="52" point="center" relativePoint="center" offsetX="0" offsetY="220" text="" fontSize="24" fontName="Default-24" align="center"/>
+                <button id="BattleDetailsButton" hide="false" mode="1" width="310" height="45" point="center" relativePoint="center" offsetX="0" offsetY="220" onClick="OnTagBattleDetails" />
+                <button id="SingnOnAllianceBattle" hide="false" width="150" height="95" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnUpSignOn" special1FgImage="png/ui/generalButtons/yellow_high_btn.png" style="1" special1Width="150" special1Height="95" special1ZoomOutRatio="96" />
+                <label id="SingnOnAllianceLabel" hide="false" width="150" height="95" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" text="" fontSize="24" fontName="Default-24" align="center" touch="false"/>
+                <label id="AllianceLevelLack" hide="true" width="200" height="95" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" text="" fontSize="30" fontName="Default-30" align="center" touch="false"/>
+            </view>
+            <!-- 底部的图片和线,进入战场按钮 -->
+            <view id="BottomInfo" hide="false" mode="1" width="600" height="100" point="center" relativePoint="center" offsetX="0" offsetY="300" needdClip="true">
+                <image id="bg" hide="false" mode="1" width="593" height="100" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/hallDockBg.png"/>
+                <image id="bottomline" hide="false" mode="1" width="592" height="5" point="center" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/line.png"/>
+                <button id="GobattlefieldButton" width="241" height="69" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnGetAlliBattlefield"  special1FgImage="png/ui/generalButtons/green_max_long_btn.png" style="1" special1Width="241" special1Height="69" special1ZoomOutRatio="95" />
+                <label id="GobattlefieldLabel" width="241" height="69" point="center" relativePoint="center" offsetX="0" offsetY="0" text="" color="FFFFFFFF" fontSize="30" fontName="Default-30" align="center" touch="false" />
+            </view>
+            
+            <!-- 秘境宝藏 -->
+            <view id="AlliancePrecious" hide="true" width="619" height="722" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="10" offsetY="75" needdClip="true">
+
+                <!--帮贡信息-->
+                <view id="ContributionView" hide="false" width="330" height="38"  point="topleft" relativePoint="topleft" offsetX="190" offsetY="0" needdClip="true">
+                    <image id="Icon" hide="false" mode="1" width="33" height="38"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/AllianceBattleScore.png"/>
+                    <label id="DetailTf" hide="false" width="260" height="25" point="topleft" relativePoint="topleft"  offsetX="40" offsetY="8" align="left" color="FFF7EBD8" fontSize="22" fontName="Default-22" text="" touch="false"/>
+                </view>
+                <!-- <image id="test" hide="false" width="548" height="515"  point="center"  relativePoint="top" offsetX="-10" offsetY="295" src="png/ui/generalButtons/green_max_long_btn.png"/> -->
+                <scrollview id="PreciousItemContainer" hide="false" width="548" height="515"  point="center"  relativePoint="top" offsetX="-10" offsetY="295" needdClip="true"/>
+                <!-- 下分割线 -->
+                <image id="bottomline" hide="false" mode="1" width="600" height="5" point="center" relativePoint="bottom" offsetX="-10" offsetY="-170" src="png/ui/windows/AllianceHallWindow/line.png"/>
+                
+            </view>
+            
+            <!--标签页Container-->
+            <view id="TagContainer" hide="false" width="425" height="70" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="0">
+
+                <!-- 桃园争霸战 -->
+                <view id="AlliancegBattle" hide="false" width="142" height="70" relativeTo="TagContainer" point="topleft" relativePoint="topleft" offsetX="35" offsetY="0">
+                    <image id="Selected" hide="false" mode="1" width="142" height="70" relativeTo="AlliancegBattle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn.png"/>
+                    <image id="UnSelected" hide="true" mode="1" width="139" height="56" relativeTo="AlliancegBattle" point="topleft" relativePoint="topleft" offsetX="1" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png"/>
+                    <button id="TagSelectedButton" width="142" height="70 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTagSelectedButtonPressed" model="down" />
+                    <label id="TagLabelBattle" hide="false" width="142" height="60" point="top" relativePoint="top" relativeTo="AlliancegBattle" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="桃园争霸战" touch="false"/>
+                </view>
+                
+                <!--秘境宝藏-->
+                <view id="AllianceShop" hide="false" width="142" height="70" relativeTo="AlliancegBattle" point="topleft" relativePoint="topright" offsetX="-3" offsetY="0">
+                    <image id="Selected" hide="true" mode="1" width="142" height="70" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn.png"/>
+                    <image id="UnSelected" hide="false" mode="1" width="139" height="56" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="2" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png"/>
+                    <button id="TagSelectedButton" width="142" height="70 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTagSelectedButtonPressed" model="down" />
+                    <label id="TagLabelShop" hide="false" width="142" height="60" point="top" relativePoint="top" relativeTo="TagOther" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="秘境宝藏" touch="false"/>
+                </view>
+
+                <!-- 预留 -->
+                <!-- <view id="AllianceOther" hide="false" width="142" height="70" relativeTo="AllianceShop" point="topleft" relativePoint="topright" offsetX="-3" offsetY="0">
+                    <image id="Selected" hide="true" mode="1" width="142" height="70" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/top_btn.png"/>
+                    <image id="UnSelected" hide="false" mode="1" width="139" height="56" relativeTo="TagSkill" point="topleft" relativePoint="topleft" offsetX="0" offsetY="2" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png"/>
+                    <button id="TagSelectedButton" width="142" height="70 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTagSelectedButtonPressed" model="down" />
+                    <label id="TagLabel" hide="false" width="142" height="60" point="top" relativePoint="top" relativeTo="TagOther" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="预留" touch="false"/>
+                </view> -->
+            </view>
+        </view>
+
+        <!-- 返回按钮 -->
+        <view id="LeftPart" hide="false" width="94" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="3" offsetY="55">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" special1FgImage="png/ui/generalButtons/back_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" />
+        </view>
+        <!-- 规则按钮 -->
+        <button id="Rule" width="93" height="69" point="topright" relativePoint="topright" offsetX="0" offsetY="55" onClick="OnRule"  special1FgImage="png/ui/generalButtons/blue_small_btn.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+        
+        <button id="SignInListBtn" width="93" height="69" point="topright" relativePoint="topright" offsetX="-95" offsetY="55" onClick="GetSignInfo"  special1FgImage="png/ui/generalButtons/blue_small_btn.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="名单" />
+
+        <!-- 秘境宝藏物品兑换 -->
+        <view id="CheckBuyNumView" hide="true" width="640" height="828" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" mode="1" width="640" height="828" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EquipmentWindow/black_bg.png"/>
+            
+            <image id="frameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="260" src="png/ui/generalBackground/message_frame_top.png"/>
+            <image id="frameCenter" hide="false" mode="1" width="640" height="279" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <image id="frameBottom" hide="false" mode="1" width="640" height="22" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            
+            
+            <label id="Info1" hide="false" width="471" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="10" offsetY="45" align="center" fontSize="24" fontName="Default-24" text=""/>
+            
+            <image id="SlideBgC" hide="false" mode="1" width="420" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="-50" offsetY="105" src="png/ui/generalBackground/slide_bg_c.png"/>
+            <image id="SlideBgL" hide="false" mode="1" width="16" height="38" relativeTo="SlideBgC" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+            <image id="SlideBgR" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgC" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>
+            
+            <image id="SlideStripL" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>
+            <image id="SlideStripC" hide="false" mode="1" width="466" height="29" relativeTo="SlideStripL" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_strip_c.png"/>
+            
+            <image id="SlideItem" hide="false" mode="1" width="55" height="67" relativeTo="SlideStripC" point="topleft" relativePoint="topright" offsetX="-2" offsetY="-19" src="png/ui/generalButtons/slide_item.png" />
+            
+            <button id="SlideBtn" width="640" height="76" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="-85" offsetY="-19"  onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideSpeedValueSlider"/>
+            
+            <label id="BuyNumTitle" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="73" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="" color="FF55C72D" />
+            <label id="BuyNum" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="195" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="1" />
+            
+            <label id="CostNumTitle" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="413" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="" color="FFDE6B26" />
+            <label id="CostNum" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="495" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="1" />
+            <image id="CostIcon" hide="false" width="41" height="47" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="515" offsetY="154" src="png/ui/windows/AllianceBattle/AllianceBattleScore.png"/>
+            
+            
+            <button id="OkButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" onClick="BuyStart" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+            <button id="CancleButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" onClick="BuyCancel" textImage="png/ui/generalButtons/cancle_btn%s.png" model="down" />
+            
+            <label id="OkLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            <label id="CancleLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            
+            <button id="MaxButton" width="93" height="69" relativeTo="SlideBgR" point="left" relativePoint="right" offsetX="20" offsetY="0" onClick="GoToMaxNum" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+            <label id="MaxButtonLabel" hide="false" width="93" height="69" relativeTo="MaxButton" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+        </view>
+        <!-- 规则面板 -->
+        <view id="RulePanelView" hide="true" width="524" height="558" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+            <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="" color="FFF7EBD8" touch="false" />
+            <RichText id="RuleRichText" hide="false" width="450" height="450" point="top" relativePoint="top" offsetX="0" offsetY="75" center="false" text="sdasdasdaswsd"/>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="OnClostRulePanelButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+        <!-- 规则面板 -->
+        <view id="SignInfoPanelView" hide="true" width="524" height="558" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+            <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="" color="FFF7EBD8" touch="false" />
+            <RichText id="SignInfoRichText" hide="false" width="450" height="450" point="top" relativePoint="top" offsetX="0" offsetY="75" center="false" text="sdasdasdaswsd"/>
+            <image id="BlankBg" hide="false" mode="1" width="320" height="44" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/notice_bg.png"/>
+            <label id="BlankText" hide="false" mode="1" width="320" height="44" point="center" relativePoint="center" relativeTo="BlankBg" offsetX="0" offsetY="0" text="暂无报名玩家" fontSize="24" fontName="Default-24" align="center"/>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="HideSignInfo" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceInvestWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceInvestWindow.lua;ui/Json.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="466" height="614" point="center" relativePoint="center" offsetX="65" offsetY="5" onUpdate="TimerUpdate" needClip="true">
+        <image id="bg" hide="false" mode="1" width="466" height="614" src="png/ui/windows/OpenServiceActivitysWindow/PayActivity/pay_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        <image id="Title" hide="false" mode="1" width="279" height="61" src="png/ui/windows/OpenServiceActivitysWindow/InvestPlan/invest_title.png" point="top" relativePoint="top" offsetX="0" offsetY="10"/>
+        <image id="Info" hide="false" mode="1" width="438" height="436" src="png/ui/windows/OpenServiceActivitysWindow/InvestPlan/invest_info.png" point="top" relativePoint="top" offsetX="0" offsetY="90"/>
+        <!-- <RichText id="TimeLabel" hide="false" width="430" height="60" point="top" relativePoint="top" offsetX="20" offsetY="120" center="true"/> -->
+        <RichText id="TimeLabel" hide="false" width="350" height="60" point="top" relativePoint="top" offsetX="0" offsetY="120" center="true"/>
+        <RichText id="InvestInfo" hide="false" width="350" height="140" point="top" relativePoint="top" offsetX="0" offsetY="200" center="true"/>
+        <button id="LinkBtn" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" onClick="OnGotoInvest" backImage="png/ui/generalButtons/yellow_small_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+    </view>
+</ui>

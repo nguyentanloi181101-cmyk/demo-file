@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="MailBoxWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/MailBoxWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+		<image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/generalBackground/game_notice_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        <view id="RightPart" hide="false" width="640" height="780" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="GetAllRewardsButton" width="151" height="72 " point="topleft" relativePoint="topleft" offsetX="476" offsetY="23" onClick="OnGetAllRewards" textImage="png/ui/windows/MailBoxWindow/getReward_btn%s.png" model="down"/>
+            <image id="MailBg" hide="false" mode="1" width="604" height="711" src="png/ui/windows/MailBoxWindow/mail_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="100"/>
+            <view id="NoMailView" hide="true" width="640" height="150" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300">
+                <image id="farmeTopCenter" hide="false" mode="1" width="640" height="150" src="png/ui/generalBackground/label_base_full_width.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <label id="NoMailHint" hide="false" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="center" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <scrollview id="MailList" width="592" height="680" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" relativeTo="MailBg" offsetX="0" offsetY="15">
+            </scrollview>
+        </view>
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        <view id="DetailView" hide="false" width="640" height="960" relativeTo="MainWindow" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="MailInfoBg" hide="false" mode="1" width="524" height="611" src="png/ui/windows/MailBoxWindow/mail_info_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="250"/>
+            <image id="MailIcon" hide="false" mode="1" width="67" height="61" src="png/ui/windows/MailBoxWindow/mail_icon.png" point="topleft" relativePoint="topleft" relativeTo="MailInfoBg" offsetX="25" offsetY="52"/>
+            <label id="MailTitle" hide="false" width="395" height="24" point="topleft" relativePoint="topleft" relativeTo="MailInfoBg" offsetX="110" offsetY="55" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+            <label id="MailDate" hide="false" width="200" height="24" point="topleft" relativePoint="topleft" relativeTo="MailInfoBg" offsetX="110" offsetY="90" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+            <scrollview id="MailInfoList" width="480" height="300" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" relativeTo="MailInfoBg" offsetX="0" offsetY="150">
+            </scrollview>
+            <button id="CloseBtn" width="58" height="54" point="topright" relativePoint="topright" relativeTo="MailInfoBg" offsetX="25" offsetY="2" onClick="OnClosedDetailView" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+            <button id="ConfirmButton" width="241" height="69" point="bottom" relativePoint="bottom" relativeTo="MailInfoBg" offsetX="0" offsetY="-35" onClick="OnMailItemClicked" backImage="png/ui/generalButtons/green_long_btn%s.png" model="click" fontName="Default-30" fontSize="30"/>
+        </view>
+    </view>
+</ui>

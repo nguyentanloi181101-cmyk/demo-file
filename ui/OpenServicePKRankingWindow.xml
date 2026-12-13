@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServicePKRankingWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServicePKRankingWindow.lua;ui/Json.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="467" height="614" point="center" relativePoint="center" offsetX="65" offsetY="5" onUpdate="TimerUpdate" needClip="true">
+        <image id="bg" hide="false" mode="1" width="467" height="614" src="png/ui/windows/OpenServiceActivitysWindow/PKRanking/rank_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        <image id="Title" hide="false" mode="1" width="218" height="60" src="png/ui/windows/OpenServiceActivitysWindow/PKRanking/rank_title.png" point="top" relativePoint="top" offsetX="0" offsetY="5"/>
+        <RichText id="TimeLabel" hide="false" width="430" height="90" point="top" relativePoint="top" offsetX="0" offsetY="65" center="true"/>
+        <scrollview id="ListView" width="463" height="350" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="150"/>
+        <button id="GoToPKBtn" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="-90" offsetY="-20" onClick="OnGoToPK" backImage="png/ui/generalButtons/green_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        <button id="RankingBtn" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="110" offsetY="-20" onClick="OnCheckRanking" backImage="png/ui/generalButtons/blue_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+    </view>
+</ui>

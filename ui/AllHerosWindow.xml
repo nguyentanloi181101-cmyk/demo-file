@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllHerosWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/AllHerosWindow.lua;ui/Json.lua">
+    </script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+		<image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+		<image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+		<view id="TopRightPanel" hide="false" width="640" height="817" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+			<button id="SmallSellButton" width="93" height="69 " relativeTo="TopRightPanel" point="topleft" relativePoint="topleft" offsetX="538" offsetY="23" onClick="OnSmallSellButtonPressed" backImage="png/ui/generalButtons/blue_small_btn%s.png" model="down" fontName="Default-24" fontSize="24" text=""/>
+            <button id="CheckButton" width="151" height="72 " point="topleft" relativePoint="topleft" offsetX="476" offsetY="23" onClick="OnCheckInfo" backImage="png/ui/generalButtons/ok_btn%s.png" model="down" fontName="Default-24" text="" fontSize="24"/>
+            <button id="CheckNameButton" width="151" height="72 " point="topleft" relativePoint="topleft" offsetX="476" offsetY="23" onClick="OnCheckNameInfo" backImage="png/ui/generalButtons/ok_btn%s.png" model="down" fontName="Default-24" text="" fontSize="24"/>
+            <button id="PieceButton" width="150" height="69 " point="topleft" relativePoint="topleft" offsetX="476" offsetY="25" onClick="OnCheckCardPieces" backImage="png/ui/generalButtons/blue_empty_btn%s.png" model="down" fontName="Default-24" text="" fontSize="24"/>
+            <button id="RefiningBtn" hide="true" width="150" height="69" relativeTo="BackButton" point="topleft" relativePoint="topleft" offsetX="380" offsetY="23" onClick="OnGoRefiningBtnClick" backImage="png/ui/generalButtons/blue_empty_btn%s.png" model="down" fontName="Default-24" fontSize="24" text=""/>
+			<scrollview id="HeroList" width="640" height="540" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topleft" relativeTo="TopRightPanel" point="topleft" offsetX="0" offsetY="115"/>
+            
+            <view id="NoRefiningView" hide="true" width="640" height="150" point="topleft" relativePoint="topleft" offsetX="0" offsetY="250">
+                <image id="farmeTopCenter" hide="false" mode="1" width="640" height="150" src="png/ui/generalBackground/label_base_full_width.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <label id="NoRefiningHint" hide="false" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="center" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+		</view>
+		<view id="BottomSellPanel" hide="false" width="640" height="72" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="745">
+			<image id="BottomSellBg" hide="false" mode="1" width="640" height="133" relativeTo="BottomSellPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AllHerosWindow/hero_sell_bg.png"/>
+			<image id="CoinIcon" hide="false" mode="1" width="36" height="36" relativeTo="BottomSellPanel" point="topleft" relativePoint="topleft" offsetX="390" offsetY="18" src="png/item/resource/Liang_shi_01_small.png"/>
+			<label id="CoinNumber" hide="false" width="130" height="30" relativeTo="CoinIcon" point="topleft" relativePoint="topleft" offsetX="40" offsetY="8" align="center" fontSize="20" fontName="Default-20" text=""/>
+	
+			
+			<button id="BigSellButton" width="151" height="72 " relativeTo="BottomSellPanel" point="CENTER" relativePoint="CENTER" offsetX="-20" offsetY="-10" onClick="OnBigSellButtonPressed" backImage="png/ui/generalButtons/ok_btn%s.png" model="down" fontName="Default-30" fontSize="30" text=""/>
+		</view>
+		<image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+		<image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+		
+		<view id="TopLeftPanel" hide="false" width="360" height="90" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+			<!--<image id="DescriptionBg" hide="false" mode="1" width="583" height="80" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="24" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png"/>-->
+			<button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+			<label id="Title" hide="false" width="130" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontSize="30" fontName="Default-30" text=""/>
+			<label id="HeroCount" hide="false" width="130" height="40" relativeTo="Title" point="topleft" relativePoint="topright" offsetX="2" offsetY="0" align="center" fontSize="30" fontName="Default-30" text=""/>
+            <view id="ParticleFX" hide="false" width="10" height="10" relativePoint="center" point="center" offsetX="5" offsetY="15">
+
+            </view>
+		</view>
+	</view>
+</ui>

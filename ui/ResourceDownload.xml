@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ResourceDownload" hideRelease="true" z="999" >
+    <script include="ui/Constants.lua;ui/Events.lua;ui/ResourceDownload.lua">
+    </script>
+	
+    <view id="MainFrame" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" >
+        <image id="MainBg" width="640" height="960"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/LoginWindow/enter_game_bg.png"/>
+
+        <image id="PiFeng" width="130" height="130"  point="center" relativePoint="center" relativeTo="MainBg" offsetX="95" offsetY="-158" src="png/ui/windows/LoginWindow/pifeng1.png"/>
+
+        <view id="EnterGamePIFENGEffectView" hide="false" width="1" height="1" relativeTo="MainFrame" point="center" relativePoint="center" offsetX="-62" offsetY="-193" DrwaBB="true"/>
+
+        <view id="EnterGameEffectView" hide="false" width="1" height="1" relativeTo="MainFrame" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+        <image id="word" width="323" height="61"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-150" src="png/ui/checkUpdate/word.png"/>
+        
+        <image id="ProgressBg" width="560" height="44"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-90" src="png/ui/checkUpdate/progressbg.png"/>
+        <image id="progress" width="541" height="25"  point="center" relativePoint="center" relativeTo="ProgressBg" offsetX="0" offsetY="0" src="png/ui/checkUpdate/progress.png"/>
+        
+        <label id="UpdateDesc" hide="false" align="LEFT" fontName="Default-22" fontSize="22" text="正在下载游戏资源包，请稍候..." width="150" height="24" point="topleft" relativePoint="bottomleft" relativeTo="ProgressBg" offsetX="15" offsetY="12"/>
+        
+        <label id="DownloadPercent" hide="false" align="RIGHT" fontName="Default-22" fontSize="22" text="50%" width="60" height="24" point="left" relativePoint="right" relativeTo="UpdateDesc" offsetX="180" offsetY="0"/>
+        <label id="DownloadSpeed" hide="false" align="RIGHT" fontName="Default-22" fontSize="22" text="239KB/s" width="100" height="24" point="left" relativePoint="right" relativeTo="DownloadPercent" offsetX="15" offsetY="0"/>
+    </view>
+</ui>

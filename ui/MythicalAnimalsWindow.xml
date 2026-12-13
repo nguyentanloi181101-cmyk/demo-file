@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="MythicalAnimalsWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/MythicalAnimalsWindow.lua;ui/RewardedVideoAdsService.lua;ui/ActionParser.lua">
+    </script>
+    <view id="MainView" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onUpdate="TimerUpdate">
+        <image id="BG" hide="false" mode="1" width="640" height="960" relativeTo="TitleView" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/background/gang_bg.png" />
+        <!-- title -->
+        <view id="TitleView" hide="false" width="640" height="53" point="top" relativePoint="top" offsetY="10">
+            <image id="BG" hide="false" mode="1" width="640" height="53" relativeTo="TitleView" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AllianceHallWindow/gang_title_bg.png" />
+            <image id="LevelIcon" hide="false" mode="1" width="41" height="48" relativeTo="TitleView" point="topleft" relativePoint="topleft" offsetX="195" offsetY="0" src="png/ui/windows/AllianceHallWindow/gang_level_icon.png"/>
+            <label id="LevelTf" hide="false" width="35" height="20" point="topleft" relativePoint="topleft" relativeTo="LevelIcon" offsetX="3" offsetY="10" align="center" color="ffffffff" fontSize="20" fontName="Default_20" text="10" touch="false"/>
+            <label id="AllianceNameTf" hide="false" width="240" height="30" point="top" relativePoint="top" relativeTo="TitleView" offsetX="20" offsetY="10" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+        </view>
+
+        <!--  pagings -->
+        <view id="PagingView" hide="false" width="619" height="672" point="top" relativePoint="bottom" relativeTo="TitleView" offsetX="0" offsetY="80" DrawBB="false">
+            <image id="Bg" hide="false" mode="1" width="619" height="672"  point="top" relativePoint="top" offsetX="0" offsetY="-3" src="png/ui/windows/AllianceHallWindow/hall_bg.png" />
+            <!-- ShenShou -->
+            <view id="ShenShouView" hide="false" width="619" height="672" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+                <!-- message -->
+                <view id="ShenShouMessageView" hide="false" width="619" height="280" point="top" relativePoint="top" offsetX="0" offsetY="0" DrawBB="false">
+                    <view id="ShenShouHeadView" hide="false" width="250" height="280" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" DrawBB="false">
+                        <image id="frame" hide="false" mode="1" width="215" height="247"  point="topleft" relativePoint="topleft" offsetX="24" offsetY="17" src="png/ui/windows/MythicalAnimalsWindow/animal_show_bg.png" />
+                        <image id="Bg" hide="false" mode="1" width="247" height="272"  point="topleft" relativePoint="topleft" offsetX="8" offsetY="5" src="png/ui/windows/MythicalAnimalsWindow/animal_show_frame.png" />
+                        <view id="ParticalBgView" hide="false" width="250" height="280" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+                            
+                        </view>
+                        <view id="PetEggView" hide="false" width="250" height="280" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false" needClip="true">
+                            <view id="ParticalEggDuckView" hide="true" width="250" height="280" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false" needClip="true">
+                            </view>
+
+                            <view id="ParticalEggView" hide="false" width="250" height="280" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false" needClip="true">
+                            </view>
+                            <image id="Egg" hide="false" mode="1" width="120" height="160"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/egg.png" />
+                        </view>
+                        <view id="PetView" hide="false" width="250" height="280" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+                        </view>
+
+                        <button id="FuHuaButton" hide="false" mode="1" width="110" height="51" point="bottom" relativeTo="Bg" relativePoint="bottom" offsetX="0" offsetY="2" onClick="OnFuHuaButtonPressed" textImage="png/ui/generalButtons/blue_type_1%s.png" model="click"/>
+                        <label id="FuHuaTf" hide="false" width="110" height="51" point="center" relativePoint="center" relativeTo="FuHuaButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="孵化" touch="false"/>
+                        <button id="PiFuButton" hide="false" mode="1" width="110" height="51" point="bottom" relativeTo="Bg" relativePoint="bottom" offsetX="0" offsetY="2" onClick="OnPiFuButtonPressed" textImage="png/ui/generalButtons/blue_type_1%s.png" model="click"/>
+                        <label id="PiFuTf" hide="false" width="110" height="51" point="center" relativePoint="center" relativeTo="PiFuButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="皮肤" touch="false"/>
+                    </view>
+                    <view id="ShenShouNameView" hide="false" width="279" height="43" point="topright" relativePoint="topright" offsetX="-52" offsetY="26" DrawBB="false">
+                        <image id="Bg" hide="false" mode="1" width="279" height="43"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/name_frame.png" />
+                        <label id="ShenShouNameTf" hide="false" width="180" height="43" point="left" relativePoint="left" relativeTo="Bg" offsetX="10" offsetY="-3" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+                        <label id="ResetNameTf" hide="false" width="100" height="43" point="right" relativePoint="right" relativeTo="Bg" offsetX="-10" offsetY="-3" align="left" color="ff757575" fontSize="24" fontName="Default-24" text="点击修改" touch="false"/>
+
+                        <Editor id="SearchNameEditor" width="260" height="43" point="left" relativeTo="Bg" relativePoint="left" offsetX="10" offsetY="-3" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnShenShouNameKeyboardShow" willHide="OnShenShouNameKeyboardHide" ondone="OnSearchNameKeyboardDone" maxLength="12" done="true"></Editor>
+                    </view>
+                    <view id="ShenShouAttributeView" hide="false" width="329" height="191" point="right" relativePoint="right" offsetX="-26" offsetY="26" DrawBB="false">
+                        <image id="Bg" hide="false" mode="1" width="329" height="191"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/animal_frame.png" />
+                        
+                        <label id="FightNumTf" hide="false" width="45" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="10" offsetY="20" align="left" color="FFFFF43C" fontSize="20" fontName="Default-20" text="战力：" touch="false"/>
+                        <label id="FightNum" hide="false" width="45" height="25" point="left" relativePoint="right" relativeTo="FightNumTf" offsetX="20" offsetY="0" align="left" color="FFFFF43C" fontSize="20" fontName="Default-20" text="——" touch="false"/>
+
+                        <label id="StarLevelTf" hide="false" width="45" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="10" offsetY="60" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="星级：" touch="false"/>
+                        <label id="BloodNumTf" hide="false" width="45" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="10" offsetY="100" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="血量：" touch="false"/>
+                        <label id="HurtAbsTf" hide="false" width="85" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="10" offsetY="140" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="绝对伤害：" touch="false"/>
+
+                        <label id="StarLevel1" hide="true" width="100" height="25" point="left" relativePoint="right" relativeTo="StarLevelTf" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="——" touch="false"/>
+                        <image id="StarLevel2" hide="false" mode="1" width="97" height="26"  point="left" relativePoint="right" relativeTo="StarLevelTf" offsetX="5" offsetY="0" src="png/battle/UI/2star.png" />
+
+                        <label id="BloodNum" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="BloodNumTf" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="" touch="false"/>
+                        <label id="HurtAbs" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="HurtAbsTf" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="" touch="false"/>
+
+
+                        <label id="LevelNameTf" hide="false" width="45" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="180" offsetY="60" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="等级：" touch="false"/>
+                        <label id="ResuemTf" hide="false" width="45" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="180" offsetY="100" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="回复：" touch="false"/>
+                        <label id="HurtAbsFreeTf" hide="false" width="85" height="25" point="topleft" relativePoint="topleft" relativeTo="Bg" offsetX="180" offsetY="140" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="伤害减免：" touch="false"/>
+                        
+                        <label id="LevelName" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="LevelNameTf" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="" touch="false"/>
+                        <label id="Resuem" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="ResuemTf" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="" touch="false"/>
+                        <label id="HurtAbsFree" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="HurtAbsFreeTf" offsetX="5" offsetY="0" align="left" color="ffffffff" fontSize="20" fontName="Default-20" text="" touch="false"/>
+                    </view>
+                </view>
+                <view id="ShenShouSkillView" hide="false" width="612" height="195" point="top" relativePoint="top" offsetX="0" offsetY="285" DrawBB="false">
+                    <image id="LineBg" hide="false" mode="1" width="612" height="37"  point="top" relativePoint="top" offsetX="0" offsetY="3" src="png/ui/windows/MythicalAnimalsWindow/title_bg.png" />
+                    <image id="ArrowBg" hide="false" mode="1" width="132" height="42"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/title_bar_bg.png" />
+                    <label id="ArrowBgLabel" hide="false" width="132" height="42" point="center" relativePoint="center" relativeTo="ArrowBg" offsetX="10" offsetY="0" align="left" color="FFFFF43C" fontSize="24" fontName="Default-24" text="主动技能" touch="false"/>
+                    <label id="LineBgLabel" hide="false" width="612" height="37" point="center" relativePoint="center" relativeTo="LineBg" offsetX="135" offsetY="0" align="left" color="ffffffff" fontSize="22" fontName="Default-22" text="主动技能不能在比武中使用" touch="false"/>
+
+                    <image id="Bg" hide="false" mode="1" width="581" height="150"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/skill_bg.png" />
+                    <scrollview id="SkillView" hide="false" width="561" height="150"  Horizontal="true" isDrawLine="true" needClip="true"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" DrawBB="false">
+                        <view id="Skill1" hide="false" width="85" height="150" point="left" relativePoint="left" offsetX="37" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="1" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="1" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill2" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill1" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="2" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="2" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill3" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill2" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="3" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="3" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill4" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill3" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="4" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="4" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill5" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill4" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="5" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="5" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill6" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill5" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="6" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="6" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill7" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill6" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="7" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="7" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill8" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill7" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="8" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="8" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill9" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill8" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="9" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="9" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="Skill10" hide="false" width="85" height="150" point="left" relativePoint="right" relativeTo="Skill9" offsetX="21" offsetY="0" DrawBB="false">
+                            <label id="UsingLabel" hide="false" width="85" height="33" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FF58f37c" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                            <image id="UnUsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill_on.png" />
+                            <image id="UsedImage" hide="false" mode="1" width="72" height="38"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/generalButtons/blue_empty_type_pskill.png" />
+                            <button id="10" hide="false" mode="1" width="72" height="38" point="top" relativePoint="top" offsetX="0" offsetY="2" onClick="OnUseButtonPressed" textImage=""/>
+                            <label id="UseLabel" hide="false" width="72" height="38" point="center" relativePoint="center" relativeTo="10" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="使 用" touch="false"/>
+
+                            <image id="SkillIcon" hide="false" mode="1" width="64" height="64"  point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/item/petSkill/bao_zhi_qi_xi.png" />
+                            <image id="SkillFrame" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="44" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="44" onClick="OnSkillTipButtonPressed" textImage=""/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="125" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                    </scrollview>
+                </view>
+                <view id="ShenShouPassiveSkillView" hide="false" width="612" height="170" point="top" relativePoint="bottom" relativeTo="ShenShouSkillView" offsetX="0" offsetY="0" DrawBB="false">
+                    <image id="LineBg" hide="false" mode="1" width="612" height="37"  point="top" relativePoint="top" offsetX="0" offsetY="3" src="png/ui/windows/MythicalAnimalsWindow/title_bg.png" />
+                    <image id="ArrowBg" hide="false" mode="1" width="132" height="42"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/title_bar_bg.png" />
+                    <label id="ArrowBgLabel" hide="false" width="132" height="42" point="center" relativePoint="center" relativeTo="ArrowBg" offsetX="10" offsetY="0" align="left" color="FFFFF43C" fontSize="24" fontName="Default-24" text="被动技能" touch="false"/>
+                    <label id="LineBgLabel" hide="false" width="612" height="37" point="center" relativePoint="center" relativeTo="LineBg" offsetX="135" offsetY="0" align="left" color="ffffffff" fontSize="22" fontName="Default-22" text="被动技能通过学习获得" touch="false"/>
+                    <view id="PassiveSkillView" hide="false" width="581" height="125" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" DrawBB="false">
+                        
+                        <view id="PassiveSkill1" hide="false" width="85" height="125" point="left" relativePoint="left" offsetX="37" offsetY="10" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="85" height="85"  point="top" relativePoint="top" offsetX="0" offsetY="-2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnPassiveSkillButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill2" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill1" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="85" height="85"  point="top" relativePoint="top" offsetX="0" offsetY="-2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnPassiveSkillButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill3" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill2" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="85" height="85"  point="top" relativePoint="top" offsetX="0" offsetY="-2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnPassiveSkillButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill4" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill3" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="85" height="85"  point="top" relativePoint="top" offsetX="0" offsetY="-2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnPassiveSkillButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill5" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill4" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="85" height="85"  point="top" relativePoint="top" offsetX="0" offsetY="-2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="tip" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnPassiveSkillButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                    </view>
+                    <!-- 神兽十个被动技能 使用scrollview-->
+                    <view id="PetPagePassiveSkillView" hide="true" width="581" height="135" point="bottom" relativePoint="bottom"  offsetX="0" offsetY="0" DrawBB="false">
+                        <scrollview id="PetPageSkillList" hide="false" width="558" height="135"  Horizontal="true" isDrawLine="true" needClip="true"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="5" DrawBB="false">
+                        </scrollview>
+                    </view>
+                    <button id="LearnPassSkillButton" hide="false" mode="1" width="81" height="42" point="right" relativePoint="right" relativeTo="LineBg" offsetX="-20" offsetY="0" onClick="OnBeiDongJiNengButtonPressed" textImage="png/ui/generalButtons/learn_passiveskill%s.png" model="click"/>  
+                    <label id="LearnPassSkillLabl" hide="false" width="81" height="42" point="center" relativePoint="center" relativeTo="LearnPassSkillButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="学习" touch="false"/>
+                </view>
+            </view>
+
+            <!-- ShengJi -->
+            <view id="ShengJiView" hide="true" width="619" height="672" point="center" relativePoint="center" offsetX="0" offsetY="0"  DrawBB="false">
+                <view id="ShengJiMessageView" hide="false" width="590" height="393" point="top" relativePoint="top" offsetX="0" offsetY="3" DrawBB="false">
+                    <image id="Bg1" hide="false" mode="1" width="590" height="393"  point="top" relativePoint="top" offsetX="0" offsetY="3" src="png/ui/windows/MythicalAnimalsWindow/animal_upgrade_frame.png" />   
+                    
+
+                    <image id="stage_Bg" hide="false" mode="1" width="197" height="92"  point="leftbottom" relativePoint="leftbottom" offsetX="73" offsetY="240" src="png/ui/windows/UpgradeHeroWindow/material_stage.png"/>
+                    <view id="YunView" hide="false" width="590" height="185" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" DrawBB="false">
+                    </view>
+                    <view id="ShenShouLevelStandView" hide="true" width="590" height="393" point="top" relativePoint="top" offsetX="0" offsetY="3" DrawBB="false">
+                    </view>
+
+                    <view id="UpgradeLeveView" hide="false" width="590" height="393" point="top" relativePoint="top" offsetX="0" offsetY="3" DrawBB="false" >
+                    </view>
+
+                    <image id="Bg2" hide="false" mode="1" width="226" height="323"  point="right" relativePoint="right" offsetX="-23" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/animal_shuxing_frame.png" />
+
+                    <image id="exp_Bg" hide="false" mode="1" width="302" height="46"  point="leftbottom" relativePoint="leftbottom" offsetX="20" offsetY="322" src="png/ui/windows/MythicalAnimalsWindow/experience_bg.png"/>
+                    <label id="expLabel" hide="false" width="282" height="46" point="center" relativePoint="center" relativeTo="exp_Bg" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="22" fontName="Default-22" text="" touch="false"/>
+
+                    <label id="UpgradeLevelTf" hide="false" width="60" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="40" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="等级：" touch="false"/>
+                    <label id="UpgradeLevel" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="75" offsetY="40" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="20" touch="false"/>
+
+                    <label id="UpgradeStarTf" hide="false" width="60" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="80" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="星级：" touch="false"/>
+                    <image id="UpgradeStar" hide="false" mode="1" width="97" height="26"  point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="75" offsetY="80" src="png/ui/icons/small_star_4.png" />
+
+                    <label id="UpgradeHurtAbsTf" hide="false" width="110" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="120" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="绝对伤害：" touch="false"/>
+                    <label id="UpgradeHurtAbs" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="125" offsetY="120" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="100000" touch="false"/>
+                    
+                    
+                    <label id="UpgradeHurtFreeTf" hide="false" width="110" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="160" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="伤害减免：" touch="false"/>
+                    <label id="UpgradeHurtFree" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="125" offsetY="160" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="30%" touch="false"/>
+                    
+
+                    <label id="UpgradeBloodTf" hide="false" width="60" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="200" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="血量：" touch="false"/>
+                    <label id="UpgradeBlood" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="75" offsetY="200" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="100000" touch="false"/>
+        
+                    
+                    <label id="UpgradeResuemTf" hide="false" width="60" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="240" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="回复：" touch="false"/>
+                    <label id="UpgradeResuem" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="75" offsetY="240" align="left" color="FFFFFFFF" fontSize="22" fontName="Default-22" text="3000" touch="false"/>  
+                </view>
+
+                <image id="LineBg" hide="false" mode="1" width="612" height="37"  point="top" relativePoint="top" offsetX="0" offsetY="400" src="png/ui/windows/MythicalAnimalsWindow/title_bg.png" />
+                <image id="ArrowBg" hide="false" mode="1" width="132" height="42"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="397" src="png/ui/windows/MythicalAnimalsWindow/title_bar_bg.png" />
+                <label id="UpgradeStarTf" hide="false" width="132" height="42" point="left" relativePoint="left" relativeTo="ArrowBg" offsetX="10" offsetY="0" align="left" color="FFFFF43C" fontSize="24" fontName="Default-24" text="吞噬物品" touch="false"/>
+
+                <view id="ShengJiMeterialView" hide="false" width="590" height="210" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" DrawBB="false">
+                    <image id="bg" hide="false" mode="1" width="581" height="204"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/upgrade_bg.png" />
+
+                    <image id="SXBg_1" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="25" offsetY="25" src="png/ui/windows/MythicalAnimalsWindow/add_frame.png" />
+                    <image id="SXFrame_1" hide="true" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="31" offsetY="31" src="png/ui/windows/MessageLayer/reward_item_background.png" />
+                    <image id="SXIcon1" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="31" offsetY="31" src="" />
+                    <label id="SXCount1" hide="false" width="70" height="20" point="top" relativePoint="top" relativeTo="SXBg_1" offsetX="0" offsetY="5" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="X20" touch="false"/>
+                    <button id="1" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="25" offsetY="30" onClick="OnSelectedUpgradePressed" textImage="" model="down"/>
+
+                    <image id="SXBg_2" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="137" offsetY="25" src="png/ui/windows/MythicalAnimalsWindow/add_frame.png" />
+                    <image id="SXFrame_2" hide="true" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="143" offsetY="31" src="png/ui/windows/MessageLayer/reward_item_background.png" />
+                    <image id="SXIcon2" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="143" offsetY="31" src="" />
+                    <label id="SXCount2" hide="false" width="70" height="20" point="top" relativePoint="top" relativeTo="SXBg_2" offsetX="0" offsetY="5" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="X20" touch="false"/>
+                    <button id="2" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="137" offsetY="25" onClick="OnSelectedUpgradePressed" textImage="" model="down"/>
+                    
+                    <image id="SXBg_3" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="250" offsetY="25" src="png/ui/windows/MythicalAnimalsWindow/add_frame.png" />
+                    <image id="SXFrame_3" hide="true" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="256" offsetY="31" src="png/ui/windows/MessageLayer/reward_item_background.png" />
+                    <image id="SXIcon3" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="256" offsetY="31" src="" />
+                    <label id="SXCount3" hide="false" width="70" height="20" point="top" relativePoint="top" relativeTo="SXBg_3" offsetX="0" offsetY="5" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="X20" touch="false"/>
+                    <button id="3" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="250" offsetY="25" onClick="OnSelectedUpgradePressed" textImage="" model="down"/>
+
+                    <image id="SXBg_4" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="360" offsetY="25" src="png/ui/windows/MythicalAnimalsWindow/add_frame.png" />
+                    <image id="SXFrame_4" hide="true" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="366" offsetY="31" src="png/ui/windows/MessageLayer/reward_item_background.png" />
+                    <image id="SXIcon4" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="366" offsetY="31" src="" />
+                    <label id="SXCount4" hide="false" width="70" height="20" point="top" relativePoint="top" relativeTo="SXBg_4" offsetX="0" offsetY="5" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="X20" touch="false"/>
+                    <button id="4" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="360" offsetY="25" onClick="OnSelectedUpgradePressed" textImage="" model="down"/>
+
+                    <image id="SXBg_5" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="472" offsetY="25" src="png/ui/windows/MythicalAnimalsWindow/add_frame.png" />
+                    <image id="SXFrame_5" hide="true" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="478" offsetY="31" src="png/ui/windows/MessageLayer/reward_item_background.png" />
+                    <image id="SXIcon5" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="478" offsetY="31" src="" />
+                    <label id="SXCount5" hide="false" width="70" height="20" point="top" relativePoint="top" relativeTo="SXBg_5" offsetX="0" offsetY="5" align="right" color="ffffffff" fontSize="20" fontName="Default-20" text="X20" touch="false"/>
+                    <button id="5" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="472" offsetY="25" onClick="OnSelectedUpgradePressed" textImage="" model="down"/>
+
+                    <image id="ButtonBg" hide="false" mode="1" width="165" height="67"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" src="png/ui/generalButtons/blue_swallow_on.png" />
+                    <button id="UpgradeLevelButton" hide="false" mode="1" width="165" height="67" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" onClick="OnUpgradeLevelButtonPressed" textImage="png/ui/generalButtons/blue_swallow%s.png" model="click"/>
+                    <label id="SXAllianceLabel" hide="false" width="165" height="67" point="center" relativePoint="center" relativeTo="UpgradeLevelButton" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="30" fontName="Default-30" text="吞  噬" touch="false"/>
+
+                    <image id="SwallowExpBg" hide="false" mode="1" width="190" height="40"  point="left" relativePoint="right" relativeTo="UpgradeLevelButton"  offsetX="5" offsetY="-10" src="png/ui/windows/MythicalAnimalsWindow/name_frame.png" />
+                    <label id="SwallowExpLabel" hide="false" width="190" height="40" point="left" relativePoint="right" relativeTo="UpgradeLevelButton" offsetX="10" offsetY="-10" align="left" color="FFFFFFFF" fontSize="24" fontName="Default-24" text="经验:100000" touch="false"/>
+                </view>
+            </view>
+
+            <!-- ShengXing -->
+            <view id="ShengXingView" hide="true" width="619" height="672" point="center" relativePoint="center" offsetX="0" offsetY="0"  DrawBB="false">
+                <view id="ShengXingMessageView" hide="false" width="590" height="354" point="top" relativePoint="top" offsetX="0" offsetY="3" DrawBB="false">
+                    <image id="Bg1" hide="false" mode="1" width="590" height="354"  point="top" relativePoint="top" offsetX="0" offsetY="3" src="png/ui/windows/MythicalAnimalsWindow/upgrade_star_animal_bg.png" />   
+
+                    <image id="stage_Bg" hide="false" mode="1" width="197" height="92"  point="leftbottom" relativePoint="leftbottom" offsetX="73" offsetY="240" src="png/ui/windows/UpgradeHeroWindow/material_stage.png"/>
+
+                    <view id="YunView" hide="false" width="590" height="185" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" DrawBB="false">
+                    </view>
+
+                    <view id="ShenShouStandView" hide="true" width="590" height="393" point="top" relativePoint="top" offsetX="0" offsetY="3" DrawBB="false">
+                    </view>
+
+                    <view id="UpgradeView" hide="false" width="590" height="393" point="top" relativePoint="top" offsetX="0" offsetY="3" DrawBB="false" >
+                    </view>
+                    
+                    <view id="StarView" hide="false" width="97" height="26" point="bottom" relativePoint="bottom" offsetX="-120" offsetY="-30" DrawBB="false" >
+                        <image id="Star" hide="false" mode="1" width="97" height="26"  point="left" relativePoint="left" offsetX="2" offsetY="0" src="png/battle/UI/2star.png" />
+                    </view>
+
+                    <image id="Bg2" hide="false" mode="1" width="248" height="317"  point="right" relativePoint="right" offsetX="-23" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/upgrade_star_all_bg.png" />
+                    <label id="UpgradeBloodTf" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="22" align="left" color="FF58f37c" fontSize="20" fontName="Default-20" text="血量：" touch="false"/>
+                    <label id="UpgradeBloodBegin" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="20" offsetY="54" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="100000" touch="false"/>
+                    <label id="UpgradeBloodEnd" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="165" offsetY="54" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="200000" touch="false"/>
+                    
+                    <label id="UpgradeResuemTf" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="82" align="left" color="FF58f37c" fontSize="20" fontName="Default-20" text="回复：" touch="false"/>
+                    <label id="UpgradeResuemStar" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="20" offsetY="114" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="3000" touch="false"/>
+                    <label id="UpgradeResuemEnd" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="165" offsetY="114" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="5000" touch="false"/>
+                    
+                    <label id="UpgradeHurtAbsTf" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="142" align="left" color="FF58f37c" fontSize="20" fontName="Default-20" text="绝对伤害：" touch="false"/>
+                    <label id="UpgradeHurtAbsBegin" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="20" offsetY="174" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="100000" touch="false"/>
+                    <label id="UpgradeHurtAbsEnd" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="165" offsetY="174" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="200000" touch="false"/>
+                    
+                    <label id="UpgradeHurtFreeTf" hide="false" width="132" height="22" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="15" offsetY="202" align="left" color="FF58f37c" fontSize="20" fontName="Default-20" text="伤害减免：" touch="false"/>
+                    <label id="UpgradeHurtFreeBegin" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="20" offsetY="234" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="30%" touch="false"/>
+                    <label id="UpgradeHurtFreeEnd" hide="false" width="132" height="16" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="165" offsetY="234" align="left" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="50%" touch="false"/>
+                    
+                    <RichText id="NoticeInfo" hide="false" width="220" height="60" relativeTo="Bg2" point="topleft" relativePoint="topleft" offsetX="15" offsetY="260" center="false" needClip="true"/>
+
+                </view>
+
+                <image id="LineBg" hide="false" mode="1" width="612" height="37"  point="top" relativePoint="top" offsetX="0" offsetY="350" src="png/ui/windows/MythicalAnimalsWindow/title_bg.png" />
+                <image id="ArrowBg" hide="false" mode="1" width="132" height="42"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="347" src="png/ui/windows/MythicalAnimalsWindow/title_bar_bg.png" />
+                <label id="UpgradeStarTf" hide="false" width="132" height="42" point="left" relativePoint="left" relativeTo="ArrowBg" offsetX="10" offsetY="0" align="left" color="FFFFF43C" fontSize="24" fontName="Default-24" text="升星进阶" touch="false"/>
+
+                <view id="ShengXingMaterialView" hide="false" width="590" height="270" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" DrawBB="false">
+                    <image id="bg" hide="false" mode="1" width="585" height="260"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/upgrade_star_bg.png" />
+
+                    <image id="SXBg1" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="150" offsetY="30" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                    <image id="SXIcon1" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="156" offsetY="36" src="" />
+                    <view id="partical1" hide="false" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="156" offsetY="36" DrawBB="false">
+                    </view>
+                    <button id="SXButton1" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="150" offsetY="30" onClick="OnSXButtonPressed" textImage="" model="down"/>
+                    <label id="SXCount1" hide="false" width="85" height="30" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="150" offsetY="110" align="center" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="0/0" touch="false"/>
+
+                    <label id="SXName1" hide="false" width="85" height="30" point="bottom" relativePoint="top" relativeTo="SXBg1" offsetX="0" offsetY="5" align="center" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="222222" touch="false"/>
+
+
+                    <image id="SXBg2" hide="false" mode="1" width="85" height="85"  point="topleft" relativePoint="topleft" offsetX="360" offsetY="30" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                    <image id="SXIcon2" hide="false" mode="1" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="366" offsetY="36" src="" />
+                    <view id="partical2" hide="false" width="72" height="72"  point="topleft" relativePoint="topleft" offsetX="366" offsetY="36" DrawBB="false">
+                    </view>
+                    <button id="SXButton2" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="360" offsetY="30" onClick="OnSXButtonPressed" textImage="" model="down"/>
+                    <label id="SXCount2" hide="false" width="85" height="30" point="topleft" relativePoint="topleft" relativeTo="Bg2" offsetX="360" offsetY="110" align="center" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="0/0" touch="false"/>
+
+                    <label id="SXName2" hide="false" width="85" height="30" point="bottom" relativePoint="top" relativeTo="SXBg2" offsetX="0" offsetY="5" align="center" color="FFFFFFFF" fontSize="20" fontName="Default-20" text="33333" touch="false"/>
+
+                    <view id="UpgradeButtonView" hide="false" width="46" height="45" point="center" relativePoint="center" offsetX="5" offsetY="-55" relativeTo="bg" DrawBB="false">
+                        <image id="1" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png" />
+                        <image id="2" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png" />
+                        <image id="3" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png" />
+                    </view>
+
+
+                    <label id="SXAllianceLabel" hide="true" width="132" height="16" point="top" relativePoint="top" relativeTo="Bg2" offsetX="0" offsetY="140" align="center" color="FFFFFFFF" fontSize="30" fontName="Default-30" text="星级已满" touch="false"/>
+                    <image id="UpgradeStarImageOn" hide="false" mode="1" width="165" height="67"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" src="png/ui/generalButtons/blue_swallow_on.png" />
+                    <image id="UpgradeStarImage" hide="false" mode="1" width="165" height="67"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" src="png/ui/generalButtons/blue_swallow.png" />
+                    <button id="UpgradeStarLevelButton" hide="false" mode="1" width="165" height="67" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" onClick="OnUpgradeStarLevelButtonPressed" textImage="" model="click"/>
+                    <label id="SXUpgradeStarLabel" hide="false" width="165" height="67" point="center" relativePoint="center" relativeTo="UpgradeStarLevelButton" offsetX="0" offsetY="0" align="center" color="FFFFFFFF" fontSize="30" fontName="Default-30" text="升  星" touch="false"/>
+                </view>
+            </view>
+
+            <!-- BeiDongJiNeng -->
+            <view id="BeiDongJiNengView" hide="true" width="619" height="672" point="center" relativePoint="center" offsetX="0" offsetY="0"  DrawBB="false">
+                <view id="BDJNShowView" hide="false" width="588" height="154" point="top" relativePoint="top" offsetX="0" offsetY="10"  DrawBB="false">
+                    <image id="BDJNBg" hide="false" mode="1" width="588" height="154"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_bottom_frame.png" />
+                    <view id="PassiveSkillView" hide="false" width="588" height="170" point="bottom" relativePoint="bottom" relativeTo="ShenShouSkillView" offsetX="0" offsetY="0" DrawBB="false">
+                        <view id="PassiveSkill1" hide="false" width="85" height="125" point="left" relativePoint="left" offsetX="37" offsetY="20" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="78" height="78"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="1" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnBDJNButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill2" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill1" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="78" height="78"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="2" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnBDJNButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill3" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill2" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="78" height="78"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="3" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnBDJNButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill4" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill3" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="78" height="78"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="4" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnBDJNButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+                        <view id="PassiveSkill5" hide="false" width="85" height="125" point="left" relativePoint="right" relativeTo="PassiveSkill4" offsetX="21" offsetY="0" DrawBB="false">
+                            <image id="SkillBottom" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                            <image id="SkillIcon" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <image id="SkillFrame" hide="true" mode="1" width="78" height="78"  point="top" relativePoint="top" offsetX="0" offsetY="2" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png" />
+                            <image id="SkillLock" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="4" src="png/ui/windows/MythicalAnimalsWindow/skill_lock.png" />
+                            <view id="Partical" hide="false" width="85" height="85" point="top" relativePoint="top" offsetX="0" offsetY="-2" DrawBB="false">
+                            </view>
+                            <button id="5" hide="false" mode="1" width="72" height="72" point="top" relativePoint="top" offsetX="0" offsetY="4" onClick="OnBDJNButtonPressed" textImage="" model="down"/>
+
+                            <label id="SkillName" hide="false" width="72" height="20" point="top" relativePoint="top" offsetX="0" offsetY="85" align="center" color="ffffffff" fontSize="18" fontName="Default-18" text="" touch="false"/>
+                        </view>
+
+                    </view>
+                    <!-- 新增十个被动技能 使用scrollview-->
+                    <view id="PassivePageNewSkillView" hide="true" width="588" height="155" point="bottom" relativePoint="bottom" relativeTo="ShenShouSkillView" offsetX="0" offsetY="0" DrawBB="false">
+                        <scrollview id="PassivePageNewSkillList" hide="false" width="558" height="155"  Horizontal="true" isDrawLine="true" needClip="true"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" DrawBB="false">
+                        </scrollview>
+                    </view>
+                </view>
+                <view id="BDJNMidView" hide="false" width="619" height="42" point="top" relativePoint="bottom" relativeTo="BDJNShowView" offsetX="0" offsetY="0"  DrawBB="false">
+                    <image id="BDJNBg" hide="false" mode="1" width="612" height="37"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/title_bg.png" />
+                    <image id="BDJNArrowBg" hide="false" mode="1" width="132" height="42"  point="left" relativePoint="left" offsetX="5" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/title_bar_bg.png" />
+                    <label id="LineBgLabel" hide="false" width="132" height="42" point="center" relativePoint="center" relativeTo="BDJNArrowBg" offsetX="10" offsetY="0" align="left" color="ffffffff" fontSize="22" fontName="Default-22" text="技能学习" touch="false"/>
+
+                    <button id="BDJNShowAllButton" hide="false" mode="1" width="138" height="56" point="right" relativePoint="right" offsetX="-10" offsetY="0" onClick="OnBDJNShowAllButtonPressed" textImage="png/ui/generalButtons/green_empty_small_btn%s.png" model="click"/>
+                    <label id="BDJNShowAllLabel" hide="false" width="138" height="56" point="center" relativePoint="center" relativeTo="BDJNShowAllButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="22" fontName="Default-22" text="技能预览" touch="false"/>
+                </view>
+                <view id="BDJNEmptyView" hide="false" width="590" height="450" point="top" relativePoint="bottom" offsetX="0" offsetY="0" relativeTo="BDJNMidView" DrawBB="false">
+                    <image id="BDJNBg" hide="false" mode="1" width="590" height="460"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_bg.png" />
+
+                    <image id="TitleBg" hide="false" mode="1" width="176" height="46"  point="top" relativePoint="top" offsetX="0" offsetY="10" src="png/ui/windows/MythicalAnimalsWindow/font_frame.png" />
+                    <label id="TitleLabel" hide="false" width="176" height="46" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="当前技能" touch="false"/>
+
+                    <image id="passiveSkillBg" hide="false" mode="1" width="232" height="308"  point="top" relativePoint="top" offsetX="0" offsetY="58" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_gray_bg.png" />
+                    <image id="BDJMoJiBg" hide="false" mode="1" width="120" height="41"  point="bottom" relativePoint="bottom" relativeTo="passiveSkillBg" offsetX="0" offsetY="10" src="png/ui/windows/MythicalAnimalsWindow/yuanbao_moji.png" />
+                    <image id="SkillHeadBg" hide="false" mode="1" width="85" height="85"  point="top" relativePoint="top" relativeTo="passiveSkillBg" offsetX="0" offsetY="20" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                    <image id="SkillHeadIcon" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" relativeTo="passiveSkillBg" offsetX="0" offsetY="26" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+
+                    <view id="partical" hide="false" width="85" height="85" point="top" relativePoint="top" relativeTo="passiveSkillBg" offsetX="0" offsetY="20" DrawBB="false">
+                    </view>
+
+
+                    <label id="skillNameLabel" hide="false" width="176" height="46" point="top" relativePoint="bottom" relativeTo="SkillHeadIcon" offsetX="0" offsetY="2" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="当前技能" touch="false"/>
+
+                    <RichText id="SkillInfo" hide="false" width="220" height="50" relativeTo="passiveSkillBg" point="top" relativePoint="top" offsetX="0" offsetY="260" center="false" needClip="true"/>
+
+                    <image id="YuanBaoIcon" hide="false" mode="1" width="36" height="36"  point="center" relativePoint="center" offsetX="20" offsetY="130" src="png/item/resource/Yuan_bao_01_small.png" />
+                    <label id="YuanBaoLabel" hide="false" width="50" height="36" point="right" relativePoint="left" relativeTo="YuanBaoIcon" offsetX="-5" offsetY="0" align="right" color="ffffffff" fontSize="22" fontName="Default-22" text="20" touch="false"/>
+
+                    <button id="LingWuSkillButton" hide="false" mode="1" width="110" height="51" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" onClick="OnGetAndLearnPassviewButtonPressed" textImage="png/ui/generalButtons/blue_type_1%s.png" model="click"/>
+                    <label id="LearnPassviewSkillLabel" hide="false" width="110" height="51" point="center" relativePoint="center" relativeTo="LingWuSkillButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="22" fontName="Default-22" text="领悟" touch="false"/>
+                </view>
+                <view id="BDJNEquipView" hide="false" width="590" height="450" point="top" relativePoint="bottom" offsetX="0" offsetY="0" relativeTo="BDJNMidView" DrawBB="false">
+                    <image id="BDJNBg" hide="false" mode="1" width="590" height="460"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_bg.png" />
+
+                    <image id="TitleBg1" hide="false" mode="1" width="176" height="46"  point="top" relativePoint="top" offsetX="-130" offsetY="10" src="png/ui/windows/MythicalAnimalsWindow/font_frame.png" />
+                    <label id="TitleLabel1" hide="false" width="176" height="46" point="center" relativePoint="center" relativeTo="TitleBg1" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="当前技能" touch="false"/>
+
+                    <image id="passiveSkillBg1" hide="false" mode="1" width="232" height="308"  point="top" relativePoint="top" offsetX="-130" offsetY="58" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_gray_bg.png" />
+                    <image id="SkillHeadBg1" hide="false" mode="1" width="85" height="85"  point="top" relativePoint="top" relativeTo="passiveSkillBg1" offsetX="0" offsetY="20" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+                    <image id="SkillHeadIcon1" hide="false" mode="1" width="72" height="72"  point="top" relativePoint="top" relativeTo="passiveSkillBg1" offsetX="0" offsetY="26" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" />
+
+                    <view id="partical2" hide="false" width="85" height="85" point="top" relativePoint="top" relativeTo="passiveSkillBg1" offsetX="0" offsetY="20" DrawBB="false">
+                    </view>
+
+                    <label id="skillNameLabel1" hide="false" width="176" height="46" point="top" relativePoint="bottom" relativeTo="SkillHeadIcon1" offsetX="0" offsetY="2" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+                    <RichText id="SkillInfo1" hide="false" width="176" height="170" relativeTo="passiveSkillBg1" point="top" relativePoint="top" offsetX="0" offsetY="160" center="false" needClip="true"/>
+
+                
+                    <image id="TitleBg2" hide="false" mode="1" width="176" height="46"  point="top" relativePoint="top" offsetX="130" offsetY="10" src="png/ui/windows/MythicalAnimalsWindow/font_frame.png" />
+                    <label id="TitleLabel2" hide="false" width="176" height="46" point="center" relativePoint="center" relativeTo="TitleBg2" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="学习技能" touch="false"/>
+
+                    <image id="passiveSkillBg2" hide="false" mode="1" width="232" height="308"  point="top" relativePoint="top" offsetX="130" offsetY="58" src="png/ui/windows/MythicalAnimalsWindow/passiveSkills_gray_bg1.png" />
+                    <image id="BDJMoJiBg2" hide="false" mode="1" width="120" height="41"  point="center" relativePoint="center" relativeTo="passiveSkillBg2" offsetX="0" offsetY="-60" src="png/ui/windows/MythicalAnimalsWindow/yuanbao_moji.png" />
+                    <!-- <image id="SkillHeadBg2" hide="true" mode="1" width="85" height="85"  point="top" relativePoint="top" relativeTo="passiveSkillBg2" offsetX="0" offsetY="20" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" /> -->
+                    <!-- <image id="SkillHeadIcon2" hide="true" mode="1" width="72" height="72"  point="top" relativePoint="top" relativeTo="passiveSkillBg2" offsetX="0" offsetY="26" src="png/ui/windows/MythicalAnimalsWindow/skill_frame.png" /> -->
+
+                    <!-- <view id="partical1" hide="true" width="85" height="85" point="top" relativePoint="top" relativeTo="passiveSkillBg2" offsetX="0" offsetY="20" DrawBB="false"> -->
+                    <!-- </view> -->
+
+                    <!-- <label id="skillNameLabel2" hide="true" width="176" height="46" point="top" relativePoint="bottom" relativeTo="SkillHeadIcon2" offsetX="0" offsetY="2" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/> -->
+
+                    <RichText id="SkillInfo2" hide="false" width="176" height="170" relativeTo="passiveSkillBg2" point="top" relativePoint="top" offsetX="0" offsetY="15" center="false" needClip="true"/>
+
+                    <image id="YuanBaoIcon2" hide="false" mode="1" width="36" height="36"  point="center" relativePoint="center" offsetX="150" offsetY="-73" src="png/item/resource/Yuan_bao_01_small.png" />
+                    <label id="YuanBaoLabel2" hide="false" width="50" height="36" point="right" relativePoint="left" relativeTo="YuanBaoIcon2" offsetX="-5" offsetY="0" align="right" color="ffffffff" fontSize="22" fontName="Default-22" text="20" touch="false"/>
+
+                    <button id="GetFreePassviewSkillButton2" hide="false" mode="1" width="110" height="51" point="center" relativePoint="center" offsetX="130" offsetY="-25" onClick="OnPassviewLearnButtonPressed" textImage="png/ui/generalButtons/blue_type_1%s.png" model="click"/>
+                    <label id="GetFreePassviewSkillLabel2" hide="false" width="110" height="51" point="center" relativePoint="center" relativeTo="GetFreePassviewSkillButton2" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="22" fontName="Default-22" text="重置" touch="false"/>
+
+
+                    <image id="BDJMoJiBg3" hide="false" mode="1" width="120" height="41"  point="center" relativePoint="center" relativeTo="passiveSkillBg2" offsetX="0" offsetY="55" src="png/ui/windows/MythicalAnimalsWindow/yuanbao_moji.png" />
+                    <image id="YuanBaoIcon3" hide="false" mode="1" width="36" height="36"  point="center" relativePoint="center" offsetX="150" offsetY="40" src="png/item/resource/Yuan_bao_01_small.png" />
+                    <label id="YuanBaoLabel3" hide="false" width="50" height="36" point="right" relativePoint="left" relativeTo="YuanBaoIcon3" offsetX="-5" offsetY="0" align="right" color="ffffffff" fontSize="22" fontName="Default-22" text="20" touch="false"/>
+
+                    <button id="GetFreePassviewSkillButton3" hide="false" mode="1" width="138" height="52" point="bottom" relativePoint="bottom" offsetX="130" offsetY="-110" onClick="OnPassviewResetMultiButtonPressed" textImage="png/ui/generalButtons/blue_reset_btn%s.png" model="click"/>
+                    <label id="GetFreePassviewSkillLabel3" hide="false" width="138" height="52" point="center" relativePoint="center" relativeTo="GetFreePassviewSkillButton3" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="重置十次" touch="false"/>
+                    <image id="BarginBg" hide="false" mode="1" width="73" height="67"  point="bottom" relativePoint="topright" relativeTo="GetFreePassviewSkillButton3" offsetX="0" offsetY="30" src="png/ui/windows/MythicalAnimalsWindow/value_bg.png"/>
+                    <label id="BarginLabel" hide="false" width="73" height="67" point="center" relativePoint="center" relativeTo="BarginBg" offsetX="0" offsetY="-3" align="center" color="ffffffff" fontSize="20" fontName="Default-20" text="超值" touch="false"/>
+
+                    <!-- <checkbox id="CheckBoxAtuoStop" hide="false" mode="1" width="47" height="45" point="bottom" relativePoint="bottom" offsetX="-210" offsetY="-15" normalImage="png/ui/windows/MythicalAnimalsWindow/check_bg.png" checkedImage="png/ui/windows/AllianceHallWindow/allow_icon.png" checked="true" onChecked="onCheckedAutoStopPressed"> -->
+                    <!-- </checkbox> -->
+
+                    <!-- <image id="AtuoStopBg" hide="false" mode="1" width="158" height="97"  point="left" relativePoint="right" relativeTo="CheckBoxAtuoStop" offsetX="5" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/auto_stop_bg.png"/> -->
+                    <!-- <label id="AutoStopLabel" hide="false" width="140" height="40" point="center" relativePoint="center" relativeTo="AtuoStopBg" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="自动停止" touch="false"/> -->
+
+                    <button id="PassviewSkillLastBuyButton" hide="false" mode="1" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" onClick="OnLastBuyButtonPressed" textImage="png/ui/generalButtons/red_btn_small%s.png" model="click"/>
+                    <label id="PassviewSkillLastBuyLabel" hide="false" width="150" height="69" point="center" relativePoint="center" relativeTo="PassviewSkillLastBuyButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="上次购买" touch="false"/>
+
+
+                    <button id="1" hide="true" mode="1" width="150" height="69" point="left" relativePoint="right" relativeTo="PassviewSkillLastBuyButton" offsetX="-40" offsetY="0" onClick="OnClickFBAdsServiceButton" textImage="png/ui/extras/facebookAdsButtons/Phu_the/disable.png" model="click"/>
+                    <view id="CountDown" hide="true" width="160" height="24" relativeTo="1" point="left" relativePoint="right" offsetX="1" offsetY="0">
+                        <image id="H0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+                        <image id="H1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="H0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                        <image id="c0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/colon.png" relativeTo="H1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                        <image id="M0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="c0" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                        <image id="M1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="M0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                        <image id="c1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/colon.png" relativeTo="M1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                        <image id="S0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="c1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                        <image id="S1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="S0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                    </view>
+
+
+                    <!-- <image id="buttonImageOn" hide="true" mode="1" width="172" height="59"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" src="png/ui/generalButtons/learn_skill_on.png" /> -->
+                    <!-- <button id="LearnPassviewSkillButton" hide="true" mode="1" width="172" height="59" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" onClick="OnLearnPassviewSkillButtonPressed" textImage="png/ui/generalButtons/learn_skill%s.png" model="click"/> -->
+                    <!-- <label id="LearnPassviewSkillLabel" hide="true" width="172" height="59" point="center" relativePoint="center" relativeTo="LearnPassviewSkillButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="22" fontName="Default-22" text="确认学习" touch="false"/> -->
+                </view>
+            </view>
+        </view>
+
+
+        <!-- pagings title -->
+        <view id="PagingTitleView" hide="false" width="640" height="55" point="top" relativePoint="bottom" relativeTo="TitleView" offsetX="0" offsetY="25" DrawBB="false">
+            <view id="PagingShenShou" hide="false" width="120" height="55" point="left" relativePoint="left" relativeTo="PagingView" offsetX="135" offsetY="0" DrawBB="false">
+                <image id="selected" hide="false" mode="1" width="122" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="-3" src="png/ui/windows/MythicalAnimalsWindow/tip_selected.png" />
+                <image id="unSelected" hide="true" mode="1" width="119" height="55"  point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/tip_unSelected.png" />
+                <button id="ShenShouButton" hide="false" mode="1" width="122" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnShenShouButtonPressed" textImage="" model="down"/>
+                <label id="AllianceNameTf" hide="false" width="122" height="55" point="top" relativePoint="top" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="神兽" touch="false"/>
+            </view>
+
+            <view id="PagingShengJi" hide="false" width="120" height="55" point="left" relativePoint="right" relativeTo="PagingShenShou" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="selected" hide="true" mode="1" width="122" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="-3" src="png/ui/windows/MythicalAnimalsWindow/tip_selected.png" />
+                <image id="unSelected" hide="false" mode="1" width="119" height="55"  point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/tip_unSelected.png" />
+                <button id="ShengJiButton" hide="false" mode="1" width="122" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnShengJiButtonPressed" textImage="" model="down"/>
+                <label id="AllianceNameTf" hide="false" width="122" height="55" point="top" relativePoint="top" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="升级" touch="false"/>
+            </view>
+
+            <view id="PagingShengXing" hide="false" width="120" height="55" point="left" relativePoint="right" relativeTo="PagingShengJi" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="selected" hide="true" mode="1" width="122" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="-3" src="png/ui/windows/MythicalAnimalsWindow/tip_selected.png" />
+                <image id="unSelected" hide="false" mode="1" width="119" height="55"  point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/tip_unSelected.png" />
+                <button id="ShengXingButton" hide="false" mode="1" width="122" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnShengXingButtonPressed" textImage="" model="down"/>
+                <label id="AllianceNameTf" hide="false" width="122" height="55" point="top" relativePoint="top" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="升星" touch="false"/>
+            </view>
+
+            <view id="PagingBeiDongJiNeng" hide="false" width="120" height="55" point="left" relativePoint="right" relativeTo="PagingShengXing" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="selected" hide="true" mode="1" width="122" height="72"  point="top" relativePoint="top" offsetX="0" offsetY="-3" src="png/ui/windows/MythicalAnimalsWindow/tip_selected.png" />
+                <image id="unSelected" hide="false" mode="1" width="119" height="55"  point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/tip_unSelected.png" />
+                <button id="BeiDongJiNengButton" hide="false" mode="1" width="122" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnBeiDongJiNengButtonPressed" textImage="" model="down"/>
+                <label id="AllianceNameTf" hide="false" width="122" height="55" point="top" relativePoint="top" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="被动技能" touch="false"/>
+            </view>
+        </view>
+
+        <!-- back button -->
+        <button id="BackButton" hide="false" mode="1" width="94" height="72" point="topleft" relativeTo="BG" relativePoint="topleft" offsetX="10" offsetY="60" onClick="OnBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+
+        <!-- show all passviewskill -->
+        <view id="ShowSkillView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <!-- <button id="HideSkillButton" hide="false" mode="1" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnHideSkillButtonPressed" model="click"/> -->
+            <image id="ShowSkillTitleBg" hide="false" mode="1" width="393" height="35" point="top" relativePoint="top" offsetX="0" offsetY="80" src="png/ui/windows/MythicalAnimalsWindow/showSkillTitleBg.png"/>
+            <label id="ShowSkillTitleTf" hide="false" width="393" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" relativeTo="ShowSkillTitleBg" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="被动技能预览" touch="false"/>
+
+            <view id="SkillListView" hide="false" width="570" height="679" point="center" relativePoint="center" offsetX="0" offsetY="-20" DrawBB="false">
+                <image id="BG" hide="false" mode="1" width="570" height="679" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/showSkillBg.png"/>
+
+                <scrollview id="PassiveSkillList" width="570" height="660" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="center" point="center" offsetX="0" offsetY="0">  
+                </scrollview>
+            </view>
+            <button id="CloseButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="SkillListView" offsetX="29" offsetY="-27" onClick="OnHideSkillButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+        </view>
+
+        <!-- show all swallow article -->
+        <view id="UpgradeSwallowView" hide="true" width="640" height="960" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" DrawBB="false">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <image id="SwallowViewTitleBg" hide="false" mode="1" width="393" height="35" point="top" relativePoint="top" offsetX="0" offsetY="80" src="png/ui/windows/MythicalAnimalsWindow/showSkillTitleBg.png"/>
+            <label id="SwallowViewTitleTf" hide="false" width="393" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" relativeTo="SwallowViewTitleBg" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="选择吞噬道具" touch="false"/>
+
+            <view id="SwallowListView" hide="false" width="570" height="597" point="center" relativePoint="center" offsetX="0" offsetY="-50" DrawBB="false">
+                <image id="BG" hide="false" mode="1" width="570" height="597" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/showSkillBg.png"/>
+
+                <scrollview id="SwallowList" width="584" height="575" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="5">
+
+                </scrollview>
+           </view>
+
+           <image id="SelectedButtonImage" hide="false" mode="1" width="165" height="67" point="top" relativePoint="bottom" relativeTo="SwallowListView" offsetX="0" offsetY="15" src="png/ui/generalButtons/blue_swallow_on.png"/>
+           <button id="SelectedButton" hide="false" mode="1" width="165" height="67" point="top" relativePoint="bottom" relativeTo="SwallowListView" offsetX="" offsetY="15" onClick="OnSelectedButtonPressed" textImage="png/ui/generalButtons/blue_swallow%s.png" model="click"/>
+           <label id="ShowSkillTitleTf" hide="false" width="165" height="67" point="center" relativePoint="center" offsetX="0" offsetY="0" relativeTo="SelectedButton" align="center" color="ffffffff" fontSize="30" fontName="Default-30" text="选 择" touch="false"/>
+
+           <image id="ExperienceBG" hide="false" mode="1" width="195" height="40" point="top" relativePoint="bottom" offsetX="190" relativeTo="SwallowListView" offsetY="7" src="png/ui/windows/MythicalAnimalsWindow/name_frame.png"/>
+           <label id="ExperienceText" hide="false" width="279" height="43" point="left" relativePoint="left" offsetX="3" offsetY="0" relativeTo="ExperienceBG" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+           <button id="SwallowBackButton" hide="false" mode="1" width="94" height="72" point="topleft" relativeTo="BG" relativePoint="topleft" offsetX="10" offsetY="60" onClick="OnSwallowBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+
+        <!-- select article count -->
+        <view id="SwallowArticleCountView" hide="true" width="640" height="960" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" DrawBB="false">
+            <image id="Bg" hide="false" mode="1" width="640" height="828" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EquipmentWindow/black_bg.png"/>
+            
+            <image id="frameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="260" src="png/ui/generalBackground/message_frame_top.png"/>
+            <image id="frameCenter" hide="false" mode="1" width="640" height="279" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <image id="frameBottom" hide="false" mode="1" width="640" height="22" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            
+            
+            <label id="Info1" hide="false" width="471" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="10" offsetY="45" align="center" fontSize="24" fontName="Default-24" text=""/>
+            
+            <image id="SlideBgC" hide="false" mode="1" width="420" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="-50" offsetY="105" src="png/ui/generalBackground/slide_bg_c.png"/>
+            <image id="SlideBgL" hide="false" mode="1" width="16" height="38" relativeTo="SlideBgC" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+            <image id="SlideBgR" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgC" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>
+            
+            <image id="SlideStripL" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>
+            <image id="SlideStripC" hide="false" mode="1" width="400" height="29" relativeTo="SlideStripL" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_strip_c.png"/>
+            
+            <image id="SlideItem" hide="false" mode="1" width="55" height="67" relativeTo="SlideStripC" point="topleft" relativePoint="topright" offsetX="-20" offsetY="-19" src="png/ui/generalButtons/slide_item.png" />
+            
+            <button id="SlideBtn" width="640" height="76" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="-85" offsetY="-19"  onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideSpeedValueSlider"/>
+            
+            <label id="UseNumTitle" hide="false" width="100" height="38" relativeTo="frameTop" point="top" relativePoint="topleft" offsetX="93" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="拆分数量：" color="FF55C72D" />
+            <label id="UseNum" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="170" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="6666" />
+
+            <label id="UseNumAllTitle" hide="false" width="100" height="38" relativeTo="frameTop" point="top" relativePoint="topleft" offsetX="393" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="总数量：" color="FF55C72D" />
+            <label id="UseNumAll" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="470" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="9999" />
+            
+            <button id="OkButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" onClick="UseStart" textImage="png/ui/generalButtons/ok_btn%s.png" model="click"/>
+            <button id="CancleButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" onClick="UseCancel" textImage="png/ui/generalButtons/cancle_btn%s.png" model="click"/>
+            
+            <label id="OkLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="拆分" touch="false"/>
+            <label id="CancleLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="取消" touch="false"/>
+            
+            <button id="MaxButton" width="93" height="69" relativeTo="SlideBgR" point="left" relativePoint="right" offsetX="20" offsetY="0" onClick="GoToMaxNum" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+            <label id="MaxButtonLabel" hide="false" width="93" height="69" relativeTo="MaxButton" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="最大" touch="false"/>
+        </view>
+
+        <!-- skill Tip -->
+        <view id="SkillTipView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <button id="HideSkillTipButton" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnHideSkillTipButtonPressed" textImage="" model="click"/>
+            <view id="SkillTipView" hide="false" width="316" height="462" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="BG" hide="false" mode="1" width="316" height="462" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/skill_show_frame.png"/>
+                <label id="SkillName" hide="false" width="316" height="38" point="top" relativePoint="top" offsetX="0" offsetY="5" align="center" color="FFDE6B26" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <image id="BGIcon" hide="false" mode="1" width="75" height="75" point="topleft" relativePoint="topleft" offsetX="45" offsetY="65" src="png/item/petSkill/bao_zhi_qi_xi.png"/>
+                <image id="BGFrame" hide="false" mode="1" width="85" height="85" point="topleft" relativePoint="topleft" offsetX="40" offsetY="60" src="png/ui/windows/AllianceFactoryCopy/frame_orange.png"/>
+                
+                <label id="ColorName" hide="false" width="200" height="38" point="top" relativePoint="top" offsetX="75" offsetY="70" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+                <label id="TitleLabel" hide="false" width="316" height="38" point="top" relativePoint="top" offsetX="20" offsetY="170" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="技能效果：" touch="false"/>
+                <RichText id="SkillDetail" hide="false" width="250" height="100" relativeTo="TitleLabel" point="top" relativePoint="bottom" offsetX="-10" offsetY="20" center="false" needClip="true"/>
+            </view>
+        </view>
+
+        <view id="PetSkinView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <view id="SkillListView" hide="false" width="537" height="735" point="center" relativePoint="center" offsetX="0" offsetY="-50" DrawBB="false">
+                <image id="BG" hide="false" mode="1" width="537" height="735" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/MythicalAnimalsWindow/animal_bg.png"/>
+
+                <image id="BG" hide="false" mode="1" width="393" height="35" point="top" relativePoint="top" offsetX="0" offsetY="7" src="png/ui/windows/MythicalAnimalsWindow/showSkillTitleBg.png"/>
+                <label id="TitleLabel1" hide="false" width="393" height="35" point="top" relativePoint="top" offsetX="0"  offsetY="7" align="center" color="FFFFF43C" fontSize="24" fontName="Default-24" text="皮肤置换" touch="false"/>
+
+                <view id="SkinPageView" hide="false" width="500" height="643" point="center" relativePoint="center" offsetX="0" offsetY="5" needClip="true" DrawBB="false">
+                </view>
+
+                <label id="TitleLabel2" hide="false" width="393" height="20" point="bottom" relativePoint="bottom" offsetX="0"  offsetY="-15" align="center" color="FF58f37c" fontSize="22" fontName="Default-22" text="提示:神兽皮肤可通过帮派副本获得。" touch="false"/>
+            </view>
+            <view id="DownButtonView" hide="false" width="46" height="45" point="right" relativePoint="right" offsetX="-23" offsetY="-20" relativeTo="Bg2" DrawBB="false">
+                <image id="1" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png" />
+                <image id="2" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png" />
+                <image id="3" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png" />
+                <button id="ScoreToDown" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0"  onClick="OnScoreToDownButtonPressed" textImage="" model="click"/>
+            </view>
+            <view id="UpButtonView" hide="false" width="46" height="45" point="left" relativePoint="left" offsetX="23" offsetY="-20" relativeTo="Bg2" DrawBB="false">
+                <image id="1" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png" />
+                <image id="2" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png" />
+                <image id="3" hide="false" mode="1" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png" />
+                <button id="ScoreToUp" width="46" height="45"  point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnScoreToUpButtonPressed" textImage="" model="click"/>
+            </view>
+
+            <button id="CloseButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="SkillListView" offsetX="29" offsetY="-27" onClick="OnHidePetSkinViewButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+        </view>
+
+        <view id="ResultView" hide="true" width="640" height="960" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="BG" mode="1" width="513" height="428" src="png/ui/windows/SwallowHeroWindow/01_0001_Group-5.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+            <image id="Title" mode="1" width="158" height="82" src="png/ui/windows/SwallowHeroWindow/success.png" point="center" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="-10"/>
+
+
+            <image id="HeroIconBG" mode="1" width="100" height="100" src="png/ui/frames/orange_bg.png" point="top" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="52"/>
+            <image id="HeroIcon" mode="1" width="97" height="97" src="" point="center" relativePoint="center" relativeTo="HeroIconBG" offsetX="0" offsetY="0"/>
+            <image id="HeroFrameIcon" mode="1" width="105" height="105" src="png/ui/frames/orange_frame.png" point="top" relativePoint="top"  relativeTo="BG" offsetX="0" offsetY="50"/>
+            <label id="NameLabel" width="105" height="20" point="top" relativePoint="bottom" relativeTo="HeroFrameIcon" offsetX="0" offsetY="12" align="center" fontName="Default-20" text="神兽名字" fontSize="20" color="FFF7EBD8"/>
+            
+
+            <label id="LVLabel" width="70" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="145" offsetY="210" align="left" fontName="Default-22" text="Lv 400" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow0" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="LVLabel" offsetX="30" offsetY="0"/>
+            <label id="NextLVLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow0" offsetX="30" offsetY="0" align="left" fontName="Default-22" text="Lv 500" fontSize="22" color="FFF7EBD8"/>
+            
+            <label id="HPTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="30" offsetY="242" align="left" fontName="Default-22" text="血        量" fontSize="22" color="FFDE6B26"/>
+            <label id="HPLabel" width="70" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="145" offsetY="242" align="left" fontName="Default-22" text="99999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow1" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="HPLabel" offsetX="30" offsetY="0"/>
+            <label id="NextHPLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow1" offsetX="30" offsetY="0" align="left" fontName="Default-22" text="999999" fontSize="22" color="FFF7EBD8"/>
+            <label id="HPGrowLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextHPLabel" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="(+9999)" fontSize="22" color="FF55C72D"/>
+            
+            <label id="AttackTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="30" offsetY="274" align="left" fontName="Default-22" text="回        复" fontSize="22" color="FFDE6B26"/>
+            <label id="AttackLabel" width="70" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="145" offsetY="274" align="left" fontName="Default-22" text="99999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow2" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="AttackLabel" offsetX="30" offsetY="0"/>
+            <label id="NextAttackLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow2" offsetX="30" offsetY="0" align="left" fontName="Default-22" text="999999" fontSize="22" color="FFF7EBD8"/>
+            <label id="AttackGrowLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextAttackLabel" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="(+9999)" fontSize="22" color="FF55C72D"/>
+            
+            <label id="DefTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="30" offsetY="306" align="left" fontName="Default-22" text="绝对伤害" fontSize="22" color="FFDE6B26"/>
+            <label id="DefLabel" width="70" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="145" offsetY="306" align="left" fontName="Default-22" text="99999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow3" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="DefLabel" offsetX="30" offsetY="0"/>
+            <label id="NextDefLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow3" offsetX="30" offsetY="0" align="left" fontName="Default-22" text="999999" fontSize="22" color="FFF7EBD8"/>
+            <label id="DefGrowLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextDefLabel" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="(+9999)" fontSize="22" color="FF55C72D"/>
+            
+            <label id="RecoverTitle" width="20" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="30" offsetY="338" align="left" fontName="Default-22" text="伤害减免" fontSize="22" color="FFDE6B26"/>
+            <label id="RecoverLabel" width="70" height="22" point="topleft" relativePoint="topleft" relativeTo="BG" offsetX="145" offsetY="338" align="left" fontName="Default-22" text="99999" fontSize="22" color="FFF7EBD8"/>
+            <image id="Arrow4" mode="1" width="30" height="20" src="png/ui/windows/EquipmentWindow/green_right_arrow.png" point="topleft" relativePoint="topright" relativeTo="RecoverLabel" offsetX="30" offsetY="0"/>
+            <label id="NextRecoverLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="Arrow4" offsetX="30" offsetY="0" align="left" fontName="Default-22" text="999999" fontSize="22" color="FFF7EBD8"/>
+            <label id="RecoverGrowLabel" width="80" height="22" point="topleft" relativePoint="topright" relativeTo="NextRecoverLabel" offsetX="10" offsetY="0" align="left" fontName="Default-22" text="(+9999)" fontSize="22" color="FF55C72D"/>
+            
+            <label id="ResultLabel" width="200" height="22" point="center" relativePoint="top" relativeTo="BG" offsetX="0" offsetY="392" align="center" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+            
+            <button id="OKBtn" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnConfirmResult" backImage="" model="click"/>
+        </view>
+    </view>
+</ui>
+
+
+
+
+
+
+
+
+
+
+
+

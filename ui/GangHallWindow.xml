@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="GangHallWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/GangHallWindow.lua;ui/Json.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+
+        <image id="TitleBg" hide="false" mode="1" width="640" height="53" src="png/ui/windows/GangHallWindow/gang_title_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="5"/>
+        <label id="TitleLabel" hide="false" width="160" height="53" relativeTo="TitleBg" point="center" relativePoint="center" offsetX="13" offsetY="1" align="center" fontName="Default-24" text="您还没有帮派" fontSize="24"/>
+  
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="76" >
+            <image id="HallBg" hide="false" mode="1" width="619" height="672" src="png/ui/windows/GangHallWindow/hall_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="56"/>
+
+            <image id="TopBtnBg1" hide="false" mode="1" width="139" height="56" src="png/ui/windows/GangHallWindow/top_btn_bg.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="4"/>
+            <image id="TopBtnOnImg1" hide="false" mode="1" width="142" height="70" src="png/ui/windows/GangHallWindow/top_btn.png" relativeTo="TopBtnBg1" point="top" relativePoint="top" offsetX="0" offsetY="-2"/>
+            <label id="TopBtnLabel1" hide="false" width="139" height="56" relativeTo="TopBtnBg1" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="加入帮派" fontSize="22" color="FFF7EBD8"/>
+            <button id="1" width="139" height="72" relativeTo="TopBtnBg1" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnTopBtnClick" textImage="" model="down"/>
+
+
+            <image id="TopBtnBg2" hide="false" mode="1" width="139" height="56" src="png/ui/windows/GangHallWindow/top_btn_bg.png" relativeTo="TopBtnBg1" point="left" relativePoint="right" offsetX="-2" offsetY="0"/>
+            <image id="TopBtnOnImg2" hide="true" mode="1" width="142" height="70" src="png/ui/windows/GangHallWindow/top_btn.png" relativeTo="TopBtnBg2" point="top" relativePoint="top" offsetX="0" offsetY="-2"/>
+            <label id="TopBtnLabel2" hide="false" width="139" height="56" relativeTo="TopBtnBg2" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="搜索帮派" fontSize="22" color="FFF7EBD8"/>
+            <button id="2" width="139" height="72" relativeTo="TopBtnBg2" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnTopBtnClick" textImage="" model="down"/>
+
+
+            <image id="TopBtnBg3" hide="false" mode="1" width="139" height="56" src="png/ui/windows/GangHallWindow/top_btn_bg.png" relativeTo="TopBtnBg2" point="left" relativePoint="right" offsetX="-2" offsetY="0"/>
+            <image id="TopBtnOnImg3" hide="true" mode="1" width="142" height="70" src="png/ui/windows/GangHallWindow/top_btn.png" relativeTo="TopBtnBg3" point="top" relativePoint="top" offsetX="0" offsetY="-2"/>
+            <label id="TopBtnLabel3" hide="false" width="139" height="56" relativeTo="TopBtnBg3" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="创建帮派" fontSize="22" color="FFF7EBD8"/>
+            <button id="3" width="139" height="72" relativeTo="TopBtnBg3" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnTopBtnClick" textImage="" model="down"/>
+
+
+
+            <!-- 加入帮派 -->
+            <view id="JoinGangView" hide="true" width="619" height="672" relativeTo="HallBg" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" >
+
+            </view>
+
+            <!-- 搜索帮派 -->
+            <view id="SearchGangView" hide="true" width="619" height="672" relativeTo="HallBg" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" >
+                <image id="SearchGangBg" hide="false" mode="1" width="332" height="52" src="png/ui/windows/GangHallWindow/create_gang_bg.png" relativeTo="CreateGangView" point="topleft" relativePoint="topleft" offsetX="71" offsetY="90"/>
+                <Editor id="SearchGangEditor" width="322" height="60" relativeTo="SearchGangBg" point="center" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnCreateNameEditor1Show" willHide="OnCreateNameEditor1Hide" ondone="OnCreateNameEditor1Done" maxLength="20" done="true"></Editor>
+
+                <button id="SearchGangBtn" width="136" height="47" relativeTo="SearchGangBg" point="left" relativePoint="right" offsetX="15" offsetY="0" onClick="OnSearchGangBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                <label id="SearchGangLabel" hide="false" width="139" height="47" relativeTo="SearchGangBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="搜  索" fontSize="24" color="FFF7EBD8"/>
+            </view>
+
+
+            <!-- 创建帮派 -->
+            <view id="CreateGangView" hide="true" width="619" height="672" relativeTo="HallBg" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" >
+                <image id="CreateNameBg" hide="false" mode="1" width="332" height="52" src="png/ui/windows/GangHallWindow/create_gang_bg.png" relativeTo="CreateGangView" point="top" relativePoint="top" offsetX="60" offsetY="70"/>
+                <Editor id="CreateNameEditor" width="322" height="60" relativeTo="CreateNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnCreateNameEditor1Show" willHide="OnCreateNameEditor1Hide" ondone="OnCreateNameEditor1Done" maxLength="20" done="true"></Editor>
+                <label id="GangNameLabel" hide="false" width="139" height="56" relativeTo="CreateNameBg" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="帮派名称 :" fontSize="24" color="FFF7EBD8"/>
+                <image id="Line1" hide="false" mode="1" width="592" height="5" src="png/ui/windows/GangHallWindow/line.png" relativeTo="CreateGangView" point="top" relativePoint="top" offsetX="0" offsetY="145"/>
+
+                <image id="GangIconBg" hide="false" mode="1" width="82" height="82" src="png/ui/windows/GangHallWindow/gang_icon_bg.png" relativeTo="CreateNameBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="90"/>
+                <label id="GangIconLabel" hide="false" width="139" height="56" relativeTo="GangIconBg" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="帮派标志 :" fontSize="24" color="FFF7EBD8"/>
+                <button id="ChangeIconBtn" width="136" height="47" relativeTo="GangIconBg" point="left" relativePoint="left" offsetX="196" offsetY="0" onClick="OnChangeIconBtnClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                <label id="ChangeIconBtnLabel" hide="false" width="139" height="47" relativeTo="ChangeIconBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="修  改" fontSize="24" color="FFF7EBD8"/>
+
+                <label id="JoinConditionLabel" hide="false" width="139" height="56" relativeTo="GangIconBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="120" align="left" fontName="Default-24" text="所有人可加入" fontSize="24" color="FFFFFFFF"/>
+                <label id="JoinConditionTitle" hide="false" width="139" height="56" relativeTo="JoinConditionLabel" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="入帮条件 :" fontSize="24" color="FFF7EBD8"/>
+                <button id="ChangeConditionBtn" width="136" height="47" relativeTo="JoinConditionLabel" point="left" relativePoint="left" offsetX="196" offsetY="0" onClick="OnChangeConditionClick" textImage="png/ui/generalButtons/gang_small_btn%s.png" model="click"/>
+                <label id="ChangeConditionBtnLabel" hide="false" width="139" height="47" relativeTo="ChangeConditionBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="修  改" fontSize="24" color="FFF7EBD8"/>
+                <image id="Line2" hide="false" mode="1" width="592" height="5" src="png/ui/windows/GangHallWindow/line.png" relativeTo="Line1" point="top" relativePoint="top" offsetX="0" offsetY="213"/>
+
+                <image id="YuanBaoIcon" hide="false" mode="1" width="40" height="40" src="png/item/resource/Yuan_bao_01.png" relativeTo="JoinConditionLabel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="100"/>
+                <label id="CreateCostTitle" hide="false" width="139" height="56" relativeTo="YuanBaoIcon" point="right" relativePoint="left" offsetX="-15" offsetY="0" align="right" fontName="Default-24" text="创建费用 :" fontSize="24" color="FFF7EBD8"/>
+                <label id="CreateCostLabel" hide="false" width="139" height="56" relativeTo="YuanBaoIcon" point="left" relativePoint="right" offsetX="15" offsetY="0" align="left" fontName="Default-24" text="300" fontSize="24" color="FFFFFFFF"/>
+
+                <button id="CreateGangBtn" width="295" height="70" relativeTo="Line2" point="top" relativePoint="top" offsetX="0" offsetY="150" onClick="OnCreateGangBtnClick" textImage="png/ui/generalButtons/light_green_big_btn%s.png" model="click"/>
+                <label id="CreateGangLabel" hide="false" width="295" height="70" relativeTo="CreateGangBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="创建帮派" fontSize="30" color="FFFFFFFF"/>
+
+            </view>
+
+  
+        </view>
+        
+        <view id="LeftPart" hide="false" width="94" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="61">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+    </view>
+</ui>

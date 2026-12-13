@@ -1,0 +1,1 @@
+Mo Mo-Game.cmd. Ban nay chi la snapshot local cua game, khong kem giao dien quan tri, backup hoac bo cai. Can xuat lai sau khi Admin thay doi. Khong phai server authoritative; Firebase Rules van phai bao ve du lieu.

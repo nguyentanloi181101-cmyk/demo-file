@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="PVEBattleRankWindow">
+    <script include="ui/Json.lua;ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/PVEBattleRankWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate">
+		<image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+		<image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+		<view id="TopRightPanel" hide="false" width="640" height="817" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+            <scrollview id="ListContainer" width="600" height="710" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topleft" relativeTo="TopRightPanel" point="topleft" offsetX="20" offsetY="100">
+            </scrollview>
+            <view id="GoToRuleWindowButtonView" hide="false" width="93" height="69" relativeTo="TopRightPanel" point="topleft" relativePoint="topleft" offsetX="540" offsetY="23">
+                <button id="GoToRuleWindowButton" width="93" height="69" point="topleft" relativePoint="topleft" relativeTo="GoToPVEBattleRankButtonView" offsetX="0" offsetY="0" onClick="OnGoToRuleWindowButtonPressed" textImage="png/ui/generalButtons/green_small_btn%s.png" model="down"/>
+                <label id="GoToPVEBattleRankButtonText" hide="false" width="93" height="30" point="center" relativePoint="center" relativeTo="GoToRuleWindowButton" offsetX="0" offsetY="0" fontSize="24" fontName="Default-24" align="center" text="规则" touch="false" />
+            </view>
+		</view>
+        
+		<view id="TopLeftPanel" hide="false" width="300" height="90" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+			<button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+			<label id="Title" hide="false" width="180" height="72" relativeTo="BackButton" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" align="left" fontSize="30" fontName="Default-30" text="名将楼排名"/>
+		</view>
+        
+    </view>
+</ui>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HuaShanLunJianBattleWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/CtrlUtilities.lua;ui/Events.lua;ui/ActionParser.lua;ui/Json.lua;ui/HuaShanLunJianBattleWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false"  width="640" height="960" point="CENTER" needClip="true" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate">
+        <image id="Background" hide="false" mode="1" width="640" height="2434" src="png/ui/windows/HuaShanLunJianBattleWindow/background.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+        
+        <view id="MountainViewContainer" hide="false" width="640" height="4000" point="topleft" needClip="false" relativePoint="topleft"  offsetX="0" offsetY="0">
+            <!--<button id="SlideViewButton" hide="false" width="640" height="960" point="topleft" relativePoint="topleft"  onSlideY="OnSlideScreen" offsetX="0" offsetY="3040"/>-->
+        </view>
+        <button id="SlideViewButton" hide="false" width="640" height="960" point="topleft" relativePoint="topleft"  onSlideY="OnSlideScreen" offsetX="0" offsetY="0"/>
+        
+        <!--返回、规则、编辑队伍按钮 start-->
+        <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="5" offsetY="10" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+        <button id="ButtonRule" width="86" height="89" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="5" offsetY="160" onClick="OnRuleButtonPressed" backImage="png/ui/windows/HuaShanLunJianBattleWindow/button_rule.png" model="down"/>
+        <button id="ButtonEditTeam" width="92" height="88" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="5" offsetY="300" onClick="OnEditTeamButtonPressed" backImage="png/ui/windows/HuaShanLunJianBattleWindow/button_edit_team.png" model="down"/>
+        <view id="lunjiansaodangview" width="92" height="88" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="5" offsetY="440">
+            <button id="SaodangButton" width="92" height="88" point="topleft" relativePoint="topleft" relativeTo="lunjiansaodangview" offsetX="0" offsetY="0" onClick="HuaShanSaoDang" textImage="png/ui/windows/SelectBattleWindow/btn_hero_saodang%s.png" model="down"/>
+        </view>
+        <!--返回、规则、编辑队伍按钮 end-->
+        <group id="BGMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+        <!--挑战面板 start-->
+        <view id="DefenderPanelView" hide="true" width="640" height="960" point="topleft" needClip="true" relativePoint="topleft"  offsetX="0" offsetY="0">
+            <image id="Background" hide="false" mode="1" width="560" height="582" src="png/ui/windows/HuaShanLunJianBattleWindow/panel_background.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <label id="FloorTf" hide="false" width="40" height="30" relativeTo="Background" point="topleft" relativePoint="topleft" offsetX="375" offsetY="50" align="center" fontName="Default-30" fontSize="30" text=""/>
+            <label id="GuardLevel" hide="false" width="35" height="25" relativeTo="Background" point="topleft" relativePoint="topleft" offsetX="190" offsetY="115" align="center" fontName="Default-24" fontSize="24" text=""/>
+            <label id="GuardName" hide="false" width="190" height="25" relativeTo="GuardLevel" point="topleft" relativePoint="topleft" offsetX="55" offsetY="0" align="left" fontName="Default-24" fontSize="24" text=""/>
+            <view id="GuardTeamContainer" hide="false" width="530" height="105" point="top" needClip="true" relativeTo="Background" relativePoint="top"  offsetX="0" offsetY="165"/>
+            <image id="IconSuccess" hide="true" mode="1" width="205" height="62" src="png/ui/windows/HuaShanLunJianBattleWindow/word_tiaozhanchenggong.png" point="center" relativeTo="GuardTeamContainer" relativePoint="center" offsetX="0" offsetY="0" />
+            <view id="RewardContainer" hide="false" width="505" height="134" point="top" needClip="true" relativeTo="Background" relativePoint="top"  offsetX="0" offsetY="365"/>
+                
+            <button id="GetRewardButton" hide="false" width="295" height="69" point="bottom" relativePoint="bottom" relativeTo="Background" offsetX="0" offsetY="-15" onClick="OnGetRewardButtonPressed" textImage="png/ui/generalButtons/green_max_long_btn%s.png" model="down"/>
+            <label id="GetRewardButtonContent" hide="false" width="295" height="25" relativeTo="GetRewardButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="领取奖励" touch="false" />
+            
+            <view id="StartBattleButtonContaienr" hide="false" width="295" height="69" point="bottom" needClip="true" relativeTo="Background" relativePoint="bottom"  offsetX="0" offsetY="-15">
+                <button id="StartBattleButton" width="295" height="69" point="bottom" relativePoint="bottom" relativeTo="StartBattleButtonContaienr" offsetX="0" offsetY="0" onClick="OnStartBattleButtonPressed" textImage="png/ui/generalButtons/red_button_long%s.png" model="down"/>
+            </view>
+            <label id="StartBattleBtnContent" hide="false" width="295" height="25" relativeTo="StartBattleButtonContaienr" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="我要挑战" touch="false"/> 
+            <button id="ClostDefenderPanelButton" hide="false" mode="1" width="58"  height="55" point="topright" relativePoint="topright" relativeTo="Background" offsetX="0" offsetY="25" onClick="OnClosePanelButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+        </view>
+        <!--挑战面板 end-->
+        
+        <!--规则面板 start-->
+        <view id="RulePanelView" hide="true" width="524" height="558" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+            <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="华山论剑" color="FFF7EBD8" touch="false" />
+            <RichText id="RuleRichText" hide="false" width="450" height="450" point="top" relativePoint="top" offsetX="0" offsetY="75" center="false"/>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="OnClostRulePanelButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+        <!--规则面板 end-->
+    </view>
+ 
+</ui>
+    

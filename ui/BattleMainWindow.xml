@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="BattleMainWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/BattleSceneData.lua;ui/Json.lua;ui/BattleMainWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true" offsetX="0" offsetY="0">
+        <!--<image id="Background" hide="false" mode="1" width="640" height="960" src="png/ui/background/main_battle_background_1.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        <view id="ChapterContainer" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0">
+            
+        </view>
+        <view id="MapName" hide="false" width="640" height="41" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="903">
+            <image id="Bg" hide="false" mode="1" width="640" height="41"  relativeTo="MapName" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/label_base_full_width.png"/>
+            <label id="MapNameLabel" hide="false" width="640" height="41" relativeTo="MapName" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Helvetica-Bold" fontSize="30" text="第一章"/>
+        </view>-->
+        <view id="MapViewContainer" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true" offsetX="0" offsetY="0"/>
+        <button id="BackButton" width="128" height="80" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="20" offsetY="20" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+        
+        <!--<label id="TaskAttackCountLeftTf" hide="false" width="30" height="30" relativeTo="TaskAttackCountLeftBG" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" align="center" fontName="Default-20" text="0"/>-->
+        
+        <button id="GoToWeeklyBattleWindowButton" hide="false" mode="1" width="76" height="76" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="520" offsetY="15" onClick="OnGoToWeeklyActivityBattlWindowPressed" backImage="png/ui/windows/EliteBattleWindow/go_to_weekly_activity_battle_window_btn_new.png" model="down" />
+        <!--<label id="GoToWeeklyBattleTf" hide="false" width="160" height="30" relativeTo="GoToWeeklyBattleWindowButton" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" align="center" touch="false" fontName="Default-20" text="每周活动"/>-->
+        <view id="WeeklyTaskAttackCountLeftBG" hide="false" width="30" height="30" point="topleft" relativePoint="topleft" offsetX="50" relativeTo="GoToWeeklyBattleWindowButton" offsetY="5" />
+        <!--<label id="WeeklyTaskAttackCountLeftTf" hide="false" width="30" height="30" relativeTo="WeeklyTaskAttackCountLeftBG" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" align="center" fontName="Default-20" text="0"/>-->
+        
+        <view id="ScrollUpButton" hide="false" width="46" height="45" point="topleft" relativeTo="MainWindow" relativePoint="topleft" offsetX="50" offsetY="900">
+            <image id="UpButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+            <image id="UpButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+            <image id="UpButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+        </view>
+        <view id="ScrollDownButton" hide="false" width="46" height="45" point="topleft" relativeTo="MainWindow" relativePoint="topleft" offsetX="544" offsetY="900">
+            <image id="DownButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+            <image id="DownButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+            <image id="DownButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+        </view>
+        <view id="ParticleContainer" hide="true" width="300" height="300" point="topleft" relativeTo="MainWindow" relativePoint="topleft" offsetX="0" offsetY="0" touch="false"/>
+        <view id="ChapterCompleteReward" hide="true" width="640" height="960" point="center" relativeTo="MainWindow" relativePoint="center" offsetX="0" offsetY="0">
+            <group id="BG" hide="false" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="aa000000" lineColor="ff000000" roundRect="false" />
+            <button id="BackgourndButton" hide="false" mode="1" width="640" height="960" point="center" relativePoint="center" relativeTo="ChapterCompleteReward" offsetX="0" offsetY="0" onClick="CloseRewardPanel" model="down" />
+
+            <image id="Background1" hide="false" mode="1" width="499" height="57" point="center" relativePoint="center" offsetX="0" offsetY="-185" src="png/ui/generalBackground/chapter_complete_reward_panel_background_top.png"/>
+            <image id="Background2" hide="false" mode="1" width="499" height="365" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/chapter_complete_reward_panel_background_mid.png"/>
+            <image id="Background3" hide="false" mode="1" width="499" height="18" point="center" relativePoint="center" offsetX="0" offsetY="190" src="png/ui/generalBackground/chapter_complete_reward_panel_background_bottom.png"/>
+            <image id="Background4" hide="false" mode="1" width="485" height="43" point="center" relativePoint="center" offsetX="0" offsetY="-165" src="png/ui/generalBackground/chapter_complete_reward_Show_bg.png"/>
+
+            <label id="ChapterName" hide="false"  width="409" height="30" relativeTo="Background4" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="关卡奖励"/>
+
+            <RichText id="CompleteRewardTitle" hide="false" width="50" height="50" relativeTo="Background2" point="topleft" relativePoint="topleft" offsetX="28" offsetY="90" center="false" needClip="true"/>
+            <!--<label id="CompleteRewardTitleTop" width="150" height="20" relativeTo="Background2" point="topleft" relativePoint="topleft" offsetX="28" offsetY="90" align="left" fontName="Default-20" fontSize="20" text="通关"/>
+            <label id="CompleteRewardTitleBottom" width="150" height="20" relativeTo="Background2" point="topleft" relativePoint="topleft" offsetX="28" offsetY="110" align="left" fontName="Default-20" fontSize="20" text="奖励"/>-->
+            <view id="CompleteRewardsContainer" hide="false" width="260" height="80" point="topleft" relativeTo="Background2" relativePoint="topleft" offsetX="90" offsetY="65">
+                
+            </view>
+            <image id="Achieve1" hide="false" mode="1" width="89" height="84" relativeTo="Background2" point="topright" relativePoint="topright" offsetX="-40" offsetY="65" src="png/ui/windows/BattleMainWindow/chapter_complete_reward_achieve.png"/>
+            <!-- 
+            <view id="GetCompleteRewardButtonContainer" hide="false" width="93" height="69" point="topleft" relativeTo="CompleteRewardsContainer" relativePoint="topleft" offsetX="270" offsetY="3">
+                <button id="GetCompleteRewardButton" hide="false" mode="1" width="93" height="69" point="topleft" relativePoint="topleft" relativeTo="GetCompleteRewardButtonContainer" offsetX="0" offsetY="0" onClick="OnGetCompleteRewardButtonPressed" textImage="png/ui/generalButtons/green_small_btn%s.png" model="down" />
+                <label id="GetCompleteRewardButtonDes" hide="false" width="90" height="20" relativeTo="GetCompleteRewardButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-20" touch="false" fontSize="20" text="领取C"/>   
+            </view>
+            -->
+            <RichText id="AllStarRewardTitle" hide="false" width="50" height="50" relativeTo="Background2" point="topleft" relativePoint="topleft" offsetX="28" offsetY="200" center="false" needClip="true"/>
+            <!--<label id="AllStarRewardTitleTop" hide="false" width="150" height="20" relativeTo="Background2" point="topleft" relativePoint="topleft" offsetX="28" offsetY="200" align="left" fontName="Default-20" fontSize="20" text="满星"/>
+            <label id="AllStarRewardTitleBottom" hide="false" width="150" height="20" relativeTo="Background2" point="topleft" relativePoint="topleft" offsetX="28" offsetY="220" align="left" fontName="Default-20" fontSize="20" text="奖励"/>-->
+            <view id="AllStarRewardsContainer" hide="false" width="260" height="80" point="topleft" relativeTo="Background2" relativePoint="topleft" offsetX="90" offsetY="175">
+
+            </view>
+            <image id="Achieve2" hide="false" mode="1" width="89" height="84" relativeTo="Background2" point="topright" relativePoint="topright" offsetX="-40" offsetY="175" src="png/ui/windows/BattleMainWindow/chapter_complete_reward_achieved.png"/>
+            <!-- 
+            <view id="GetAllStarRewardButtonContainer" hide="false" width="93" height="69" point="topleft" relativeTo="AllStarRewardsContainer" relativePoint="topleft" offsetX="270" offsetY="3">
+                <button id="GetAllStarRewardButton" hide="false" mode="1" width="93" height="69" point="topleft" relativePoint="topleft" relativeTo="GetAllStarRewardButtonContainer" offsetX="0" offsetY="0" onClick="OnGetAllStarRewardButtonPressed" textImage="png/ui/generalButtons/green_small_btn%s.png" model="down" />
+                <label id="GetAllStarRewardButtonDes" hide="false" width="90" height="20" relativeTo="GetAllStarRewardButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-20" touch="false" fontSize="20" text="领取A"/>  
+            </view>
+            -->
+            <!--
+            <label id="CompleteRewardRules" width="380" height="20" relativeTo="Background" point="topleft" relativePoint="topleft" offsetX="27" offsetY="293" align="left" fontName="Default-18" fontSize="18" text="0"/>-->
+            <!--<RichText id="CompleteRewardRules" hide="false" width="370" height="50" relativeTo="Background" point="topleft" relativePoint="topleft" offsetX="27" offsetY="320" center="false" needClip="true"/>
+            -->
+            <!-- 
+            <button id="ClostButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="Background" offsetX="0" offsetY="0" onClick="CloseRewardPanel" textImage="png/ui/generalButtons/close_btn%s.png" model="down" /> 
+            -->
+            <button id="GetAllRewardBtn" hide="false" mode="1" width="295" height="69" point="bottom" relativePoint="bottom" relativeTo="Background2" offsetX="0" offsetY="-15" onClick="OnGetRewardOrCloseButtonPressed" textImage="png/ui/generalButtons/light_green_big_btn%s.png" model="click" />
+            <label id="GetAllRewardText" hide="false" width="90" height="20" relativeTo="GetAllRewardBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" touch="false" fontSize="30" text="确定"/> 
+        </view>
+    </view>
+</ui>

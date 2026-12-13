@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="EndBattleWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/EndBattleWindow.lua;ui/Json.lua;">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="PanelBg" hide="false" mode="1" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/bg.png"/>
+        
+        <view id="RewardView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+            <!-- 结算顶部 普通pve -->
+            <view id="NormalTopView" hide="false" width="640" height="960" point="top" relativePoint="top" offsetY="0" needClip="true">
+                <!-- 通关奖励 标题 -->
+                <image id="Title1" hide="false" mode="1" width="147" height="44" src="png/ui/windows/EndBattleWindow/title_1.png" point="top" relativePoint="top" offsetX="0" offsetY="15"/>
+                <!-- 章节名称 -->
+                <label id="Info1" hide="true" width="150" height="42" relativeTo="MainWindow" point="center" relativePoint="top" offsetX="0" offsetY="190" align="center" fontSize="24" Bold="true" fontName="Default-24" text=""/>
+                <!-- 回目名称 -->
+                <label id="Info2" hide="true" width="300" height="42" relativeTo="MainWindow" point="center" relativePoint="top" offsetX="0" offsetY="223" align="center" fontSize="24" Bold="true" fontName="Default-24" text=""/>
+                <!-- 三个空星星背景 -->
+                <image id="StarBg" hide="false" mode="1" width="375" height="125" src="png/ui/windows/EndBattleWindow/star_background.png" point="center" relativePoint="top" offsetX="0" offsetY="121"/>
+                <!-- 第一个实星星 -->
+                <image id="Star1" hide="false" mode="1" width="105" height="105" src="png/ui/windows/EndBattleWindow/star.png" point="center" relativePoint="top" offsetX="-124" offsetY="124"/>
+                <!-- 第二个实星星 -->
+                <image id="Star2" hide="false" mode="1" width="105" height="105" src="png/ui/windows/EndBattleWindow/star.png" point="center" relativePoint="top" offsetX="0" offsetY="124"/>
+                <!-- 第三个实星星 -->
+                <image id="Star3" hide="false" mode="1" width="105" height="105" src="png/ui/windows/EndBattleWindow/star.png" point="center" relativePoint="top" offsetX="124" offsetY="124"/>
+                
+                <!-- 经验背景 -->
+                <image id="ExpBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="152" offsetY="-252"/>
+                <!-- 经验条 -->
+                <image id="ExpStrip" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/exp_bar.png" relativeTo="ExpBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <!-- 经验图标 -->
+                <image id="ExpIcon" hide="false" mode="1" width="39" height="30" src="png/ui/windows/EndBattleWindow/exp_icon.png" point="left" relativePoint="left" offsetX="152" offsetY="-273"/>
+                <!-- 经验 label -->
+                <label id="ExpNum" hide="false" width="150" height="42" relativeTo="ExpIcon" point="left" relativePoint="right" offsetX="10" offsetY="0" align="left" fontSize="24" Bold="true" fontName="Default-24" text="1984"/>
+                <!-- ‘距离下一级’ label -->
+                <label id="ExpNextInfo" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="268" offsetY="-273" align="right" fontSize="18" Bold="true" fontName="Default-18" text=""/>
+                <!-- 距离下一级所需经验 -->
+                <label id="ExpNextNum" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="338" offsetY="-273" align="right" fontSize="18" Bold="true" fontName="Default-18" text="22184"/>
+                <!-- 银币图标 -->
+                <image id="CoinIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yin_bi_01_small.png" point="left" relativePoint="left" offsetX="148" offsetY="-222"/>
+                <!-- 获得银币 标题 -->
+                <label id="CoinInfo" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="195" offsetY="-220" align="left" fontSize="24" Bold="true" fontName="Default-24" text=""/>
+                <!-- 获得银币数量 -->
+                <label id="CoinNum" hide="false" width="150" height="42" relativeTo="MainMainWindowView" point="left" relativePoint="left" offsetX="340" offsetY="-220" align="right" fontSize="24" Bold="true" fontName="Default-24" text="89926"/>
+                <!-- 获得粮食图标 -->
+                <image id="SoulIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Liang_shi_01_small.png" point="left" relativePoint="left" offsetX="148" offsetY="-182"/>
+                <!-- 获得粮食 标题 -->
+                <label id="SoulInfo" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="195" offsetY="-180" align="left" fontSize="24" Bold="true" fontName="Default-24" text=""/>
+                <!-- 获得粮食 数量 -->
+                <label id="SoulNum" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="340" offsetY="-180" align="right" fontSize="24" Bold="true" fontName="Default-24" text="100533"/>
+                <!-- 获得武魂 -->
+                <view id="HeroSoulView" hide="false" width="640" height="42" point="left" relativePoint="left" offsetX="0" offsetY="-140" >
+                    <!-- 获得武魂图标 -->
+                    <image id="HeroSoulIcon" hide="false" mode="1" width="36" height="36" src="png/item/resource/Wu_hun_01.png" point="left" relativePoint="left" offsetX="148" offsetY="-2"/>
+                    <!-- 获得武魂 标题 -->
+                    <label id="HeroSoulInfo" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="195" offsetY="0" align="left" fontSize="24" Bold="true" fontName="Default-24" text=""/>
+                    <!-- 获得武魂 数量 -->
+                    <label id="HeroSoulNum" hide="false" width="150" height="42" relativeTo="MainWindow" point="left" relativePoint="left" offsetX="340" offsetY="0" align="right" fontSize="24" Bold="true" fontName="Default-24" text="0"/>
+                </view>
+            </view>
+            
+            <!-- 结算顶部 特殊pve （如元素神坛） -->
+            <view id="ActivityTopView" hide="false" width="640" height="400" point="top" relativePoint="top" offsetY="0" needClip="true">
+                <!-- 通关奖励 标题 -->
+                <image id="Title1" hide="false" mode="1" width="147" height="44" src="png/ui/windows/EndBattleWindow/activity_title.png" point="top" relativePoint="top" offsetX="0" offsetY="15"/>
+                <!-- 成功挑战 图标 -->
+                <image id="TongGuanIcon" hide="false" mode="1" width="40" height="40" src="png/ui/icons/check_mark.png" point="top" relativePoint="top" offsetX="-180" offsetY="100"/>
+                <!-- 成功挑战 标题1 -->
+                <label id="TongGuanInfo" hide="false" width="150" height="42" relativeTo="TongGuanIcon" point="left" relativePoint="right" offsetX="15" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text=""/>
+                <!-- 成功挑战  关数 -->
+                <label id="TongGuanValueLabel" hide="false" width="150" height="42" relativeTo="TongGuanIcon" point="left" relativePoint="right" offsetX="235" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text="000"/>
+                <!-- 成功挑战 标题2 -->
+                <label id="TongGuanInfo2" hide="false" width="150" height="42" relativeTo="TongGuanIcon" point="left" relativePoint="right" offsetX="315" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text="关"/>
+                <!-- 获得星级 图标 -->
+                <image id="StarIcon" hide="false" mode="1" width="40" height="40" src="png/ui/icons/battle_level_star.png" relativeTo="TongGuanIcon" point="top" relativePoint="top" offsetX="0" offsetY="60"/>
+                <!-- 获得星级 标题 -->
+                <label id="StarInfo" hide="false" width="150" height="42" relativeTo="StarIcon" point="left" relativePoint="right" offsetX="15" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text=""/>
+                <!-- 获得星级 数量 -->
+                <label id="StarValueLabel" hide="false" width="150" height="42" relativeTo="StarIcon" point="left" relativePoint="right" offsetX="235" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text="000"/>
+                <!-- 获得星级 图标2 -->
+                <image id="StarIcon2" hide="false" mode="1" width="40" height="40" src="png/ui/icons/battle_level_star.png" relativeTo="StarIcon" point="left" relativePoint="right" offsetX="312" offsetY="0"/>
+                <!-- 获得银币 图标 -->
+                <image id="CoinIcon" hide="false" mode="1" width="40" height="40" src="png/item/resource/Yin_bi_01_small.png" relativeTo="StarIcon" point="top" relativePoint="top" offsetX="0" offsetY="60"/>
+                <!-- 获得银币 标题 -->
+                <label id="CoinInfo" hide="false" width="150" height="42" relativeTo="CoinIcon" point="left" relativePoint="right" offsetX="15" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text=""/>
+                <!-- 获得银币 数量 -->
+                <label id="CoinValueLabel" hide="false" width="150" height="42" relativeTo="CoinIcon" point="left" relativePoint="right" offsetX="235" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text="00000000"/>
+                <!-- 获得武魂 图标 -->
+                <image id="SoulIcon" hide="false" mode="1" width="40" height="40" src="png/item/resource/Liang_shi_01_small.png" relativeTo="CoinIcon" point="top" relativePoint="top" offsetX="0" offsetY="60"/>
+                <!-- 获得武魂 标题 -->
+                <label id="SoulInfo" hide="false" width="150" height="42" relativeTo="SoulIcon" point="left" relativePoint="right" offsetX="15" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text=""/>
+                <!-- 获得武魂 数量 -->
+                <label id="SoulValueLabel" hide="false" width="150" height="42" relativeTo="SoulIcon" point="left" relativePoint="right" offsetX="235" offsetY="0" align="left" fontSize="30" Bold="true" fontName="Default-30" text="00000000"/>
+            </view>
+
+
+            <!-- 武侠伤害结算 结算 -->
+            <view id="BattleInfoView" hide="false" width="640" height="200" point="left" relativePoint="left" offsetX="0" offsetY="-12" >
+                <image id="Title2" hide="false" mode="1" width="148" height="44" src="png/ui/windows/EndBattleWindow/title_2.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <!-- 第一武侠 -->
+                <view id="SubView1" hide="false" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="44" >
+                    <!-- 元素图标 -->
+                     <image id="ElementIcon" hide="false" mode="1" width="27" height="27" src="png/ui/icons/element_dark.png" point="left" relativePoint="left" offsetX="15" offsetY="0"/>
+                     <!-- 武侠名称 -->
+                     <label id="HeroName" hide="false" width="150" height="42" relativeTo="ElementIcon" point="left" relativePoint="right" offsetX="2" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text=""/>
+                     <!-- 伤害条 背景 -->
+                     <image id="DamagePointBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="185" offsetY="0"/>
+                     <!-- 伤害条 -->
+                    <image id="DamagePointBar" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/damage_bar.png" relativeTo="DamagePointBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <!-- 伤害数 -->
+                    <label id="DamagePointNum" hide="false" width="150" height="42" relativeTo="DamagePointBg" point="left" relativePoint="right" offsetX="5" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text="0000000"/>
+                </view>
+                <!-- 第二武侠 -->
+                <view id="SubView2" hide="false" width="640" height="40" relativeTo="SubView1" point="topleft" relativePoint="topleft" offsetX="0" offsetY="39" >
+                    <image id="ElementIcon" hide="false" mode="1" width="27" height="27" src="png/ui/icons/element_dark.png" point="left" relativePoint="left" offsetX="15" offsetY="0"/>
+                    <label id="HeroName" hide="false" width="150" height="42" relativeTo="ElementIcon" point="left" relativePoint="right" offsetX="2" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text=""/>
+                    <image id="DamagePointBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="185" offsetY="0"/>
+                    <image id="DamagePointBar" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/damage_bar.png" relativeTo="DamagePointBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="DamagePointNum" hide="false" width="150" height="42" relativeTo="DamagePointBg" point="left" relativePoint="right" offsetX="5" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text="0000000"/>
+                </view>
+                <!-- 第三武侠 -->
+                <view id="SubView3" hide="false" width="640" height="40" relativeTo="SubView2" point="topleft" relativePoint="topleft" offsetX="0" offsetY="39" >
+                    <image id="ElementIcon" hide="false" mode="1" width="27" height="27" src="png/ui/icons/element_dark.png" point="left" relativePoint="left" offsetX="15" offsetY="0"/>
+                    <label id="HeroName" hide="false" width="150" height="42" relativeTo="ElementIcon" point="left" relativePoint="right" offsetX="2" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text=""/>
+                    <image id="DamagePointBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="185" offsetY="0"/>
+                    <image id="DamagePointBar" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/damage_bar.png" relativeTo="DamagePointBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="DamagePointNum" hide="false" width="150" height="42" relativeTo="DamagePointBg" point="left" relativePoint="right" offsetX="5" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text="0000000"/>
+                </view>
+                <!-- 第四武侠 -->
+                <view id="SubView4" hide="false" width="640" height="40" relativeTo="SubView3" point="topleft" relativePoint="topleft" offsetX="0" offsetY="39" >
+                    <image id="ElementIcon" hide="false" mode="1" width="27" height="27" src="png/ui/icons/element_dark.png" point="left" relativePoint="left" offsetX="15" offsetY="0"/>
+                    <label id="HeroName" hide="false" width="150" height="42" relativeTo="ElementIcon" point="left" relativePoint="right" offsetX="2" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text=""/>
+                    <image id="DamagePointBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="185" offsetY="0"/>
+                    <image id="DamagePointBar" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/damage_bar.png" relativeTo="DamagePointBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="DamagePointNum" hide="false" width="150" height="42" relativeTo="DamagePointBg" point="left" relativePoint="right" offsetX="5" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text="0000000"/>
+                </view>
+                <!-- 第五武侠 -->
+                <view id="SubView5" hide="false" width="640" height="40" relativeTo="SubView4" point="topleft" relativePoint="topleft" offsetX="0" offsetY="39" >
+                    <image id="ElementIcon" hide="false" mode="1" width="27" height="27" src="png/ui/icons/element_dark.png" point="left" relativePoint="left" offsetX="15" offsetY="0"/>
+                    <label id="HeroName" hide="false" width="150" height="42" relativeTo="ElementIcon" point="left" relativePoint="right" offsetX="2" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text=""/>
+                    <image id="DamagePointBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="185" offsetY="0"/>
+                    <image id="DamagePointBar" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/damage_bar.png" relativeTo="DamagePointBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="DamagePointNum" hide="false" width="150" height="42" relativeTo="DamagePointBg" point="left" relativePoint="right" offsetX="5" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text="0000000"/>
+                </view>
+                <!-- 第六武侠 -->
+                <view id="SubView6" hide="false" width="640" height="40" relativeTo="SubView5" point="topleft" relativePoint="topleft" offsetX="0" offsetY="39" >
+                    <image id="ElementIcon" hide="false" mode="1" width="27" height="27" src="png/ui/icons/element_dark.png" point="left" relativePoint="left" offsetX="15" offsetY="0"/>
+                    <label id="HeroName" hide="false" width="150" height="42" relativeTo="ElementIcon" point="left" relativePoint="right" offsetX="2" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text=""/>
+                    <image id="DamagePointBg" hide="false" mode="1" width="340" height="15" src="png/ui/windows/EndBattleWindow/bar_bg.png" point="left" relativePoint="left" offsetX="185" offsetY="0"/>
+                    <image id="DamagePointBar" hide="false" mode="1" width="334" height="9" src="png/ui/windows/EndBattleWindow/damage_bar.png" relativeTo="DamagePointBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="DamagePointNum" hide="false" width="150" height="42" relativeTo="DamagePointBg" point="left" relativePoint="right" offsetX="5" offsetY="0" align="left" fontSize="20" Bold="true" fontName="Default-20" text="0000000"/>
+                </view>
+            </view>
+            
+            <!-- 战斗结算奖励  物品 -->
+            <view id="BattleRewardView" hide="false" width="640" height="200" point="left" relativePoint="left" offsetX="0" offsetY="270">
+                <!-- 战利品 标题 -->
+                <image id="Title3" hide="false" mode="1" width="110" height="44" src="png/ui/windows/EndBattleWindow/title_3.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <!-- 奖励  list -->
+                <view id="ItemContainers" hide="false" width="640" height="300" relativeTo="BattleRewardView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" needClip="true">
+                </view>
+            </view>
+            
+            <!-- 武侠 图标 （暂时废弃） -->
+            <image id="HeroIcon" hide="true" mode="1" width="161" height="52" src="png/ui/windows/EndBattleWindow/hero_icon.png" point="left" relativePoint="left" offsetX="0" offsetY="150"/>
+            <!-- 物品 图标 （暂时废弃） -->
+            <image id="ItemIcon" hide="true" mode="1" width="161" height="52" src="png/ui/windows/EndBattleWindow/item_icon.png" point="left" relativePoint="left" offsetX="0" offsetY="150"/>
+            
+
+            <!-- 战斗结算奖励  武侠 (暂时废弃)-->
+            <view id="HeroContainers" hide="false" width="640" height="300" relativeTo="MainWindow" point="topleft" relativePoint="left" offsetX="0" offsetY="190">
+            </view>
+        
+        </view>
+        
+        <!-- 屏幕中间 点击按钮 -->
+        <button id="ViewBtn" hide="false" width="640" height="960" point="center" relativePoint="center" relativeTo="MainWindow" offsetX="0" offsetY="0" onClick="OnViewClick" onHold="" model="down" backImage=""/>
+        
+        <!-- 升级弹出 tip -->
+        <view id="UpgradeTipView" hide="false" width="640" height="960" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0">
+            <!-- 背景 -->
+            <image id="Bg" hide="false" mode="1" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EquipmentWindow/black_bg.png"/>
+            <!-- 框上部分 -->
+            <image id="frameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="220" src="png/ui/generalBackground/message_frame_top.png"/>
+            <!-- 框中部分 -->
+            <image id="frameCenter" hide="false" mode="1" width="640" height="339" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <!-- 框下部分 -->
+            <image id="frameBottom" hide="false" mode="1" width="640" height="22" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="360" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            
+            <!-- 恭喜升级 标题 -->
+            <image id="title" hide="false" mode="1" width="201" height="54" relativeTo="frameTop" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/upgrade_tip_title.png"/>
+            
+            <!-- 玩家等级标题 -->
+            <label id="Info1" hide="false" width="100" height="38" relativeTo="frameTop" point="center" relativePoint="center" offsetX="-100" offsetY="62" align="left" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" />
+            <!-- 玩家等级 旧等级 -->
+            <label id="LevelUpLabel" hide="false" width="100" height="38" relativeTo="Info1" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="01" color="FFFFFFFF" />
+            <!-- 玩家等级 箭头 -->
+            <image id="LevelUpLabelArrow" hide="false" mode="1" width="46" height="25" relativeTo="LevelUpLabel" point="left" relativePoint="right" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/up_value_arrow.png"/>
+            <!-- 玩家等级 新等级 -->
+            <label id="LevelUpLabel2" hide="false" width="100" height="38" relativeTo="Info1" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="02" color="FF55C72D" />
+            <!-- 增加体力 标题 -->
+            <label id="Info2" hide="false" width="100" height="38" relativeTo="Info1" point="top" relativePoint="bottom" offsetX="0" offsetY="5" align="left" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" />
+            <!-- 升级前 体力 -->
+            <label id="EnergyUpLabel" hide="false" width="100" height="38" relativeTo="Info2" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="02" color="FFFFFFFF" />
+            <!-- 增加体力 箭头 -->
+            <image id="EnergyUpLabelArrow" hide="false" mode="1" width="46" height="25" relativeTo="EnergyUpLabel" point="left" relativePoint="right" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/up_value_arrow.png"/>
+            <!-- 升级后体力 -->
+            <label id="EnergyUpLabel2" hide="false" width="100" height="38" relativeTo="Info2" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="03" color="FF55C72D" />
+            <!-- 装备强化上限 标题 -->
+            <label id="Info3" hide="false" width="100" height="38" relativeTo="Info2" point="top" relativePoint="bottom" offsetX="0" offsetY="5" align="left" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" />
+            <!-- 装备强化上限 旧值 -->
+            <label id="CardLimitUpLabel" hide="false" width="100" height="38" relativeTo="Info3" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="41 —> " color="FFFFFFFF" />
+            <!-- 装备强化上限 箭头 -->
+            <image id="CardLimitUpLabelArrow" hide="false" mode="1" width="46" height="25" relativeTo="CardLimitUpLabel" point="left" relativePoint="right" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/up_value_arrow.png"/>
+            <!-- 装备强化上限 新值 -->
+            <label id="CardLimitUpLabel2" hide="false" width="100" height="38" relativeTo="Info3" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="42" color="FF55C72D" />
+            <!-- 装备强化上限 标题 -->
+            <label id="Info4" hide="false" width="100" height="38" relativeTo="Info3" point="top" relativePoint="bottom" offsetX="0" offsetY="5" align="left"  fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" />
+            <!-- 装备强化上限 旧值 -->
+            <label id="EquipLimitUpLabel" hide="false" width="100" height="38" relativeTo="Info4" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="41 —> " color="FFFFFFFF" />
+            <!-- 装备强化上限 箭头 -->
+            <image id="EquipLimitUpLabelArrow" hide="false" mode="1" width="46" height="25" relativeTo="EquipLimitUpLabel" point="left" relativePoint="right" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/up_value_arrow.png"/>
+            <!-- 装备强化上限 新值 -->
+            <label id="EquipLimitUpLabel2" hide="false" width="100" height="38" relativeTo="Info4" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="42" color="FF55C72D" />
+            <!-- 可上阵武侠数量 标题 -->
+            <label id="Info5" hide="false" width="100" height="38" relativeTo="Info4" point="top" relativePoint="bottom" offsetX="0" offsetY="5" align="left"  fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" />
+            <!-- 可上阵武侠数量 旧值 -->
+            <label id="CanBattleHeroLabel" hide="false" width="100" height="38" relativeTo="Info5" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="41 —> " color="FFFFFFFF" />
+            <!-- 可上阵武侠数量 箭头 -->
+            <image id="CanBattleHeroLabelArrow" hide="false" mode="1" width="46" height="25" relativeTo="CanBattleHeroLabel" point="left" relativePoint="right" offsetX="0" offsetY="0" src="png/ui/windows/EndBattleWindow/up_value_arrow.png"/>
+            <!-- 可上阵武侠数量 新值 -->
+            <label id="CanBattleHeroLabel2" hide="false" width="100" height="38" relativeTo="Info5" point="center" relativePoint="center" offsetX="200" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="42" color="FF55C72D" />
+
+            <!-- 确定 按钮 -->
+            <button id="OkButton" width="151" height="72" relativeTo="frameTop" point="center" relativePoint="center" offsetX="0" offsetY="310" onClick="UpgradeTipClick" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+            <!-- 确定 按钮 label -->
+            <label id="OkLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="center" relativePoint="center" offsetX="0" offsetY="310" align="center" fontSize="30" fontName="Default-30" text="" />
+
+        </view>
+        
+        
+        <!-- 添加好友 view -->
+        <view id="FriendView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0">
+            <!-- 添加一个好友信息  -->
+            <view id="Container" hide="false" width="640" height="150" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" />
+            <!-- 添加好友 tip1 -->
+            <label id="Info1" hide="false" align="CENTER" fontName="Default-24" fontSize="24" text="" width="500" height="26" point="top" relativePoint="bottom" relativeTo="Container" offsetX="0" offsetY="25"/>
+            <!-- 添加好友 tip2 -->
+            <label id="Info2" hide="false" align="CENTER" fontName="Default-24" fontSize="24" text="" width="500" height="26" point="left" relativePoint="left" relativeTo="Info1" offsetX="0" offsetY="33"/>
+            <!-- 添加好友 下方 提升战力按钮 -->
+            <view id="UpFightBtnView" hide="false" width="301" height="88" point="bottom" relativePoint="bottom" relativeTo="FriendView" offsetY="-100">
+                <button id="UpFightBtn" hide="false" width="301" height="88" point="0" relativePoint="0" relativeTo="UpFightBtnView" offsetX="0" offsetY="0" onClick="OnUpFightBtnClick" onHold="" model="down" textImage="png/ui/windows/EndBattleWindow/up_fight_btn%s.png"/>
+                <view id="UpFightEffectView" hide="false" width="2" height="2" relativeTo="UpFightBtn" point="CENTER" relativePoint="CENTER" offsetY="0"/>
+            </view>
+        </view>
+        
+        <!-- 添加好友 详情 -->
+        <view id="FriendDetailView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+            <!-- 同FriendView的 Container -->
+            <view id="PlayerView" hide="false" width="557" height="150" point="CENTER" relativePoint="CENTER" offsetY="-80" needClip="true" />
+            <!-- 下方 队伍信息 -->
+            <view id="HerosView" hide="false" width="640" height="194" relativeTo="FriendDetailView" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="150">
+
+                <image id="TitleBar" width="421" height="43" src="png/ui/generalBackground/friend_title_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="Titletext" hide="false" mode="1" width="96" height="27" relativeTo="Detail" point="center" relativePoint="top" offsetX="0" offsetY="23" src="png/ui/words/word_xiangxixinxi2.png"/>
+                <image id="Bg" width="640" height="163" src="png/ui/generalBackground/BottomFrame_1.png" point="top" relativePoint="top" offsetX="0" offsetY="43" />
+                <image id="InfoBarBg" width="606" height="32" src="png/arena/InfoBar.png" point="top" relativePoint="top" offsetX="0" offsetY="55" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="bottom" relativeTo="InfoBarBg" offsetX="0" offsetY="5" />
+                <image id="LeaderSkillIcon" hide="true" width="147" height="42" relativeTo="InfoBar2Bg" point="left" relativePoint="left" offsetX="-5" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png"/>
+                <image id="LeaderSkillQualityIcon" hide="true" width="31" height="30" relativeTo="LeaderSkillIcon" point="topleft" relativePoint="topleft" offsetX="10" offsetY="5" src="png/ui/icons/skill_quality_a.png"/>
+                
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="480" height="26" point="left" relativePoint="right" relativeTo="LeaderSkillIcon" offsetX="0" offsetY="0"/>
+                
+                <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="等级25" width="80" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="6" offsetY="1"/>
+                <label id="Name" hide="false" align="left" fontName="Default-20" fontSize="20" text="" width="85" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="142" offsetY="1"/>
+                <view id="VipLevelView" hide="false" width="28" height="28" relativeTo="InfoBarBg" point="topleft" relativePoint="topleft" offsetX="100" offsetY="3" />
+                <label id="OfficialStageName" hide="false" align="Right" fontName="Default-20" fontSize="20" text="" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="300" offsetY="1"/>
+                <image id="OfficialStageToken" width="28" height="28" src="png/arena/OfficalToken.png" point="right" relativePoint="left" relativeTo="OfficialStageName" offsetX="0" offsetY="0" />
+                <label id="BattlePointLabel" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="" width="50" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="443" offsetY="1"/>
+                <label id="BattlePoint" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="234567" width="100" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="503" offsetY="1"/>
+                
+                <view id="CardIconView" hide="false" width="533" height="105" relativeTo="HerosView" point="top" relativePoint="top" offsetX="0" offsetY="100" />
+            </view>
+        </view>
+        
+        <!-- 提升战力列表 (暂时废弃) -->
+        <view id="UpFightView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+            <scrollview id="RightPart" hide="false" width="640" height="575" relativeTo="UpFightView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="278" needClip="true" Horizontal="false" isDrawLine="true" >
+                
+            </scrollview>
+            
+            <button id="ContinueBtn" hide="false" width="170" height="69" point="bottom" relativePoint="bottom" relativeTo="UpFightView" offsetX="0" offsetY="-20" onClick="OnContinueBtnClick" onHold="" model="down" textImage="png/ui/generalButtons/green_empty_btn%s.png"/>
+            <label id="ContinueLabel" hide="false" width="170" height="69" relativeTo="ContinueBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+        </view>
+  
+        
+        <!-- 返回按钮 （查看好友详情时出现） -->
+        <view id="BackBtnView" hide="false" width="640" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="3" offsetY="166">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="BackBtnView" point="topleft" relativePoint="topleft" offsetX="110" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnBackBtnClick" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+
+        <!-- 黑色遮罩 -->
+        <image id="BlackMaskImg" hide="true" width="640" height="960" src="png/ui/windows/EquipmentWindow/black_bg.png" point="center" relativePoint="center"  offsetX="0" offsetY="0" />
+
+        <!-- 升级特效view -->
+        <view id="LevelUpEffectView" hide="false" width="1" height="1" point="CENTER" relativePoint="CENTER" offsetY="0"/>
+
+        <!--人物资源包下载提示-->
+        <view id="ResourceDownloadTipView" hide="true" width="640" height="960" relativeTo="MainWindow" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <group id="BGMask" hide="false" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+            <image id="BG" width="445" height="613" src="png/ui/windows/EndBattleWindow/resource_add_on_tip_background.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <RichText id="Content" hide="false" width="375" height="140" point="top" relativeTo="BG" relativePoint="top" offsetX="0" offsetY="70" center="false "/>
+
+            <button id="ConfirmButton" width="138" height="56" point="top" relativeTo="BG" relativePoint="top" offsetX="0" offsetY="545" onClick="OnConfirmRerouscePackDownLoad" textImage="png/ui/generalButtons/green_empty_small_btn%s.png" model="down"/>
+            <label id="ConfirmButtonLabel" hide="false" width="138" height="40" relativeTo="ConfirmButton" point="top" relativePoint="top" offsetX="0" offsetY="10" align="center" fontName="Default-30" text="" fontSize="30"/>
+
+            <label id="TipLabel" hide="false" width="400" height="30" relativeTo="BG" point="top" relativePoint="top" offsetX="0" offsetY="510" align="center" fontName="Default-18" text="" fontSize="18" color="FFFFF43C" />
+
+            <button id="CancelButton" width="58" height="54" point="topright" relativeTo="BG" relativePoint="topright" offsetX="10" offsetY="-10" onClick="OnCancelRerouscePackDownLoad" textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+        </view>
+
+    </view>
+    
+</ui>

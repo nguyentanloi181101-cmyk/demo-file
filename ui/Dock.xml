@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="Dock" hideRelease="true" z="891" >
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/Dock.lua">
+    </script>
+    <view id="FooterButtonBar" hide="false" width="640" height="169" point="CENTER" relativePoint="CENTER" offsetY="396">
+        <image id="Bg" hide="false" mode="1" width="640" height="169" src="png/ui/modules/Dock/base.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        
+        <image id="HomeSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_home_on.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+        <image id="HomeUnselected" hide="true" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_home.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0"/>
+        <button id="Home" width="107" height="106" point="bottomleft" relativePoint="bottomleft" relativeTo="FooterButtonBar" offsetX="0" offsetY="0" onClick="OnPressChangeSeneBtn" model="on" />
+        
+        <image id="HerosSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_heros_on.png" point="left" relativePoint="right" relativeTo="Home" offsetX="0" offsetY="0"/>
+        <image id="HerosUnselected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_heros.png" point="left" relativePoint="right" relativeTo="Home" offsetX="0" offsetY="0"/>
+        <button id="Heros" width="107" height="106" point="left" relativePoint="right" relativeTo="Home" offsetX="0" offsetY="0" onClick="OnPressChangeSeneBtn" model="on" />
+        <view id="HeroRedPointView" hide="false" width="107" height="106" relativeTo="Heros" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" touch="false"/>
+        
+        <!--<image id="VillageSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_village_on.png" point="left" relativePoint="right" relativeTo="Heros" offsetX="0" offsetY="0"/>
+        <image id="VillageUnselected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_village.png" point="left" relativePoint="right" relativeTo="Heros" offsetX="0" offsetY="0"/>
+        <button id="Village" width="107" height="106" point="left" relativePoint="right" relativeTo="Heros" offsetX="0" offsetY="0" onClick="OnPressChangeSeneBtn" model="down" />-->
+        
+        <image id="CallHeroSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_call_hero_on.png" point="left" relativePoint="right" relativeTo="Heros" offsetX="0" offsetY="0"/>
+        <image id="CallHeroUnSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_call_hero.png" point="left" relativePoint="right" relativeTo="Heros" offsetX="0" offsetY="0"/>
+        <button id="CallHero" width="107" height="106" point="left" relativePoint="right" relativeTo="Heros" offsetX="0" offsetY="0" onClick="OnPressChangeSeneBtn" model="down" />
+        <view id="CallHeroRedPointView" hide="false" width="107" height="106" relativeTo="CallHero" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" touch="false"/>
+        
+        <image id="ActivitySelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_activity_on.png" point="left" relativePoint="right" relativeTo="CallHero" offsetX="0" offsetY="0"/>
+        <image id="ActivityUnselected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_activity.png" point="left" relativePoint="right" relativeTo="CallHero" offsetX="0" offsetY="0"/>
+        <button id="Activity" width="107" height="106" point="left" relativePoint="right" relativeTo="CallHero" offsetX="-1" offsetY="0" onClick="OnPressChangeSeneBtn" model="down" />
+        <view id="ActivityRedPointView" hide="false" width="107" height="106" relativeTo="Activity" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" touch="false"/>
+
+        <image id="ConfigSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_config_on.png" point="left" relativePoint="right" relativeTo="CallHero" offsetX="0" offsetY="0"/>
+        <image id="ConfigUnselected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_config.png" point="left" relativePoint="right" relativeTo="CallHero" offsetX="0" offsetY="0"/>
+        <button id="Config" hide="false" width="107" height="106" point="left" relativePoint="right" relativeTo="CallHero" offsetX="0" offsetY="0" onClick="OnPressChangeSeneBtn" model="down" />
+        
+        <image id="ShopSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_shop_on.png" point="left" relativePoint="right" relativeTo="Activity" offsetX="0" offsetY="0"/>
+        <image id="ShopUnselected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_shop.png" point="left" relativePoint="right" relativeTo="Activity" offsetX="0" offsetY="0"/>
+        <button id="Shop" width="107" height="106" point="left" relativePoint="right" relativeTo="Activity" offsetX="-1" offsetY="0" onClick="OnPressChangeSeneBtn" model="down" />
+        <view id="ShopRedPointView" hide="false" width="107" height="106" relativeTo="Shop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" touch="false"/>
+        
+        <image id="AllianceSelected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_alliance_on.png" point="left" relativePoint="right" relativeTo="Shop" offsetX="0" offsetY="0"/>
+        <image id="AllianceUnselected" hide="false" mode="1" width="107" height="106" src="png/ui/modules/Dock/main_button_alliance.png" point="left" relativePoint="right" relativeTo="Shop" offsetX="0" offsetY="0"/>
+        <button id="Alliance" width="107" height="106" point="left" relativePoint="right" relativeTo="Shop" offsetX="0" offsetY="0" onClick="OnPressChangeSeneBtn" model="down" />
+        <view id="AllianceRedPointView" hide="false" width="107" height="106" relativeTo="Alliance" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" touch="false" DrawBB="false"/>
+        <view id="HeroActionsView" hide="true" width="30" height="30" relativeTo="Heros" point="topleft" relativePoint="topleft" offsetX="70" offsetY="0" touch="false">
+            <image id="HeroActionsBg" hide="false" mode="1" width="30" height="30" src="png/ui/icons/topleft_red.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <label id="HeroActionsLabel" hide="false" width="30" height="30" point="topleft" relativePoint="topleft" offsetX="0" offsetY="1" align="center" fontName="Default-20" text="" fontSize="20"/>
+        </view>
+        
+        <view id="NewFriendMsgIcon" hide="false" width="30" height="30" relativeTo="FriendsSelected" point="topleft" relativePoint="topleft" offsetX="70" offsetY="0">
+            <image id="IconBg" hide="false" mode="1" width="30" height="30" src="png/ui/icons/topleft_red.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+            <label id="MsgNum" hide="false" width="30" height="30" relativeTo="NewMsgIcon" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-20" text="0" fontSize="20"/>
+        </view>
+        <group id="MaskBlack" width="640" hide="true" height="169" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="BB000000" fillColor="BB000000" >
+        </group>
+    </view>
+</ui>

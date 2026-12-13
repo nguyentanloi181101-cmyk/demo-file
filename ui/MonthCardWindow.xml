@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="MonthCardWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/MonthCardWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="0">
+       <view id="MonthCardView" hide="false" width="640" height="654" point="top" relativePoint="top" offsetY="165" needClip="false" DrawBB="false">
+            <image id="Bg" hide="false" mode="1" width="576" height="642" src="png/ui/windows/MonthCardWindow/bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="7" offsetY="0" onClick="OnGoBackBtnPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            <image id="MonthCardTitle" hide="false" mode="1" width="237" height="63" src="png/ui/windows/MonthCardWindow/title.png" point="top" relativePoint="top" offsetX="0" offsetY="12"/>
+            <image id="PayTitle" hide="false" mode="1" width="81" height="60" src="png/ui/windows/MonthCardWindow/payTitle.png" point="topleft" relativePoint="topleft" offsetX="70" offsetY="258"/>
+            <image id="ProgressBg" hide="false" mode="1" width="386" height="24" src="png/ui/windows/MonthCardWindow/progressBg.png" point="left" relativePoint="right" relativeTo="PayTitle" offsetX="30" offsetY="5"/>
+            <image id="Progress" hide="false" mode="1" width="380" height="18" src="png/ui/windows/MonthCardWindow/progress.png" point="left" relativePoint="left" relativeTo="ProgressBg" offsetX="3" offsetY="0"/>
+            <label id="PayNum" hide="false" width="120" height="20" point="center" relativePoint="center" relativeTo="ProgressBg" offsetX="0" offsetY="-2" align="center" fontName="Default-20" text="0/0" color="ffffffff" fontSize="20" touch="false"/>
+            <scrollview id="MonthCardList" width="545" height="306" Horizontal="false" isDrawLine="false" needClip="true" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-27">
+            </scrollview>
+        </view>
+    </view>
+</ui>

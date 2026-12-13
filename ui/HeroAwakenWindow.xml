@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroAwakenWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/HeroAwakenWindow.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ActionParser.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="RightPart" hide="false" width="640" height="697" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-153" >
+            
+            <image id="Bg" hide="false" width="640" height="697" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/Bg.png"/>
+
+            <view id="StarView1" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="47" offsetY="580" needClip="true">
+                <view id="FXView" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai01" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/1.png"/>
+                <view id="StarMask" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask1.png"/>
+                </view>
+                <button id="1" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+
+            <view id="StarView2" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="131" offsetY="420" needClip="true">
+                <view id="FXView" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai01" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/2.png"/>
+                <view id="StarMask" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask1.png"/>
+                </view>
+                <button id="2" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+
+            <view id="StarView3" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="220" offsetY="304" needClip="true">
+                <view id="FXView" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai01" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/3.png"/>
+                <view id="StarMask" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="60" height="55" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask1.png"/>
+                </view>
+                <button id="3" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+
+            <view id="StarView4" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="368" offsetY="380" needClip="true">
+                <view id="FXView" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai02" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/4.png"/>
+                <view id="StarMask" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="75" height="84" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask2.png"/>
+                </view>
+                <button id="4" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+
+            <view id="StarView5" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="202" offsetY="480" needClip="true">
+                <view id="FXView" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai02" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/5.png"/>
+                <view id="StarMask" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="75" height="84" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask2.png"/>
+                </view>
+                <button id="5" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+
+            <view id="StarView6" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="312" offsetY="570" needClip="true">
+                <view id="FXView" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai02" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/6.png"/>
+                <view id="StarMask" hide="false" width="75" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="75" height="84" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask2.png"/>
+                </view>
+                <button id="6" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+
+            <view id="StarView7" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="500" offsetY="478" needClip="true">
+                <view id="FXView" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.4" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai03" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/7.png"/>
+                <view id="StarMask" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="82" height="87" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask3.png"/>
+                </view>
+                <button id="7" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+            
+            <view id="StarView8" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="579" offsetY="335" needClip="true">
+                <view id="FXView" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai03" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/8.png"/>
+                <view id="StarMask" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="82" height="87" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask3.png"/>
+                </view>
+                <button id="8" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+            
+            <view id="StarView9" hide="false" width="100" height="100" point="center" relativePoint="topleft" offsetX="390" offsetY="237" needClip="true">
+                <view id="FXView" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="jingmai03" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Bg" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/9.png"/>
+                <view id="StarMask" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="82" height="87" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask3.png"/>
+                </view>
+                <button id="9" width="80" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" onHold="OnSelectAwakeStarClick" model="click" onTouchEnd="OnHideTips"/>
+            </view>
+        </view>
+        <view id="AttributesTipsView" hide="true" width="197" height="120" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" width="197" height="120" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/smallAttibutesBg.png"/>
+            <label id="Attributes1" hide="false" width="197" height="30" point="center" relativePoint="center" offsetX="0" offsetY="-20" align="center" fontName="Default-24" text="40/120" fontSize="24" color="ffffffff"/>
+            <label id="Attributes2" hide="false" width="197" height="30" point="center" relativePoint="center" offsetX="0" offsetY="20" align="center" fontName="Default-24" text="40/120" fontSize="24" color="ffffffff"/>
+        </view>
+        <view id="AwakeInfoView" hide="true" width="640" height="677" point="top" relativePoint="top" offsetX="0" offsetY="143">
+            <view id="AwakeStar" hide="false" width="640" height="592" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="Bg" hide="false" width="640" height="697" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-33" src="png/ui/windows/HeroAwakenWindow/AwakeBg.png"/>
+                <label id="Name" hide="false" width="100" height="40" point="top" relativePoint="top" offsetX="0" offsetY="73" align="center" fontName="Default-30" text="名字" fontSize="30" color="ffffffff"/>
+                <view id="FXView" hide="false" width="82" height="87" point="center" relativePoint="center" offsetX="0" offsetY="-50" renderScale="1.3" renderScaleAnchor="center">
+                    <ParticleView id="FX" hide="false" action="dajingmai" width="10" height="10" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                </view>
+                <image id="Star" hide="false" width="250" height="250" point="center" relativePoint="center" offsetX="0" offsetY="-50" src="png/ui/windows/HeroAwakenWindow/1.png"/>
+                <view id="StarMask" hide="false" width="250" height="250" point="center" relativePoint="center" relativeTo="Star"  offsetX="0" offsetY="0" needClip="true">
+                    <image id="Mask" hide="false" width="250" height="250" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/mask1.png"/>
+                </view>
+                
+                <label id="AwakeCount" hide="false" width="100" height="40" point="center" relativePoint="center" relativeTo="Star" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="40/120" fontSize="30" color="ffffffff"/>
+
+                <view id="AttributesView" hide="false" width="208" height="88" point="center" relativePoint="center"  offsetX="0" offsetY="130" needClip="true">
+                    <image id="Bg" hide="false" width="208" height="88" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/AttributesBg.png"/>
+                    <label id="Attributes1" hide="false" width="208" height="30" point="center" relativePoint="center" offsetX="0" offsetY="-20" align="center" fontName="Default-24" text="40/120" fontSize="24" color="ffffffff"/>
+                    <label id="Attributes2" hide="false" width="208" height="30" point="center" relativePoint="center" offsetX="0" offsetY="20" align="center" fontName="Default-24" text="40/120" fontSize="24" color="ffffffff"/>
+                </view>
+            </view>
+
+            <view id="LevelUpMaterial" hide="false" width="640" height="240" point="top" relativePoint="bottom" relativeTo="AwakeStar" offsetX="0" offsetY="-110">
+                <image id="Bg" hide="false" width="640" height="240" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/AwakeInfo.png"/>
+
+                <image id="TagBg" hide="false" width="140" height="48" point="left" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/frames/vip_arrow.png"/>
+                <label id="Tag" hide="false" width="100" height="48" point="left" relativePoint="topleft" offsetX="10" offsetY="0" align="center" fontName="Default-24" text="名字" fontSize="24" color="ffffffff"/>
+
+                <view id="MaterialView" hide="false" width="400" height="110" point="topleft" relativePoint="topleft" offsetX="40" offsetY="60">
+                </view>
+
+                <label id="LevelUpProbability" hide="false" width="300" height="30" point="topright" relativePoint="topright" offsetX="0" offsetY="20" align="center" fontName="Default-30" text="名字" fontSize="30" color="ffffffff"/>
+
+                <view id="LevelUpBtnView" hide="false" width="170" height="72" point="topright" relativePoint="topright" offsetX="-52" offsetY="60">
+                    <button id="LevelUpBtn" width="170" height="72" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="UpBtnClick"  special1FgImage="png/ui/generalButtons/learn_skill.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-30" fontSize="30" text="" />
+                </view>
+                
+                <image id="CurrencyIcon" hide="false" width="36" height="36" point="topleft" relativePoint="bottomleft" relativeTo="LevelUpBtnView" offsetX="-10" offsetY="10" src="png/item/resource/Yin_bi_01_small.png"/>
+                <label id="CurrencyCount" hide="false" width="300" height="48" point="left" relativePoint="right" relativeTo="CurrencyIcon" offsetX="5" offsetY="0" align="left" fontName="Default-30" text="名字" fontSize="30" color="ffffffff"/>
+            </view>
+        </view>
+        <view id="LeftPart" hide="false" width="640" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="50" offsetY="24">
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="武将觉醒"  fontSize="30"/>
+            </view>
+            
+            <button id="Rule" width="93" height="69" point="topright" relativePoint="topright" offsetX="-3" offsetY="23" onClick="OnRule"  special1FgImage="png/ui/generalButtons/blue_small_btn.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+            
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <!-- 规则面板 -->
+        <view id="RulePanelView" hide="true" width="524" height="558" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+            <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="" color="FFF7EBD8" touch="false" />
+            <RichText id="RuleRichText" hide="false" width="450" height="450" point="top" relativePoint="top" offsetX="0" offsetY="75" center="false" text="sdasdasdaswsd"/>
+            <button id="CloseRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="OnClostRulePanelButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+
+        <!-- 升级成功 -->
+        <view id="FXView" hide="true" width="100" height="100" point="top" relativePoint="top" offsetX="0" offsetY="340">
+            <ParticleView id="FX" hide="false" action="UI-tubiaochengong" width="100" height="100" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+        </view>
+
+    </view>
+</ui>

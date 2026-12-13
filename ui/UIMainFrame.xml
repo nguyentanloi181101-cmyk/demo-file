@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="UIMainFrame" hideRelease="true" z="-2">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/Json.lua;ui/UIMainFrame.lua;ui/CtrlUtilities.lua">
+    </script>
+    
+    <view id="Background" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER">
+        <!--<image id="1" hide="false" width="640" height="960" src="png/ui/background/background.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>-->
+    </view>
+ </ui>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="NewHeroIntroWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/NewHeroIntroWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="WindowBgView" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <image id="WindowBg" hide="false" mode="1" width="640" height="960" src="" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        </view>
+        <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="B0000000" roundRect="false">
+        </group>
+        
+        <view id="PotFXContainer" width="0" height="0" relativePoint="center" point="center" offsetX="0" offsetY="310">
+        </view>
+        <view id="ProfileView" width="640" height="640" relativePoint="top" point="top" offsetX="0" offsetY="0">
+            <image id="ProfileImg" hide="false" mode="1" width="640" height="551"  point="top" relativePoint="top" offsetX="0" offsetY="0" src=""/>
+        </view>
+        <view id="SmokeContainer" width="0" height="0" relativePoint="center" point="center" offsetX="0" offsetY="150">
+        </view>
+        
+        <view id="HeroTitleContainer" width="0" height="0" relativePoint="top" point="center" offsetX="10" offsetY="140">
+        </view>
+        
+        <view id="MaxLevelIcon" hide="true" width="239" height="38" relativePoint="top" point="center" offsetX="140" offsetY="230">
+            <image id="MaxLevel4Icon" hide="false" mode="1" width="239" height="38"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroCallingWindow/max_level_4.png"/>
+            <image id="MaxLevel5Icon" hide="false" mode="1" width="239" height="38"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroCallingWindow/max_level_5.png"/>
+        </view>
+        
+        <view id="HeroInfoView" width="640" height="500" relativePoint="topleft" point="topleft" offsetX="0" offsetY="280">
+            <image id="HeroNameIcon" hide="false" mode="1" width="42" height="124" src="png/ui/roleInfo/weixiaobao_name.png" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0"/>
+            <image id="HeroDesIcon" hide="false" mode="1" width="92" height="445" src="png/ui/roleInfo/weixiaobao_des.png" point="topleft" relativePoint="topleft" offsetX="520" offsetY="-20"/>
+            <view id="StarsContainer" width="32" height="160" relativePoint="topleft" point="topleft" offsetX="50" offsetY="0">
+            </view>
+        </view>
+        
+        <button id="ShowFullInfoButton" width="640" height="960 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnShowFullInfoBtnPressed" textImage="" model="down"/>
+        
+        <view id="CallHeroView" width="640" height="135" relativePoint="topleft" point="topleft" offsetX="0" offsetY="820">
+            <label id="CallCount" hide="false" width="30" height="30" point="topleft" relativePoint="topleft" offsetX="185" offsetY="7" align="center" fontName="Default-30" text="" fontSize="30"/>
+            <RichText id="CountHintLabel" hide="false" width="640" height="30" point="topleft" relativePoint="topleft" offsetX="200" offsetY="7"/>
+            <image id="CallHintIcon" hide="false" mode="1" width="247" height="35" point="topleft" relativePoint="topleft" offsetX="220" offsetY="5" src="png/ui/windows/HeroCallingWindow/callHero_hint.png"/>
+            <button id="CallHeroButton" width="150" height="69 " point="topleft" relativePoint="topleft" offsetX="93" offsetY="50" onClick="OnCallHeroClicked" textImage="png/ui/generalButtons/yellow_small_btn%s.png" model="on"/>
+            <view id="CallButtonInfoView" hide="false" width="150" height="69" relativePoint="topleft" point="topleft" offsetX="93" offsetY="50" touch="false">
+                <image id="PriceIcon" hide="false" mode="1" width="40" height="40" point="topleft" relativePoint="topleft" offsetX="30" offsetY="-5" src="png/ui/icons/yuanbao.png"/>
+                <label id="Price" hide="false" width="50" height="24" point="topleft" relativePoint="topleft" offsetX="75" offsetY="10" align="center" fontSize="24" fontName="Default-24" text=""/>
+                <label id="CallTimes" hide="false" width="150" height="24" point="topleft" relativePoint="topleft" offsetX="0" offsetY="35" align="center" fontSize="24" fontName="Default-24" text=""/>
+            </view>
+            <image id="GoldenFree" mode="1" width="107" height="50" point="topleft" relativePoint="topleft" offsetX="114" offsetY="58" src="png/ui/windows/CallHeroWindow/golden_free.png"/>
+            
+            <button id="TenCallsButton" width="297" height="72" point="topleft" relativePoint="topleft" offsetX="263" offsetY="50" onClick="OnTenCallsButtonClicked" textImage="png/ui/windows/ActivitysWindow/Exchange/exchangeBg%s.png" model="on"/>
+            <view id="TenCallsButtonInfoView" hide="false" width="297" height="72" relativePoint="topleft" point="topleft" offsetX="263" offsetY="50" touch="false">
+                <label id="Price" hide="false" width="50" height="24" point="topleft" relativePoint="topleft" offsetX="35" offsetY="25" align="center" fontSize="24" fontName="Default-24" text=""/>
+                <image id="PriceIcon" hide="false" mode="1" width="40" height="40" point="topleft" relativePoint="topleft" offsetX="100" offsetY="12" src="png/ui/icons/yuanbao.png"/>
+                <label id="CallTimes" hide="false" width="170" height="24" point="topleft" relativePoint="topleft" offsetX="110" offsetY="25" align="center" fontSize="24" fontName="Default-24" text=""/>
+            </view>
+            <image id="GiftCountIcon" hide="false" mode="1" width="105" height="98" point="topleft" relativePoint="topleft" offsetX="507" offsetY="10" src="png/ui/windows/CallHeroWindow/gift_count_icon.png"/>
+        </view>
+        <view id="RewardView" hide="false" width="640" height="960" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0">
+            <group id="Cover" width="640" height="960" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="Bg" hide="false" mode="1" width="496" height="379" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/extra_reward_bg.png"/>
+            <view id="HeroCardView" hide="false" width="496" height="220" relativePoint="topleft" point="topleft" relativeTo="Bg" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="HeroCardBg" mode="1" width="100" height="100" point="top" relativePoint="top" offsetX="0" offsetY="72" src=""/>
+                <image id="HeroCardIcon" mode="1" width="97" height="97" point="center" relativePoint="center" relativeTo="HeroCardBg" offsetX="0" offsetY="0" src=""/>
+                <image id="HeroCardFrame" mode="1" width="105" height="105" point="top" relativePoint="top" offsetX="0" offsetY="70" src=""/>
+                <image id="HeroTypeIcon" hide="false" mode="1" width="22" height="22" src="" point="topleft" relativePoint="topleft" relativeTo="HeroCardFrame" offsetX="4" offsetY="4"/>
+                <image id="Star1" hide="false" mode="1" width="18" height="19" src="png/ui/icons/small_star_1.png" point="bottom" relativePoint="bottom" relativeTo="HeroCardFrame" offsetX="0" offsetY="5"/>
+                <image id="Star2" hide="false" mode="1" width="34" height="19" src="png/ui/icons/small_star_2.png" point="bottom" relativePoint="bottom" relativeTo="HeroCardFrame" offsetX="0" offsetY="5"/>
+                <image id="Star3" hide="false" mode="1" width="51" height="19" src="png/ui/icons/small_star_3.png" point="bottom" relativePoint="bottom" relativeTo="HeroCardFrame" offsetX="0" offsetY="5"/>
+                <image id="Star4" hide="false" mode="1" width="68" height="19" src="png/ui/icons/small_star_4.png" point="bottom" relativePoint="bottom" relativeTo="HeroCardFrame" offsetX="0" offsetY="5"/>
+                <image id="Star5" hide="false" mode="1" width="84" height="19" src="png/ui/icons/small_star_5.png" point="bottom" relativePoint="bottom" relativeTo="HeroCardFrame" offsetX="0" offsetY="5"/>
+                <label id="HeroCardInfo" hide="false" width="496" height="22" point="top" relativePoint="bottom" relativeTo="HeroCardFrame" offsetX="0" offsetY="10" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+            </view>
+            <view id="CardPieceView" hide="false" width="496" height="220" relativePoint="topleft" point="topleft" relativeTo="Bg" offsetX="0" offsetY="0" DrawBB="false">
+                <label id="Des" hide="false" width="496" height="22" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+                <image id="ItemBg" hide="true" mode="1" width="83" height="83" point="top" relativePoint="top" offsetX="0" offsetY="92" src="png/ui/generalBackground/reward_item_background.png"/>
+                <image id="CardPieceIcon" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="ItemBg" offsetX="0" offsetY="0" src=""/>
+                <label id="CardPieceInfo" hide="false" width="496" height="22" point="top" relativePoint="bottom" relativeTo="ItemBg" offsetX="0" offsetY="5" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+                <label id="CardPieceEffect" hide="false" width="496" height="22" point="top" relativePoint="bottom" relativeTo="ItemBg" offsetX="0" offsetY="31" align="center" fontSize="22" fontName="Default-22" text="" color="FF55C72D"/>
+            </view>
+            <view id="ExtraRewardView" hide="false" width="496" height="159" relativePoint="topleft" point="topleft" relativeTo="Bg" offsetX="0" offsetY="230" DrawBB="false">
+                <label id="Des" hide="false" width="400" height="22" point="topleft" relativePoint="topleft" offsetX="90" offsetY="10" align="left" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+                <image id="ItemBg" hide="true" mode="1" width="83" height="83" point="top" relativePoint="top" offsetX="0" offsetY="18" src="png/ui/generalBackground/reward_item_background.png"/>
+                <image id="ExtraRewardIcon" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="ItemBg" offsetX="0" offsetY="0" src=""/>
+                <label id="ExtraRewardInfo" hide="false" width="496" height="22" point="top" relativePoint="bottom" relativeTo="ItemBg" offsetX="0" offsetY="5" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+            </view>
+            <button id="CloseButton" width="58" height="54" point="topright" relativePoint="topright" relativeTo="Bg" offsetX="15" offsetY="-15" onClick="OnClosedRewardView" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+            <button id="CloseButton" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnClosedRewardView" textImage="" model="click"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceMagicWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceMagicWindow.lua;ui/Json.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="466" height="614" point="center" relativePoint="center" offsetX="65" offsetY="5" onUpdate="TimerUpdate" needClip="true">
+        <image id="bg" hide="false" mode="1" width="466" height="614" src="png/ui/windows/OpenServiceActivitysWindow/OpenServiceMagicWindow/magic_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        <image id="Title" hide="false" mode="1" width="227" height="60" src="png/ui/windows/OpenServiceActivitysWindow/OpenServiceMagicWindow/magic_title.png" point="top" relativePoint="top" offsetX="0" offsetY="10"/>
+        <RichText id="TimeLabel" hide="false" width="430" height="60" point="top" relativePoint="top" offsetX="0" offsetY="80" center="true"/>
+        <scrollview id="ListView" width="463" height="350" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="150"/>
+        <button id="FulingBtn" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="-100" offsetY="-18" onClick="OnGoToFuling" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        <button id="GetLingfuBtn" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="90" offsetY="-20" onClick="OnGetLingfu" backImage="png/ui/generalButtons/green_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+    </view>
+</ui>

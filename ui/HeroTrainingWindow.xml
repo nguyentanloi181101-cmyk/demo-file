@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroTrainingWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/HeroTrainingWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="557" height="481" src="png/ui/windows/HeroTrainingWindow/training_bg.png" point="topleft" relativePoint="topleft" offsetX="42" offsetY="100"/>
+            <image id="DockRectBg" hide="false" mode="1" width="640" height="128" point="topleft" relativePoint="topleft" offsetX="0" offsetY="605" src="png/ui/generalBackground/dock_rect_bg.png"/>
+            <view id="HeroInfoView" hide="false" width="640" height="110" point="topleft" relativePoint="topleft" offsetX="0" offsetY="115">
+                <image id="HeroIconBG" mode="1" width="100" height="100" src="png/ui/frames/purple_bg.png" point="topleft" relativePoint="topleft" offsetX="84" offsetY="2"/>
+                <image id="HeroIcon" mode="1" width="97" height="97" src="" point="center" relativePoint="center" relativeTo="HeroIconBG" offsetX="0" offsetY="0"/>
+                <image id="HeroFrameIcon" mode="1" width="105" height="105" src="png/ui/frames/purple_frame.png" point="topleft" relativePoint="topleft" offsetX="82" offsetY="0"/>
+                <image id="HeroTypeIcon" hide="false" mode="1" width="22" height="22" src="png/ui/icons/element_fire.png" point="topleft" relativePoint="topleft" offsetX="86" offsetY="4"/>
+                
+                <label id="NameLabel" width="180" height="24" point="topleft" relativePoint="topleft" offsetX="210" offsetY="5" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <label id="LevelLabel" width="180" height="24" point="topleft" relativePoint="topleft" offsetX="385" offsetY="5" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <RichText id="HPLabel" width="180" height="30" point="topleft" relativePoint="topleft" offsetX="210" offsetY="40"/>
+                <RichText id="AttackLabel" width="180" height="30" point="topleft" relativePoint="topleft" offsetX="385" offsetY="40"/>
+                <RichText id="DefenseLabel" width="180" height="30" point="topleft" relativePoint="topleft" offsetX="210" offsetY="75"/>
+                <RichText id="RecoverLabel" width="180" height="30" point="topleft" relativePoint="topleft" offsetX="385" offsetY="75"/>
+            </view>
+            <view id="TrainingInfoView" width="640" height="209" point="topleft" relativePoint="topleft" offsetX="0" offsetY="227">
+                <image id="BG" mode="1" width="518" height="209" src="png/ui/windows/HeroTrainingWindow/training_info_bg.png" point="topleft" relativePoint="topleft" offsetX="62" offsetY="0"/>
+                <label id="HPGrowLabel" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="88" offsetY="50" align="left" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                <label id="AttackGrowLabel" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="88" offsetY="81" align="left" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                <label id="DefGrowLabel" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="88" offsetY="114" align="left" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                <label id="RecoverGrowLabel" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="88" offsetY="147" align="left" fontName="Default-22" text="" fontSize="22" color="FFF7EBD8"/>
+                
+                <RichText id="HPGrowValue" width="130" height="30" point="topleft" relativePoint="topleft" offsetX="429" offsetY="50"/>
+                <RichText id="AttackGrowValue" width="130" height="30" point="topleft" relativePoint="topleft" offsetX="429" offsetY="82"/>
+                <RichText id="DefGrowValue" width="130" height="30" point="topleft" relativePoint="topleft" offsetX="429" offsetY="115"/>
+                <RichText id="RecoverGrowValue" width="130" height="30" point="topleft" relativePoint="topleft" offsetX="429" offsetY="148"/>
+                
+                <image id="HPAddBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/add_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="53"/>
+                <image id="HPProgressBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/progress_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="53"/>
+                <image id="HPSubBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/full_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="53"/>
+                
+                <image id="AttackAddBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/add_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="86"/>
+                <image id="AttackProgressBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/progress_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="86"/>
+                <image id="AttackSubBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/full_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="86"/>
+                
+                <image id="DefAddBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/add_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="119"/>
+                <image id="DefProgressBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/progress_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="119"/>
+                <image id="DefSubBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/full_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="119"/>
+                
+                <image id="RecoverAddBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/add_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="152"/>
+                <image id="RecoverProgressBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/progress_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="152"/>
+                <image id="RecoverSubBar" mode="1" width="0" height="16" src="png/ui/windows/HeroTrainingWindow/full_bar.png" point="topleft" relativePoint="topleft" offsetX="197" offsetY="152"/>
+                
+                <label id="TrainingHint" width="450" height="24" point="topleft" relativePoint="topleft" offsetX="82" offsetY="178" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFF43C"/>
+            </view>
+            <view id="TrainingModeView" width="640" height="140" point="topleft" relativePoint="topleft" offsetX="0" offsetY="431">
+                <image id="BG" mode="1" width="517" height="102" src="png/ui/windows/HeroTrainingWindow/training_mode_bg.png" point="topleft" relativePoint="topleft" offsetX="63" offsetY="0"/>
+                <label id="CommonTrainingLabel" width="130" height="24" point="topleft" relativePoint="topleft" offsetX="143" offsetY="45" align="left" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                <RichText id="CommonCostLabel" width="145" height="50" point="topleft" relativePoint="topleft" offsetX="143" offsetY="72"/>
+                <image id="CommonMark" mode="1" width="45" height="41" src="png/ui/icons/check_mark.png" point="topleft" relativePoint="topleft" offsetX="85" offsetY="57"/>
+                <button id="CommonSelect" width="180" height="55" point="topleft" relativePoint="topleft" offsetX="80" offsetY="50" onClick="OnSelectedCommon" textImage="" model="down"/>
+                
+                <RichText id="SeniorTrainingLabel" width="215" height="30" point="topleft" relativePoint="topleft" offsetX="353" offsetY="45"/>
+                <RichText id="SeniorCostLabel" width="230" height="50" point="topleft" relativePoint="topleft" offsetX="353" offsetY="72"/>
+                <image id="SeniorMark" mode="1" width="45" height="41" src="png/ui/icons/check_mark.png" point="topleft" relativePoint="topleft" offsetX="295" offsetY="57"/>
+                <button id="SeniorSelect" width="280" height="55" point="topleft" relativePoint="topleft" offsetX="290" offsetY="50" onClick="OnSelectedSenior" textImage="" model="down"/>
+                
+                <RichText id="LeftMaterialCountLabel" width="640" height="40" point="topleft" relativePoint="topleft" offsetX="190" offsetY="110"/>
+                <!--<label id="LeftMaterialCountLabel" width="640" height="24" point="topleft" relativePoint="topleft" offsetX="0" offsetY="115" align="center" fontName="Default-24" text="" fontSize="24"/>-->
+            </view>
+            <button id="TrainingOne" width="150" height="72" point="topleft" relativePoint="topleft" offsetX="164" offsetY="588" onClick="OnTrainingHero" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            <button id="TrainingTen" width="150" height="72" point="topleft" relativePoint="topleft" offsetX="335" offsetY="588" onClick="OnTrainingHero" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            <button id="TrainingHundred" width="150" height="72" point="topleft" relativePoint="topleft" offsetX="335" offsetY="588" onClick="OnTrainingHero" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            
+            <label id="SaveHintLabel" width="640" height="24" point="topleft" relativePoint="topleft" offsetX="0" offsetY="484" align="center" fontName="Default-24" text="" fontSize="24"/>
+            <button id="SaveBtn" width="150" height="72" point="topleft" relativePoint="topleft" offsetX="164" offsetY="588" onClick="OnHandleTraining" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            <button id="CancleBtn" width="150" height="72" point="topleft" relativePoint="topleft" offsetX="335" offsetY="588" onClick="OnHandleTraining" backImage="png/ui/generalButtons/cancle_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            
+            <button id="AdvanceButton" width="150" height="69" point="topright" relativePoint="topright" offsetX="-20" offsetY="23" onClick="OnGotoAdvance" backImage="png/ui/generalButtons/blue_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+    </view>
+</ui>

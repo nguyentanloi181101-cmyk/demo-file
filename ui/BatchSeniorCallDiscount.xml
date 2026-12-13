@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="BatchSeniorCallDiscount" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/BatchSeniorCallDiscount.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <!-- 显示内容 -->
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="618" height="629" src="png/ui/windows/VipWeeklyGifts/ActivityLightBlueBg.png" point="topleft" relativePoint="topleft" offsetX="11" offsetY="30"/>
+            <label id="Title" hide="false" width="300" height="24" point="top" relativePoint="top" offsetX="0" offsetY="43" align="center" fontName="Default-24"  fontSize="24" text="" />
+            <RichText id="Des" hide="false" width="350" height="40" point="topleft" relativePoint="topleft" offsetX="80" offsetY="85" />
+            <RichText id="RuleInfo" hide="false" width="330" height="60" point="topleft" relativePoint="topleft" offsetX="80" offsetY="130" />
+            <label id="ActivityInfo" hide="false" width="330" height="40" point="topleft" relativePoint="topleft" offsetX="80" offsetY="160" align="left" fontName="Default-30"  fontSize="30" text="" />
+            <view id="AllCallLabelView" hide="false" width="350" height="40" point="topleft" relativePoint="topleft" offsetX="80" offsetY="210" renderScale="1.5" renderScaleAnchor="left">
+                <label id="AllCallLabel" hide="false" width="350" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-30"  fontSize="30" text="" />
+            </view>
+            <view id="DiscountLabelView" hide="false" width="259" height="65" point="topleft" relativePoint="topleft" offsetX="80" offsetY="280" >
+                <!-- <label id="DiscountLabel" hide="false" width="350" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-30"  fontSize="30" text="" /> -->
+                <image id="Discountimage" hide="false" mode="1" width="259" height="65" src="" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            </view>
+            
+            <label id="CurrTadayTenCallNum" hide="false" width="350" height="40" point="topleft" relativePoint="topleft" offsetX="80" offsetY="380" align="left" fontName="Default-24"  fontSize="24" text="" />
+            <RichText id="DiscountInfo" hide="false" width="350" height="60" point="topleft" relativePoint="topleft" offsetX="80" offsetY="440" />
+        </view>
+        
+        <view id="TenCallView" hide="false" width="183" height="517"  relativePoint="topleft" point="topleft" offsetX="400" offsetY="230">
+            <image id="TenBg" mode="1" width="183" height="517"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/CallHeroWindow/ten_call_bg.png"/>
+            <view id="ProfileView" hide="false" width="179" height="463" relativePoint="topleft" point="topleft" offsetX="2" offsetY="50" needClip="true">
+                <image id="TenProfileIcon" hide="false" mode="1" width="574" height="47" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src=""/>
+            </view>
+            <image id="TenCover" mode="1" width="183" height="517" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/CallHeroWindow/ten_cover.png"/>
+            <image id="TenCallHint" mode="1" width="80" height="26" point="top" relativePoint="top" offsetX="0" offsetY="310" src="png/ui/windows/CallHeroWindow/ten_call_hint.png"/>
+            <image id="Quality" mode="1" width="122" height="50" point="top" relativePoint="top" offsetX="0" offsetY="340" src="png/ui/windows/CallHeroWindow/quality_ten_icon.png"/>
+
+            <button id="CallButton" width="150" height="95" point="top" relativePoint="top" offsetX="0" offsetY="410" onClick="OnTenCallsButtonClicked" backImage="png/ui/generalButtons/yellow_high_btn%s.png" model="click"/>
+            <image id="PriceIcon" hide="false" mode="1" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="38" offsetY="425" src="png/item/resource/Yuan_bao_01_small.png" touch="false"/>
+            <label id="Price" hide="false" width="49" height="24" relativeTo="PriceIcon" point="topleft" relativePoint="topright" offsetX="10" offsetY="4" align="left" fontSize="24" fontName="Default-24" text="" touch="false"/>
+            <label id="BtnLabel" hide="false" width="150" height="24" relativeTo="CallButton" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-17" align="center" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                
+            <view id="TipView" hide="false" width="180" height="93" relativePoint="top" point="top" offsetX="0" offsetY="50">
+                <!-- <image id="TipDes" mode="1" width="115" height="23" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/CallHeroWindow/piece_get_des.png"/> -->
+                <label id="TipTime" hide="false" width="180" height="18" relativeTo="TipDes" point="top" relativePoint="bottom" offsetX="0" offsetY="2" align="center" fontSize="18" fontName="Default-18" text="" color="FFF7EBD8"/>
+                <view id="PieceView" hide="false" width="180" height="93" relativeTo="TipTime" relativePoint="bottom" point="top" offsetX="0" offsetY="5"/>
+            </view>
+        </view>
+        <button id="ReceiveCard" width="240" height="69 " point="bottom" relativePoint="bottom" offsetX="-100" offsetY="-230" onClick="OnShowAllVipGifts" special1FgImage="png/ui/generalButtons/get_reward_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" align="center" fontName="Default-24"  fontSize="24" text="去领取武侠"  />
+        <!-- 返回按钮 -->
+        <view id="LeftPart" hide="false" width="94" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="3" offsetY="198">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" special1FgImage="png/ui/generalButtons/back_btn.png"  style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95" />
+        </view>
+    </view>
+</ui>

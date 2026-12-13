@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ExchangeGoodsWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/ExchangeGoodsWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="640" height="539" src="png/ui/windows/ExchangeItemsWindow/exchange_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="110"/>
+            <label id="Title" hide="false" width="300" height="24" point="topleft" relativePoint="topleft" offsetX="170" offsetY="45" align="center" fontName="Default-24" text="" fontSize="24"/>
+            <RichText id="Des" hide="false" width="500" height="40" point="topleft" relativePoint="topleft" offsetX="40" offsetY="175"/>
+            <scrollview id="RewardListView" width="640" height="390" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topleft" relativeTo="TopRightPanel" point="topleft" offsetX="0" offsetY="210"/>
+        </view>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+        
+        <view id="CheckBuyNumView" hide="true" width="640" height="828" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" mode="1" width="640" height="828" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EquipmentWindow/black_bg.png"/>
+            
+            <image id="frameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="260" src="png/ui/generalBackground/message_frame_top.png"/>
+            <image id="frameCenter" hide="false" mode="1" width="640" height="279" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <image id="frameBottom" hide="false" mode="1" width="640" height="22" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            
+            
+            <label id="Info1" hide="false" width="471" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="10" offsetY="45" align="center" fontSize="24" fontName="Default-24" text="拖动滑块以选择你购买的数量"/>
+            
+            <image id="SlideBgC" hide="false" mode="1" width="420" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="-50" offsetY="105" src="png/ui/generalBackground/slide_bg_c.png"/>
+            <image id="SlideBgL" hide="false" mode="1" width="16" height="38" relativeTo="SlideBgC" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+            <image id="SlideBgR" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgC" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>
+            
+            <image id="SlideStripL" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>
+            <image id="SlideStripC" hide="false" mode="1" width="466" height="29" relativeTo="SlideStripL" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_strip_c.png"/>
+            
+            <image id="SlideItem" hide="false" mode="1" width="55" height="67" relativeTo="SlideStripC" point="topleft" relativePoint="topright" offsetX="-2" offsetY="-19" src="png/ui/generalButtons/slide_item.png" />
+            
+            <button id="SlideBtn" width="640" height="76" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="-85" offsetY="-19"  onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideSpeedValueSlider"/>
+            
+            <label id="BuyNumTitle" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="73" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="购买数量" color="FF55C72D" />
+            <label id="BuyNum" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="195" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="1" />
+            
+            <!-- <label id="RemainingNumber" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="300" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="费用" color="FFDE6B26" /> -->
+            <!-- <label id="CostNum" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="495" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="1" />
+            <image id="CostIcon" hide="false" width="41" height="47" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="515" offsetY="154" src="png/ui/windows/AllianceLearnSkillWindow/icon_contribution_small.png"/> -->
+            
+            
+            <button id="OkButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" onClick="ExchangeItems" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+            <button id="CancleButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" onClick="BuyCancel" textImage="png/ui/generalButtons/cancle_btn%s.png" model="down" />
+            
+            <label id="OkLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            <label id="CancleLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            
+            <button id="MaxButton" width="93" height="69" relativeTo="SlideBgR" point="left" relativePoint="right" offsetX="20" offsetY="0" onClick="GoToMaxNum" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+            <label id="MaxButtonLabel" hide="false" width="93" height="69" relativeTo="MaxButton" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+        </view>
+    </view>
+</ui>

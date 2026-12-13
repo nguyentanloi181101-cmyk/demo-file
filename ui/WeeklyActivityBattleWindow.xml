@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="WeeklyActivityBattleWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/BattleSceneData.lua;ui/Json.lua;ui/WeeklyActivityBattleWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true" offsetX="0" offsetY="0">
+        <image id="Background" hide="false" mode="1" width="640" height="960" src="png/ui/generalBackground/game_notice_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        <scrollview id="TaskList" hide="false" width="616" height="850" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" relativeTo="RightPart" point="top" offsetX="17" offsetY="110">
+        </scrollview>
+        <button id="BackButton" width="128" height="80" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="20" offsetY="20" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+        <button id="GoToMainBattleWindowButton" hide="false" mode="1" width="80" height="76" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="480" offsetY="15" onClick="OnGoToMainBattlWindowPressed" backImage="png/ui/windows/EliteBattleWindow/go_to_main_battle_window_btn_new.png" model="down" />
+    </view>
+</ui>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ShowNewHerosWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ShowNewHerosWindow.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="BG" hide="false" mode="1" width="640" height="960" src="png/ui/windows/ShowNewHerosWindow/show_heros_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <scrollview id="HerosList" width="640" height="400" Horizontal="false" isDrawLine="false" needClip="false" relativePoint="top" point="top" offsetX="0" offsetY="125">
+        </scrollview>
+        <view id="ParticleFX" hide="false" width="640" height="190" relativePoint="top" point="top" offsetX="0" offsetY="135">
+        </view>
+        <label id="CardPieceInfo" hide="false" width="500" height="22" point="topleft" relativePoint="topleft" offsetX="30" offsetY="585" align="left" fontSize="22" fontName="Default-22" color="FFF7EBD8" text=""/>
+        
+        <view id="ExtraRewardView" hide="false" width="640" height="400" relativePoint="top" point="top" offsetX="0" offsetY="640">
+            <image id="ExtraTitle" hide="false" mode="1" width="124" height="36" src="png/ui/windows/ShowNewHerosWindow/extra_reward_icon.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+            <image id="ItemBg" mode="1" width="83" height="83" point="top" relativePoint="bottom" relativeTo="ExtraTitle" offsetX="0" offsetY="15" src="png/ui/generalBackground/reward_item_background.png"/>
+            <image id="ExtraRewardIcon" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="ItemBg" offsetX="0" offsetY="0" src=""/>
+            <label id="ExtraRewardInfo" hide="false" width="496" height="22" point="top" relativePoint="bottom" relativeTo="ItemBg" offsetX="0" offsetY="10" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+        </view>
+        
+        <view id="CallHeroView" width="500" height="135" relativePoint="topleft" point="topleft" offsetX="120" offsetY="810" DrawBB="false">
+            <label id="CallCount" hide="false" width="30" height="30" point="topleft" relativePoint="topleft" offsetX="92" offsetY="7" align="center" fontName="Default-30" text="" fontSize="30"/>
+            <RichText id="CountHintLabel" hide="true" width="640" height="30" point="topleft" relativePoint="topleft" offsetX="107" offsetY="7"/>
+            <image id="CallHintIcon" hide="false" mode="1" width="247" height="35" point="topleft" relativePoint="topleft" offsetX="129" offsetY="5" src="png/ui/windows/HeroCallingWindow/callHero_hint.png"/>
+            <button id="CallHeroButton" width="150" height="69 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="50" onClick="OnCallHeroClicked" textImage="png/ui/generalButtons/yellow_small_btn%s.png" model="on"/>
+            <view id="CallButtonInfoView" hide="false" width="150" height="69" relativePoint="topleft" point="topleft" offsetX="0" offsetY="50" touch="false">
+                <image id="PriceIcon" hide="false" mode="1" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="30" offsetY="0" src="png/item/resource/Yuan_bao_01_small.png"/>
+                <label id="Price" hide="false" width="50" height="24" point="topleft" relativePoint="topleft" offsetX="75" offsetY="10" align="center" fontSize="24" fontName="Default-24" text=""/>
+                <label id="CallTimes" hide="false" width="150" height="24" point="topleft" relativePoint="topleft" offsetX="0" offsetY="35" align="center" fontSize="24" fontName="Default-24" text=""/>
+            </view>
+            <image id="GoldenFree" mode="1" width="107" height="50" point="topleft" relativePoint="topleft" offsetX="21" offsetY="58" src="png/ui/windows/CallHeroWindow/golden_free.png"/>
+            
+            <button id="TenCallsButton" width="297" height="72" point="topleft" relativePoint="topleft" offsetX="170" offsetY="50" onClick="OnTenCallsButtonClicked" textImage="png/ui/windows/ActivitysWindow/Exchange/exchangeBg%s.png" model="on"/>
+            <view id="TenCallsButtonInfoView" hide="false" width="297" height="72" relativePoint="topleft" point="topleft" offsetX="170" offsetY="50" touch="false">
+                <label id="Price" hide="false" width="50" height="24" point="topleft" relativePoint="topleft" offsetX="35" offsetY="25" align="center" fontSize="24" fontName="Default-24" text=""/>
+                <image id="PriceIcon" hide="false" mode="1" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="103" offsetY="18" src="png/item/resource/Yuan_bao_01_small.png"/>
+                <label id="CallTimes" hide="false" width="170" height="24" point="topleft" relativePoint="topleft" offsetX="110" offsetY="25" align="center" fontSize="24" fontName="Default-24" text=""/>
+            </view>
+            <image id="GiftCountIcon" hide="false" mode="1" width="105" height="98" point="topleft" relativePoint="topleft" offsetX="414" offsetY="10" src="png/ui/windows/CallHeroWindow/gift_count_icon.png"/>
+        </view>
+        
+        <button id="GoBackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="10" offsetY="860" onClick="OnGoBackClicked" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+    </view>
+</ui>

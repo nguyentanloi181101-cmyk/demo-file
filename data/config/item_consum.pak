@@ -1,0 +1,14 @@
+{"effectType":1,"effectValue":1.50,"id":2001,"targetNum":1}
+{"effectType":1,"effectValue":3.0,"id":2002,"targetNum":1}
+{"effectType":1,"effectValue":2.20,"id":2003,"targetNum":6}
+{"buffID":2001,"effectType":6,"effectValue":-1.0,"id":2004,"targetNum":1}
+{"buffID":2002,"effectType":6,"effectValue":-1.0,"id":2005,"targetNum":6}
+{"buffID":2003,"effectType":6,"effectValue":-1.0,"id":2006,"targetNum":1}
+{"buffID":2004,"effectType":6,"effectValue":-1.0,"id":2007,"targetNum":6}
+{"buffID":2005,"effectType":6,"effectValue":-1.0,"id":2008,"targetNum":1}
+{"buffID":2006,"effectType":6,"effectValue":-1.0,"id":2009,"targetNum":6}
+{"buffID":-1,"effectType":2,"effectValue":1.0,"id":2010,"targetNum":1}
+{"buffID":-1,"effectType":3,"effectValue":1.0,"id":2011,"targetNum":1}
+{"buffID":-1,"effectType":4,"effectValue":1.0,"id":2012,"targetNum":1}
+{"buffID":-1,"effectType":5,"effectValue":1.0,"id":2013,"targetNum":1}
+{"effectType":7,"id":2014,"targetNum":1}

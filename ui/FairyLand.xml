@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FairyLand" hideRelease="true">
+    <script include="ui/Json.lua;ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/FairyLand.lua">
+    </script>
+      
+      
+    <view id="MainFrame" needClip="true" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onUpdate="TimerUpdate">
+        
+        <view id="SkyBg" needClip="false" width="640" height="105" point="top" relativePoint="top" offsetX="0" offsetY="0">
+            <image id="Img" width="640" height="105" src="png/ui/fairyLand/skybg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+        </view>
+        
+        <view id="CloudFX" needClip="false" width="640" height="105" point="center" relativePoint="center" relativeTo="SkyBg" offsetX="0" offsetY="0"></view>
+        
+        <image id="WaterFall" width="468" height="534" src="png/ui/fairyLand/fall.png" point="top" relativePoint="top" offsetX="-30" offsetY="75" />
+        
+        <view id="FX1" needClip="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0"></view>
+        
+        <image id="rock1" width="88" height="149" src="png/ui/fairyLand/rock1.png" point="top" relativePoint="top" offsetX="27" offsetY="52" />
+        <image id="rock2" width="139" height="166" src="png/ui/fairyLand/rock2.png" point="top" relativePoint="top" offsetX="-99" offsetY="447" />
+        
+        
+        <image id="lake" width="640" height="362" src="png/ui/fairyLand/lake.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        
+        <image id="LeftHill" width="136" height="637" src="png/ui/fairyLand/hill_l.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+        <image id="RightHill" width="185" height="654" src="png/ui/fairyLand/hill_r.png" point="topright" relativePoint="topright" offsetX="0" offsetY="20" />
+        
+        
+        
+        <view id="r2" hide="false" width="130" height="222" point="top" relativePoint="bottom" offsetX="0" offsetY="0" brightnessDecay="0.5" alpha="80">
+            <image id="Img" width="130" height="222" src="png/ui/fairyLand/2.png" point="center" relativePoint="center" offsetX="0" offsetY="0" flipV="true" />
+        </view>
+        
+        <view id="r3" hide="false" width="229" height="280" point="top" relativePoint="bottom" offsetX="0" offsetY="0" brightnessDecay="0.35" alpha="50">
+            <image id="Img" width="229" height="280" src="png/ui/fairyLand/3.png" point="center" relativePoint="center" offsetX="0" offsetY="0" flipV="true" />
+        </view>
+        
+        <view id="r4" hide="false" width="266" height="281" point="top" relativePoint="bottom" offsetX="0" offsetY="0" brightnessDecay="0.6" alpha="128">
+            <image id="Img" width="229" height="280" src="png/ui/fairyLand/4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" flipV="true" />
+        </view>
+        
+        <view id="r6" hide="false" width="238" height="205" point="top" relativePoint="bottom" offsetX="0" offsetY="0" brightnessDecay="0.55" alpha="100">
+            <image id="Img" width="229" height="280" src="png/ui/fairyLand/6.png" point="center" relativePoint="center" offsetX="0" offsetY="0" flipV="true" />
+        </view>
+        
+        <image id="field_l" width="199" height="250" src="png/ui/fairyLand/field_l.png" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0" />
+        <image id="field_r" width="237" height="263" src="png/ui/fairyLand/field_r.png" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="0" />
+        
+        <view id="FX6" needClip="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false"></view>
+        
+        
+        
+        <view id="FX2" needClip="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false"></view>
+        
+        <button id="showbottom" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnBack" />
+        
+        <view id="5" hide="false" width="88" height="203" point="topright" relativePoint="topright" offsetX="-95" offsetY="110" brightnessDecay="0.85">
+            <image id="Img" width="88" height="203" src="png/ui/fairyLand/5.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <ParticleView id="pfx" action="jianzuxiaoguo2" width="10" height="10" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+            <image id="ImgTitle" width="46" height="223" src="png/ui/fairyLand/title_7.png" point="right" relativePoint="right" offsetX="35" offsetY="25" />
+            <button id="5" hide="false" width="88" height="203" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFairyLandBuilding"/>
+        </view>
+        
+        <view id="2" hide="false" width="130" height="222" point="topleft" relativePoint="topleft" offsetX="30" offsetY="300" >
+            <image id="Img" width="130" height="222" src="png/ui/fairyLand/2.png" point="center" relativePoint="center" offsetX="0" offsetY="0" brightnessDecay="0.8"/>
+            <ParticleView id="pfx" action="jianzuxiaoguo4" width="10" height="10" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="28" loopCount="-1" clip="false" touch="false" />
+            <image id="ImgTitle" width="46" height="223" src="png/ui/fairyLand/title_2.png" point="left" relativePoint="left" offsetX="-15" offsetY="25" />
+            <button id="2" hide="false" width="130" height="222" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFairyLandBuilding"/>
+        </view>
+        
+        <view id="FX5" needClip="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false"></view>
+        
+        <view id="1" hide="false" width="188" height="269" point="topleft" relativePoint="topleft" offsetX="70" offsetY="30" brightnessDecay="0.9">
+            <image id="Img1" width="188" height="269" src="png/ui/fairyLand/1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <ParticleView id="pfx" action="jianzuxiaoguo1" width="10" height="10" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="-26" loopCount="-1" clip="false" touch="false" />
+            <image id="ImgTitle" width="46" height="223" src="png/ui/fairyLand/title_8.png" point="left" relativePoint="left" offsetX="-15" offsetY="25" />
+            <button id="1" hide="false" width="188" height="269	" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFairyLandBuilding"/>
+        </view>
+        
+        <view id="3" hide="false" width="229" height="280" point="topleft" relativePoint="topleft" offsetX="200" offsetY="225" >
+            <image id="Img" width="229" height="280" src="png/ui/fairyLand/3.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <ParticleView id="pfx" action="jianzuxiaoguo3" width="10" height="10" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="2" offsetY="-39" loopCount="-1" clip="false" touch="false" />
+            <image id="ImgTitle" width="46" height="223" src="png/ui/fairyLand/title_3.png" point="right" relativePoint="right" offsetX="0" offsetY="15" />
+            <button id="3" hide="false" width="229" height="280" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFairyLandBuilding"/>
+        </view>
+        
+        <view id="4" hide="false" width="266" height="281" point="topleft" relativePoint="topleft" offsetX="70" offsetY="520" >
+            <image id="Img" width="266" height="281" src="png/ui/fairyLand/4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <ParticleView id="pfx" action="jianzuxiaoguo5" width="10" height="10" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+            <image id="ImgTitle" width="46" height="223" src="png/ui/fairyLand/title_4.png" point="left" relativePoint="left" offsetX="-20" offsetY="15" />
+            <button id="4" hide="false" width="266" height="281" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFairyLandBuilding"/>
+        </view>
+        
+        <view id="6" hide="false" width="238" height="205" point="topleft" relativePoint="topleft" offsetX="370" offsetY="510" >
+            <image id="Img" width="238" height="205" src="png/ui/fairyLand/6.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <ParticleView id="pfx" action="jianzuxiaoguo6" width="10" height="10" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+             <image id="ImgTitle" width="46" height="223" src="png/ui/fairyLand/title_9.png" point="right" relativePoint="right" offsetX="0" offsetY="0" />
+            <button id="6" hide="false" width="238" height="205" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFairyLandBuilding"/>
+        </view>
+        
+        <view id="FX3" needClip="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false"></view>
+        
+        <button id="BackButton" width="94" height="72 " point="bottomleft" relativePoint="bottomleft" offsetX="10" offsetY="-6" onClick="OnBack" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+    </view>
+    
+    
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/battle/UI/PortraitMask.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    
+    
+</ui>
+
+
+
+
+
+
+
+
+
+
+
+              

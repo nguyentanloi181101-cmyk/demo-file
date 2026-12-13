@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroBookDetailInfoWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/HeroBookDetailInfoWindow.lua;ui/Json.lua;ui/ActionParser.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        
+        <image id="BigBg" hide="false" width="640" height="960" relativeTo="MainWindow" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/background/hero_full_info_background_green.png"/>
+        <!-- <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetY="143" > -->
+        <scrollview id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" needClip="true" Horizontal="false" isDrawLine="true" >
+            <view id="MainPart" hide="false" width="640" height="620" relativeTo="MainWindow" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0">
+                <image id="CharacterImg" mode="1" hide="false" width="640" height="620" relativeTo="MainPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="" src=""/>
+            </view>
+
+            <!-- 背景 台子 -->
+            <image id="MaterialStage" hide="false" mode="1" width="439" height="156" point="topleft" relativePoint="topleft" offsetX="101" offsetY="565" src="png/ui/windows/UpgradeHeroWindow/material_stage_new.png"/>
+            <!-- 背景 云 -->
+            <image id="UpgradeBgCloud" hide="false" mode="1" width="640" height="573" point="topleft" relativePoint="topleft" offsetX="0" offsetY="324" src="png/ui/windows/UpgradeHeroWindow/upgrade_bg_cloud.png"/>
+            <!-- 背景 动态云 -->
+            <view id="UpgradeBgCloudView" hide="false" width="640" height="573" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300">
+            </view>
+            
+            <!-- 语录 背景 -->
+            <image id="Bg1" mode="1" hide="false" width="82" height="316" relativeTo="RightPart" point="topright" relativePoint="topright" offsetX="-20" offsetY="190" src="png/ui/windows/HeroBookDetailInfoWindow/bg_1.png"/>
+            <image id="Bg2" mode="1" hide="false" width="92" height="445" relativeTo="RightPart" point="topright" relativePoint="topright" offsetX="-20" offsetY="140" src="png/ui/roleInfo/dong_fang_bu_bai_des.png"/>
+            <image id="Bg3" mode="1" hide="false" width="92" height="445" relativeTo="RightPart" point="topright" relativePoint="topright" offsetX="-340" offsetY="190" src="png/ui/roleInfo/dong_fang_bu_bai_des.png"/>
+            <!-- 信息框 -->
+            <image id="InfoBg" mode="1" hide="false" width="180" height="261" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="12" offsetY="250" src="png/ui/generalBackground/MessageFrame_bg.png"/>
+            <!-- 资质 背景 -->
+            <image id="TalentBg" mode="1" hide="true" width="158" height="42" relativeTo="InfoBg" point="topleft" relativePoint="topleft" offsetX="10" offsetY="10" src="png/ui/generalBackground/talent_bg.png"/>
+            <!-- 资质 标题-->
+            <image id="TalentTitle" mode="1" hide="false" width="72" height="39" relativeTo="TalentBg" point="topleft" relativePoint="topleft" offsetX="10" offsetY="-150" src="png/ui/words/talent.png"/>
+            <!-- 资质 label -->
+            <label id="TalentNum" hide="false" width="72" height="39" relativeTo="TalentBg" point="right" relativePoint="right" offsetX="-5" offsetY="-150" align="center" fontName="Default-30" fontSize="30" text="10" color="FFFFFFFF"/>
+            <!-- 用于展示动态武侠 -->
+            <view id="HeroStageView" hide="false" mode="1" width="2" height="2" relativeTo="RightPart" src="" point="top" relativePoint="top" offsetX="0" offsetY="640" />
+            <!-- 资质 背景新 -->
+            <image id="TalentImageBg" mode="1" hide="false" width="153" height="66" relativeTo="TalentBg" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-105" src="png/ui/windows/HeroFullInfoWindow/description_background_blue_small.png"/>
+            <!-- 属性图标 -->
+            <image id="TalentImageIcon" mode="1" hide="false" width="50" height="51" relativeTo="TalentImageBg" point="left" relativePoint="left" offsetX="10" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/type_icon_bisha.png"/>
+            <!-- 属性类型 -->
+            <image id="TalentImageWorld" mode="1" hide="false" width="78" height="41" relativeTo="TalentImageBg" point="left" relativePoint="left" offsetX="60" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/type_word_shanghai.png"/>
+
+            <!-- 初试属性 标题 -->
+            <label id="BaseTitle" hide="false" width="140" height="24" relativeTo="InfoBg" point="topleft" relativePoint="topleft" offsetX="8" offsetY="15" align="left" fontName="Default-20" fontSize="20" text="" color="FFDE6B26"/>
+            <!-- 血 标题 -->
+            <label id="BloodTitle" hide="false" width="140" height="24" relativeTo="BaseTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontName="Default-20" fontSize="20" text="" color="FFDE6B26"/>
+            <!-- 攻 标题 -->
+            <label id="AttackTitle" hide="false" width="140" height="24" relativeTo="BloodTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontName="Default-20" fontSize="20" text="" color="FFDE6B26"/>
+            <!-- 防 标题 -->
+            <label id="DefenseTitle" hide="false" width="140" height="24" relativeTo="AttackTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <!-- 回 标题 -->
+            <label id="ResumeTitle" hide="false" width="140" height="24" relativeTo="DefenseTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <!-- 速 标题 -->
+            <label id="SpeedTitle" hide="false" width="140" height="24" relativeTo="ResumeTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontName="Default-20" fontSize="20" text="" color="FFDE6B26"/>
+            <!-- 爆 标题 -->
+            <label id="CritTitle" hide="true" width="140" height="24" relativeTo="SpeedTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontName="Default-20" fontSize="20" text="" color="FFDE6B26"/>
+            <!-- 仇 标题 -->
+            <label id="HatredTitle" hide="false" width="140" height="24" relativeTo="SpeedTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="33" align="left" fontName="Default-20" fontSize="20" text="" color="FFDE6B26"/>
+
+            <!-- 血 数值 -->
+            <label id="BloodNum" hide="false" width="140" height="24" relativeTo="BloodTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            <!-- 攻 数值 -->
+            <label id="AttackNum" hide="false" width="140" height="24" relativeTo="AttackTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            <!-- 防 数值 -->
+            <label id="DefenseNum" hide="false" width="140" height="24" relativeTo="DefenseTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            <!-- 速 数值 -->
+            <label id="ResumeNum" hide="false" width="140" height="24" relativeTo="ResumeTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            <!-- 血 数值 -->
+            <label id="SpeedNum" hide="false" width="140" height="24" relativeTo="SpeedTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            <!-- 爆 数值 -->
+            <label id="CritNum" hide="true" width="140" height="24" relativeTo="CritTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            <!-- 仇 数值 -->
+            <label id="Hatred" hide="false" width="140" height="24" relativeTo="HatredTitle" point="topleft" relativePoint="topleft" offsetX="45" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000"/>
+            
+
+            <!-- 成长率 标题 -->
+            <label id="GrowthTitle" hide="false" width="140" height="24" relativeTo="BaseTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="" color="FF55C72D"/>
+            <!-- 成长率 血 数值 -->
+            <label id="BloodGrowth" hide="false" width="140" height="24" relativeTo="BloodTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000" color="FF55C72D"/>
+            <!-- 成长率 攻 数值 -->
+            <label id="AttackGrowth" hide="false" width="140" height="24" relativeTo="AttackTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="0000" color="FF55C72D"/>
+            <!-- 成长率 防 数值 -->
+            <label id="DefenseGrowth" hide="false" width="140" height="24" relativeTo="DefenseTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000" color="FF55C72D"/>
+            <!-- 成长率 回 数值 -->
+            <label id="ResumeGrowth" hide="false" width="140" height="24" relativeTo="ResumeTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="0000" color="FF55C72D"/>
+            <!-- 成长率 速 数值 -->
+            <label id="SpeedGrowth" hide="true" width="140" height="24" relativeTo="SpeedTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="0000" color="FF55C72D"/>
+            <!-- 成长率 爆 数值 -->
+            <label id="CritGrowth" hide="false" width="140" height="24" relativeTo="CritTitle" point="topleft" relativePoint="topleft" offsetX="95" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="" color="FF55C72D"/>
+            <!-- 生评 -->
+            <RichText id="LifeInfo" hide="true" width="158" height="248" relativeTo="CritTitle" point="topleft" relativePoint="topleft" offsetX="0" offsetY="55" center="true" needClip="true"/>
+
+            <!-- 武侠大招 -->
+            <view id="NirvanaView" hide="false" width="640" height="80" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-60" DrawBB="false">
+                <image id="Bg" hide="false" width="640" height="80" relativeTo="NirvanaView" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroBookDetailInfoWindow/info_background_new.png"/>
+                <RichText id="SkillNameInfo" hide="false" width="485" height="60" relativeTo="NirvanaView" point="left" relativePoint="left" offsetX="152" offsetY="0" center="true" needClip="true"/>
+           
+                <image id="SkillIcon" hide="false" width="147" height="42" relativeTo="NirvanaView" point="left" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/skill_name_background.png"/>
+                <image id="SkillQualityIcon" hide="false" width="31" height="30" relativeTo="SkillIcon" point="topleft" relativePoint="topleft" offsetX="10" offsetY="5" src="png/ui/icons/skill_quality_a.png"/>
+                <label id="SkillNameTf" hide="false" width="60" height="35" relativeTo="SkillIcon" point="left" relativePoint="left" offsetX="40" offsetY="0" align="left" fontName="Default-20" fontSize="20" text=""/>
+                <RichText id="SkillNameTf2" hide="false" width="105" height="50" relativeTo="SkillIcon" point="left" relativePoint="left" offsetX="40" offsetY="0" center="true" needClip="true"/>
+           
+            </view>
+            
+            <view id="FateInfoView" hide="false" width="640" height="260" relativeTo="NirvanaView" point="top" relativePoint="top" offsetX="0" offsetY="70" DrawBB="false">
+                
+            </view>
+            <view id="NoneFateInfoView" hide="true" width="640" height="105" relativeTo="NirvanaView" point="top" relativePoint="top" offsetX="0" offsetY="80" DrawBB="false">
+                <image id="NoneFata" hide="false" width="640" height="105" relativeTo="FateInfoView" point="left" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/none_fate_background.png"/>
+                <label id="NoneFateLabel" hide="false" width="640" height="24" relativeTo="NoneFateInfoView" point="left" relativePoint="left" offsetX="20" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="该武侠无缘分" color="FFFFFFFF"/>
+            </view>
+            <view id="FXVIEWLEFT" hide="true" width="100" height="100" point="top" relativePoint="top" offsetX="0" offsetY="520">
+                <ParticleView id="FX" hide="false" action="qipaoYX" width="100" height="100" point="top" relativePoint="top"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+            </view>
+        </scrollview>
+
+
+        <button id="BackButton" hide="true" width="480" height="620 " point="right" relativePoint="right" relativeTo="MainPart" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" model="down" ClickModel="0" DrawBB="true"/>
+        
+        
+        <!-- 缘分相关 -->
+       <view id="BottomInfoBar" hide="true" width="640" height="149" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" width="640" height="149" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/leader_burst_label.png"/>
+            <image id="LeaderSkillIcon" hide="false" width="147" height="42" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="0" offsetY="14" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png"/>
+            <image id="LeaderSkillQualityIcon" hide="false" width="31" height="30" relativeTo="LeaderSkillIcon" point="topleft" relativePoint="topleft" offsetX="10" offsetY="5" src="png/ui/icons/skill_quality_a.png"/>
+            <image id="Element1" hide="true" width="24" height="25" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="153" offsetY="25" src="png/ui/words/word_huo.png"/>
+            <image id="Element2" hide="true" width="24" height="25" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="153" offsetY="25" src="png/ui/words/word_shui.png"/>
+            <image id="Element3" hide="true" width="24" height="25" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="153" offsetY="25" src="png/ui/words/word_lei.png"/>
+            <image id="Element4" hide="true" width="24" height="25" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="153" offsetY="25" src="png/ui/words/word_guang.png"/>
+            <image id="Element5" hide="true" width="24" height="25" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="153" offsetY="25" src="png/ui/words/word_an.png"/>
+            
+            <label id="LeaderSkillDescription" hide="false" width="600" height="20" point="topleft" relativePoint="topleft" offsetX="153" offsetY="20" align="left" fontName="Default-20" text=""/>
+            
+            <image id="SkillIcon" hide="false" width="147" height="42" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="0" offsetY="61" src="png/ui/windows/HeroFullInfoWindow/skill_name.png"/>
+            <image id="SkillQualityIcon" hide="false" width="31" height="30" relativeTo="SkillIcon" point="topleft" relativePoint="topleft" offsetX="10" offsetY="5" src="png/ui/icons/skill_quality_a.png"/>
+            <label id="SkillNameTf" hide="false" width="160" height="35" point="topleft" relativePoint="topleft" offsetX="153" offsetY="67" align="left" fontName="Default-20" fontSize="20" text="1"/>
+
+            <label id="SkillLevelTitle" hide="false" width="160" height="20" relativeTo="BottomInfoBar" point="topleft" relativePoint="topleft" offsetX="30" offsetY="113" align="left" fontName="Default-20" fontSize="20" text=""/>
+            <label id="SkillLevel" hide="false" width="160" height="20" relativeTo="SkillLevelTitle" point="topleft" relativePoint="topleft" offsetX="55" offsetY="0" align="left" fontName="Default-20" text=""/>
+            <label id="SkillDescription" hide="false" width="160" height="35" point="topleft" relativePoint="topleft" offsetX="113" offsetY="107" align="left" fontName="Default-20" fontSize="20" text="3"/>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="TopShadeImage" hide="false" mode="1" width="583" height="80" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="15"/>
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                <!--<image id="DescriptionBg" hide="false" mode="1" width="583" height="80"  relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png"/>-->
+                <label id="HeroNumLabel" hide="true" width="140" height="24" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-20" text=""/>
+                <view id="StarView" hide="false" width="140" height="28" point="topleft" relativePoint="topleft" offsetX="77" offsetY="39" >
+                </view>
+                <!-- <image id="HeroStar1" hide="true" width="27" height="28" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="77" offsetY="39" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar1" hide="true" width="27" height="28" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="77" offsetY="39" src="png/ui/icons/big_star_off.png"/>
+                <image id="HeroStar2" hide="true" width="27" height="28" relativeTo="HeroStar1" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar2" hide="true" width="27" height="28" relativeTo="HeroStar1" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/big_star_off.png"/>
+                <image id="HeroStar3" hide="true" width="27" height="28" relativeTo="HeroStar2" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar3" hide="true" width="27" height="28" relativeTo="HeroStar2" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/big_star_off.png"/>
+                <image id="HeroStar4" hide="true" width="27" height="28" relativeTo="HeroStar3" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar4" hide="true" width="27" height="28" relativeTo="HeroStar3" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/big_star_off.png"/>
+                <image id="HeroStar5" hide="true" width="27" height="28" relativeTo="HeroStar4" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar5" hide="true" width="27" height="28" relativeTo="HeroStar4" point="topleft" relativePoint="topright" offsetX="1" offsetY="0" src="png/ui/icons/big_star_off.png"/> -->
+                <image id="ElementTypeIcon" hide="false" width="30" height="30" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="77" offsetY="9" src="png/ui/icons/element_fire.png"/>
+                <image id="ElementTypeWord" hide="true" width="28" height="28" relativeTo="ElementTypeIcon" point="topleft" relativePoint="topleft" offsetX="33" offsetY="0" src="png/ui/words/word_an.png"/>
+                <label id="HeroNameLabel" hide="false" width="140" height="24" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="120" offsetY="11" align="left" fontName="Default-20" text=""/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+
+        <view id="BanPickTimeView" hide="true" width="180" height="40" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="440" offsetY="180">
+            <image id="Bg" hide="false" mode="1" width="180" height="40" src="png/ui/windows/BanPickWindow/bp_red_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <image id="TimeIcon" hide="false" mode="1" width="35" height="32" src="png/ui/windows/BanPickWindow/time.png" point="topleft" relativePoint="topleft" offsetX="10" offsetY="5"/>
+            <label id="BanPickTimeLabel" hide="false" width="160" height="40" relativeTo="TimeIcon" point="left" relativePoint="right" offsetX="10" offsetY="0" align="left" fontName="Default-20" text="倒计时:20" fontSize="20"/>
+        </view>
+
+    </view>
+</ui>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FiveElementHeroWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/FiveElementHeroWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <scrollview id="HeroList" width="640" height="540" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topleft" point="topleft" offsetX="0" offsetY="250"/>
+
+        <view id="TopLeftPanel" hide="false" width="360" height="90" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="143">
+            <!--<image id="DescriptionBg" hide="false" mode="1" width="583" height="80" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="24" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png"/>-->
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            <label id="Title" hide="false" width="130" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontSize="30" fontName="Default-30" text=""/>
+            <label id="HeroCount" hide="false" width="130" height="40" relativeTo="Title" point="topleft" relativePoint="topright" offsetX="2" offsetY="0" align="center" fontSize="30" fontName="Default-30" text=""/>
+            <view id="ParticleFX" hide="false" width="10" height="10" relativePoint="center" point="center" offsetX="5" offsetY="15">
+
+            </view>
+        </view>
+    </view>
+</ui>

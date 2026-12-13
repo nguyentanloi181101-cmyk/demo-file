@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="MessageLayer" hideRelease="true" z="900">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/MessageLayer.lua">
+    </script>
+    <view id="MainView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" >
+        <view id="FloatWindow" hide="true" width="640" height="150" point="CENTER" relativePoint="CENTER" >
+            <image id="FrameTop" hide="false" mode="1" width="640" height="29" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/message_frame_top.png"/>
+            <image id="FrameCenter" hide="false" mode="1" width="640" height="99" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <image id="FrameBottom" hide="false" mode="1" width="640" height="22" relativeTo="FloatWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="117" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            <RichText id="Content" hide="false" width="600" height="100" point="topleft" relativePoint="topleft" offsetX="20" offsetY="30" center="true"/>
+        </view>
+        <view id="FloatMsgView" hide="true" width="640" height="150" point="CENTER" relativePoint="CENTER" >
+            
+        </view>
+        <group id="BGMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+        
+        <!--[start]武侠详情界面显示“武侠提升”面板[start]-->
+        <button id="CloseImproveButtonViewButton" hide="true" width="640" height="960" point="center" relativeTo="MainView" relativePoint="center" offsetX="0" offsetY="0" onClick="OnUpgradeClicked" backImage="" model="click" />
+        <view id="ImproveButtonView" hide="true" width="624" height="470" relativeTo="MainView" relativePoint="center" point="center" offsetX="0" offsetY="-70">
+            <image iid="BGImage" hide="false" mode="1" width="624" height="470" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/improve_hero_panel_background.png"/>
+                        
+            <view id="UpgradeHeroButtonContainer" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="ImproveButtonView" offsetX="25" offsetY="50">
+                <button id="UpgradeHeroButton" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="UpgradeHeroButton" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/upgradeHeroButton%s.png" model="click"/>
+            </view>
+            <label id="UpgradeHeroButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="UpgradeHeroButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+            <view id="HeroTrainingButtonContainer" width="245" height="119" point="topleft" relativeTo="UpgradeHeroButtonContainer" relativePoint="topleft" offsetX="300" offsetY="0">
+                <button id="HeroTrainingButton" width="245" height="119" point="topleft" relativeTo="HeroTrainingButtonContainer" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroTrainingButton%s.png" model="click"/>
+            </view>
+            <label id="HeroTrainingButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="HeroTrainingButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+            
+            <view id="HeroBreakThroughButtonContainer" width="245" height="119" point="topleft" relativeTo="UpgradeHeroButtonContainer" relativePoint="topleft" offsetX="0" offsetY="120">
+                <button id="HeroBreakThroughButton" width="245" height="119" point="topleft" relativeTo="HeroBreakThroughButtonContainer" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/heroBreakThroughButton%s.png" model="click"/>
+            </view>
+            <label id="HeroBreakThroughButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="HeroBreakThroughButtonContainer" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+
+            <view id="UpgradeSkillButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="HeroBreakThroughButtonContainer" offsetX="300" offsetY="0">
+                <button id="UpgradeSkillButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/upgradeSkillButton%s.png" model="click"/>
+                <label id="UpgradeSkillLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+            </view>
+            <label id="UpgradeSkillButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="UpgradeSkillButtonView" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="20级开启" touch="false"/>
+
+            <view id="PracticeInternalButtonView" hide="false" width="245" height="119" point="topleft" relativePoint="topleft" relativeTo="HeroBreakThroughButtonContainer" offsetX="0" offsetY="120">
+                <button id="PracticeInternalButton" width="245" height="119" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoToImproveButtonPressed" textImage="png/ui/windows/HeroManagerWindow/practiceInternalButton%s.png" model="click"/>
+                <label id="PracticeInternalLabel" hide="false" width="100" height="22" point="topleft" relativePoint="topleft" offsetX="125" offsetY="90" align="left" fontName="Default-22" text="" fontSize="22" color="FF20ECE5"/>
+            </view>
+            <label id="PracticeInternalButtonLockTf" hide="false" width="103" height="26" point="topleft" relativePoint="topleft" relativeTo="PracticeInternalButtonView" offsetX="120" offsetY="88" align="left" color="ff08babc" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                        
+        </view>
+        <button id="ImproveHeroButton" hide="true" width="216" height="93" point="bottomright" relativeTo="ImproveButtonView" relativePoint="topright" offsetX="-2" offsetY="9" onClick="OnUpgradeClicked" backImage="png/ui/windows/HeroFullInfoWindow/improve_hero_button.png" model="click" />
+        <!--[end]武侠详情界面显示“武侠提升”面板[end]-->
+
+        <!--[start]首页活动按钮面板[start]-->
+        <view id="ActivityButtonView" hide="true" width="640" height="960" relativeTo="MainView" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <button id="CloseActivityButtonViewButton" hide="false" width="640" height="960" point="center" relativeTo="ActivityButtonView" relativePoint="center" offsetX="0" offsetY="0" onClick="OnCloseActivityButtonViewButtonPressed" backImage="" />
+            <image id="BGImage" hide="false" mode="1" width="640" height="183" relativeTo="ActivityButtonView" point="top" relativePoint="top" offsetX="0" offsetY="300" src="png/ui/windows/MessageLayer/activity_button_view_background.png"/>
+            <image id="TitleImage" hide="false" mode="1" width="467" height="40" relativeTo="ActivityButtonView" point="top" relativePoint="top" offsetX="0" offsetY="320" src="png/ui/windows/MessageLayer/acitivity_button_view_title.png"/>
+            <view id="ButtonContainer" hide="false" width="640" height="183" relativeTo="BGImage" relativePoint="top" point="top" offsetX="0" offsetY="300"/>
+
+        </view>
+        <!--[end]首页活动按钮面板[end]-->
+
+        <!--[begin]自选礼包[begin]-->
+        <view id="ItemBoxChooseView" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER">
+            <group id="Cover" hide="false" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+            <view id="ChooseView" hide="false" width="549" height="559" point="CENTER" relativePoint="CENTER">
+                <image id="BG" hide="false" mode="1" width="549" height="559" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/MessageLayer/chooseBoxBg.png"/>
+                <view id="RewardView" width="549" height="559" needClip="true" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0">
+                    <image id="BG" hide="false" mode="1" width="570" height="556" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/GeneralMessageTipsWindow/TipSelectGiftBg.png"/>
+                    <scrollview id="RewardList" width="556" height="350" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="62"/>
+                    <view id="ChooseCountView" width="510" height="53" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="430">
+                        <button id="ReduTen" hide="false" width="82" height="53" point="bottomleft" relativePoint="bottomleft" offsetX="10" offsetY="0" textImage="png/ui/windows/MessageLayer/ReducTen.png" onClick="OnReduTenButtonClick"/>
+                        <button id="ReduOne" hide="false" width="52" height="53" point="bottomleft" relativePoint="bottomleft" offsetX="105" offsetY="0" textImage="png/ui/windows/MessageLayer/ReduOne.png" onClick="OnReduOneButtonClick"/>
+                        <image id="ChooseCountBg" hide="false" mode="1" width="172" height="53" src="png/ui/windows/MessageLayer/CurNumberBg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0"/>
+                        <label id="ChooseCount" hide="false" width="172" height="53" point="bottom"  relativePoint="bottom" offsetX="0" offsetY="0" align="center" fontName="EZBM-26" text="123" fontSize="24" color="ff562f1f"/>
+                        <button id="AddOne" hide="false" width="52" height="53" point="bottomright" relativePoint="bottomright" offsetX="-105" offsetY="0" textImage="png/ui/windows/MessageLayer/AddOne.png" onClick="OnAddOneButtonClick"/>
+                        <button id="AddTen" hide="false" width="82" height="53" point="bottomright" relativePoint="bottomright" offsetX="-10" offsetY="0" textImage="png/ui/windows/MessageLayer/AddTen.png" onClick="OnAddTenButtonClick"/>
+                    </view>
+                    <button id="ExchangeBtn" width="134" height="56" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" onClick="OnExchangeBtnClicked" textImage="png/ui/generalButtons/green_empty_small_btn%s.png" model="click"/>
+                    <label id="ExchangeBtnLab" hide="false" width="134" height="56" point="center" relativePoint="center" relativeTo="ExchangeBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="ffffffff" touch="false"/>
+                </view>
+
+                <button id="CloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativeTo="ChooseView" relativePoint="topright" offsetX="-5" offsetY="5" onClick="OnCloseItemBoxChooseView" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+            </view> 
+        </view>
+         <!--[end]自选礼包[end]-->
+    </view>
+
+
+</ui>

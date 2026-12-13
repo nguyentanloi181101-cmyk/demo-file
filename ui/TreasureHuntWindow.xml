@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="TreasureHuntWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/TreasureHuntWindow.lua;ui/RewardedVideoAdsService.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <image id="Bg" hide="false" mode="1" width="640" height="672" src="png/ui/windows/TreasureHuntWindow/treasure_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143"/>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <RichText id="Des" hide="false" width="500" height="40" point="topleft" relativePoint="topleft" offsetX="40" offsetY="120"/>
+            <view id="DigView" hide="false" width="350" height="140" point="topleft" relativePoint="topleft" offsetX="145" offsetY="480" DrawBB="false">
+                <image id="IronHammer" hide="false" mode="1" width="90" height="77" src="png/ui/windows/TreasureHuntWindow/hammer_iron.png" point="topleft" relativePoint="topleft" offsetX="7" offsetY="0"/>
+                <image id="GolderHammer" hide="false" mode="1" width="89" height="75" src="png/ui/windows/TreasureHuntWindow/hammer_golden.png" point="topleft" relativePoint="topleft" offsetX="210" offsetY="0"/>
+                <image id="OneHint" hide="false" mode="1" width="97" height="32" src="png/ui/windows/TreasureHuntWindow/dig_one.png" point="topleft" relativePoint="topleft" offsetX="25" offsetY="80"/>
+                <image id="TenHint" hide="false" mode="1" width="97" height="32" src="png/ui/windows/TreasureHuntWindow/dig_ten.png" point="topleft" relativePoint="topleft" offsetX="225" offsetY="80"/>
+                <button id="OneDigButton" width="130" height="110 " point="topleft" relativePoint="topleft" offsetX="-3" offsetY="0" onClick="OnHuntTreasure" textImage="" model="click"/>
+                <button id="TenDigButton" width="130" height="110 " point="topleft" relativePoint="topleft" offsetX="200" offsetY="0" onClick="OnHuntTreasure" textImage="" model="click"/>
+                <label id="FreeHint" hide="false" width="140" height="24" point="topleft" relativePoint="topleft" offsetX="0" offsetY="130" align="center" fontName="Default-24" text="" fontSize="24"/>
+                <view id="OneDigCostView" hide="false" width="120" height="40" point="topleft" relativePoint="topleft" offsetX="7" offsetY="120">
+                    <image id="Yuanbao" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="topleft" relativePoint="topleft" offsetX="15" offsetY="3"/>
+                    <label id="Count" hide="false" width="60" height="24" point="topleft" relativePoint="topleft" offsetX="55" offsetY="10" align="center" fontName="Default-24" text="" fontSize="24"/>
+                </view>
+                <view id="TenDigCostView" hide="false" width="150" height="140" point="topleft" relativePoint="topleft" offsetX="210" offsetY="120">
+                    <image id="Yuanbao" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="topleft" relativePoint="topleft" offsetX="15" offsetY="3"/>
+                    <label id="Count" hide="false" width="60" height="24" point="topleft" relativePoint="topleft" offsetX="55" offsetY="10" align="center" fontName="Default-24" text="" fontSize="24"/>
+                </view>                
+            </view>
+            <view id="FBAdsDigView" hide="false" width="150" height="140" point="left" relativePoint="right" relativeTo="DigView" offsetX="-30" offsetY="0" DrawBB="false">
+                <!-- <image id="GolderHammer" hide="false" mode="1" width="89" height="75" src="png/ui/windows/TreasureHuntWindow/hammer_golden.png" point="topleft" relativePoint="topleft" offsetX="360" offsetY="0"/> -->
+                <image id="TenHint" hide="false" mode="1" width="97" height="32" src="png/ui/extras/facebookAdsButtons/Rut_thuong/dig_ten_ads.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="80"/>
+                <button id="2" width="89" height="75 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnClickFBAdsServiceButton" textImage="png/ui/extras/facebookAdsButtons/Rut_thuong/hammer_ads_on.png" model="click"/>                
+                <view id="CountDown" hide="false" width="160" height="24" relativeTo="TenHint" point="top" relativePoint="bottom" offsetX="30" offsetY="20">
+                    <image id="H0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+                    <image id="H1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="H0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                    <image id="c0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/colon.png" relativeTo="H1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                    <image id="M0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="c0" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                    <image id="M1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="M0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                    <image id="c1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/colon.png" relativeTo="M1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                    <image id="S0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="c1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                    <image id="S1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="S0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                </view>             
+            </view>
+            <button id="PreviewButton" width="92" height="78 " point="topright" relativePoint="topright" offsetX="-20" offsetY="23" onClick="OnPreviewAllItems" textImage="png/ui/windows/TreasureHuntWindow/treasure_preview.png" model="down"/>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+    </view>
+</ui>

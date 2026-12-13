@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AccountActivateWindow" hideRelease="true" z="993">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AccountActivateWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" onUpdate="TimerUpdate">
+        <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="BB000000" lineColor="BB000000" roundRect="false">
+        </group>
+        <view id="AccountView" hide="false" width="640" height="960" point="top" relativeTo="MainWindow" relativePoint="top" offsetX="0" offsetY="0">
+            <image id="titleImage" hide="false" mode="1" width="146" height="19" point="topleft" relativePoint="topleft" offsetX="5" offsetY="10" src="png/ui/windows/AccountActivate/titleLabel.png"/>
+            <!-- <image id="titleStep" hide="false" mode="1" width="620" height="50" point="top" relativePoint="top" offsetX="0" offsetY="50" src="png/ui/windows/AccountActivate/title_1.png"/> -->
+            <image id="bg" hide="false" mode="1" width="620" height="672" point="top" relativePoint="top" offsetX="0" offsetY="125" src="png/ui/windows/AccountActivate/bg.png"/>
+
+            <view id="RegisterView" hide="false" width="620" height="672" point="top" relativePoint="top" offsetX="0" offsetY="125">  
+                <image id="StepImage" hide="false" mode="1" width="620" height="50" point="bottom" relativePoint="top" offsetX="0" offsetY="-25" src="png/ui/windows/AccountActivate/title_1.png"/>
+                <label id="FirstStepInfo" hide="false" width="105" height="22" point="topleft" relativePoint="topleft" offsetX="10" offsetY="260" align="right" fontSize="20" fontName="Default-20" color="fff7ebd8" text="" touch="false"/>
+                <view id="RegisterAccountView" hide="false" width="362" height="200" point="topleft" relativePoint="topleft" offsetX="129" offsetY="250">
+                    <image id="AccountBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/accountBg.png"/>
+                    <label id="AccountEditorLabel" hide="false" width="300" height="52" relativeTo="AccountBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" fontSize="24" fontName="Default-24" color="ff71695f" text="" ="false"/>
+                    <Editor id="AccountEditor" width="300" height="52" point="topleft" relativeTo="AccountBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterAccountEditorShow" willHide="OnRegisterAccountEditorKeyboardHide" ondone="OnRegisterAccountEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+                    <image id="PasswordBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="72" src="png/ui/windows/AccountActivate/passwordBg.png"/>
+                    <label id="PasswordEditorLabel" hide="false" width="300" height="52" relativeTo="PasswordBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" color="ff71695f" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                    <Editor id="PasswordEditor" width="300" height="52" point="topleft" relativeTo="PasswordBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEditorShow" willHide="OnPasswordEditorKeyboardHide" ondone="OnPasswordEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+                    <image id="PasswordEnterBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="144" src="png/ui/windows/AccountActivate/passwordBg.png"/>
+                    <label id="PasswordEnterEditorLabel" hide="false" width="300" height="52" relativeTo="PasswordEnterBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" color="ff71695f" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                    <Editor id="PasswordEnterEditor" width="300" height="52" point="topleft" relativeTo="PasswordEnterBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEnterEditorShow" willHide="OnPasswordEnterEditorKeyboardHide" ondone="OnPasswordEnterEditorKeyboardDone" maxLength="12" done="true"></Editor>
+                </view>
+
+                <image id="Line" hide="false" mode="1" width="592" height="5" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-120" src="png/ui/windows/AccountActivate/line.png"/>
+                <label id="RewardLabel" hide="false" width="100" height="30" point="bottom" relativePoint="bottom" offsetX="15" offsetY="-165" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="1000" touch="false"/>
+                <button id="RegisterBtn" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-30" onClick="OnRegisterBtnClicked" textImage="png/ui/windows/AccountActivate/enterBtn.png" model="click"/>
+                <image id="RegisterBtnMask" hide="true" mode="1" width="150" height="69" relativeTo="RegisterBtn" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/enterBtnMask.png"/>
+            </view>
+
+            <view id="ActivateView" hide="true" width="620" height="672" point="top" relativePoint="top" offsetX="0" offsetY="125">
+                <image id="StepImage" hide="false" mode="1" width="620" height="50" point="bottom" relativePoint="top" offsetX="0" offsetY="-25" src="png/ui/windows/AccountActivate/title_2.png"/>
+                <label id="SecondStepInfo" hide="false" width="200" height="22" point="topleft" relativePoint="topleft" offsetX="30" offsetY="250" align="left" fontSize="20" fontName="Default-20" color="fff7ebd8" text="" touch="false"/>
+                <view id="ActivateAccountView" hide="false" width="362" height="200" point="topleft" relativePoint="topleft" offsetX="129" offsetY="300">
+                    <image id="ActivateAccountBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/accountBg.png"/>
+                    <label id="ActivateAccountEditorLabel" hide="false" width="300" height="52" relativeTo="ActivateAccountBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" fontSize="24" fontName="Default-24" color="ff71695f" text="" touch="false"/>
+                    <Editor id="ActivateAccountEditor" width="300" height="52" point="topleft" relativeTo="ActivateAccountBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterAccountEditorShow" willHide="OnRegisterAccountEditorKeyboardHide" ondone="OnRegisterAccountEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+                    <image id="ActivatePasswordBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="90" src="png/ui/windows/AccountActivate/passwordBg.png"/>
+                    <label id="ActivatePasswordEditorLabel" hide="false" width="300" height="52" relativeTo="ActivatePasswordBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" color="ff71695f" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                    <Editor id="ActivatePasswordEditor" width="300" height="52" point="topleft" relativeTo="ActivatePasswordBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEditorShow" willHide="OnPasswordEditorKeyboardHide" ondone="OnPasswordEditorKeyboardDone" maxLength="12" done="true"></Editor>
+                </view>
+
+                <image id="Line" hide="false" mode="1" width="592" height="5" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-120" src="png/ui/windows/AccountActivate/line.png"/>
+                <label id="ActivateRewardLabel" hide="false" width="100" height="30" point="bottom" relativePoint="bottom" offsetX="15" offsetY="-165" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <button id="ActivateBtn" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-30" onClick="OnActivateBtnClicked" textImage="png/ui/windows/AccountActivate/activateBtn.png" model="click"/>
+                <image id="ActivateBtnMask" hide="true" mode="1" width="150" height="69" relativeTo="ActivateBtn" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/enterBtnMask.png"/>
+            </view>
+
+            <view id="EnterAccountView" hide="true" width="620" height="672" point="top" relativePoint="top" offsetX="0" offsetY="125">
+                <image id="StepImage" hide="false" mode="1" width="620" height="50" point="bottom" relativePoint="top" offsetX="0" offsetY="-25" src="png/ui/windows/AccountActivate/title_3.png"/>
+                <label id="ThirdStepInfo" hide="false" width="200" height="22" point="topleft" relativePoint="topleft" offsetX="30" offsetY="250" align="left" fontSize="20" fontName="Default-20" color="fff7ebd8" text="" touch="false"/>
+                <view id="EnterView" hide="false" width="362" height="200" point="topleft" relativePoint="topleft" offsetX="129" offsetY="300">
+                    <image id="EnterAccountBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/accountBg.png"/>
+                    <label id="EnterAccountEditorLabel" hide="false" width="300" height="52" relativeTo="EnterAccountBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" fontSize="24" fontName="Default-24" color="ff71695f" text="" touch="false"/>
+                    <Editor id="EnterAccountEditor" width="300" height="52" point="topleft" relativeTo="EnterAccountBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnRegisterAccountEditorShow" willHide="OnRegisterAccountEditorKeyboardHide" ondone="OnRegisterAccountEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+                    <image id="EnterPasswordBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="0" offsetY="90" src="png/ui/windows/AccountActivate/passwordBg.png"/>
+                    <label id="EnterPasswordEditorLabel" hide="false" width="300" height="52" relativeTo="EnterPasswordBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" color="ff71695f" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                    <Editor id="EnterPasswordEditor" width="300" height="52" point="topleft" relativeTo="EnterPasswordBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEditorShow" willHide="OnPasswordEditorKeyboardHide" ondone="OnPasswordEditorKeyboardDone" maxLength="12" done="true"></Editor>
+                </view>
+
+                <label id="EnterRewardLabel" hide="false" width="100" height="30" point="bottom" relativePoint="bottom" offsetX="15" offsetY="-165" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <image id="Line" hide="false" mode="1" width="592" height="5" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-150" src="png/ui/windows/AccountActivate/line.png"/>
+                <RichText id="TimeInfo" hide="false" width="580" height="50" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-100"/>
+                <button id="EnterAccountBtn" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-30" onClick="OnEnterAccountBtnClicked" textImage="png/ui/windows/AccountActivate/enterBtn.png" model="click"/>
+                <image id="EnterBtnMask" hide="false" mode="1" width="150" height="69" relativeTo="EnterAccountBtn" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/enterBtnMask.png"/>
+            </view>
+            <button id="CloseAccountButton" hide="false" width="58" height="54" point="topright" relativePoint="topright" offsetX="-15" offsetY="125" onClick="OnCloseAccountButtonClicked" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+        </view>
+
+        <view id="ModifyPasswordView" hide="true" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0">
+            <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="BB000000" lineColor="BB000000" roundRect="false">
+            </group>
+            <view id="ModifyPasswordView" hide="false" width="619" height="540" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                <image id="bg" hide="false" mode="1" width="619" height="540" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/modifyPasswordBg.png" />
+                <button id="CloseAccountButton" hide="false" width="58" height="54" point="topright" relativePoint="topright" offsetX="-15" offsetY="5" onClick="OnCloseModifyPasswordBtnClicked" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+                <label id="AccountLabel" hide="false" width="200" height="30" point="topleft" relativePoint="topleft" offsetX="265" offsetY="143" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="12345" touch="false"/>
+                
+                <image id="ModifyPasswordBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="129" offsetY="210" src="png/ui/windows/AccountActivate/passwordBg.png"/>
+                <label id="ModifyPasswordEditorLabel" hide="false" width="300" height="52" relativeTo="ModifyPasswordBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" color="ff71695f" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <Editor id="ModifyPasswordEditor" width="300" height="52" point="topleft" relativeTo="ModifyPasswordBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEditorShow" willHide="OnPasswordEditorKeyboardHide" ondone="OnPasswordEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+                <image id="ModifyPasswordEnterBg" hide="false" mode="1" width="362" height="52" point="topleft" relativePoint="topleft" offsetX="129" offsetY="300" src="png/ui/windows/AccountActivate/passwordBg.png"/>
+                <label id="ModifyPasswordAgainLabel" hide="false" width="300" height="52" relativeTo="ModifyPasswordEnterBg" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" color="ff71695f" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <Editor id="ModifyPasswordEnterEditor" width="300" height="52" point="topleft" relativeTo="ModifyPasswordEnterBg" relativePoint="topleft" offsetX="75" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="left" returnType="ok" willShow="OnPasswordEnterEditorShow" willHide="OnPasswordEnterEditorKeyboardHide" ondone="OnPasswordEnterEditorKeyboardDone" maxLength="12" done="true"></Editor>
+                <button id="ModifyPasswordBtn" width="151" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-30" onClick="OnModifyPasswordBtnClicked" textImage="png/ui/windows/AccountActivate/enterBtn.png" model="click"/>
+            </view>
+        </view>
+
+        <view id="AccountTipView" hide="true" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0">
+            <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="BB000000" lineColor="BB000000" roundRect="false">
+            </group>
+            <view id="AccountTipInfoView" hide="false" width="559" height="560" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                <image id="Bg" hide="false" mode="1" width="559" height="560" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/accountTipBg.png" />
+                <label id="PlatformId" hide="false" width="100" height="20" point="topleft" relativePoint="topleft" offsetX="152" offsetY="217" align="left" color="ffffffff" fontSize="18" fontName="Default-18" text="12" touch="false"/>
+                <label id="ServerId" hide="false" width="100" height="20" point="topleft" relativePoint="topleft" offsetX="180" offsetY="258" align="left" color="ffffffff" fontSize="18" fontName="Default-18" text="12" touch="false"/>
+                <label id="AccountLabel" hide="false" width="100" height="20" point="topleft" relativePoint="topleft" offsetX="437" offsetY="217" align="left" color="ffffffff" fontSize="18" fontName="Default-18" text="1" touch="false"/>
+                <label id="PasswordLabel" hide="false" width="100" height="20" point="topleft" relativePoint="topleft" offsetX="432" offsetY="258" align="left" color="ffffffff" fontSize="18" fontName="Default-18" text="1" touch="false"/>
+
+                <button id="NextStepBtn" width="206" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-30" onClick="OnNextStepBtnClicked" textImage="png/ui/windows/AccountActivate/nextStepBtn.png" model="click"/>
+                <label id="NextStepLabel" hide="false" width="206" height="69" relativeTo="NextStepBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <image id="NextStepBtnMask" hide="false" mode="1" width="206" height="69" relativeTo="NextStepBtn" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/AccountActivate/nextStepBtnMask.png"/>
+            </view>
+        </view>
+
+        <view id="RewardsView" hide="true" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0"> 
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <view id="InfoView" hide="false" width="640" height="400" point="top" relativePoint="top" offsetY="240">
+                <image id="TopFrame" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/reward_message_top.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <image id="TitleBg" hide="false" mode="1" width="485" height="43" src="png/ui/generalBackground/message_title_bg.png" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="15"/>
+                <image id="CenterFrame" hide="false" mode="1" width="499" height="310" src="png/ui/generalBackground/reward_message_center.png" point="topleft" relativePoint="bottomleft" relativeTo="TopFrame" offsetX="0" offsetY="0"/>
+                <image id="BottomFrame" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/reward_message_bottom.png" point="topleft" relativePoint="bottomleft" relativeTo="CenterFrame" offsetX="0" offsetY="0"/>
+                <image id="TitleIcon" hide="false" mode="1" width="321" height="89" src="png/ui/words/show_rewards_title.png" point="top" relativePoint="top" offsetX="0" offsetY="-35"/>
+                <label id="Title" hide="false" width="640" height="24" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="22" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                <button id="CloseRewardBtn" width="295" height="69" point="bottom" relativePoint="bottom" relativeTo="BottomFrame" offsetX="0" offsetY="-30" onClick="OnCloseRewardBtnClicked" backImage="png/ui/generalButtons/light_green_big_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+        </view>
+    </view>
+</ui>

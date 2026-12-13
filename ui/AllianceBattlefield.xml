@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllianceBattlefield" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AllianceBattlefield.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" onUpdate="TimerUpdate" needdClip="true">
+        <view id="Battlefield" hide="false" width="2560" height="960"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" needdClip="true"  >
+            <image id="FarBg" hide="false" mode="1" width="768" height="606" src="png/ui/windows/AllianceBattle/FarBg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+            <view id="Cloud" hide="false" width="1280" height="814"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="54" >
+                <image id="Yum1" width="372" height="259" src="png/ui/windows/AllianceBattle/cloud1.png" point="topleft" relativePoint="topleft" offsetX="1440" offsetY="60" />
+                <image id="Yum2" width="372" height="217" src="png/ui/windows/AllianceBattle/cloud2.png" point="topleft" relativePoint="topleft" offsetX="805" offsetY="71" />
+                <image id="Yum3" width="348" height="251" src="png/ui/windows/AllianceBattle/cloud3.png" point="topleft" relativePoint="topleft" offsetX="1335" offsetY="156" />
+            </view>
+            <image id="CenterBg" hide="false" mode="1" width="1280" height="814" src="png/ui/windows/AllianceBattle/CenterBg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="54" />
+            <view id="Defend" hide="false" width="1280" height="814"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="54">
+                
+            </view>
+            <image id="CenterBgLight" hide="false" mode="1" width="712" height="291" src="png/ui/windows/AllianceBattle/CenterBgLight.png" point="topleft" relativePoint="topleft" offsetX="175" offsetY="479" />
+             <view id="FXVIEW" hide="false" width="1280" height="814" point="topleft" relativePoint="topleft" offsetX="0" offsetY="240">
+                 <ParticleView id="FX" hide="false" action="bangpai_texiao" width="100" height="100" point="center" relativePoint="center"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+            </view>
+            <image id="FrontBg" hide="false" mode="1" width="2560" height="564" src="png/ui/windows/AllianceBattle/FrontBg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="396" /> 
+        </view>
+        
+        <button id="SlideBtn" width="640" height="960"  point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"  onClick="OnButtonClick" onSlide="OnSlideSpeedValueSlider" onTouchEnd="OnButtonClick"/>
+        <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButton" special1FgImage="png/ui/generalButtons/back_btn.png" style="1" special1Width="94" special1Height="72" special1ZoomOutRatio="95"/>
+        <!-- 鼓舞按钮 -->
+        <!-- <image id="Support" width="92" height="92" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="-10" src="png/ui/generalButtons/back_btn.png"/> -->
+        <button id="Support" width="150" height="95" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="-20" onClick="OnSupport"  textImage="png/ui/generalButtons/yellow_high_btn.png" />
+        <label id="SupportLabel1" hide="false" width="150" height="30" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="-60" align="center" fontSize="24" fontName="Default-24" text="" touch="false"/>
+        <label id="SupportLabel2" hide="false" width="150" height="30" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="-30" align="center" fontSize="20" fontName="Default-20" text="" touch="false"/>
+        <label id="SupportLabelNumber" hide="false" width="150" height="30" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="0" align="center" fontSize="20" fontName="Default-20" text="" touch="false"/>
+        <!-- 复活按钮 -->
+        <button id="Revival" width="150" height="95" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="-20" onClick="OnRevival" textImage="png/ui/generalButtons/yellow_high_btn.png" />
+        <label id="RevivalLable" hide="false" width="150" height="30" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="-70" align="center" fontSize="24" fontName="Default-24" text="" touch="false"/>
+        <label id="RevivalCoin" hide="false" width="150" height="30" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="-40" align="center" fontSize="24" fontName="Default-24" text="" touch="false"/>
+        <label id="RevivalTime" hide="false" width="150" height="30" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0" align="center" fontSize="20" fontName="Default-20" text="" touch="false"/>
+        <!-- 刷新按钮 -->
+        <button id="RefreshButton" width="129" height="129" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="Refresh" special1FgImage="png/ui/windows/AllianceBattle/Refresh.png" style="1" special1Width="129" special1Height="129" special1ZoomOutRatio="95" />
+        <!-- 规则按钮 -->
+        <button id="Rule" width="93" height="69" point="topright" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnRule"  special1FgImage="png/ui/generalButtons/blue_small_btn.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+        <!-- <label id="RuleLable" width="93" hide="false" height="69" point="topright" relativePoint="topright" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" touch="false"/> -->
+        <!--  详情列表 -->
+        <view id="BattlefieldTitleInfo" hide="false" width="437" height="170" point="top" relativePoint="top" offsetX="0" offsetY="5" needdClip="true">
+        	<image id="BattlefieldBg" width="437" height="50" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/BattlefieldTitle.png" />
+        	<image id="TitleVS" hide="false"  width="60" height="50" point="center" relativePoint="center" relativeTo="BattlefieldBg" offsetX="0" offsetY="0" src="png/arena/VS.png"/>
+        	<label id="Allianceleft" hide="false" width="130" height="64" point="right" relativePoint="left" relativeTo="TitleVS" offsetX="-5" offsetY="0" align="center" fontSize="18" fontName="Default-18" text=""/>
+        	<image id="AllianceleftIcon" hide="false" width="40" height="40" point="right" relativePoint="left" relativeTo="Allianceleft" offsetX="-5" offsetY="0" src="png/ui/alliance/allianceIcon/icon_1.png"/>
+        	<label id="Allianceright" hide="false" width="130" height="64" point="left" relativePoint="right" relativeTo="TitleVS" offsetX="5" offsetY="0" align="center" fontSize="18" fontName="Default-18" text=""/>
+        	<image id="AlliancerightIcon" hide="false" width="40" height="40" point="left" relativePoint="right" relativeTo="Allianceright" offsetX="5" offsetY="0" src="png/ui/alliance/allianceIcon/icon_1.png"/>
+        	<!-- 血量 -->
+        	<image id="AllianceBloodBg" width="437" height="29" point="top" relativePoint="bottom" relativeTo="BattlefieldBg" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/AllianceBloodBg.png"/>
+
+        	<!-- 本帮派剩余血量 -->
+        	<image id="AllianceBloodRight" width="16" height="23" point="right" relativePoint="center" relativeTo="AllianceBloodBg" offsetX="-1" offsetY="0" flipH="true" src="png/ui/windows/AllianceBattle/AllianceBloodLeft.png" />
+        	<image id="AllianceBloodCenter" width="180" height="23" point="right" relativePoint="left" relativeTo="AllianceBloodRight" offsetX="" offsetY="0" src="png/ui/windows/AllianceBattle/AllianceBloodCenter.png" />
+        	<image id="AllianceBloodLeft" width="16" height="23" point="right" relativePoint="left" relativeTo="AllianceBloodCenter" offsetX="0" offsetY="0" flipH="true" src="png/ui/windows/AllianceBattle/AllianceBloodRight.png" />
+        	<label id="AllianceBloodLeftLabel" width="50" height="23" point="right" relativePoint="center" relativeTo="AllianceBloodBg" offsetX="-10" offsetY="0" align="right" fontSize="18" fontName="Default-18" text="100%" />
+        	<!-- 敌方帮派剩余血量 -->
+        	<image id="AllianceBloodLeftEnemy" width="16" height="23" point="left" relativePoint="center" relativeTo="AllianceBloodBg" offsetX="1" offsetY="0"  src="png/ui/windows/AllianceBattle/AllianceBloodLeft.png" />
+        	<image id="AllianceBloodCenterEnemy" width="180" height="23" point="left" relativePoint="right" relativeTo="AllianceBloodLeftEnemy" offsetX="" offsetY="0" src="png/ui/windows/AllianceBattle/AllianceBloodCenter.png" />
+        	<image id="AllianceBloodRightEnemy" width="16" height="23" point="left" relativePoint="right" relativeTo="AllianceBloodCenterEnemy" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/AllianceBloodRight.png" />
+        	<label id="AllianceBloodRightLabel" width="50" height="23" point="left" relativePoint="center" relativeTo="AllianceBloodBg" offsetX="10" offsetY="0" align="left" fontSize="18" fontName="Default-18" text="100%" />
+            <view id="BattleIntroduce" hide="false" width="334" height="55" point="top" relativePoint="bottom" relativeTo="AllianceBloodBg" offsetX="0" offsetY="0">
+                <image id="BattleInfo" width="360" height="29" point="top" relativePoint="top" relativeTo="BattleIntroduce" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/AllianceBloodBg.png" />
+                <label id="BattleInfoLabel" width="334" height="29" point="top" relativePoint="top"  offsetX="0" offsetY="0" align="center" fontSize="18" fontName="Default-18" text="" touch="false" />
+                <button id="BattleInfoButton" width="334" height="29" point="top" relativePoint="top" relativeTo="BattleIntroduce" offsetX="0" offsetY="0"  onClick="ShowBattleInfoView" />
+            </view>
+            <view id="BattleInfoView" hide="true" width="334" height="77" point="top" relativePoint="bottom" relativeTo="AllianceBloodBg" offsetX="0" offsetY="0">
+        	   <image id="BattleInfo" width="334" height="77" point="top" relativePoint="top" relativeTo="BattleInfoView" offsetX="0" offsetY="0" src="png/ui/windows/AllianceBattle/BattleInfo.png"/>
+        	   <label id="NumberPeople" width="65" height="23" point="topleft" relativePoint="topleft" relativeTo="BattleInfo" offsetX="20" offsetY="5" align="left" fontSize="18" fontName="Default-18" text="" />
+        	   <label id="PeopleNumber" width="100" height="23" point="top" relativePoint="top" relativeTo="BattleInfo" offsetX="0" offsetY="5" align="center" fontSize="18" fontName="Default-18" text="23 : 30" />
+        	   <label id="Defend" width="50" height="23" point="left" relativePoint="left" relativeTo="BattleInfo" offsetX="20" offsetY="0" align="left" fontSize="18" fontName="Default-18" text="" />
+        	   <label id="DefendNumber" width="140" height="23" point="center" relativePoint="center" relativeTo="BattleInfo" offsetX="0" offsetY="0" align="center" fontSize="18" fontName="Default-18" text="15/23 : 20/23" />
+        	   <label id="Time" width="65" height="23" point="bottomleft" relativePoint="bottomleft" relativeTo="BattleInfo" offsetX="20" offsetY="-5" align="left" fontSize="18" fontName="Default-18" text="" />
+        	   <label id="TimeNumber" width="65" height="23" point="bottom" relativePoint="bottom" relativeTo="BattleInfo" offsetX="0" offsetY="-5" align="center" fontSize="18" fontName="Default-18" text="18 : 39" />
+               <button id="BattleInfoButton" width="334" height="334" point="top" relativePoint="top" relativeTo="BattleInfoView" offsetX="0" offsetY="0"  onClick="HideBattleInfoView" />
+            </view>
+        </view> 
+        <!--挑战面板 start-->
+        <view id="DefenderPanelView" hide="true" width="640" height="960" point="center" needClip="true" relativePoint="center"  offsetX="0" offsetY="0" >
+            <image id="Background" hide="false" mode="1" width="560" height="582" src="png/ui/windows/AllianceBattle/GuardBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <image id="GuardTF"  hide="false" point="top" relativePoint="top" relativeTo="Background" offsetX="-45" offsetY="35" mode="1" width="184" height="50" src="png/ui/windows/AllianceBattle/GuardLabel.png" />
+            <image id="GuardInfo" hide="false" width="96" height="28" point="top" relativePoint="top" relativeTo="Background" offsetX="-150" offsetY="118" src="png/ui/windows/AllianceBattle/GuardInfo.png" />
+            <view id="GuardTeamContainer" hide="false" width="530" height="105" point="top" needClip="true" relativeTo="Background" relativePoint="top"  offsetX="0" offsetY="190"/>
+            <label id="AllianceName" hide="false" width="100" height="20" point="top" relativePoint="top" relativeTo="Background" offsetX="-30" offsetY="118" align="left" fontSize="18" fontName="Default-18" text="" />
+            <!-- 玩家等级与名字 -->
+            <label id="PlayLevel" hide="false" width="100" height="20" point="left" relativePoint="right" relativeTo="AllianceName" offsetX="7" offsetY="0" align="center" fontSize="18" fontName="Default-18" text="99" />
+            <label id="PlayName" hide="false" width="100" height="20" point="top" relativePoint="top" relativeTo="Background" offsetX="190" offsetY="118" align="left" fontSize="18" fontName="Default-18" text="" />
+            <!-- 守卫 -->
+            <label id="State" hide="false" width="150" height="20" point="left" relativePoint="left" relativeTo="Background" offsetX="15" offsetY="30" align="left" fontSize="18" fontName="Default-18" text="" />
+            <view id="DefendBuff" hide="false" width="130" height="40" point="left" relativePoint="right" relativeTo="State" offsetX="5" offsetY="0" >
+
+            </view> 
+            <label id="PeopleNumber" hide="false" width="150" height="20" point="top" relativePoint="bottom" relativeTo="State" offsetX="0" offsetY="15" align="left" fontSize="18" fontName="Default-18" text="" />
+            <label id="PeopleBlood" hide="false" width="150" height="20" point="top" relativePoint="bottom" relativeTo="PeopleNumber" offsetX="0" offsetY="15" align="left" fontSize="18" fontName="Default-18" text="" />
+            <view id="StartBattleButtonContaienr" hide="false" width="295" height="69" point="bottom" needClip="true" relativeTo="Background" relativePoint="bottom"  offsetX="0" offsetY="-15">
+                <button id="StartBattleButton" width="295" height="69" point="bottom" relativePoint="bottom" relativeTo="StartBattleButtonContaienr" offsetX="0" offsetY="0" onClick="OnStartBattleButtonPressed" textImage="png/ui/generalButtons/red_button_long%s.png" model="down"/>
+            </view>
+            <label id="StartBattleBtnContent" hide="false" width="295" height="25" relativeTo="StartBattleButtonContaienr" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/> 
+            <button id="ClostDefenderPanelButton" hide="false" mode="1" width="80"  height="80" point="topright" relativePoint="topright" relativeTo="Background" offsetX="0" offsetY="25" onClick="OnCloseButtonClick"  textImage="png/ui/generalButtons/close_btn%s.png" model="down"/>
+
+        </view>
+        <!-- 规则面板 -->
+        <view id="RulePanelView" hide="true" width="524" height="558" relativeTo="MainWindow" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-200">
+            <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="" color="FFF7EBD8" touch="false" />
+            <RichText id="RuleRichText" hide="false" width="450" height="450" point="top" relativePoint="top" offsetX="0" offsetY="75" center="false" text="sdasdasdaswsd"/>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="OnClostRulePanelButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+    </view>
+</ui>

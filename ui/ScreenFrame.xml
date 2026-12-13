@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ScreenFrame" z="900" >
+    <script include="ui/ScreenFrame.lua">
+    </script>
+    <view id="MainView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" touch="false">
+    </view>
+    <image id="T" hide="false" mode="1" width="760" height="88" src="png/ui/background/h.png"   point="bottom"  relativePoint="top"     relativeTo="MainView" offsetX="0" offsetY="0" flipV="true"/>
+    <image id="T1" hide="false" mode="1" width="760" height="760" src="png/ui/background/black.png"   point="bottom"  relativePoint="top"     relativeTo="T" offsetX="0" offsetY="0" flipV="true"/>
+    
+    <image id="B" hide="false" mode="1" width="760" height="88" src="png/ui/background/h.png"   point="top"     relativePoint="bottom"  relativeTo="MainView" offsetX="0" offsetY="0"/>
+    <image id="B1" hide="false" mode="1" width="760" height="760" src="png/ui/background/black.png"   point="top"     relativePoint="bottom"  relativeTo="B" offsetX="0" offsetY="0"/>
+    <image id="B18" hide="true" mode="1" width="113" height="163" src="png/ui/background/icon18.png"   point="left"     relativePoint="left"  relativeTo="MainView" offsetX="0" offsetY="150"/>
+    
+    <image id="L" hide="false" mode="1" width="60" height="960" src="png/ui/background/v.png"   point="right"   relativePoint="left"    relativeTo="MainView" offsetX="0" offsetY="0" />
+    <image id="R" hide="false" mode="1" width="60" height="960" src="png/ui/background/v.png"   point="left"    relativePoint="right"   relativeTo="MainView" offsetX="0" offsetY="0" flipH="true"/>
+
+    <image id="label18" hide="false" mode="1" width="146" height="88" src="png/ui/background/label18.png" point="left" relativePoint="left" relativeTo="T" offsetX="65" offsetY="0"/>
+</ui>

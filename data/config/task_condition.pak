@@ -1,0 +1,38 @@
+{"changeValueType":"1:2","desc":"Tăng sao $$$2 lần","desc2":"Tăng sao $$$1 võ hiệp $$$2 lần","id":101,"openWindow":1,"type":1}
+{"changeValueType":"0","desc":"Tăng cấp kĩ năng $$$2 lần","desc2":"","id":102,"openWindow":2,"type":1}
+{"changeValueType":"0","desc":"Tẩy hồn thạch $$$2 lần","desc2":"","id":103,"openWindow":3,"type":1}
+{"changeValueType":"0","desc":"Luyện hồn thạch $$$2 lần","desc2":"","id":104,"openWindow":3,"type":1}
+{"changeValueType":"0","desc":"Tẩy tủy võ hiệp $$$2 lần","desc2":"","id":105,"openWindow":18,"type":1}
+{"changeValueType":"0","desc":"Cường hóa trang bị $$$2 lần","desc2":"","id":106,"openWindow":4,"type":1}
+{"changeValueType":"0","desc":"Tăng bậc trang bị $$$2 lần","desc2":"","id":107,"openWindow":4,"type":1}
+{"changeValueType":"0","desc":"Khảm ngọc $$$2 lần","desc2":"","id":108,"openWindow":5,"type":1}
+{"changeValueType":"0","desc":"Ghép ngọc $$$2 lần","desc2":"","id":109,"openWindow":5,"type":1}
+{"changeValueType":"0","desc":"Tỷ võ $$$2 lần","desc2":"","id":110,"openWindow":6,"type":1}
+{"changeValueType":"0","desc":"Chọn món ăn $$$2 lần","desc2":"","id":111,"openWindow":7,"type":1}
+{"changeValueType":"1:1","desc":"Vượt $$$2 phó bản Giang Hồ","desc2":"Vượt $$$2 lần $$$1","id":112,"openWindow":8,"type":1}
+{"changeValueType":"1:1","desc":"Vượt $$$2 lần Phó bản nguyên liệu","desc2":"Vượt $$$2 lần $$$1","id":113,"openWindow":9,"type":1}
+{"changeValueType":"1:1","desc":"Vượt ải Danh Tướng Lầu $$$2 lần","desc2":"Vượt $$$2 lần $$$1","id":114,"openWindow":11,"type":1}
+{"changeValueType":"1:1","desc":"Vượt $$$2 phó bản sự kiện","desc2":"Vượt $$$2 lần $$$1","id":115,"openWindow":11,"type":1}
+{"changeValueType":"0","desc":"Hợp võ hiệp $$$2 lần","desc2":"","id":116,"openWindow":12,"type":1}
+{"changeValueType":"1:7","desc":"Chiêu mộ võ hiệp $$$2 lần","desc2":"$$$1 $$$2 lần","id":117,"openWindow":13,"type":1}
+{"changeValueType":"1:3","desc":"Vào Tiệm mua vật phẩm $$$2 lần","desc2":"Vào Tiệm mua $$$1 $$$2 lần","id":118,"openWindow":14,"type":1}
+{"changeValueType":"1:3","desc":"Vào Tiệm Thần Bí mua vật phẩm $$$2 lần","desc2":"Vào Tiệm Thần Bí mua $$$1 $$$2 lần","id":119,"openWindow":15,"type":1}
+{"changeValueType":"1:3","desc":"Vào Luyện Hóa mua vật phẩm $$$2 lần","desc2":"Vào Luyện Hóa mua $$$1 $$$2 lần","id":120,"openWindow":16,"type":1}
+{"changeValueType":"0","desc":"Làm mới Tiệm Luyện Hóa $$$2 lần","desc2":"","id":121,"openWindow":16,"type":1}
+{"changeValueType":"1:8","desc":"Bồi dưỡng $$$2 lần","desc2":"$$$1 $$$2 lần","id":122,"openWindow":20,"type":1}
+{"changeValueType":"","desc":"Tham gia Luận Kiếm $$$2 lần","desc2":"","id":123,"openWindow":11,"type":1}
+{"changeValueType":"0","desc":"Võ hiệp ra trận đạt $$$2 người","desc2":"","id":202,"openWindow":17,"type":2}
+{"changeValueType":"0","desc":"Võ hiệp đạt cấp $$$2","desc2":"","id":203,"openWindow":12,"type":2}
+{"changeValueType":"0","desc":"Cường hóa trang bị lên cấp $$$2","desc2":"","id":204,"openWindow":4,"type":2}
+{"changeValueType":"2:5","desc":"Phẩm chất trang bị đạt màu $$$2","desc2":"","id":205,"openWindow":4,"type":2}
+{"changeValueType":"0","desc":"Thăng cấp kỹ năng đến cấp $$$2","desc2":"","id":206,"openWindow":2,"type":2}
+{"changeValueType":"2:4","desc":"Có 1 võ tướng có Đặc Kỹ cấp $$$2","desc2":"","id":207,"openWindow":13,"type":2}
+{"changeValueType":"0","desc":"Có 1 võ hiệp tư chất $$$2","desc2":"","id":208,"openWindow":13,"type":2}
+{"changeValueType":"2:6","desc":"Hạng tỷ võ đạt $$$2","desc2":"","id":209,"openWindow":6,"type":2}
+{"changeValueType":"0","desc":"Cấp đội đạt $$$2","desc2":"","id":210,"openWindow":8,"type":2}
+{"changeValueType":"0","desc":"Chiến lực đạt $$$2","desc2":"","id":301,"openWindow":4,"type":3}
+{"changeValueType":"0","desc":"Đạt VIP$$$2","desc2":"","id":302,"openWindow":19,"type":3}
+{"changeValueType":"0","desc":"Đặc kỹ cấp $$$2 có hiệu lực","desc2":"","id":303,"openWindow":17,"type":3}
+{"changeValueType":"0","desc":"Tham gia $$$2 lần Đấu Liên Server","desc2":"","id":304,"openWindow":23,"type":1}
+{"changeValueType":"0","desc":"Tham gia $$$2 lần dự đoán","desc2":"","id":305,"openWindow":24,"type":1}
+{"changeValueType":"0","desc":"Tham gia $$$2 lần Bang Chiến","desc2":"","id":306,"openWindow":25,"type":1}

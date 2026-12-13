@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="Activity7days" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Activity7days.lua;ui/Json.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/windows/Activity7days/bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="100"/>
+        <view id="RightPart" hide="false" width="640" height="830" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            
+            <view id="Content" DrawBB="false" hide="false" width="614" height="769" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="0">                
+                <image id="Title" hide="false" mode="1" width="288" height="64" src="png/ui/windows/Activity7days/title.png" point="top" relativePoint="top" offsetX="0" offsetY="25"/>
+                <!-- label id="ActivityDesc" hide="false" width="614" height="20" relativeTo="TitleBg" point="top" relativePoint="bottom" offsetX="0" offsetY="5" align="center" fontSize="20" fontName="Default-20" text="!!!"/> -->                
+                <image id="ProgressBg" hide="false" mode="1" width="486" height="25" src="png/ui/windows/Activity7days/progressBg.png" point="top" relativePoint="bottom" relativeTo="Title" offsetX="0" offsetY="20"/>
+                <image id="ProgressBar" hide="false" mode="1" width="0" height="14" src="png/ui/windows/Activity7days/progress.png" point="left" relativePoint="left" relativeTo="ProgressBg" offsetX="7" offsetY="-1"/>
+                <view id="Boxes" DrawBB="false" hide="false" width="486" height="25" relativeTo="ProgressBg" point="center" relativePoint="center" offsetX="0" offsetY="-10">                    
+                    <image id="lastClose" hide="false" mode="1" width="51" height="45" src="png/ui/windows/Activity7days/box.png" point="right" relativePoint="right" offsetX="15" offsetY="0"/>
+                    <image id="lastOpen" hide="true" mode="1" width="61" height="48" src="png/ui/windows/Activity7days/boxOpened.png" point="right" relativePoint="right" offsetX="20" offsetY="-3"/>
+                    <button id="lastButton" width="70" height="70 " point="center" relativePoint="center" relativeTo="lastClose" offsetX="0" offsetY="0" onClick="OnBoxPressed" textImage="" model="down"/>
+                    <label id="lastPoint" hide="false" touch="false" width="70" height="20" relativeTo="lastClose" point="top" relativePoint="bottom" offsetX="0" offsetY="-3" align="center" fontSize="18" fontName="Default-18" text="150"/>
+                </view>
+                <view id="Days" hide="false" width="640" height="104" relativeTo="ProgressBg" point="top" relativePoint="bottom" offsetX="0" offsetY="15">
+                    <image id="Bg" hide="false" mode="1" width="640" height="104" src="png/ui/windows/Activity7days/daysBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <view id="DayBg" hide="false" width="640" height="104" relativeTo="Days" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                        <image id="1" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="left" relativeTo="DayBg" offsetX="37" offsetY="0"/>
+                        <image id="2" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="right" relativeTo="1" offsetX="15" offsetY="0"/>
+                        <image id="3" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="right" relativeTo="2" offsetX="15" offsetY="0"/>
+                        <image id="4" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="right" relativeTo="3" offsetX="15" offsetY="0"/>
+                        <image id="5" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="right" relativeTo="4" offsetX="15" offsetY="0"/>
+                        <image id="6" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="right" relativeTo="5" offsetX="15" offsetY="0"/>
+                        <image id="7" hide="false" mode="1" width="68" height="73" src="png/ui/windows/Activity7days/dayBg.png" point="left" relativePoint="right" relativeTo="6" offsetX="15" offsetY="0"/>
+                    </view>
+                    <view id="DayWord" hide="false" width="640" height="104" relativeTo="Days" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                        <image id="1" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="left" relativeTo="DayWord" offsetX="52" offsetY="-25"/>
+                        <image id="2" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="right" relativeTo="1" offsetX="44" offsetY="0"/>
+                        <image id="3" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="right" relativeTo="2" offsetX="44" offsetY="0"/>
+                        <image id="4" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="right" relativeTo="3" offsetX="44" offsetY="0"/>
+                        <image id="5" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="right" relativeTo="4" offsetX="44" offsetY="0"/>
+                        <image id="6" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="right" relativeTo="5" offsetX="44" offsetY="0"/>
+                        <image id="7" hide="false" mode="1" width="39" height="20" src="png/ui/windows/Activity7days/day.png" point="left" relativePoint="right" relativeTo="6" offsetX="44" offsetY="0"/>
+                    </view>
+                    <view id="DayNumber" hide="false" width="640" height="104" relativeTo="Days" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                        <image id="1" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/1.png" point="left" relativePoint="left" relativeTo="DayWord" offsetX="57" offsetY="5"/>
+                        <image id="2" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/2.png" point="left" relativePoint="right" relativeTo="1" offsetX="56" offsetY="0"/>
+                        <image id="3" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/3.png" point="left" relativePoint="right" relativeTo="2" offsetX="56" offsetY="0"/>
+                        <image id="4" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/4.png" point="left" relativePoint="right" relativeTo="3" offsetX="56" offsetY="0"/>
+                        <image id="5" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/5.png" point="left" relativePoint="right" relativeTo="4" offsetX="56" offsetY="0"/>
+                        <image id="6" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/6.png" point="left" relativePoint="right" relativeTo="5" offsetX="56" offsetY="0"/>
+                        <image id="7" hide="false" mode="1" width="27" height="27" src="png/ui/windows/Activity7days/7.png" point="left" relativePoint="right" relativeTo="6" offsetX="56" offsetY="0"/>
+                    </view>
+                    <view id="DayButton" hide="false" width="640" height="104" relativeTo="Days" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                        <button id="1" width="68" height="73" point="left" relativePoint="left" relativeTo="DayButton" offsetX="37" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+                        <button id="2" width="68" height="73" point="left" relativePoint="right" relativeTo="1" offsetX="15" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+                        <button id="3" width="68" height="73" point="left" relativePoint="right" relativeTo="2" offsetX="15" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+                        <button id="4" width="68" height="73" point="left" relativePoint="right" relativeTo="3" offsetX="15" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+                        <button id="5" width="68" height="73" point="left" relativePoint="right" relativeTo="4" offsetX="15" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+                        <button id="6" width="68" height="73" point="left" relativePoint="right" relativeTo="5" offsetX="15" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+                        <button id="7" width="68" height="73" point="left" relativePoint="right" relativeTo="6" offsetX="15" offsetY="0" onClick="OnDayButtonPressed" textImage="" model="down"/>
+
+                        <image id="r1" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="1" offsetX="10" offsetY="-15"/>
+                        <image id="r2" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="2" offsetX="10" offsetY="-15"/>
+                        <image id="r3" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="3" offsetX="10" offsetY="-15"/>
+                        <image id="r4" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="4" offsetX="10" offsetY="-15"/>
+                        <image id="r5" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="5" offsetX="10" offsetY="-15"/>
+                        <image id="r6" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="6" offsetX="10" offsetY="-15"/>
+                        <image id="r7" hide="true" touch="false" mode="1" width="36" height="24" src="png/ui/windows/Activity7days/redPoint.png" point="topright" relativePoint="topright" relativeTo="7" offsetX="10" offsetY="-15"/>
+                        <label id="rt1" hide="true" touch="false" width="36" height="24" relativeTo="r1" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                        <label id="rt2" hide="true" touch="false" width="36" height="24" relativeTo="r2" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                        <label id="rt3" hide="true" touch="false" width="36" height="24" relativeTo="r3" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                        <label id="rt4" hide="true" touch="false" width="36" height="24" relativeTo="r4" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                        <label id="rt5" hide="true" touch="false" width="36" height="24" relativeTo="r5" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                        <label id="rt6" hide="true" touch="false" width="36" height="24" relativeTo="r6" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                        <label id="rt7" hide="true" touch="false" width="36" height="24" relativeTo="r7" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="16" fontName="Default-16" text="0"/>
+                    </view>                    
+                </view>
+                <view id="Events" hide="false" width="640" height="45" relativeTo="Days" point="top" relativePoint="bottom" offsetX="0" offsetY="0">                    
+                    <button id="1" width="134" height="45" point="left" relativePoint="left" relativeTo="Events" offsetX="30" offsetY="0" onClick="OnEventButtonPressed" textImage="png/ui/windows/Activity7days/eventButton-off.png" model="down"/>
+                    <button id="2" width="134" height="45" point="left" relativePoint="right" relativeTo="1" offsetX="15" offsetY="0" onClick="OnEventButtonPressed" textImage="png/ui/windows/Activity7days/eventButton-off.png" model="down"/>
+                    <button id="3" width="134" height="45" point="left" relativePoint="right" relativeTo="2" offsetX="15" offsetY="0" onClick="OnEventButtonPressed" textImage="png/ui/windows/Activity7days/eventButton-off.png" model="down"/>
+                    <button id="4" width="134" height="45" point="left" relativePoint="right" relativeTo="3" offsetX="15" offsetY="0" onClick="OnEventButtonPressed" textImage="png/ui/windows/Activity7days/eventButton-off.png" model="down"/>
+                    <image id="image1" hide="false" touch="false" mode="1" width="71" height="22" src="png/ui/windows/Activity7days/Event1.png" point="center" relativePoint="center" relativeTo="1" offsetX="0" offsetY="0"/>
+                    <image id="image2" hide="false" touch="false" mode="1" width="75" height="22" src="png/ui/windows/Activity7days/Event2.png" point="center" relativePoint="center" relativeTo="2" offsetX="0" offsetY="0"/>
+                    <image id="image3" hide="false" touch="false" mode="1" width="74" height="22" src="png/ui/windows/Activity7days/Event3.png" point="center" relativePoint="center" relativeTo="3" offsetX="0" offsetY="0"/>
+                    <image id="image4" hide="false" touch="false" mode="1" width="76" height="22" src="png/ui/windows/Activity7days/Event4.png" point="center" relativePoint="center" relativeTo="4" offsetX="0" offsetY="0"/>
+                </view>
+                <view id="Rewards" hide="false" DrawBB="false" width="605" height="365" relativeTo="Events" point="top" relativePoint="bottom" offsetX="0" offsetY="2">
+                    <scrollview id="1" hide="true" width="605" height="365" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                    </scrollview>
+                    <scrollview id="2" hide="true" width="605" height="365" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                    </scrollview>
+                    <scrollview id="3" hide="true" width="605" height="365" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                    </scrollview>
+                    <scrollview id="4" hide="true" width="605" height="365" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                    </scrollview>
+                </view>
+            </view>                
+        </view>        
+        <view id="LeftPart" hide="false" width="300" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>        
+    </view>
+</ui>

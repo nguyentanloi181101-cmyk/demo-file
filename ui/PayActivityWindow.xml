@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="PayActivityWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/PayActivityWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Bg" hide="false" mode="1" width="618" height="629" src="png/ui/windows/PayActivityWindow/pay_bg.png" point="topleft" relativePoint="topleft" offsetX="11" offsetY="30"/>
+            <label id="Title" hide="false" width="300" height="24" point="topleft" relativePoint="topleft" offsetX="170" offsetY="45" align="center" fontName="Default-24" text="" fontSize="24"/>
+            <RichText id="Des" hide="false" width="500" height="40" point="topleft" relativePoint="topleft" offsetX="70" offsetY="85"/>
+            <RichText id="RuleInfo" hide="false" width="350" height="60" point="topleft" relativePoint="topleft" offsetX="70" offsetY="130"/>
+            <button id="PayButton" width="172" height="72 " point="topleft" relativePoint="topleft" offsetX="430" offsetY="125" onClick="onPayBtnClicked" textImage="png/ui/windows/ActivitysWindow/FirstPay/pay_btn%s.png" model="down"/>
+            <scrollview id="RewardListView" width="640" height="440" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topleft" relativeTo="TopRightPanel" point="topleft" offsetX="0" offsetY="200"/>
+        </view>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+    </view>
+</ui>

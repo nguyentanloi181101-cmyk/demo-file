@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="WulinlunjianWindow" hideRelease="true">
+    <script include="ui/Json.lua;ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/SoundFX.lua;ui/ParticlesFX.lua;ui/ActionParser.lua;ui/WulinlunjianWindow.lua;ui/WulinlunjianWindowBeginSeason.lua;ui/WulinlunjianWindowERound.lua;ui/WulinlunjianWindowFRoundHistory.lua;ui/WulinlunjianWindowFRoundConfirm.lua;ui/WulinlunjianWindowFRound.lua;ui/WulinlunjianWindowEndSeason.lua;">
+    </script>
+    <view id="TimerDriver" needClip="false" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true" onUpdate="TimerUpdate">
+    </view>
+
+    <!-- 报名阶段 -->
+    <view id="UIMainFrameBeginSeason" needClip="false" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true" >
+        <view id="Main" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+            <image id="Bg" width="640" height="1163" src="png/ui/windows/Wulinlunjian/BeginSeason/bg-team.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="203" />
+            <!-- 主页面的5个人 -->
+            <view id="Team" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" >
+                <!-- 台 -->
+                <view id="StageView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" touch="false">
+                </view>
+                <!-- 人 -->
+                <view id="RoleView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" touch="false">    
+                </view>
+                <view id="ButtonView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+                </view>
+
+                <view id="m1" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="0" offsetY="150" >
+                    <image id="Seat" width="200" height="52" src="png/ui/windows/Wulinlunjian/BeginSeason/seat.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Bg" width="182" height="175" src="png/ui/windows/Wulinlunjian/BeginSeason/seat_bg.png" point="bottom" relativePoint="bottom" offsetX="-4" offsetY="-18" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="150" height="94" hide="true" src="png/ui/windows/Wulinlunjian/BeginSeason/lock.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="EmptyLabel" hide="false" width="40" height="100" src="png/ui/windows/Wulinlunjian/BeginSeason/not-team.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressTeamMemberBodyButton" />
+                </view>
+                <view id="m2" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="-200" offsetY="250" >
+                    <image id="Seat" width="200" height="52" src="png/ui/windows/Wulinlunjian/BeginSeason/seat.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Bg" width="182" height="175" src="png/ui/windows/Wulinlunjian/BeginSeason/seat_bg.png" point="bottom" relativePoint="bottom" offsetX="-4" offsetY="-18" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="150" height="94" src="png/ui/windows/Wulinlunjian/BeginSeason/lock.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="EmptyLabel" hide="true" width="40" height="100" src="png/ui/windows/Wulinlunjian/BeginSeason/not-team.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="2"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressTeamMemberBodyButton" />
+                </view>
+                <view id="m3" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="200" offsetY="250" >
+                    <image id="Seat" width="200" height="52" src="png/ui/windows/Wulinlunjian/BeginSeason/seat.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Bg" width="182" height="175" src="png/ui/windows/Wulinlunjian/BeginSeason/seat_bg.png" point="bottom" relativePoint="bottom" offsetX="-4" offsetY="-18" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="150" height="94" src="png/ui/windows/Wulinlunjian/BeginSeason/lock.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="EmptyLabel" hide="true" width="40" height="100" src="png/ui/windows/Wulinlunjian/BeginSeason/not-team.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="3"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressTeamMemberBodyButton" />
+                </view>
+                <view id="m4" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="-200" offsetY="460" >
+                    <image id="Seat" width="200" height="52" src="png/ui/windows/Wulinlunjian/BeginSeason/seat.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Bg" width="182" height="175" src="png/ui/windows/Wulinlunjian/BeginSeason/seat_bg.png" point="bottom" relativePoint="bottom" offsetX="-4" offsetY="-18" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="150" height="94" src="png/ui/windows/Wulinlunjian/BeginSeason/lock.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="EmptyLabel" hide="true" width="40" height="100" src="png/ui/windows/Wulinlunjian/BeginSeason/not-team.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="4"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressTeamMemberBodyButton" />
+                </view>
+                <view id="m5" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="200" offsetY="460" >
+                    <image id="Seat" width="200" height="52" src="png/ui/windows/Wulinlunjian/BeginSeason/seat.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Bg" width="182" height="175" src="png/ui/windows/Wulinlunjian/BeginSeason/seat_bg.png" point="bottom" relativePoint="bottom" offsetX="-4" offsetY="-18" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="150" height="94" src="png/ui/windows/Wulinlunjian/BeginSeason/lock.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="EmptyLabel" hide="true" width="40" height="100" src="png/ui/windows/Wulinlunjian/BeginSeason/not-team.png" point="center" relativePoint="center" relativeTo="Bg" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="5"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressTeamMemberBodyButton" />
+                </view>
+                
+            </view>
+
+            <!-- 底部信息 -->
+            <view id="JoinTeam" hide="true" width="543" height="130" point="bottom" relativePoint="bottom" offsetX="0" offsetY="5" >
+                <image id="BottomBg" width="543" height="130" src="png/ui/windows/Wulinlunjian/BeginSeason/black-bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                <image id="CreateTeamButtonBg" width="162" height="56" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-create.png" point="center" relativePoint="center" offsetX="-120" offsetY="0" />
+                <button id="CreateTeamButton" hide="false" width="162" height="56" point="center" relativePoint="center" relativeTo="CreateTeamButtonBg" offsetX="0" offsetY="0" onClick="OnPressCreateTeamButton" />
+
+                <label id="CreateTeamTime" hide="false" width="162" height="25" point="top" relativePoint="bottom" relativeTo="CreateTeamButton" offsetX="0" offsetY="3" align="center" fontName="Default-22" fontSize="22" text="3 / 3" color="FFFFFFFF"/>
+
+                <image id="JoinTeamButtonBg" width="162" height="56" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-join.png" point="center" relativePoint="center" offsetX="120" offsetY="0" />
+                <button id="JoinTeamButton"  width="162" height="56" point="center" relativePoint="center" relativeTo="JoinTeamButtonBg" offsetX="0" offsetY="0" onClick="OnPressOpenJoinTeamPanelButton" />
+            </view>
+            <view id="TeamInfo" hide="true" width="543" height="130" point="bottom" relativePoint="bottom" offsetX="0" offsetY="5" >
+                <image id="BottomBg" width="543" height="130" src="png/ui/windows/Wulinlunjian/BeginSeason/black-bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                <label id="TeamIDLabel" hide="false" width="100" height="25" point="topleft" relativePoint="topleft" offsetX="0" offsetY="15" align="left" fontName="Default-24" fontSize="24" text="ID Team :" color="FFFFFFFF"/>
+                <label id="TeamID" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="TeamIDLabel" offsetX="5" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="1928300038" color="FFFFFFFF"/>
+
+                <label id="MemberCountLabel" hide="false" width="150" height="25" point="topleft" relativePoint="bottomleft" relativeTo="TeamIDLabel" offsetX="0" offsetY="10" align="left" fontName="Default-24" fontSize="24" text="Thành viên :" color="FFFFFFFF"/>
+                <label id="MemberCount" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="MemberCountLabel" offsetX="5" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="1 / 3" color="FFFFFFFF"/>
+
+                <label id="TimeLeftLabel" hide="false" width="150" height="25" point="topleft" relativePoint="bottomleft" relativeTo="MemberCountLabel" offsetX="0" offsetY="10" align="left" fontName="Default-24" fontSize="24" text="Đăng ký còn :" color="FFFFFFFF"/>
+                <label id="TimeLeft" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="TimeLeftLabel" offsetX="5" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="18:00:34" color="FFFFFFFF"/>
+
+                <image id="ManageButtonBg" width="79" height="110" src="png/ui/windows/Wulinlunjian/BeginSeason/icon-quanly.png" point="topright" relativePoint="topright" offsetX="-80" offsetY="10" />
+                <button id="ManageButton"  width="79" height="110" point="center" relativePoint="center" relativeTo="ManageButtonBg" offsetX="0" offsetY="0" onClick="OnPressManageTeamButton" />
+
+                <image id="DismissButtonBg" width="79" height="110" src="png/ui/windows/Wulinlunjian/BeginSeason/icon-giai-tan.png" point="left" relativePoint="right" relativeTo="ManageButtonBg" offsetX="15" offsetY="0" />
+                <button id="DismissButton"  width="79" height="110" point="center" relativePoint="center" relativeTo="DismissButtonBg" offsetX="0" offsetY="0" onClick="OnPressDismissButton" />
+
+                <image id="LeaveTeamButtonBg" width="79" height="110" src="png/ui/windows/Wulinlunjian/BeginSeason/leaveteam.png" point="left" relativePoint="right" relativeTo="ManageButtonBg" offsetX="15" offsetY="0" />
+                <button id="LeaveTeamButton"  width="79" height="110" point="center" relativePoint="center" relativeTo="LeaveTeamButtonBg" offsetX="0" offsetY="0" onClick="OnPressLeaveTeamButton" />
+            </view>
+
+            <view id="TimeToNextPhase" hide="true" width="543" height="130" point="bottom" relativePoint="bottom" offsetX="0" offsetY="5" >
+                <image id="BottomBg" width="543" height="130" src="png/ui/windows/Wulinlunjian/BeginSeason/black-bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                <label id="Time" hide="false" width="100" height="25" point="center" relativePoint="center" offsetX="0" offsetY="-10" align="left" fontName="Default-24" fontSize="24" text="06:30:18" color="FFFFFFFF"/>
+            </view>
+
+            <image id="RewardPreviewButtonBg" width="116" height="103" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-reward.png" point="topright" relativePoint="topright" relativeTo="main" offsetX="-10" offsetY="160" />
+            <button id="RewardPreviewButton" hide="false" width="116" height="103" point="center" relativePoint="center" relativeTo="RewardPreviewButtonBg" offsetX="0" offsetY="0" onClick="OnPressRewardPreviewButton" />
+            <image id="RulesButtonBg" hide="true" width="106" height="110" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-rule.png" point="top" relativePoint="bottom" relativeTo="RewardPreviewButtonBg" offsetX="0" offsetY="5" />
+            <button id="RulesButton" hide="true" width="106" height="110" point="center" relativePoint="center" relativeTo="RulesButtonBg" offsetX="0" offsetY="0" onClick="OnPressRulesButton" />
+        </view>
+
+        <image id="BackButtonBg" width="86" height="90" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-back.png" point="topleft" relativePoint="topleft" offsetX="10" offsetY="160" />
+        <button id="BackButton" hide="false" width="86" height="90" point="center" relativePoint="center" relativeTo="BackButtonBg" offsetX="0" offsetY="0" onClick="OnPressBackButton" />
+
+        <view id="CreateTeam" hide="true" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <image id="Bg" width="550" height="676" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/BG.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <image id="Title" width="400" height="59" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/title.png" point="top" relativePoint="top" offsetX="0" offsetY="50" />
+            <image id="NameBg" width="333" height="50" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/fill_text.png" point="top" relativePoint="bottom" relativeTo="Title" offsetX="0" offsetY="15" />
+            <Editor id="TeamNameEditor" width="280" height="40" point="center" relativeTo="NameBg" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="center" returnType="ok" willShow="OnTeamNameEditorShow" willHide="OnTeamNameEditorKeyboardHide" ondone="OnTeamNameEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+            <view id="IconGrid" hide="false" width="450" height="335" point="top" relativePoint="bottom" relativeTo="NameBg" offsetX="0" offsetY="40" DrawBB="true">
+                <image id="i1" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_1.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+                <image id="i2" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_2.png" point="left" relativePoint="right" relativeTo="i1" offsetX="23" offsetY="0" />
+                <image id="i3" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_3.png" point="left" relativePoint="right" relativeTo="i2" offsetX="23" offsetY="0" />
+                <image id="i4" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_4.png" point="left" relativePoint="right" relativeTo="i3" offsetX="23" offsetY="0" />
+                <image id="i5" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_5.png" point="top" relativePoint="bottom" relativeTo="i1" offsetX="0" offsetY="23" />
+                <image id="i6" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_6.png" point="left" relativePoint="right" relativeTo="i5" offsetX="23" offsetY="0" />
+                <image id="i7" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_7.png" point="left" relativePoint="right" relativeTo="i6" offsetX="23" offsetY="0" />
+                <image id="i8" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_8.png" point="left" relativePoint="right" relativeTo="i7" offsetX="23" offsetY="0" />
+                <image id="i9" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_9.png" point="top" relativePoint="bottom" relativeTo="i5" offsetX="0" offsetY="23" />
+                <image id="i10" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_10.png" point="left" relativePoint="right" relativeTo="i9" offsetX="23" offsetY="0" />
+                <!-- <image id="i11" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_11.png" point="left" relativePoint="right" relativeTo="i10" offsetX="23" offsetY="0" /> -->
+                <!-- <image id="i12" width="95" height="95" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/icon/icon_12.png" point="left" relativePoint="right" relativeTo="i11" offsetX="23" offsetY="0" /> -->
+
+                <image id="Selected" width="140" height="140" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/light.png" point="center" relativePoint="center" relativeTo="i1" offsetX="0" offsetY="0" />
+
+                <button id="1" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i1" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="2" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i2" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="3" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i3" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="4" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i4" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="5" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i5" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="6" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i6" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="7" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i7" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="8" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i8" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="9" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i9" onClick="OnPressCreateTeamIconSelectButton" />
+                <button id="10" width="95" height="95" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="i10" onClick="OnPressCreateTeamIconSelectButton" />
+            </view>
+
+            <image id="CreateButtonBg" width="162" height="56" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_confirm.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-50" />
+            <button id="CreateButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CreateButtonBg" onClick="OnPressCreateTeamButtonInCreateTeamPanel" />
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseCreateTeamPanelButton" />
+        </view>
+
+        <view id="JoinTeam" hide="true" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <image id="Bg" width="550" height="676" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/BG.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <image id="Title" width="297" height="58" src="png/ui/windows/Wulinlunjian/BeginSeason/insert-teamcode.png" point="top" relativePoint="top" offsetX="0" offsetY="100" />
+            <image id="NameBg" width="333" height="50" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/fill_text.png" point="top" relativePoint="bottom" relativeTo="Title" offsetX="0" offsetY="35" />
+            <Editor id="TeamNameEditor" width="280" height="40" point="center" relativeTo="NameBg" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="center" returnType="ok" willShow="OnTeamNameEditorShow" willHide="OnTeamNameEditorKeyboardHide" ondone="OnTeamNameEditorKeyboardDone" maxLength="12" done="true"></Editor>
+
+            <image id="JoinButtonBg" width="162" height="56" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_confirm.png" point="top" relativePoint="bottom" relativeTo="NameBg" offsetX="0" offsetY="35" />
+            <button id="JoinButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="JoinButtonBg" onClick="OnPressJoinTeamButton" />
+
+            <image id="OpenList" width="83" height="83" src="png/ui/windows/Wulinlunjian/BeginSeason/icon-list.png" point="bottom" relativePoint="bottom" offsetX="-155" offsetY="-75" />
+            <image id="OpenListButtonBg" width="289" height="38" src="png/ui/windows/Wulinlunjian/BeginSeason/list-team.png" point="left" relativePoint="right" relativeTo="OpenList" offsetX="10" offsetY="0" />
+            <button id="OpenListButton" hide="false" width="289" height="38" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="OpenListButtonBg" onClick="OnPressOpenAvailableTeamListButton" />
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseJoinTeamPanelButton" />
+        </view>
+
+        <view id="CreatedTeamList" hide="true" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <image id="Bg" width="550" height="676" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/BG.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <scrollview id="TeamList" hide="false" width="510" height="530" relativePoint="top" point="top" offsetX="0" offsetY="40" Horizontal="false" isDrawLine="true" />
+
+            <image id="NameBg" width="200" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/fill_text.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-40" />
+            <Editor id="TeamNameEditor" width="180" height="30" point="center" relativeTo="NameBg" relativePoint="center" offsetX="0" offsetY="0" fontName="Default-24" fontSize="24" color="FFEEEEEE" align="center" returnType="ok" willShow="OnTeamNameEditorShow" willHide="OnTeamSearchEditorKeyboardHide" ondone="OnTeamSearchEditorKeyboardDone" maxLength="12" done="true"></Editor>
+            <image id="SearchButtonBg" width="45" height="45" src="png/ui/windows/Wulinlunjian/BeginSeason/search_icon.png" relativeTo="NameBg" point="left" relativePoint="right" offsetX="10" offsetY="0" />
+            <button id="SearchButton" hide="false" width="45" height="45" point="center" relativePoint="center" relativeTo="SearchButtonBg" offsetX="0" offsetY="0" onClick="OnPressSearchCreatedTeamButton" />
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseAvailableTeamListPanelButton" />
+        </view>
+
+        <view id="JoinRequestList" hide="true" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <image id="Bg" width="550" height="676" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/BG.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <scrollview id="RequestList" hide="false" width="510" height="600" relativePoint="top" point="top" offsetX="0" offsetY="40" Horizontal="false" isDrawLine="true" />
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseJoinRequestListButton" />
+        </view>
+    </view>
+
+    <!-- 淘汰赛阶段 -->
+    <view id="UIMainFrameERound" needClip="false" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+        <view id="RingFightPlayerView" hide="true" width="640" height="650" point="CENTER" relativePoint="CENTER" >
+            <view id="BottomView" hide="false" width="640" height="570" offsetY="125" point="top" relativePoint="top" >
+                <scrollview id="ItemList" width="640" height="486" offsetY="0" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" >
+                </scrollview>
+            </view>
+        </view>
+
+        <view id="TeamInfo" hide="true" width="543" height="130" point="bottom" relativePoint="bottom" offsetX="0" offsetY="5" >
+            <image id="BottomBg" width="543" height="130" src="png/ui/windows/Wulinlunjian/BeginSeason/black-bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+            <label id="ScoreLabel" hide="false" width="130" height="25" point="topleft" relativePoint="topleft" offsetX="0" offsetY="20" align="left" fontName="Default-24" fontSize="24" text="Điểm đội :" color="FFFFFFFF"/>
+            <label id="Score" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="ScoreLabel" offsetX="15" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+
+            <label id="TeamIdLabel" hide="false" width="130" height="25" point="topleft" relativePoint="bottomleft" relativeTo="ScoreLabel" offsetX="0" offsetY="10" align="left" fontName="Default-24" fontSize="24" text="ID Đội :" color="FFFFFFFF"/>
+            <label id="TeamId" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="TeamIdLabel" offsetX="15" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+
+            <label id="BattleCountLabel" hide="false" width="130" height="25" point="topleft" relativeTo="TeamIdLabel" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-24" fontSize="24" text="Khiêu chiến :" color="FFFFFFFF"/>
+            <label id="BattleCount" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="BattleCountLabel" offsetX="15" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="20 / 20" color="FFFFFFFF"/>
+
+            <image id="RefreshButtonBg" width="162" height="56" src="png/ui/windows/Wulinlunjian/ERound/btn-reset.png" point="center" relativePoint="center" offsetX="190" offsetY="-18" />
+            <button id="RefreshButton"  width="162" height="56" point="center" relativePoint="center" relativeTo="RefreshButtonBg" offsetX="0" offsetY="0" onClick="OnPressERoundRefreshTargetsButton" />
+
+            <image id="RefreshCostItemIcon" width="36" height="36" src="png/item/resource/Yuan_bao_01.png" point="topleft" relativePoint="bottomleft" relativeTo="RefreshButton" offsetX="20" offsetY="3" />
+            <label id="RefreshCostItemCount" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="RefreshCostItemIcon" offsetX="10" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+            <label id="RefreshCDCountingDown" hide="true" width="100" height="36" point="top" relativePoint="bottom" relativeTo="RefreshButtonBg" offsetX="0" offsetY="3" align="center" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+        </view>
+        
+        
+        <image id="BackButtonBg" width="86" height="90" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-back.png" point="topleft" relativePoint="topleft" offsetX="10" offsetY="160" />
+        <button id="BackButton" hide="false" width="86" height="90" point="center" relativePoint="center" relativeTo="BackButtonBg" offsetX="0" offsetY="0" onClick="OnPressBackButton" />
+
+        <image id="RankListButtonBg" width="116" height="105" src="png/ui/windows/Wulinlunjian/ERound/btn_rank.png" point="topright" relativePoint="topright" relativeTo="main" offsetX="-10" offsetY="160" />
+        <button id="RankButton" hide="false" width="116" height="105" point="center" relativePoint="center" relativeTo="RankListButtonBg" offsetX="0" offsetY="0" onClick="OnPressERoundRankListButton" />
+
+        <view id="RankList" hide="true" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <image id="Bg" width="550" height="676" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/BG.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <scrollview id="RankList" hide="false" width="510" height="520" relativePoint="top" point="top" offsetX="0" offsetY="40" Horizontal="false" isDrawLine="true" />
+
+            <label id="YourRankLabel" hide="false" width="200" height="25" point="bottomleft" relativePoint="bottomleft" offsetX="50" offsetY="-40" align="left" fontName="Default-24" fontSize="24" text="Hạng của bạn:" color="FFFFFFFF"/>
+            <label id="YourRank" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="YourRankLabel" offsetX="-25" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+
+            <label id="YourScoreLabel" hide="false" width="100" height="25" point="bottomright" relativePoint="bottomright" offsetX="-100" offsetY="-40" align="left" fontName="Default-24" fontSize="24" text="Điểm:" color="FFFFFFFF"/>
+            <label id="YourScore" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="YourScoreLabel" offsetX="-20" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+
+            <label id="Nothing" hide="true" offsetX="0" offsetY="0" width="120" height="25" align="center" point="center" relativePoint="center" relativeTo="List" fontName="Default-24" fontSize="24" text="暂无排行榜信息" />
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseERoundRankListButton" />
+        </view>
+
+    </view>
+
+    <!-- 决赛阶段 -->
+    <view id="UIMainFrameFRound" needClip="false" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+        <view id="Main" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+            <image id="Bg" width="640" height="1163" src="png/ui/windows/Wulinlunjian/FRound/BG.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="203" />
+            <view id="Team" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" >
+                <view id="m1" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="8" offsetY="140" >
+                    <image id="Seat" width="204" height="155" src="png/ui/windows/Wulinlunjian/FRound/01.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-45" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" />
+                </view>
+                <view id="m2" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="-210" offsetY="200" >
+                    <image id="Seat" width="173" height="120" src="png/ui/windows/Wulinlunjian/FRound/02.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="2"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" />
+                </view>
+                <view id="m3" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="210" offsetY="200" >
+                    <image id="Seat" width="164" height="113" src="png/ui/windows/Wulinlunjian/FRound/03.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="3"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" />
+                </view>
+                <view id="m4" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="-160" offsetY="410" >
+                    <image id="Seat" width="141" height="103" src="png/ui/windows/Wulinlunjian/FRound/04.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="4"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" />
+                </view>
+                <view id="m5" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="160" offsetY="410" >
+                    <image id="Seat" width="140" height="90" src="png/ui/windows/Wulinlunjian/FRound/05.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                    <button id="5"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" />
+                </view>
+
+                <view id="self" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="0" offsetY="540" >
+                    <image id="Seat" width="140" height="90" src="png/ui/windows/Wulinlunjian/FRound/05.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <view id="StandPoint" width="200" height="52" point="center" relativePoint="center" relativeTo="Seat" offsetX="0" offsetY="0" />
+                    <image id="NameBg" width="198" height="30" src="png/ui/windows/Wulinlunjian/BeginSeason/name-tag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="Name - S200" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="0"/>
+                </view>
+                
+            </view>
+
+            <view id="BattleInfo" hide="false" width="280" height="75" point="topright" relativePoint="topright" offsetX="0" offsetY="160" >
+                <image id="BottomBg" width="280" height="75" src="png/ui/windows/Wulinlunjian/FRound/bg-q1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <label id="BattleCountLabel" hide="false" width="150" height="25" point="top" relativePoint="top" offsetX="-35" offsetY="7" align="right" fontName="Default-20" fontSize="20" text=" Khiêu chiến :" color="FFFFFFFF"/>
+                <label id="BattleCount" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="BattleCountLabel" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="20 / 20" color="FFFFFFFF"/>
+
+                <label id="ScoreRateLabel" hide="false" width="150" height="25" point="top" relativePoint="bottom" relativeTo="BattleCountLabel" offsetX="0" offsetY="8" align="right" fontName="Default-20" fontSize="20" text="Điểm/phút :" color="FFFFFFFF"/>
+                <label id="ScoreRate" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="ScoreRateLabel" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="20 / 20" color="FFFFFFFF"/>
+            </view>
+            <view id="SideRankList" hide="false" width="320" height="251" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="85" >
+                <image id="BottomBg" width="320" height="251" src="png/ui/windows/Wulinlunjian/FRound/bg-q2.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+                <label id="R1" hide="false" width="15" height="25" point="topleft" relativePoint="topleft" offsetX="10" offsetY="10" align="center" fontName="Default-20" fontSize="20" text="1" color="FFFFFFFF"/>
+                <label id="R1Name" hide="false" width="110" height="25" point="left" relativePoint="right" relativeTo="R1" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFFFFF"/>
+                <label id="R1Score" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="R1Name" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="R2" hide="false" width="15" height="25" point="topleft" relativePoint="bottomleft" relativeTo="R1" offsetX="0" offsetY="5" align="center" fontName="Default-20" fontSize="20" text="2" color="FFFFFFFF"/>
+                <label id="R2Name" hide="false" width="110" height="25" point="left" relativePoint="right" relativeTo="R2" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFFFFF"/>
+                <label id="R2Score" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="R2Name" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="R3" hide="false" width="15" height="25" point="topleft" relativePoint="bottomleft" relativeTo="R2" offsetX="0" offsetY="5" align="center" fontName="Default-20" fontSize="20" text="3" color="FFFFFFFF"/>
+                <label id="R3Name" hide="false" width="110" height="25" point="left" relativePoint="right" relativeTo="R3" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFFFFF"/>
+                <label id="R3Score" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="R3Name" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="R4" hide="false" width="15" height="25" point="topleft" relativePoint="bottomleft" relativeTo="R3" offsetX="0" offsetY="5" align="center" fontName="Default-20" fontSize="20" text="4" color="FFFFFFFF"/>
+                <label id="R4Name" hide="false" width="110" height="25" point="left" relativePoint="right" relativeTo="R4" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFFFFF"/>
+                <label id="R4Score" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="R4Name" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="RSName" hide="false" width="130" height="25" point="topleft" relativePoint="bottomleft" relativeTo="R4" offsetX="0" offsetY="10" align="left" fontName="Default-20" fontSize="20" text="23 adadfaearf" color="FFFFFFFF"/>
+                <label id="RSScore" hide="false" width="130" height="25" point="left" relativePoint="right" relativeTo="RSName" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+            </view>
+
+            <image id="RefreshRivalButtonBg" hide="true" width="130" height="45" src="png/ui/windows/Wulinlunjian/ERound/btn-reset.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" />
+            <button id="RefreshRivalButton" hide="true" width="130" height="45" point="center" relativePoint="center" relativeTo="RefreshButtonBg" offsetX="0" offsetY="0" onClick="OnPressRRoundRefreshRivalsButton" />
+
+            <image id="RankListButtonBg" width="81" height="74" src="png/ui/windows/Wulinlunjian/ERound/btn_rank.png" point="bottomright" relativePoint="bottomright" relativeTo="main" offsetX="-15" offsetY="-110" />
+            <button id="RankButton" width="81" height="74" point="center" relativePoint="center" relativeTo="RankListButtonBg" offsetX="0" offsetY="0" onClick="OnPressFRoundRankListButton" />
+
+            <image id="HistoryButtonBg" width="81" height="78" src="png/ui/windows/Wulinlunjian/FRound/btn_history.png" point="bottomright" relativePoint="bottomright" relativeTo="main" offsetX="-15" offsetY="-20" />
+            <button id="HistoryButton" width="81" height="78" point="center" relativePoint="center" relativeTo="HistoryButtonBg" offsetX="0" offsetY="0" onClick="OnPressFRoundHistoryButton" />
+        </view>
+
+        <image id="BackButtonBg" width="86" height="90" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-back.png" point="topleft" relativePoint="topleft" offsetX="10" offsetY="160" />
+        <button id="BackButton" hide="false" width="86" height="90" point="center" relativePoint="center" relativeTo="BackButtonBg" offsetX="0" offsetY="0" onClick="OnPressBackButton" />
+
+        <view id="RankList" hide="true" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <image id="Bg" width="550" height="676" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/BG.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <scrollview id="RankList" hide="false" width="510" height="520" relativePoint="top" point="top" offsetX="0" offsetY="40" Horizontal="false" isDrawLine="true" />
+
+            <label id="YourRankLabel" hide="false" width="200" height="25" point="bottomleft" relativePoint="bottomleft" offsetX="50" offsetY="-40" align="left" fontName="Default-24" fontSize="24" text="Hạng của bạn:" color="FFFFFFFF"/>
+            <label id="YourRank" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="YourRankLabel" offsetX="-25" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+
+            <label id="YourScoreLabel" hide="false" width="100" height="25" point="bottomright" relativePoint="bottomright" offsetX="-100" offsetY="-40" align="left" fontName="Default-24" fontSize="24" text="Điểm:" color="FFFFFFFF"/>
+            <label id="YourScore" hide="false" width="100" height="25" point="left" relativePoint="right" relativeTo="YourScoreLabel" offsetX="-20" offsetY="0" align="left" fontName="Default-24" fontSize="24" text="-" color="FFFFFFFF"/>
+
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseFRoundRankListButton" />
+        </view>
+    </view>
+
+    <view id="UIMainFrameFRoundRankListTeamDetailInfo" needClip="false" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+        <group id="Mask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+        <button id="CloseButton" hide="false" width="640" height="960" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnPressCloseFRoundRankListTeamDetailInfoButton" />
+        <view id="Inner" hide="false" touch="false" width="550" height="676" point="center" relativePoint="center" offsetX="0" offsetY="100" DrawBB="true">
+            <view id="Info" needClip="false" hide="false" width="273" height="203" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+                <image id="Bg" width="273" height="203" src="png/ui/windows/Wulinlunjian/FRound/bxh/Rectangle_3.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                
+                <label id="N1" hide="true" width="150" height="25" point="topleft" relativePoint="topleft"                 offsetX="10" offsetY="20" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFF43C"/>
+                <label id="S1" hide="true" width="130" height="25" point="left" relativePoint="right" relativeTo="N1" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="N2" hide="true" width="150" height="25" point="topleft" relativePoint="bottomleft" relativeTo="N1" offsetX="0" offsetY="10" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFF43C"/>
+                <label id="S2" hide="true" width="130" height="25" point="left" relativePoint="right" relativeTo="N2" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="N3" hide="true" width="150" height="25" point="topleft" relativePoint="bottomleft" relativeTo="N2" offsetX="0" offsetY="10" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFF43C"/>
+                <label id="S3" hide="true" width="130" height="25" point="left" relativePoint="right" relativeTo="N3" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+
+                <label id="N4" hide="true" width="150" height="25" point="topleft" relativePoint="bottomleft" relativeTo="N3" offsetX="0" offsetY="10" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFF43C"/>
+                <label id="S4" hide="true" width="130" height="25" point="left" relativePoint="right" relativeTo="N4" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+                
+                <label id="N5" hide="true" width="150" height="25" point="topleft" relativePoint="bottomleft" relativeTo="N4" offsetX="0" offsetY="10" align="left" fontName="Default-20" fontSize="20" text="asdfsdafa" color="FFFFF43C"/>
+                <label id="S5" hide="true" width="130" height="25" point="left" relativePoint="right" relativeTo="N5" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" text="1928300" color="FFFFFFFF"/>
+            </view>
+        </view>
+    </view>
+
+    <!-- 结算展示阶段 -->
+    <view id="UIMainFrameEndSeason" needClip="false" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+        <view id="Main" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+            <image id="Bg" width="640" height="960" src="png/ui/windows/Wulinlunjian/EndSeason/BG.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+            <view id="Team" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" >
+                <view id="m1" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="8" offsetY="245" >
+                    <view id="StandPoint" width="200" height="25" point="bottom" relativePoint="bottom" offsetX="10" offsetY="0" />
+                    <image id="NameBg" width="187" height="20" src="png/ui/windows/Wulinlunjian/EndSeason/nametag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-170" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="TeamName" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="-3"/>
+                    <image id="Empty" width="222" height="156" src="png/ui/windows/Wulinlunjian/EndSeason/shadow-char.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="100" height="64" src="png/ui/windows/Wulinlunjian/EndSeason/lock.png" point="center" relativePoint="center" offsetX="18" offsetY="30" />
+                    <!-- <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" /> -->
+                </view>
+                <view id="m2" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="-190" offsetY="290" >
+                    <view id="StandPoint" width="200" height="25" point="bottom" relativePoint="bottom" offsetX="10" offsetY="0" />
+                    <image id="NameBg" width="187" height="20" src="png/ui/windows/Wulinlunjian/EndSeason/nametag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-170" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="TeamName" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="-3"/>
+                    <image id="Empty" width="222" height="156" src="png/ui/windows/Wulinlunjian/EndSeason/shadow-char.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="100" height="64" src="png/ui/windows/Wulinlunjian/EndSeason/lock.png" point="center" relativePoint="center" offsetX="18" offsetY="30" />
+                    <!-- <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" /> -->
+                </view>
+                <view id="m3" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="192" offsetY="303" >
+                    <view id="StandPoint" width="200" height="25" point="bottom" relativePoint="bottom" offsetX="10" offsetY="0" />
+                    <image id="NameBg" width="187" height="20" src="png/ui/windows/Wulinlunjian/EndSeason/nametag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-170" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="TeamName" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="-3"/>
+                    <image id="Empty" width="222" height="156" src="png/ui/windows/Wulinlunjian/EndSeason/shadow-char.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="100" height="64" src="png/ui/windows/Wulinlunjian/EndSeason/lock.png" point="center" relativePoint="center" offsetX="18" offsetY="30" />
+                    <!-- <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" /> -->
+                </view>
+                <view id="m4" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="-93" offsetY="435" >
+                    <view id="StandPoint" width="200" height="25" point="bottom" relativePoint="bottom" offsetX="10" offsetY="0" />
+                    <image id="NameBg" width="187" height="20" src="png/ui/windows/Wulinlunjian/EndSeason/nametag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-170" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="TeamName" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="-3"/>
+                    <image id="Empty" width="222" height="156" src="png/ui/windows/Wulinlunjian/EndSeason/shadow-char.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="100" height="64" src="png/ui/windows/Wulinlunjian/EndSeason/lock.png" point="center" relativePoint="center" offsetX="18" offsetY="30" />
+                    <!-- <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" /> -->
+                </view>
+                <view id="m5" hide="false" width="200" height="200" point="top" relativePoint="top" offsetX="98" offsetY="440" >
+                    <view id="StandPoint" width="200" height="25" point="bottom" relativePoint="bottom" offsetX="10" offsetY="0" />
+                    <image id="NameBg" width="187" height="20" src="png/ui/windows/Wulinlunjian/EndSeason/nametag.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-170" />
+                    <label id="NameInfo" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="TeamName" width="120" height="20" point="center" relativePoint="center" relativeTo="NameBg" offsetX="0" offsetY="-3"/>
+                    <image id="Empty" width="222" height="156" src="png/ui/windows/Wulinlunjian/EndSeason/shadow-char.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                    <image id="Lock" width="100" height="64" src="png/ui/windows/Wulinlunjian/EndSeason/lock.png" point="center" relativePoint="center" offsetX="18" offsetY="30" />
+                    <!-- <button id="1"  width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressFRoundRivalBodyButton" /> -->
+                </view>
+            </view>
+
+            <image id="RewardPreviewButtonBg" width="116" height="103" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-reward.png" point="topright" relativePoint="topright" relativeTo="main" offsetX="-10" offsetY="160" />
+            <button id="RewardPreviewButton" hide="false" width="116" height="103" point="center" relativePoint="center" relativeTo="RewardPreviewButtonBg" offsetX="0" offsetY="0" onClick="OnPressRewardPreviewButton" />
+            <image id="RulesButtonBg" hide="true" width="106" height="110" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-rule.png" point="top" relativePoint="bottom" relativeTo="RewardPreviewButtonBg" offsetX="0" offsetY="5" />
+            <button id="RulesButton" hide="true" width="106" height="110" point="center" relativePoint="center" relativeTo="RulesButtonBg" offsetX="0" offsetY="0" onClick="OnPressRulesButton" />
+
+            <view id="FinalInfo" hide="false" width="540" height="145" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" >
+                <image id="BottomBg" width="540" height="145" src="png/ui/windows/Wulinlunjian/EndSeason/bg_notice.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <label id="Text" hide="false" width="200" height="25" point="center" relativePoint="center" offsetX="0" offsetY="-10" align="center" fontName="Default-24" fontSize="24" text="See you next season." color="FFFFFFFF"/>
+            </view>
+        </view>
+
+        <image id="BackButtonBg" width="86" height="90" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-back.png" point="topleft" relativePoint="topleft" offsetX="10" offsetY="160" />
+        <button id="BackButton" hide="false" width="86" height="90" point="center" relativePoint="center" relativeTo="BackButtonBg" offsetX="0" offsetY="0" onClick="OnPressBackButton" />
+    </view>
+
+    <!-- 战前面板 -->
+    <view id="UIMainFrame" needClip="false" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+        <!-- 队伍阵容信息（敌人，自己） -->
+        <view id="Affirmance" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <image id="Bg" width="640" height="1163" src="png/arena/MainBg2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+            
+            <view id="EnemyTeam" hide="false" width="640" height="240" point="center" relativePoint="center" offsetX="0" offsetY="-110" >
+                <image id="TitleBar" width="421" height="43" src="png/arena/ColorBar.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="TitleText" width="113" height="33" src="png/arena/difangzhenrong.png" point="center" relativePoint="center" relativeTo="TitleBar" offsetX="0" offsetY="1" />
+                <image id="Bg" width="640" height="194" src="png/ui/generalBackground/BottomFrame_1.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-6" />
+                <image id="InfoBarBg" hide="true" width="606" height="32" src="png/arena/InfoBar.png" point="top" relativePoint="top" offsetX="0" offsetY="57" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="bottom" relativeTo="InfoBarBg" offsetX="0" offsetY="5" />
+                
+                <image id="LeaderSkillLabel" hide="true" width="147" height="42" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="-5" offsetY="0" />
+                <image id="LeaderSkillQuality" hide="true" width="31" height="30" src="png/ui/icons/skill_quality_a.png" point="left" relativePoint="left" relativeTo="LeaderSkillLabel" offsetX="10" offsetY="-3" />
+
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="450" height="26" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="150" offsetY="1"/>
+                
+                <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="等级25" width="80" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="8" offsetY="1"/>
+                <label id="Name" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="asdf好帅呀" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="104" offsetY="1"/>
+                <image id="VipLevel" width="35" height="28" src="png/arena/v12.png" point="left" relativePoint="right" relativeTo="Name" offsetX="3" offsetY="0" />
+                
+                <label id="OfficialStageName" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="asdf好帅呀" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="300" offsetY="1"/>
+                <image id="OfficialStageToken" width="28" height="28" src="png/arena/v12.png" point="right" relativePoint="left" relativeTo="OfficialStageName" offsetX="0" offsetY="0" />
+                
+                <label id="BattlePointLabel" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="战 力" width="50" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="444" offsetY="1"/>
+                <label id="BattlePoint" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="234567" width="100" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="503" offsetY="1"/>
+                
+                <view id="1" width="105" height="105" point="left" relativePoint="left" offsetX="60" offsetY="30" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true"  width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="1" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="2" width="105" height="105" point="left" relativePoint="right" relativeTo="1" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="2" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="3" width="105" height="105" point="left" relativePoint="right" relativeTo="2" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="3" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="4" width="105" height="105" point="left" relativePoint="right" relativeTo="3" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="4" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="5" width="105" height="105" point="left" relativePoint="right" relativeTo="4" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="5" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+
+                <view id="6" hide="true" width="105" height="105" point="left" relativePoint="right" relativeTo="5" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/orange_bg.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/orange_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="true" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="6" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+            </view>
+            
+            <view id="OurTeam" hide="false" width="640" height="240" point="center" relativePoint="center" offsetX="0" offsetY="150" >
+                <image id="TitleBar" width="421" height="43" src="png/arena/ColorBar1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="TitleText" width="113" height="33" src="png/arena/wofangzhenrong.png" point="center" relativePoint="center" relativeTo="TitleBar" offsetX="0" offsetY="1" />
+                <image id="Bg" width="640" height="194" src="png/ui/generalBackground/BottomFrame_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-6" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="top" offsetX="0" offsetY="50" />
+                <image id="LeaderSkillLabel" hide="true" width="147" height="42" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png" point="left" relativePoint="left" relativeTo="InfoBar2Bg"  offsetX="-5" offsetY="0" />
+                <image id="LeaderSkillQuality" hide="true" width="31" height="30" src="png/ui/icons/skill_quality_a.png" point="left" relativePoint="left" relativeTo="LeaderSkillLabel" offsetX="10" offsetY="-3" />
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="450" height="26" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="150" offsetY="1"/>
+                
+                <view id="OurTeamPages" hide="false" needClip="true" width="640" height="180" point="center" relativePoint="center" offsetX="8" offsetY="54" >
+                </view>
+                
+                <view id="ScrollLeftIndicator" hide="true" width="46" height="45" point="left" relativePoint="left" offsetX="3" offsetY="20">
+                    <image id="3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+                    <image id="2" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+                    <image id="1" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+                </view>
+                <view id="ScrollRightIndicator" hide="true" width="46" height="45" point="right" relativePoint="right" offsetX="-3" offsetY="20">
+                    <image id="3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                    <image id="2" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                    <image id="1" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+                </view>
+                <button id="left" hide="true" width="46" height="110" point="center" relativePoint="center" relativeTo="ScrollLeftIndicator" offsetX="0" offsetY="0" onClick="ShowPrevTeamPage" />
+                <button id="right" hide="true" width="46" height="110" point="center" relativePoint="center" relativeTo="ScrollRightIndicator" offsetX="0" offsetY="0" onClick="ShowNextTeamPage" />
+            </view>
+            
+            <image id="OurTeamInfoBg" width="640" height="90" src="png/ui/generalBackground/message_frame_center.png" point="top" relativePoint="bottom" relativeTo="OurTeam" offsetX="0" offsetY="-6" />
+            <RichText id="OurTeamInfoDesc" width="560" height="72"  point="center" relativePoint="center" relativeTo="OurTeamInfoBg" offsetX="0" offsetY="0" fontName="Default-24"  align="center" color="FFFFFFFF" >
+            </RichText>
+            
+            <button id="Fight" width="197" height="93" point="top" relativePoint="bottom" relativeTo="OurTeamInfoBg" offsetX="0" offsetY="-1" onClick="OnPressFightButton" style="1" special1Width="197" special1Height="93" special1FgImage="png/ui/generalButtons/start_war_btn.png"  special1ZoomOutRatio="95" >
+            </button>
+
+            <image id="BackButtonBg" width="86" height="90" src="png/ui/windows/Wulinlunjian/BeginSeason/btn-back.png" point="topleft" relativePoint="topleft" offsetX="10" offsetY="160" />
+            <button id="BackButton" hide="false" width="86" height="90" point="center" relativePoint="center" relativeTo="BackButtonBg" offsetX="0" offsetY="0" onClick="OnPressBackFromAffirmanceButton" />
+        </view>
+    </view>
+    
+    <view id="BillBoardFrame" needClip="true" hide="true" width="640" height="52" point="bottom" relativePoint="bottom" relativeTo="MainFrame" offsetX="0" offsetY="0" >
+        <image id="Bg" hide="false" width="640" height="52" src="png/ui/generalBackground/Billboard.png" point="center" relativeTo="MainFrame" relativePoint="center" offsetX="0" offsetY="0" />
+    </view>
+
+    <view id="RewardView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+        <group id="Bg" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false" />
+        
+        <view id="RankRewardInfo" hide="false" width="618" height="762" point="top" relativePoint="top"  offsetX="0" offsetY="190" >
+            <image id="bg" width="618" height="762" src="png/ui/windows/Wulinlunjian/BeginSeason/team_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+            <label id="1" hide="true" width="139" height="56" point="topleft" relativePoint="topleft" offsetX="35" offsetY="135" align="left" fontSize="24" fontName="Default-24" text="1～200名:" color="FFFFFFFF" touch="false"/>
+            <view id="L1" hide="true" width="336" height="85" point="topright" relativePoint="topright" offsetX="-80" offsetY="120" />
+
+            <label id="2" hide="true" width="139" height="56" point="left" relativePoint="left" relativeTo="1" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="200～500名:" color="FFFFFFFF" touch="false"/>
+            <view id="L2" hide="true" width="336" height="85" point="right" relativePoint="right" relativeTo="L1" offsetX="0" offsetY="100" />
+
+            <label id="3" hide="true" width="139" height="56" point="left" relativePoint="left" relativeTo="2" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="500～1000名" color="FFFFFFFF" touch="false"/>
+            <view id="L3" hide="true" width="336" height="85" point="right" relativePoint="right" relativeTo="L2" offsetX="0" offsetY="100" />
+
+            <label id="4" hide="true" width="139" height="56" point="left" relativePoint="left" relativeTo="3" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="1～200名:" color="FFFFFFFF" touch="false"/>
+            <view id="L4" hide="true" width="336" height="85" point="right" relativePoint="right" relativeTo="L3" offsetX="0" offsetY="100" />
+
+            <label id="5" hide="true" width="139" height="56" point="left" relativePoint="left" relativeTo="4" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="200～500名:" color="FFFFFFFF" touch="false"/>
+            <view id="L5" hide="true" width="336" height="85" point="right" relativePoint="right" relativeTo="L4" offsetX="0" offsetY="100" />
+
+            <label id="6" hide="true" width="139" height="56" point="left" relativePoint="left" relativeTo="5" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="500～1000名" color="FFFFFFFF" touch="false"/>
+            <view id="L6" hide="true" width="336" height="85" point="right" relativePoint="right" relativeTo="L5" offsetX="0" offsetY="100" />
+
+            <image id="CloseButtonBg" width="89" height="85" src="png/ui/windows/Wulinlunjian/BeginSeason/CreateTeam/btn_exit.png" point="topright" relativePoint="topright" offsetX="10" offsetY="-10" />
+            <button id="CloseButton" hide="false" width="162" height="56" point="center" relativePoint="center"  offsetX="0" offsetY="0" relativeTo="CloseButtonBg" onClick="OnPressCloseRewardListViewButton" />
+        </view>
+    </view>
+
+
+    <!-- 规则说明 -->
+    <view id="RulesGuide" hide="true" width="592" height="888" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+        <button id="Continue" hide="false" width="592" height="888" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressRulesGuidePage" />
+        <image id="Bg" width="592" height="888" src="png/arena/pvpguide.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    </view>
+    
+    <!-- 历史记录 -->
+    <group id="ArenaHistoryMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="CC000000" roundRect="false" />
+    <view id="ArenaHistory" hide="true" width="640" height="730" point="center" relativePoint="center" offsetX="0" offsetY="40">
+        <image id="bg" width="560" height="696" src="png/arena/history/bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        <button id="close" width="90" height="90" point="topright" relativePoint="topright" relativeTo="bg" offsetX="30" offsetY="0" onClick="OnPressCloseFRoundHistoryPanelBtn" style="1" special1Width="58" special1Height="54" special1FgImage="png/ui/generalButtons/close_btn.png"  special1ZoomOutRatio="95" />
+        <scrollview id="List" hide="false" width="546" height="580" point="top" relativePoint="top" relativeTo="bg" offsetX="0" offsetY="90" needClip="true" Horizontal="false" isDrawLine="true" >
+        </scrollview>
+        <label id="Nothing" hide="true" offsetX="0" offsetY="0" width="120" height="25" align="center" point="center" relativePoint="center" relativeTo="List" fontName="Default-24" fontSize="24" text="暂无比武记录" />
+    </view>
+
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgNormal.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgPressed.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgDanger.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgDead.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/ui/icons/small_star_1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/ui/icons/big_star_off.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText5.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText6.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/ui/windows/Wulinlunjian/FRound/bxh/eyes.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+    <group id="BanPickBattleMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="ff000000" fillColor="ff000000" roundRect="false" />
+</ui>
+
+
+
+
+

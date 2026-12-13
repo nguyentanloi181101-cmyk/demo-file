@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ActivityRewardedVideoAds" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/ActivityRewardedVideoAds.lua;ui/Json.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/windows/ActivityRewardedVideoAds/bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <view id="RightPart" hide="false" width="640" height="830" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Title0" hide="false" mode="1" width="522" height="47" src="png/ui/windows/ActivityRewardedVideoAds/title.png" point="top" relativePoint="top" offsetX="0" offsetY="85"/>
+            <image id="Title1" hide="false" mode="1" width="340" height="28" src="png/ui/windows/ActivityRewardedVideoAds/desc2.png" relativeTo="Title0" point="top" relativePoint="bottom" offsetX="0" offsetY="10"/>
+            <image id="Title1Number" hide="false" mode="1" width="28" height="40" src="png/ui/windows/ActivityRewardedVideoAds/colorNumbers/9.png" relativeTo="Title1" point="left" relativePoint="left" offsetX="270" offsetY="0"/>                    
+            
+            <view id="ItemGrid" hide="true" width="460" height="210" relativeTo="Title1" point="top" relativePoint="bottom" offsetX="0" offsetY="10">
+            </view>
+            
+            <button id="GetRewardPayButton" width="228" height="82" point="bottom" relativePoint="bottom" offsetX="-112" offsetY="-330" onClick="OnClickGetRewardPayButton" textImage="png/ui/windows/ActivityRewardedVideoAds/btn-pay-off.png" model="down"/>
+            <button id="GetRewardFreeButton" width="228" height="82" point="bottom" relativePoint="bottom" offsetX="118" offsetY="-330" onClick="OnClickGetRewardFreeButton" textImage="png/ui/windows/ActivityRewardedVideoAds/btn-free-off.png" model="down"/>
+            <label id="GetRewardPayButtonSkipCoin" hide="false" width="228" height="82" relativeTo="GetRewardPayButton" point="topleft" relativePoint="topleft" offsetX="25" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="--"/>
+
+            <image id="CountDownDesc" hide="false" mode="1" width="114" height="28" src="png/ui/windows/ActivityRewardedVideoAds/desc1.png" relativeTo="GetRewardPayButton" point="top" relativePoint="bottom" offsetX="50" offsetY="5"/>
+            <view id="CountDown" hide="false" width="160" height="24" relativeTo="GetRewardPayButton" point="top" relativePoint="bottom" offsetX="200" offsetY="5">
+                <image id="H0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+                <image id="H1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="H0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                <image id="c0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/colon.png" relativeTo="H1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                <image id="M0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="c0" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                <image id="M1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="M0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+                <image id="c1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/colon.png" relativeTo="M1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                <image id="S0" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="c1" point="left" relativePoint="right" offsetX="-10" offsetY="0"/>
+                <image id="S1" hide="false" mode="1" width="20" height="24" src="png/ui/windows/ActivityRewardedVideoAds/whiteNumbers/0.png" relativeTo="S0" point="left" relativePoint="right" offsetX="-5" offsetY="0"/>
+            </view>
+            
+        </view>
+        
+        <view id="LeftPart" hide="false" width="300" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>        
+    </view>
+</ui>

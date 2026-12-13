@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="MagicTipWindow" hideRelease="true" z="901">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/MagicTipWindow.lua;ui/Json.lua;ui/ActionParser.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+		<view id="MagicTipView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0">
+			<!-- 黑色背景 -->
+			<image id="blackBg" hide="false" mode="1" width="640" height="970" src="png/ui/windows/EquipmentWindow/black_bg.png" relativeTo="MagicTipView" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+
+			<view id="MagicTipSmallView" hide="false" width="500" height="428" point="center" relativePoint="center" offsetX="0" offsetY="0">
+				<!-- 背景框 -->
+				<image id="TipBgImg" hide="false" mode="1" width="500" height="428" src="png/ui/generalBackground/small_bag_bg.png" relativeTo="MagicTipSmallView" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+				<!-- 灵符物品 背景框 -->
+				<image id="ItemBg" hide="false" mode="1" width="82" height="82" src="png/ui/frames/item_bg.png" relativeTo="MagicTipSmallView" point="topleft" relativePoint="topleft" offsetX="30" offsetY="30"/>
+				<!-- 灵符图片 -->
+				<image id="ItemImg" hide="false" mode="1" width="72" height="72" src="" relativeTo="ItemBg" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+				<!-- 灵符名称 -->
+				<label id="ItemName" hide="false" width="186" height="57" relativeTo="ItemImg" point="left" relativePoint="right" offsetX="25" offsetY="-15" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+				<!-- 灵符 信息 标题 -->
+				<label id="InfoTitle" hide="false" width="186" height="57" relativeTo="ItemImg" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="30" align="left" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+				<!-- 灵符 信息 -->
+				<view id="InfoView" hide="false" width="10" height="10" relativeTo="InfoTitle" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="0" />
+
+				<!-- 线 -->
+				<view id="TipLineView" hide="false" width="411" height="4" relativeTo="InfoTitle" point="MagicTipSmallView" relativePoint="center" offsetX="-20" offsetY="46" angle="90">
+					<image id="TipBgImg" hide="false" mode="1" width="413" height="4" src="png/ui/windows/AllianceHallWindow/tip_line.png" relativeTo="MagicTipSmallView" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+				</view>
+
+				<!-- 灵符特效 -->
+				<view id="MagicEffectView" hide="false" width="10" height="10" relativeTo="MagicTipSmallView" point="right" relativePoint="right" offsetX="-90" offsetY="65" />
+				<!-- 武侠动态图 -->
+				<view id="HeroStageView" hide="false" width="10" height="10" relativeTo="MagicTipSmallView" point="right" relativePoint="right" offsetX="-90" offsetY="70" />
+				<!-- 套装特效  标题 -->
+				<label id="ShowTitle" hide="false" width="186" height="57" relativeTo="HeroStageView" point="top" relativePoint="bottom" offsetX="-5" offsetY="15" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFFFFF"/>
+			</view>
+		</view>
+
+		<button id="MagicTipCloseBtn" width="90" height="90" relativeTo="MagicTipView" point="topleft" relativePoint="topleft" offsetX="515" offsetY="230" onClick="MagicTipCloseClick" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+    </view>
+</ui>

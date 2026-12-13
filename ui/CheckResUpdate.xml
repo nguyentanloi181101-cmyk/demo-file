@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ResourceUpdate" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Json.lua;ui/CheckResUpdate.lua">
+    </script>
+	
+    
+    <view id="MainFrame" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" >
+        <image id="MainBg2" width="640" height="960"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/LoginWindow/enter_game_bg.png"/>
+
+        <image id="PiFeng" width="130" height="130"  point="center" relativePoint="center" relativeTo="MainBg" offsetX="95" offsetY="-158" src="png/ui/windows/LoginWindow/pifeng1.png"/>
+
+        <view id="EnterGamePIFENGEffectView" hide="false" width="1" height="1" relativeTo="MainFrame" point="center" relativePoint="center" offsetX="-62" offsetY="-193" DrwaBB="true"/>
+
+        <view id="EnterGameEffectView" hide="false" width="1" height="1" relativeTo="MainFrame" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+        <image id="word" width="323" height="61"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-150" src="png/ui/checkUpdate/word.png"/>
+        
+        <image id="ProgressBg" width="560" height="44"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-90" src="png/ui/checkUpdate/progressbg.png"/>
+        <image id="progress" width="541" height="25"  point="center" relativePoint="center" relativeTo="ProgressBg" offsetX="0" offsetY="0" src="png/ui/checkUpdate/progress.png"/>
+        
+        <label id="UpdateDesc" hide="false" align="LEFT" fontName="Default-18" fontSize="18" text="正在下载游戏资源更新，请稍候..." width="150" height="24" point="topleft" relativePoint="bottomleft" relativeTo="ProgressBg" offsetX="25" offsetY="3"/>
+        <label id="FirstDesc" hide="false" align="CENTER" fontName="Default-18" fontSize="18" text="正在檢查遊戲資源更新，請稍候..." width="150" height="24" point="center" relativePoint="center" relativeTo="UpdateDesc" offsetX="180" offsetY="-5"/>
+        <label id="Version" hide="false" width="151" height="45" relativeTo="UpdateDesc" point="bottom" relativePoint="center" offsetX="100" offsetY="40" align="left" fontName="Default-20" text="" fontSize="20" color="FFF7EBD8"/>
+        <label id="Build" hide="false" width="151" height="45" relativeTo="UpdateDesc" point="bottom" relativePoint="center" offsetX="300" offsetY="40" align="left" fontName="Default-20" text="" fontSize="20" color="FFF7EBD8"/>
+        <label id="HealthMessage1" hide="true" width="640" height="45" relativeTo="UpdateDesc" point="bottom" relativePoint="center" offsetX="280" offsetY="60" align="left" fontName="Default-16" text="" fontSize="16" color="FFF7EBD8"/>
+        <label id="HealthMessage2" hide="true" width="640" height="45" relativeTo="UpdateDesc" point="bottom" relativePoint="center" offsetX="280" offsetY="85" align="left" fontName="Default-16" text="" fontSize="16" color="FFF7EBD8"/>
+        
+        <label id="DownloadPercent" hide="false" align="RIGHT" fontName="Default-18" fontSize="18" text="50%" width="60" height="24" point="left" relativePoint="right" relativeTo="UpdateDesc" offsetX="180" offsetY="0"/>
+        <label id="DownloadSpeed" hide="false" align="RIGHT" fontName="Default-18" fontSize="18" text="239KB/s" width="100" height="24" point="left" relativePoint="right" relativeTo="DownloadPercent" offsetX="8" offsetY="0"/>
+        
+        <label id="Tip" hide="true" align="CENTER" fontName="Default-20" fontSize="20" text="橙色色武侠最高可升至5星，拥有最强大的必杀技能。" color="FFDE6B26" width="150" height="24" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-25"/>
+        
+    </view>
+    <button id="CancelVideoBtn" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" relativeTo="MainFrame" offsetX="0" offsetY="0" onClick="OnPressCancelVideoBtn" model="click"/>
+
+    <view id="SplashScreen" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" relativeTo="MainFrame" >
+        <image id="Img" width="640" height="960"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/checkUpdate/splash1_wp8_yn_mgh.png"/>
+    </view>
+
+    <group id="Fader" hide="true" width="640" height="960" offsetX="0" offsetY="0" lineColor="00000000" fillColor="00000000" roundRect="false" point="CENTER" relativePoint="CENTER" relativeTo="MainFrame" />
+    
+    <image id="T" hide="false" mode="1" width="760" height="88" src="png/ui/background/h.png"   point="bottom"  relativePoint="top"     relativeTo="MainFrame" offsetX="0" offsetY="0" flipV="true"/>
+    <image id="B" hide="false" mode="1" width="760" height="88" src="png/ui/background/h.png"   point="top"     relativePoint="bottom"  relativeTo="MainFrame" offsetX="0" offsetY="0"/>
+    <image id="L" hide="false" mode="1" width="60" height="960" src="png/ui/background/v.png"   point="right"   relativePoint="left"    relativeTo="MainFrame" offsetX="0" offsetY="0" />
+    <image id="R" hide="false" mode="1" width="60" height="960" src="png/ui/background/v.png"   point="left"    relativePoint="right"   relativeTo="MainFrame" offsetX="0" offsetY="0" flipH="true"/>
+    <image id="label18" hide="false" mode="1" width="146" height="88" src="png/ui/background/label18.png" point="left" relativePoint="left" relativeTo="T" offsetX="65" offsetY="0"/>
+</ui>

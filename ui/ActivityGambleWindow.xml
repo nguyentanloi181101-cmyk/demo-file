@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ActivityGambleWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ActivityGambleWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="0">
+        <view id="GambleView" hide="false" width="640" height="960" point="top" relativePoint="top" needClip="true" DrawBB="false">
+            <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/windows/ActivityGambleWindow/match_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+            <label id="GambleTitle" hide="false" width="400" height="30" point="top" relativePoint="top" offsetX="0" offsetY="20" align="center" fontName="Default-22" text="" fontSize="22" touch="false"/>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="15" offsetY="40" onClick="OnGoBackBtnPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            <view id="GambleBtnView" hide="false" width="280" height="56" point="topleft" relativePoint="topleft" offsetX="120" offsetY="60" needClip="false" DrawBB="false">
+                <button id="CurrentGambleBtn" width="139" height="56" point="right" relativePoint="center" offsetX="-1" offsetY="0" onClick="OnCurrentGambleBtnPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                <image id="CurrentGambleBtnOn" hide="false" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="CurrentGambleBtn" offsetX="0" offsetY="0" touch="false"/>
+                <label id="CurrentGambleBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="CurrentGambleBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="当前比赛" fontSize="24" touch="false"/>
+
+                <button id="HistoryGambleBtn" width="139" height="56" point="left" relativePoint="center" offsetX="1" offsetY="0" onClick="OnHistoryGambleBtnPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                <image id="HistoryGambleBtnOn" hide="true" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="HistoryGambleBtn" offsetX="0" offsetY="0" touch="false"/>
+                <label id="HistoryGambleBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="HistoryGambleBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="历史比赛" fontSize="24" touch="false"/>
+            </view>
+
+            <button id="RankBtn" hide="true" width="102" height="56" point="topleft" relativePoint="topleft" offsetX="410" offsetY="55" onClick="OnRankBtnPressed" backImage="png/ui/windows/ActivityGambleWindow/rule_btn.png" model="click" fontName="Default-22" text="排行" fontSize="22" color="ffffffff"/>
+            <button id="RuleBtn" width="102" height="56" point="left" relativePoint="right" offsetX="10" offsetY="0" relativeTo="RankBtn" onClick="OnRuleBtnPressed" backImage="png/ui/windows/ActivityGambleWindow/rule_btn.png" model="click" fontName="Default-22" text="规则" fontSize="22" color="ffffffff"/>
+
+            <view id="CurrentGambleView" hide="false" width="560" height="780" point="top" relativePoint="top" needClip="false" DrawBB="false" offsetX="0" offsetY="135">
+                <scrollview id="CurrentGambleList" width="560" height="780" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                </scrollview>
+                <label id="NotHaveGambleInfo" hide="true" width="300" height="30" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="暂无比赛" fontSize="24" touch="false"/>
+            </view>
+
+            <view id="HistoryGambleView" hide="false" width="560" height="780" point="top" relativePoint="top" needClip="true" DrawBB="false" offsetX="0" offsetY="135">
+                <scrollview id="HistoryGambleList" width="560" height="780" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                </scrollview>
+                <label id="NotHaveHistoryGambleInfo" hide="true" width="300" height="30" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="暂无历史记录" fontSize="24" touch="false"/>
+            </view>
+
+            <view id="RankView" hide="true" width="640" height="960" point="top" relativePoint="top" needClip="true" DrawBB="false">
+                <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="BB000000" lineColor="BB00000" roundRect="false">
+                </group>
+                <image id="RankBg" hide="false" mode="1" width="616" height="833" src="png/ui/windows/ActivityGambleWindow/rank_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="45"/>
+                <button id="RankBackBtn" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="10" offsetY="8" onClick="OnRankBackBtnPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+                <view id="RankBtnView" hide="false" width="280" height="56" point="top" relativePoint="top" offsetX="0" offsetY="50" needClip="false" DrawBB="false">
+                    <button id="ThrowRankBtn" width="139" height="56" point="right" relativePoint="center" offsetX="-1" offsetY="0" onClick="OnThrowRankBtnPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                    <image id="ThrowRankBtnOn" hide="false" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="ThrowRankBtn" offsetX="0" offsetY="0" touch="false"/>
+                    <label id="ThrowRankBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="ThrowRankBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="投注排行" fontSize="24" touch="false"/>
+
+                    <button id="RewardRankBtn" width="139" height="56" point="left" relativePoint="center" offsetX="1" offsetY="0" onClick="OnRewardRankBtnPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                    <image id="RewardRankBtnOn" hide="true" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="RewardRankBtn" offsetX="0" offsetY="0" touch="false"/>
+                    <label id="RewardRankBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="RewardRankBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="奖励排行" fontSize="24" touch="false"/>
+                </view>
+
+                <view id="RankServerBtnView" hide="false" width="280" height="56" point="topleft" relativePoint="topleft" offsetX="35" offsetY="130" needClip="false" DrawBB="false">
+                    <button id="LocalServerBtn" width="139" height="56" point="right" relativePoint="center" offsetX="-1" offsetY="0" onClick="OnLocalServerBtnPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                    <image id="LocalServerBtnOn" hide="false" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="LocalServerBtn" offsetX="0" offsetY="0" touch="false"/>
+                    <label id="LocalServerBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="LocalServerBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="本服" fontSize="24" touch="false"/>
+
+                    <button id="AcrossServerBtn" width="139" height="56" point="left" relativePoint="center" offsetX="1" offsetY="0" onClick="OnAcrossServerBtnPressed" textImage="png/ui/windows/AllianceHallWindow/top_btn_bg.png" model="click"/>
+                    <image id="AcrossServerBtnOn" hide="true" mode="1" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" relativeTo="AcrossServerBtn" offsetX="0" offsetY="0" touch="false"/>
+                    <label id="AcrossServerBtnLabel" hide="false" width="139" height="30" point="center" relativePoint="center" relativeTo="AcrossServerBtn" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="跨服" fontSize="24" touch="false"/>
+                </view>
+
+                <label id="RankLable" hide="false" width="80" height="30" point="topleft" relativePoint="topleft" offsetX="90" offsetY="205" align="left" fontName="Default-22" text="排名" fontSize="22" color="ff20ebe5" touch="false"/>
+                <label id="PlayerLabel" hide="false" width="80" height="30" point="left" relativePoint="left" relativeTo="RankLable" offsetX="165" offsetY="0" align="left" fontName="Default-22" text="玩家" fontSize="22" color="ff20ebe5" touch="false"/>
+                <label id="CoinLabel" hide="false" width="100" height="30" point="left" relativePoint="left" relativeTo="PlayerLabel" offsetX="200" offsetY="0" align="left" fontName="Default-22" text="元宝数" fontSize="22" color="ff20ebe5" touch="false"/>
+
+                <label id="NotHaveRankLabel" hide="true" width="640" height="30" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-22" text="暂无排行" fontSize="22" color="ffffffff" touch="false"/>
+
+                <scrollview id="RankList" width="560" height="580" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="240">
+                </scrollview>
+
+                <view id="PlayerRankView" hide="false" width="571" height="81" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-35" needClip="false" DrawBB="false">
+                    <image id="RankBg" hide="false" mode="1" width="571" height="81" src="png/ui/windows/ActivityGambleWindow/rank_bg_myself.png" point="top" relativePoint="top" relativeTo="LocalServerBtn" offsetX="0" offsetY="0" touch="false"/>
+                    <label id="PlayerRank" hide="false" width="80" height="30" point="topleft" relativePoint="topleft" offsetX="50" offsetY="25" align="left" fontName="Default-22" text="未上榜" fontSize="22" color="ffffffff" touch="false"/>
+                    <label id="PlayerName" hide="false" width="80" height="30" point="left" relativePoint="left" relativeTo="PlayerRank" offsetX="170" offsetY="0" align="left" fontName="Default-22" text="玩家" fontSize="22" color="ffffffff" touch="false"/>
+                    <label id="PlayerCoin" hide="false" width="100" height="30" point="left" relativePoint="left" relativeTo="PlayerName" offsetX="220" offsetY="0" align="left" fontName="Default-22" text="0000" fontSize="22" color="ffffffff" touch="false"/>
+                </view>
+            </view>
+        </view>
+
+        <view id="QuickSelectedView" hide="true" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="MaskBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="99000000" lineColor="9000000" roundRect="false">
+            </group>
+            <view id="SelectedView" hide="false" width="640" height="330" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                <image id="FrameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/message_frame_top.png"/>
+                <image id="FrameCenter" hide="false" mode="1" width="640" height="279" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+                <image id="FrameBottom" hide="false" mode="1" width="640" height="22" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300" src="png/ui/generalBackground/message_frame_bottom.png"/>
+                
+                <label id="SelectedTitle" hide="false" width="640" height="24" relativeTo="FrameTop" point="top" relativePoint="top" offsetX="0" offsetY="45" align="center" fontSize="24" fontName="Default-24" text=""/>
+                
+                <image id="SlideBgCenter" hide="false" mode="1" width="430" height="38" relativeTo="FrameTop" point="top" relativePoint="top" offsetX="-50" offsetY="105" src="png/ui/generalBackground/slide_bg_c.png"/>
+                <image id="SlideBgLeft" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgCenter" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+                <image id="SlideBgRright" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgCenter" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>
+                
+                <image id="SlideStripLeft" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgLeft" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>
+                <image id="SlideStripCenter" hide="false" mode="1" width="436" height="29" relativeTo="SlideStripLeft" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_strip_c.png"/>
+                
+                <image id="SlideItem" hide="false" mode="1" width="55" height="67" relativeTo="SlideStripCenter" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/generalButtons/slide_item.png" />
+                <button id="SlideBtn" width="436" height="76" relativeTo="SlideBgLeft" point="left" relativePoint="right" offsetX="0" offsetY="0" onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideValueChanged"/>
+                
+                <label id="SelectedNumTitle" hide="false" width="100" height="38" point="right" relativePoint="left" offsetX="300" offsetY="15" align="right" fontSize="24" fontName="Default-24" text="" color="ff55c72d" />
+                <label id="SelectedNum" hide="false" width="100" height="38" relativeTo="SelectedNumTitle" point="left" relativePoint="right" offsetX="20" offsetY="0" align="left" fontSize="24" fontName="Default-24" text="0" />
+                <image id="YuanbaoIcon" hide="false" mode="1" width="40" height="40" relativeTo="SelectedNum" point="topleft" relativePoint="topleft" offsetX="20" offsetY="-4" src="png/ui/icons/yuanbao.png"/>
+
+                <button id="SelectedOkButton" width="151" height="72" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" onClick="OnSelectedOkBtnPressed" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+                <button id="SelectedCancleButton" width="151" height="72" relativeTo="FrameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" onClick="OnSelectedCancleBtnPressed" textImage="png/ui/generalButtons/cancle_btn%s.png" model="down"/>
+                
+                <label id="SelectedOkBtnLabel" hide="false" width="151" height="72" relativeTo="SelectedOkButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+                <label id="SelectedCancelBtnLabel" hide="false" width="151" height="72" relativeTo="SelectedCancleButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+                
+                <button id="MaxNumButton" width="93" height="69" relativeTo="SlideBgRright" point="left" relativePoint="right" offsetX="25" offsetY="0" onClick="OnMaxNumButtonClicked" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+                <label id="MaxNumButtonLabel" hide="false" width="93" height="69" relativeTo="MaxNumButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            </view>
+        </view>
+
+        <view id="RuleView" hide="true" width="640" height="960" point="center" relativePoint="center" >
+            <group id="Mask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <image id="RuleBg" hide="false" mode="1" width="483" height="570"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceFactoryCopy/rule_bg.png" />
+            <label id="RuleTitle" hide="false" width="640" height="55" point="top" relativePoint="top" offsetX="0" offsetY="2" relativeTo="RuleBg" align="center" color="fffff43c" fontSize="30" fontName="Default-30" text="" touch="false"/>
+            <RichText id="RuleDetail" hide="false" width="450" height="480" relativeTo="RuleBg" point="top" relativePoint="top" offsetX="0" offsetY="70" center="false" needClip="true"/>
+            <button id="RuleCloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativeTo="RuleBg" relativePoint="topright" offsetX="29" offsetY="-27" onClick="OnRuleCloseButtonPressed" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+        </view> 
+    </view>
+</ui>

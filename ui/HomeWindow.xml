@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HomeWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/HomeWindow.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    
+    <view id="HomeWindow" hide="false" width="640" height="650" point="CENTER" needClip="true" relativePoint="CENTER" offsetY="6" onUpdate="TimerUpdate">
+        <view id="BattleTypeButtonBar" hide="false" width="640" height="141" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="390">
+        </view>
+        <view id="OnBattleCharacterBar" hide="false" width="640" height="273" relativeTo="HomeWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-2" needClip="true">
+            <view id="Character0" hide="false" width="130" height="273" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" needClip="true">
+            </view>
+            <view id="Character1" hide="false" width="130" height="273" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="128" offsetY="0" needClip="true">
+            </view>
+            <view id="Character2" hide="false" width="130" height="273" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="256" offsetY="0" needClip="true">
+            </view>
+            <view id="Character3" hide="false" width="130" height="273" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="384" offsetY="0" needClip="true">
+            </view>
+            <view id="Character4" hide="false" width="130" height="273" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="512" offsetY="0" needClip="true">
+            </view>
+            <view id="CharacterButton0" hide="false" width="124" height="260" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="2" offsetY="8" needClip="true">
+            </view>
+            <view id="CharacterButton1" hide="false" width="124" height="260" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="130" offsetY="8" needClip="true">
+            </view>
+            <view id="CharacterButton2" hide="false" width="124" height="260" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="258" offsetY="8" needClip="true">
+            </view>
+            <view id="CharacterButton3" hide="false" width="124" height="260" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="386" offsetY="8" needClip="true">
+            </view>
+            <view id="CharacterButton4" hide="false" width="124" height="260" relativeTo="OnBattleCharacterBar" point="topleft" relativePoint="topleft" offsetX="512" offsetY="8" needClip="true">
+            </view>
+        </view>
+        <image id="ActivenessButtonImage" hide="false" width="93" height="95" relativeTo="HomeWindow" point="topleft" relativePoint="topleft" offsetX="4" offsetY="270" src="png/ui/windows/HomeWindow/button_activeness.png"/>
+        <view id="DailyTaskMsgView" hide="false" width="30" height="30" relativeTo="ActivenessButtonImage" point="topright" relativePoint="topright" offsetX="-5" offsetY="5">
+
+        </view>
+        <button id="ActivenessButton" hide="false" width="93" height="95" point="topleft" relativePoint="topleft" relativeTo="ActivenessButtonImage" offsetX="0" offsetY="0" onClick="OnDailyTaskClick" onHold="" model="down"/>
+
+        <image id="MailButtonImage" hide="false" width="93" height="95" relativeTo="HomeWindow" point="topleft" relativePoint="topleft" offsetX="110" offsetY="270" src="png/ui/windows/HomeWindow/button_mail.png"/>
+        <view id="MailMsgView" hide="false" width="30" height="30" relativeTo="MailButtonImage" point="topright" relativePoint="topright" offsetX="-5" offsetY="5">
+
+        </view>
+        <button id="MailButton" hide="false" width="93" height="95" point="topleft" relativePoint="topleft" relativeTo="MailButtonImage" offsetX="0" offsetY="0" onClick="OnMailButtonPressed" onHold="" model="down"/>
+        <image id="ChongZhiButtomImage" hide="false" width="93" height="95" relativeTo="HomeWindow" point="topleft" relativePoint="topleft" offsetX="542" offsetY="270" src="png/ui/windows/HomeWindow/button_recharge.png"/>
+        <button id="ChongzhiButton" hide="false" mode="1" width="93" height="95" point="topleft" relativePoint="topleft" relativeTo="ChongZhiButtomImage" offsetX="0" offsetY="0" onClick="OnChongZhiClick" onHold="" model="down" />
+
+        <button id="M50EventButton" hide="false" mode="1" width="93" height="95" point="topleft" relativePoint="topleft" relativeTo="HomeWindow" offsetX="442" offsetY="275" onClick="OnM50EventButtonClick" textImage="png/ui/windows/HomeWindow/special_events1.png" onHold="" model="down" />
+
+        <button id="AccountActivateButton" hide="true" mode="1" width="129" height="80" point="topleft" relativePoint="topleft" relativeTo="HomeWindow" offsetX="422" offsetY="280" onClick="OnAccountActivateButtonClicked" textImage="png/ui/windows/AccountActivate/accountActivateIcon.png" onHold="" model="down"/>
+        <image id="AccountActivateRedPoint" hide="true" width="29" height="31" relativeTo="HomeWindow" point="topleft" relativePoint="topleft" offsetX="500" offsetY="290" src="png/ui/icons/red_point.png"/>
+
+        <button id="MonthCardButton" hide="true" mode="1" width="93" height="95" point="topleft" relativePoint="topleft" relativeTo="HomeWindow" offsetX="445" offsetY="272" onClick="OnMonthCardButtonClicked" textImage="png/ui/windows/MonthCardWindow/monthCardIcon.png" onHold="" model="down"/>
+        <image id="MonthCardRedPoint" hide="true" width="29" height="31" relativeTo="MonthCardButton" point="topright" relativePoint="topright" offsetX="-5" offsetY="5" src="png/ui/icons/red_point.png"/>
+
+        <view id="ChongZhiButtonParticleContainer" hide="false" width="93" height="95" point="topleft" relativePoint="topleft" offsetX="542" offsetY="270" DrawBB="false" touch="false">
+        </view>
+        
+        <view id="ActivityButtonView" hide="false" width="400" height="95" point="topleft" relativePoint="topleft" offsetX="220" offsetY="270" DrawBB="false"/>
+
+        <view id="M50ActivityButtonView" hide="true" width="640" height="960" relativeTo="MainView" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <button id="CloseM50ActivityButton" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnCloseM50ActivityButtonPressed" backImage="" />
+            <image id="BGImage" hide="false" mode="1" width="640" height="233" relativeTo="ActivityButtonView" point="top" relativePoint="top" offsetX="0" offsetY="300" src="png/ui/windows/MessageLayer/activity_button_view_background.png"/>
+            <image id="TitleImage" hide="false" mode="1" width="467" height="40" relativeTo="ActivityButtonView" point="top" relativePoint="top" offsetX="0" offsetY="320" src="png/ui/windows/MessageLayer/acitivity_button_view_title.png"/>
+            <view id="ButtonContainer" hide="false" width="640" height="233" relativeTo="BGImage" relativePoint="top" point="top" offsetX="0" offsetY="0" DrawBB="true">
+                <button id="FBSocialButton" hide="false" mode="1" width="93" height="95" point="center" relativePoint="center" offsetX="-80" offsetY="20" onClick="OnM50FBEventButtonClick" textImage="png/ui/windows/HomeWindow/FBSocialButton.png" onHold="" model="down" />
+                <button id="MainButton" hide="false" mode="1" width="93" height="95" point="center" relativePoint="center" offsetX="80" offsetY="20" onClick="OnM50FBEventButtonClick" textImage="png/ui/windows/HomeWindow/racing.png" onHold="" model="down" />
+              <!--   <button id="DetailButton" hide="false" mode="1" width="93" height="95" point="center" relativePoint="center" offsetX="120" offsetY="20" onClick="OnM50FBEventButtonClick" textImage="png/ui/windows/HomeWindow/special_events2.png" onHold="" model="down" /> -->
+            </view>
+        </view>
+        
+        <view id="BottomButtonBar"  hide="false" width="640" height="98" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" DrawBB="false">
+            <image id="Background" hide="false" width="640" height="98" relativeTo="BottomRightButton" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/HomeWindow/bottom_button_bar_background.png"/>
+            <view id="PageViewContainer" hide="false" width="540" height="98" relativeTo="BottomButtonBar" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true"/>
+            
+            <view id="ScrollUpButton" hide="false" width="46" height="45" point="topleft" relativeTo="BottomButtonBar" relativePoint="topleft" offsetX="3" offsetY="23">
+                <image id="UpButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+                <image id="UpButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+                <image id="UpButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+            </view>
+            <view id="ScrollDownButton" hide="false" width="46" height="45" point="topleft" relativeTo="BottomButtonBar" relativePoint="topleft" offsetX="595" offsetY="23">
+                <image id="DownButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                <image id="DownButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                <image id="DownButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+                <image id="TipIconBg" hide="false" mode="1" width="30" height="30" src="png/ui/icons/red_point.png" point="topleft" relativePoint="topleft" offsetX="17" offsetY="-25" />
+            </view>
+        </view>
+
+        <!--越南添加1个12+的标志，点击标志提示12岁以下用户要注意游戏时间-->
+        <image id="YNTwelveYearOldImage" hide="true" width="57" height="82" point="left" relativePoint="left" offsetX="0" offsetY="100" src="png/ui/background/icon18.png"/>
+        <button id="YNTwelveYearOldTipButton" hide="true" width="57" height="82" point="left" relativePoint="left" offsetX="0" offsetY="100" onClick="OnTwelveYearTipButtonPressed" textImage="" model="down"/>
+    </view>
+    
+</ui>

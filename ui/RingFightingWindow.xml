@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="RingFightingWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/Events.lua;ui/RingFightingWindow.lua">
+    </script>
+    <view id="MainView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" onUpdate="TimerUpdate">
+        <image id="mainBg" hide="false" mode="1" width="640" height="960"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/background/main_base.png" />
+       	<view id="RingFightView" hide="true" width="640" height="650" point="CENTER" relativePoint="CENTER" >
+       		<view id="TopView" hide="false" width="640" height="80" point="top" offsetY="5" relativePoint="top" >
+       			<button id="BackButton" width="94" height="72 " point="left" relativePoint="left" offsetX="5" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+       			<button id="RuleButton" width="93" height="69 " point="right" relativePoint="right" offsetX="-5" offsetY="0" onClick="OnGoRuleButtonPressed" textImage="png/ui/generalButtons/rule_btn%s.png" model="click"/>
+    		  </view>
+
+    		  <view id="BottomView" hide="false" width="640" height="570" offsetY="85" point="top" relativePoint="top">
+              <view id="TipView" hide="false" width="640" height="86" offsetY="0" point="center" relativePoint="center">
+                  <image id="mojiBg" hide="false" mode="1" width="786" height="86"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceShopWindow/moji-Big.png"/>
+                  <label id="titleTf" hide="false" width="640" height="86" point="center" relativePoint="center" offsetX="0" offsetY="0"  align="center" color="FFFFF43C" fontSize="30" fontName="Default-30" text="现在无擂台！" touch="false"/>
+              </view>
+       			<scrollview id="ItemList" width="536" height="550" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="center" point="center" offsetX="0" offsetY="-2">
+              
+            </scrollview>
+    		  </view>
+    	  </view>
+
+      	<view id="RuleView" hide="true" width="640" height="650" point="CENTER" relativePoint="CENTER" >
+     			<group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+              <image id="RuleBg" hide="false" mode="1" width="483" height="570"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceFactoryCopy/rule_bg.png" />
+              
+              <label id="RuleTitleTf" hide="false" width="640" height="55" point="top" relativePoint="top" offsetX="0" offsetY="2" relativeTo="RuleBg"  align="center" color="FFFFF43C" fontSize="30" fontName="Default-30" text="" touch="false"/>
+
+              <RichText id="DetailPromot" hide="false" width="450" height="480" relativeTo="RuleBg" point="top" relativePoint="top" offsetX="0" offsetY="70" center="false" needClip="true"/>
+              
+              <button id="CloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativeTo="RuleBg" relativePoint="topright" offsetX="29" offsetY="-27" onClick="OnCloseRuleButtonPressed" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+  		  </view>
+
+        <view id="RingFightPlayerView" hide="true" width="640" height="650" point="CENTER" relativePoint="CENTER" >
+          <view id="TopView" hide="false" width="640" height="80" point="top" offsetY="5" relativePoint="top" >
+            <button id="BackButton" width="94" height="72 " point="left" relativePoint="left" offsetX="5" offsetY="0" onClick="OnGoRingFightViewPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            <button id="RewardButton" width="93" height="69 " point="right" relativePoint="right" offsetX="-5" offsetY="0" onClick="OnGoRewardButtonPressed" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+            <label id="RewardTitleTf" hide="false" width="93" height="69" point="right" relativePoint="right" offsetX="-5" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+            <button id="PointRankingButton" width="93" height="69 " point="right" relativePoint="right" offsetX="-105" offsetY="0" onClick="OnPointRankingButtonPressed" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+            <label id="PointRankingTf" hide="false" width="93" height="69" point="right" relativePoint="right" offsetX="-105" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="积分榜" touch="false"/>
+
+            <label id="ActivityTitleTf" hide="false" width="93" height="30" point="topleft" relativePoint="topleft" offsetX="140" offsetY="10" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+            <label id="PointTitleTf" hide="false" width="93" height="30" point="topleft" relativePoint="topleft" offsetX="140" offsetY="40" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+          </view>
+
+          <view id="BottomView" hide="false" width="640" height="570" offsetY="85" point="top" relativePoint="top" >
+            <scrollview id="ItemList" width="640" height="486" offsetY="0" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" >
+            </scrollview>
+
+            <image id="CoverFlushButtonImage" hide="false" width="545" height="99" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="-30" src="png/ui/windows/RingFightWindow/ewaijifengb.png" />
+            <label id="WinTitleTf" hide="false" width="545" height="99" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-35" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+
+            <image id="YingXiongLingbgImage" hide="false" width="641" height="49" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/RingFightWindow/yingxionglingbg.png" />
+
+            <image id="YingXiongTieImage" hide="false" width="50" height="50" point="left" relativePoint="left" relativeTo="YingXiongLingbgImage" offsetX="15" offsetY="0" src="png/item/material/yingxiongtie.png" />
+            <label id="YingXiongTieCountTf" hide="false" width="50" height="44" point="left" relativePoint="left" relativeTo="YingXiongTieImage" offsetX="50" offsetY="0" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+            <button id="AddYingXiongTieButton" width="32" height="31" point="left" relativeTo="YingXiongTieCountTf" relativePoint="left" offsetX="66" offsetY="0" onClick="OnAddYingXiongTieButtonPressed" textImage="png/ui/generalButtons/add%s.png" model="click"/>
+
+            <RichText id="RefreshKeeperTf" hide="false" width="300" height="50" relativeTo="YingXiongLingbgImage" point="center" relativePoint="center" offsetX="0" offsetY="0" center="true" needClip="false"/>
+
+            <button id="FlushButton" width="150" height="69" point="bottomright" relativePoint="bottomright" offsetX="-15" offsetY="-2" onClick="RefreshKeepRingData" textImage="png/ui/generalButtons/blue_empty_btn%s.png" model="down"/>
+            <image id="CoverFlushButtonImage" hide="false" width="150" height="69" relativeTo="FlushButton" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalButtons/blue_empty_btn_on.png" />
+            <label id="FlushTitleTf" hide="false" width="136" height="44" point="center" relativePoint="center" relativeTo="FlushButton" offsetX="0" offsetY="0" align="center" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+          </view>
+        </view>
+
+        <view id="RewardView" hide="true" width="640" height="650" point="CENTER" relativePoint="CENTER" >
+            <view id="TopView" hide="false" width="640" height="80" point="top" offsetY="5" relativePoint="top" >
+                <button id="BackButton" width="94" height="72 " point="left" relativePoint="left" offsetX="5" offsetY="0" onClick="OnRingFightPlayerViewPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+            </view>
+
+            <view id="BottomView" hide="false" width="536" height="536" offsetY="85" point="top" relativePoint="top">
+                <image id="RewardBg" hide="false" mode="1" width="536" height="499"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/RingFightWindow/RewardBg.png" />
+                <label id="UserPointTf" hide="false" width="93" height="30" point="topleft" relativePoint="topleft" offsetX="15" offsetY="70" align="left" color="ffffffff" fontSize="24" fontName="Default-24" text="" touch="false"/>
+                <scrollview id="ItemList" width="536" height="350" offsetY="120"  Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0">
+                  
+                </scrollview>
+            </view>
+        </view>
+
+        <view id="PointRankingView" hide="true" width="640" height="628" point="CENTER" relativePoint="CENTER" >
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="BB000000" roundRect="false"/>
+            <view id="BottomView" hide="false" width="610" height="628" offsetY="0" point="top" relativePoint="top">
+                <image id="RewardBg" hide="false" mode="1" width="610" height="628"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/RingFightWindow/ringRankingBg.png" />
+                <label id="TitleTf" hide="false" width="610" height="50" point="top" relativePoint="top" offsetX="0" offsetY="10" align="center" color="FFFFFFF43C" fontSize="30" fontName="Default-30" text="擂台赛列表" touch="false"/>
+                <scrollview id="ItemList" width="587" height="486" offsetY="65"  Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0">
+                </scrollview>
+
+                <RichText id="DetailPromot" hide="false" width="580" height="50" relativeTo="RuleBg" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" center="false" needClip="true"/>
+            </view>
+            <button id="CloseButton" hide="false" mode="1" width="58" height="54" point="topright" relativePoint="topright" offsetX="0" offsetY="-10" onClick="OnClosePointRankingButtonPressed" textImage="png/ui/generalButtons/close_btn.png" model="down"/>
+        </view>
+    </view>
+</ui>

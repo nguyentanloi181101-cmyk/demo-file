@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="StoryManager" hideRelease="true">
+    <script include="ui/Json.lua;ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/StoryManager.lua">
+    </script>
+    <view id="MainFrame" hide="true" width="0" height="0" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onUpdate="TimerUpdate" />
+</ui>
+
+
+
+
+
+
+
+
+
+
+
+              

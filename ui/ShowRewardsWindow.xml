@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ShowRewardsWindow" hideRelease="true" z="902">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/ShowRewardsWindow.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+        <view id="BgView" hide="false" width="640" height="700" point="top" relativePoint="top" offsetY="160">
+            <image id="TopFrame" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/reward_message_top.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+            <image id="TitleBg" hide="false" mode="1" width="485" height="43" src="png/ui/generalBackground/message_title_bg.png" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="15"/>
+            <image id="CenterFrame" hide="false" mode="1" width="499" height="640" src="png/ui/generalBackground/reward_message_center.png" point="topleft" relativePoint="bottomleft" relativeTo="TopFrame" offsetX="0" offsetY="0"/>
+            <image id="BottomFrame" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/reward_message_bottom.png" point="topleft" relativePoint="bottomleft" relativeTo="CenterFrame" offsetX="0" offsetY="0"/>
+            <image id="TitleIcon" hide="false" mode="1" width="321" height="89" src="png/ui/words/show_rewards_title.png" point="top" relativePoint="top" offsetX="0" offsetY="-35"/>
+            <label id="Title" hide="false" width="640" height="24" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="22" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+        </view>
+        <scrollview id="RewardsList" width="566" height="490" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="250">
+        </scrollview>
+        <button id="CloseButton" width="295" height="69" point="center" relativePoint="center" offsetX="0" offsetY="305" onClick="CloseClickedFunction" backImage="png/ui/generalButtons/light_green_big_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+    </view>
+</ui>

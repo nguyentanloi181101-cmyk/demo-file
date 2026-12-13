@@ -1,0 +1,9 @@
+{"activePoint":10,"conditionParam":0,"conditionType":112,"conditionValue":10,"id":2101,"prevId":0,"requireLevel":1,"rewards":{},"sortId":1,"type":2}
+{"activePoint":10,"conditionParam":0,"conditionType":117,"conditionValue":1,"id":2102,"prevId":0,"requireLevel":1,"rewards":{},"sortId":2,"type":2}
+{"activePoint":15,"conditionParam":2,"conditionType":117,"conditionValue":1,"id":2103,"prevId":0,"requireLevel":1,"rewards":{},"sortId":3,"type":2}
+{"activePoint":10,"conditionParam":0,"conditionType":106,"conditionValue":2,"id":2104,"prevId":0,"requireLevel":1,"rewards":{},"sortId":4,"type":2}
+{"activePoint":15,"conditionParam":0,"conditionType":110,"conditionValue":3,"id":2105,"prevId":0,"requireLevel":1,"rewards":{},"sortId":5,"type":2}
+{"activePoint":10,"conditionParam":0,"conditionType":114,"conditionValue":1,"id":2106,"prevId":0,"requireLevel":1,"rewards":{},"sortId":6,"type":2}
+{"activePoint":10,"conditionParam":0,"conditionType":122,"conditionValue":10,"id":2107,"prevId":0,"requireLevel":1,"rewards":{},"sortId":7,"type":2}
+{"activePoint":10,"conditionParam":2,"conditionType":122,"conditionValue":1,"id":2108,"prevId":0,"requireLevel":1,"rewards":{},"sortId":8,"type":2}
+{"activePoint":10,"conditionParam":0,"conditionType":123,"conditionValue":1,"id":2109,"prevId":0,"requireLevel":1,"rewards":{},"sortId":9,"type":2}

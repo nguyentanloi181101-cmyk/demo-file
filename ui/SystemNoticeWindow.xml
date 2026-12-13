@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="SystemNoticeWindow" hideRelease="true" z="1000">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/SystemNoticeWindow.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <image id="Bg" hide="false" mode="1" width="640" height="960" src="png/ui/generalBackground/game_notice_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <image id="noticeBg" hide="false" mode="1" width="640" height="955" src="png/ui/windows/SystemNoticeWindow/notice_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+        <RichText id="TopNotice" hide="false" width="570" height="105" point="top" relativePoint="top" offsetX="0" offsetY="115"/>
+
+        <label id="TimeLabelTitle" hide="false" width="570" height="55" point="top" relativePoint="top" offsetX="0" offsetY="115" align="center" fontName="Default-24" text="当前服务器时间" fontSize="24" color="FFF7EBD8"/>
+        <label id="TimeLabel" hide="false" width="570" height="55" point="top" relativePoint="top" offsetX="0" offsetY="155" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+
+        <scrollview id="NoticeList" width="593" height="648" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="230">
+
+        </scrollview>
+        <view id="DetailView" hide="false" width="593" height="648" point="topleft" relativePoint="topleft" relativeTo="NoticeList" offsetX="0" offsetY="-3">
+            <image id="titleBg" hide="false" mode="1" width="593" height="59" src="png/ui/windows/SystemNoticeWindow/title_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <image id="DetailTypeIcon" hide="false" mode="1" width="102" height="39" src="png/ui/windows/SystemNoticeWindow/type_1.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="10"/>
+            <RichText id="TitleInfo" hide="false" width="470" height="40" point="topleft" relativePoint="topleft" relativeTo="titleBg" offsetX="115" offsetY="12"/>
+            <view id="DetailInfoView" hide="false" width="593" height="585" point="topleft" relativePoint="topleft" relativeTo="NoticeList" offsetX="3" offsetY="59"/>
+            <button id="CloseBtn" width="58" height="54" point="topright" relativePoint="topright" relativeTo="titleBg" offsetX="-5" offsetY="2" onClick="OnClosedDetailView" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+        </view>
+        <button id="CloseButton" width="595" height="73" point="bottom" relativePoint="bottom" relativeTo="noticeBg" offsetX="0" offsetY="-5" onClick="CloseClickedFunction" backImage="png/ui/windows/SystemNoticeWindow/return_game_btn%s.png" model="click" fontName="Default-30" text="" fontSize="30"/>
+        <button id="ScrollUpButton" width="58" height="54" point="right" relativePoint="right" offsetX="-10" relativeTo="CloseButton" offsetY="0" onClick="onScrollUpClicked" textImage="png/ui/generalButtons/scroll_up_btn%s.png" model="on"/>
+
+
+        <view id="MessageWindow" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+            <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" roundRect="false"/>
+            <view id="BgView" hide="false" width="640" height="700" point="top" relativePoint="top" offsetY="160">
+                <image id="TopFrame" hide="false" mode="1" width="499" height="57" src="png/ui/generalBackground/reward_message_top.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <image id="TitleBg" hide="false" mode="1" width="485" height="43" src="png/ui/generalBackground/message_title_bg.png" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="15"/>
+                <label id="Title" hide="false" width="485" height="24" point="top" relativePoint="top" relativeTo="TopFrame" offsetX="0" offsetY="22" align="center" fontName="Default-24" text="" fontSize="24" color="FFF7EBD8"/>
+                <image id="CenterFrame" hide="false" mode="1" width="499" height="400" src="png/ui/generalBackground/reward_message_center.png" point="topleft" relativePoint="bottomleft" relativeTo="TopFrame" offsetX="0" offsetY="0"/>
+                <image id="BottomFrame" hide="false" mode="1" width="499" height="18" src="png/ui/generalBackground/reward_message_bottom.png" point="topleft" relativePoint="bottomleft" relativeTo="CenterFrame" offsetX="0" offsetY="0"/>
+                <RichText id="MessageInfo" hide="false" width="440" height="120" point="top" relativePoint="top" relativeTo="CenterFrame" offsetX="0" offsetY="20" center="true"/>
+                <button id="OKMessageButton" width="151" height="72" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnOKMessageButtonClicked" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+        </view>
+    </view>
+</ui>

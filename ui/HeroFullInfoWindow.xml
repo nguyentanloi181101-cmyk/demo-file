@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroFullInfoWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/Json.lua;ui/CtrlUtilities.lua;ui/ExtraTeamAttrib.lua;ui/ExtraAllianceSkillAttrib.lua;ui/HeroFullInfoWindow.lua;ui/ActionParser.lua"></script>
+    <view id="MainWindow" hide="false" width="640" height="817" point="CENTER" needClip="true" relativePoint="CENTER" offsetY="72">
+        <image id="BG" mode="1" hide="false" width="640" height="960" relativeTo="MainPart" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0" src=""/>
+        <scrollView id="MainPart" hide="false" width="640" height="719" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="98" needClip="false" DrawBB="false">
+            <image id="CharacterImg" mode="1" hide="false" width="640" height="620" relativeTo="MainPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src=""/>
+            <button id="BackButton" hide="false" width="640" height="581" point="center" relativePoint="center" relativeTo="MainPart" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" onSwipeLeft="OnSlideToShowNextHero" onSwipeRight="OnSlideToShowPrevHero" model="up" />
+            <image id="QualityIcon" mode="1" hide="false" width="70" height="33" relativeTo="BG" point="topleft" relativePoint="topleft" offsetX="17" offsetY="20" src="png/ui/windows/HeroFullInfoWindow/word_zizhi.png"/>
+            <label id="QualityInfo" hide="false" width="102" height="30" relativeTo="QualityIcon" point="topleft" relativePoint="topleft" offsetX="75" offsetY="0" align="left" fontName="Default-30" fontSize="30" text="13"/>
+            <!--英雄等级、名称、资质-->
+            <view id="DescriptionPart" hide="false" width="153" height="69" relativeTo="BG" point="topleft" relativePoint="topleft" offsetX="15" offsetY="70">
+                <image id="DescriptionBg" hide="false" mode="1" width="153" height="69" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/description_background_blue_small.png"/>
+                <image id="TypeIcon" hide="false" width="50" height="51" point="topleft" relativeTo="DescriptionPart" relativePoint="topleft" offsetX="8" offsetY="10" src="png/ui/windows/HeroFullInfoWindow/type_icon_bisha.png"/>
+                <image id="TypeWord" hide="false" width="78" height="41" point="topleft" relativeTo="DescriptionPart" relativePoint="topleft" offsetX="54" offsetY="14" src="png/ui/windows/HeroFullInfoWindow/type_word_bisha.png"/>
+                <button id="ShowTypeInfoButton" width="153" height="69" point="topleft" relativePoint="topleft" relativeTo="DescriptionPart" offsetX="0" offsetY="0" onClick="ToggoleTypeInfo" model="down" />
+            </view>
+            <!--宝物1-->
+            <view id="Trump1View" hide="false" mode="1" width="94" height="94" point="topleft" relativePoint="topleft" offsetX="26" offsetY="210" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="Trump1Btn" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterTrumpWindow" backImage="png/ui/windows/HeroFullInfoWindow/equip2_background.png" model="down"/>
+                <image id="WordImg" hide="true" width="55" height="58" relativeTo="Trump1Btn" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/weer_word_img.png"/>
+                <view id="LockView" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="LockBg" hide="false" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/equip2_background.png"/>
+                </view>
+                <view id="Equip2Container" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="Equip2Bg" hide="false" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/equip2_background.png"/>
+                    <image id="Equip2Icon" hide="false" width="82" height="82" point="center" relativePoint="center" offsetX="0" offsetY="0" src=""/>
+                    <label id="LevelLabel" hide="false" width="94" height="35" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="62" align="center" fontSize="18" fontName="Default-18" text="Lv.0" color="FFFFFFFF"/>
+                    <image id="ChainBg" hide="true" width="31" height="33" point="left" relativePoint="right" offsetX="11" offsetY="2" src="png/ui/windows/HeroFullInfoWindow/equip2_chain_bg.png"/>
+                    <image id="DarkChain" hide="true" width="16" height="50" relativeTo="ChainBg" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TrumpWindow/dark_chain.png"/>
+                    <image id="GreenChain" hide="true" width="50" height="19" relativeTo="ChainBg" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TrumpWindow/green_chain.png"/>
+                    <button id="Equip2Btn1" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterTrumpWindow" backImage="" model="down"/>
+                </view>
+            </view>
+            <!--宝物2-->
+            <view id="Trump2View" hide="false" mode="1" width="94" height="94" point="topleft" relativePoint="topleft" offsetX="26" offsetY="310" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="Trump2Btn" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterTrumpWindow" backImage="png/ui/windows/HeroFullInfoWindow/equip2_background.png" model="down"/>
+                <image id="WordImg" hide="true" width="55" height="58" relativeTo="Trump2Btn" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/weer_word_img.png"/>
+                <view id="LockView" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="LockBg" hide="false" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/equip2_background_lock2.png"/>
+                </view>
+                <view id="Equip2Container" hide="false" mode="1" width="82" height="82" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="Equip2Bg" hide="false" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/equip2_background.png"/>
+                    <image id="Equip2Icon" hide="false" width="82" height="82" point="center" relativePoint="center" offsetX="0" offsetY="0" src=""/>
+                    <label id="LevelLabel" hide="false" width="94" height="35" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="62" align="center" fontSize="18" fontName="Default-18" text="Lv.0" color="FFFFFFFF"/>
+                    <image id="ChainBg" hide="true" width="31" height="33" point="left" relativePoint="right" offsetX="11" offsetY="2" src="png/ui/windows/HeroFullInfoWindow/equip2_chain_bg.png"/>
+                    <image id="DarkChain" hide="true" width="16" height="50" relativeTo="ChainBg" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TrumpWindow/dark_chain.png"/>
+                    <image id="GreenChain" hide="true" width="50" height="19" relativeTo="ChainBg" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TrumpWindow/green_chain.png"/>
+                    <button id="Equip2Btn2" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterTrumpWindow" backImage="" model="down"/>
+                </view>
+            </view>
+            <!--宝物3-->
+            <view id="Trump3View" hide="false" mode="1" width="94" height="94" point="topleft" relativePoint="topleft" offsetX="26" offsetY="410" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="Trump3Btn" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterTrumpWindow" backImage="png/ui/windows/HeroFullInfoWindow/equip2_background.png" model="down"/>
+                <image id="WordImg" hide="true" width="55" height="58" relativeTo="Trump3Btn" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/weer_word_img.png"/>
+                <view id="LockView" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="LockBg" hide="false" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/equip2_background_lock3.png"/>
+                </view>
+                <view id="Equip2Container" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="Equip2Bg" hide="false" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/equip2_background.png"/>
+                    <image id="Equip2Icon" hide="false" width="82" height="82" point="center" relativePoint="center" offsetX="0" offsetY="0" src=""/>
+                    <label id="LevelLabel" hide="false" width="94" height="35" relativeTo="BottomInfoPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="62" align="center" fontSize="18" fontName="Default-18" text="Lv.0" color="FFFFFFFF"/>
+                    <image id="ChainBg" hide="true" width="31" height="33" point="left" relativePoint="right" offsetX="11" offsetY="2" src="png/ui/windows/HeroFullInfoWindow/equip2_chain_bg.png"/>
+                    <image id="DarkChain" hide="true" width="16" height="50" relativeTo="ChainBg" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TrumpWindow/dark_chain.png"/>
+                    <image id="GreenChain" hide="true" width="50" height="19" relativeTo="ChainBg" point="center" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/TrumpWindow/green_chain.png"/>
+                    <button id="Equip2Btn3" hide="false" mode="1" width="94" height="94" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterTrumpWindow" backImage="" model="down"/>
+                </view>
+            </view>
+            <!--武将觉醒-->
+            <view id="HeroAwake" hide="false" mode="1" width="187" height="48" point="topleft" relativePoint="topleft" offsetX="0" offsetY="142" model="down">
+                <image id="ScheduleBg" hide="false" width="190" height="36" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/HeroInfoAwakeBg.png"/>
+                <image id="Schedule" hide="false" width="176" height="20" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/HeroInfoAwake.png"/>
+                <image id="StarBg" hide="false" width="48" height="48" point="left" relativePoint="left" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/HeroInfoAwakeSatrBg.png"/>
+                <image id="Star" hide="false" width="40" height="40" point="center" relativePoint="center" relativeTo="StarBg" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/4.png"/>
+                <label id="AwakeInfo" hide="false" width="187" height="35" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="18" fontName="Default-18" text="Lv.0" color="FFFFFFFF"/>
+                <image id="TopArrow.png" hide="false" width="46" height="46" point="right" relativePoint="right" offsetX="0" offsetY="0" src="png/ui/windows/HeroAwakenWindow/TopArrow.png"/>
+                <button id="OpenHeroAwake" hide="false" mode="1" width="187" height="48" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OpenHeroAwake" backImage="" model="down"/>
+            </view>
+            <!--装备图标-->
+            <view id="EquipmentHatView" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="529" offsetY="10" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="EquipmentHat" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnEnterEquipmentWindow" backImage="png/ui/windows/HeroFullInfoWindow/equipment_hat.png" model="down"/>
+                <view id="EquipContainer" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" /></view>
+            <view id="EquipmentWeapenView" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="529" offsetY="100" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="EquipmentWeapen" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnEnterEquipmentWindow" backImage="png/ui/windows/HeroFullInfoWindow/equipment_weapen.png" model="down"/>
+                <view id="EquipContainer" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" /></view>
+            <view id="EquipmentArmorView" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="529" offsetY="190" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="EquipmentArmor" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnEnterEquipmentWindow" backImage="png/ui/windows/HeroFullInfoWindow/equipment_armor.png" model="down"/>
+                <view id="EquipContainer" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" /></view>
+            <view id="EquipmentBeltView" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="529" offsetY="280" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="EquipmentBelt" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnEnterEquipmentWindow" backImage="png/ui/windows/HeroFullInfoWindow/equipment_belt.png" model="down"/>
+                <view id="EquipContainer" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" /></view>
+            <view id="EquipmentMagicWeapenView" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="529" offsetY="370" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <button id="EquipmentMagicWeapen" hide="false" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnEnterEquipmentWindow" backImage="png/ui/windows/HeroFullInfoWindow/equipment_shoes.png" model="down"/>
+                <view id="EquipContainer" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" /></view>
+            <!--灵兽图标-->
+            <view id="CleverAnimalView" hide="true" mode="1" width="84" height="84" point="topleft" relativePoint="topleft" offsetX="150" offsetY="370" model="down">
+                <image id="SelectedBg" hide="true" width="92" height="92" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/bag_item_selected.png"/>
+                <image id="Bg" hide="false" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/lingshou_background.png"/>
+                <view id="AnimalContainer" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                    <image id="Icon" hide="false" width="82" height="82" point="center" relativePoint="center" offsetX="0" offsetY="0" src=""/>
+                    <button id="Btn3" hide="false" mode="1" width="84" height="84" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnEnterCleverAnimalWindow" backImage="" model="down"/>
+                </view>
+            </view>
+            <!-- 套装按钮 -->
+            <view id="MegicTipButtonView" hide="false" mode="1" width="84" height="60" point="topleft" relativePoint="topleft" offsetX="529" offsetY="460" model="down">
+                <button id="MegicTipButton" hide="false" mode="1" width="84" height="60" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnMegicTipButtonPressed" backImage="png/ui/windows/HeroFullInfoWindow/small_purple_btn.png" model="down"/>
+                <label id="MegicTipLabel" hide="false" width="84" height="60" relativeTo="MegicTipButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="套装" touch="false"/>
+            </view>
+            <!--战斗力按钮-->
+            <view id="FightingAbilityInfo" hide="false" width="234" height="64" relativeTo="MainPart" point="top" relativePoint="top" offsetX="0" offsetY="460">
+                <image id="BG" hide="false" width="234" height="64" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/fighting_num_background.png"/>
+                <image id="WordFightingNum" hide="false" width="53" height="28" point="topleft" relativePoint="topleft" offsetX="13" offsetY="19" src="png/ui/windows/HeroFullInfoWindow/word_zhanli.png"/>
+                <image id="ClickToShow" hide="false" width="68" height="55" point="topleft" relativePoint="topleft" offsetX="164" offsetY="5" src="png/ui/windows/HeroFullInfoWindow/fight_info_detail_button_up.png"/>
+                <image id="ClickToHide" hide="true" width="68" height="55" point="topleft" relativePoint="topleft" offsetX="164" offsetY="5" src="png/ui/windows/HeroFullInfoWindow/fight_info_detail_button_on.png"/>
+                <view id="FightingNumContainer" hide="false" width="90" height="40" point="topleft" relativePoint="topleft" offsetX="0" offsetY="13" />
+                <button id="ToggleFightingDetailButton" hide="false" width="234" height="64" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnToggleFightingDetailButtonPressed" model="down"/>
+            </view>
+            <!--战斗力详细信息-->
+            <view id="FightingInfoDetail" hide="true" width="272" height="318" relativeTo="MainPart" point="top" relativePoint="top" offsetX="0" offsetY="123">
+                <image id="BG" hide="false" width="272" height="318" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/fight_info_detail_background.png"/>
+                <!--<scrollview id="ListView" hide="false" width="379" height="561" relativeTo="FightingInfoDetail" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true" Horizontal="false" isDrawLine="true">                -->
+                <image id="HeroInfoTitle" hide="false" width="95" height="27" relativeTo="FightingInfoDetail" point="top" relativePoint="top" offsetX="0" offsetY="10"/>
+                <label id="HP" hide="false" width="110" height="21" relativeTo="FightingInfoDetail" point="topleft" relativePoint="topleft" offsetX="20" offsetY="40" align="left" fontName="Default-20" text=""/>
+                <label id="HPGrowth" hide="false" width="95" height="21" relativeTo="HP" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text="" color="ff67ff16"/>
+                <label id="Attack" hide="false" width="110" height="21" relativeTo="HP" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="AttackGrowth" hide="false" width="95" height="21" relativeTo="Attack" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text="" color="ff67ff16"/>
+                <label id="Defense" hide="false" width="110" height="21" relativeTo="Attack" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="DefenseGrowth" hide="false" width="95" height="21" relativeTo="Defense" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text="" color="ff67ff16"/>
+                <label id="Recovery" hide="false" width="110" height="21" relativeTo="Defense" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="RecoveryGrowth" hide="false" width="95" height="21" relativeTo="Recovery" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text="" color="ff67ff16"/>
+                <label id="Speed" hide="false" width="110" height="21" relativeTo="Recovery" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="CriticalDamage" hide="false" width="210" height="21" relativeTo="Speed" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text=""/>
+                <label id="CriticalRate" hide="false" width="110" height="21" relativeTo="Speed" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="AGCritical" hide="false" width="210" height="21" relativeTo="CriticalRate" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text=""/>
+                <label id="HitPoint" hide="false" width="110" height="21" relativeTo="CriticalRate" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="SideStep" hide="false" width="210" height="21" relativeTo="HitPoint" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" text=""/>
+                <label id="AbsDMG" hide="false" width="210" height="21" relativeTo="HitPoint" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="DMGReduce" hide="false" width="110" height="21" relativeTo="AbsDMG" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="left" fontName="Default-20" text=""/>
+                <label id="DMGAddition" hide="false" width="95" height="21" relativeTo="DMGReduce" point="left" relativePoint="right" offsetX="10" offsetY="0" align="left" fontName="Default-20" text=""/>
+                <view id="TrumpInfoDetail" hide="true" width="379" height="130" relativeTo="FightingInfoDetail" point="top" relativePoint="top" offsetX="0" offsetY="353"></view>
+                <view id="MagicInfoDetail" hide="true" width="379" height="150" relativeTo="TrumpInfoDetail" point="top" relativePoint="bottom" offsetX="0" offsetY="0"></view>
+            </view>
+            <!--不同英雄类型的解释-->
+            <view id="TypeInfoView" hide="true" width="374" height="445" relativeTo="MainPart" point="top" relativePoint="top" offsetX="0" offsetY="35">
+                <image id="BG" hide="false" width="374" height="445" point="topleft" relativeTo="TypeInfoView" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/type_info_background.png"/>
+                <image id="TypeIconHp" hide="false" width="50" height="51" point="topleft" relativeTo="TypeInfoView" relativePoint="topleft" offsetX="17" offsetY="35" src="png/ui/windows/HeroFullInfoWindow/type_icon_roudun.png"/>
+                <label id="TypeTitleRoudun" hide="false" width="100" height="25" relativeTo="TypeIconHp" point="topleft" relativePoint="topright" offsetX="15" offsetY="-12" align="left" fontSize="25" color="FF3C78FF" text="肉盾型："/>
+                <RichText id="TypeContentRoudun" hide="false" width="240" height="45" relativeTo="TypeTitleRoudun" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" center="false" needClip="true"/>
+                <!--<Rich id="TypeContentRoudun" hide="true" width="240" height="25" relativeTo="TypeTitleRoudun" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontSize="18" color="fffffaec" text="防高血厚，仇恨最高，战斗中优先被攻击。"/>-->
+                <image id="TypeIconAttack" hide="false" width="50" height="51" point="topleft" relativeTo="TypeIconHp" relativePoint="bottomleft" offsetX="0" offsetY="35" src="png/ui/windows/HeroFullInfoWindow/type_icon_shanghai.png"/>
+                <label id="TypeTitleShanghai" hide="false" width="100" height="25" relativeTo="TypeIconAttack" point="topleft" relativePoint="topright" offsetX="15" offsetY="-12" align="left" fontSize="25" color="FFFC5F40" text="伤害型："/>
+                <RichText id="TypeContentShanghai" hide="false" width="240" height="45" relativeTo="TypeTitleShanghai" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" center="false" needClip="true"/>
+                <!--<label id="TypeContentShanghai" hide="false" width="240" height="25" relativeTo="TypeTitleShanghai" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontSize="23" color="fffffaec" text="攻击较高，拥有高伤害的必杀技能。"/>-->
+                <image id="TypeIconDefense" hide="false" width="50" height="51" point="topleft" relativeTo="TypeIconAttack" relativePoint="bottomleft" offsetX="0" offsetY="35" src="png/ui/windows/HeroFullInfoWindow/type_icon_buff.png"/>
+                <label id="TypeTitleBuff" hide="false" width="100" height="25" relativeTo="TypeIconDefense" point="topleft" relativePoint="topright" offsetX="15" offsetY="-12" align="left" fontSize="25" color="FFFFF43C" text="BUFF型："/>
+                <RichText id="TypeContentBuff" hide="false" width="240" height="45" relativeTo="TypeTitleBuff" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" center="false" needClip="true"/>
+                <!--<label id="TypeContentBuff" hide="false" width="240" height="25" relativeTo="TypeTitleBuff" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontSize="23" color="fffffaec" text="拥有强大的BUFF技能，可大幅提升全队战斗力。"/>-->
+                <image id="TypeIconRecovery" hide="false" width="50" height="51" point="topleft" relativeTo="TypeIconDefense" relativePoint="bottomleft" offsetX="0" offsetY="35" src="png/ui/windows/HeroFullInfoWindow/type_icon_zhiliao.png"/>
+                <label id="TypeTitleZhiliao" hide="false" width="100" height="25" relativeTo="TypeIconRecovery" point="topleft" relativePoint="topright" offsetX="15" offsetY="-12" align="left" fontSize="25" color="FF55C72D" text="治疗型："/>
+                <RichText id="TypeContentZhiliao" hide="false" width="240" height="45" relativeTo="TypeTitleZhiliao" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" center="false" needClip="true"/>
+                <!--<label id="TypeContentZhiliao" hide="false" width="240" height="25" relativeTo="TypeTitleZhiliao" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontSize="23" color="fffffaec" text="拥有强大的气血回复能力。"/>-->
+                <image id="TypeIconSpeed" hide="false" width="50" height="51" point="topleft" relativeTo="TypeIconRecovery" relativePoint="bottomleft" offsetX="0" offsetY="35" src="png/ui/windows/HeroFullInfoWindow/type_icon_bisha.png"/>
+                <label id="TypeTitleBisha" hide="false" width="100" height="25" relativeTo="TypeIconSpeed" point="topleft" relativePoint="topright" offsetX="15" offsetY="-12" align="left" fontSize="25" color="FFCD58F9" text="必杀型："/>
+                <RichText id="TypeContentBisha" hide="false" width="240" height="45" relativeTo="TypeTitleBisha" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" center="false" needClip="true"/>
+                <!--<label id="TypeContentBisha" hide="false" width="240" height="25" relativeTo="TypeTitleBisha" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontSize="23" color="fffffaec" text="拥有可无限释放的必杀技能。"/>-->
+            </view>
+            <!-- 附灵信息 -->
+            <view id="MagicTipDetailInfoView" hide="true" width="640" height="620" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                <label id="OwnedMegicTip" hide="false" width="70" height="25" relativeTo="MagicTipDetailInfoView" point="topleft" relativePoint="topleft" offsetX="47" offsetY="13" align="center" fontName="Default-24" fontSize="24" color="FFFFF43C" text="已有附灵："/>
+                <view id="MagicTipListView" hide="false" width="70" height="400" point="left" relativePoint="left" offsetX="35" offsetY="-60" DrawBB="false"></view>
+                <view id="DoMagicTipView" hide="false" width="84" height="60" point="left" relativePoint="left" offsetX="30" offsetY="180" DrawBB="false">
+                    <button id="DoMagicTipButton" hide="false" mode="1" width="84" height="60" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnDoMagicTipButtonPressed" backImage="png/ui/generalButtons/doMagic%s.png" model="click"/>
+                    <label id="DoMagicTipLabel" hide="false" width="84" height="60" relativeTo="DoMagicTipButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="附灵" touch="false"/>
+                </view>
+                <view id="HeroStandView" hide="false" width="191" height="200" point="center" relativePoint="center" offsetX="0" offsetY="-50" DrawBB="false">
+                    <!-- png/ui/windows/UpgradeHeroWindow -->
+                    <view id="ParticleView" hide="false" width="191" height="200" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" DrawBB="false"/>
+                    <image id="TypeIconSpeed" hide="false" width="191" height="90" point="bottom" relativeTo="HeroStandView" relativePoint="bottom" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/commonStage.png"/>
+                    <label id="QuanTaoLabel" hide="false" width="84" height="40" relativeTo="TypeIconSpeed" point="bottom" relativePoint="bottom" offsetX="0" offsetY="10" align="center" fontName="Default-22" fontSize="22" color="FFFFF43C" text="全套预览" touch="false"/>
+                </view>
+                <view id="MagicTipDetailInfo" hide="false" width="341" height="155" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-100" DrawBB="false">
+                    <image id="TypeIconSpeed" hide="false" width="341" height="155" point="center" relativeTo="MagicTipListView" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/bottomFrame.png"/>
+                    <label id="title" hide="false" width="84" height="40" relativeTo="MagicTipDetailInfo" point="top" relativePoint="top" offsetX="0" offsetY="2" align="center" fontName="Default-20" fontSize="20" color="ffffffff" text="附灵套装:神(2/5)" touch="false"/>
+                    <label id="Equip2Megic" hide="false" width="84" height="40" relativeTo="MagicTipDetailInfo" point="left" relativePoint="left" offsetX="20" offsetY="-30" align="center" fontName="Default-18" fontSize="18" color="ffffffff" text="2件套效果:" touch="false"/>
+                    <label id="Equip4Megic" hide="false" width="84" height="40" relativeTo="MagicTipDetailInfo" point="left" relativePoint="left" offsetX="20" offsetY="5" align="center" fontName="Default-18" fontSize="18" color="ffffffff" text="4件套效果:" touch="false"/>
+                    <label id="Equip5Megic" hide="false" width="84" height="40" relativeTo="MagicTipDetailInfo" point="left" relativePoint="left" offsetX="20" offsetY="45" align="center" fontName="Default-18" fontSize="18" color="ffffffff" text="5件套效果:" touch="false"/>
+                    <RichText id="Equip2MegicInfo" hide="false" width="205" height="40" point="left" relativePoint="right" relativeTo="Equip2Megic" offsetX="15" offsetY="7" align="left" color="FFFFFFFF" />
+                    <RichText id="Equip4MegicInfo" hide="false" width="205" height="40" point="left" relativePoint="right" relativeTo="Equip4Megic" offsetX="15" offsetY="7" align="left" color="FFFFFFFF" />
+                    <RichText id="Equip5MegicInfo" hide="false" width="205" height="40" point="left" relativePoint="right" relativeTo="Equip5Megic" offsetX="15" offsetY="7" align="left" color="FFFFFFFF" />
+                </view>
+            </view>
+            <!-- 详情 -->
+            <view id="HeroInfoButtonView" hide="true" mode="1" width="84" height="60" point="topleft" relativePoint="topleft" offsetX="529" offsetY="460" model="down">
+                <button id="DetailInfoButton" hide="false" mode="1" width="84" height="60" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnDetailInfoButtonPressed" backImage="png/ui/windows/HeroFullInfoWindow/small_purple_btn.png" model="down"/>
+                <label id="DetailInfoLabel" hide="false" width="84" height="60" relativeTo="DetailInfoButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" text="详情" touch="false"/>
+            </view>
+            <!--英雄当前属性-->
+            <view id="HeroPropertiesView" hide="false" width="640" height="115" relativeTo="MainPart" point="top" relativePoint="top" offsetX="0" offsetY="522">
+                <image id="BG" hide="false" width="640" height="115" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/info_background.png"/>
+                <label id="HPInfo" hide="false" width="104" height="25" relativeTo="HeroPropertiesView" point="topleft" relativePoint="topleft" offsetX="7" offsetY="15" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="气血"/>
+                <label id="AttackInfo" hide="false" width="104" height="25" relativeTo="HPInfo" point="topleft" relativePoint="topright" offsetX="18" offsetY="0" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="攻击"/>
+                <label id="DefenseInfo" hide="false" width="104" height="25" relativeTo="AttackInfo" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="防御"/>
+                <label id="RecoveryInfo" hide="false" width="104" height="25" relativeTo="DefenseInfo" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="回复"/>
+                <label id="SpeedInfo" hide="false" width="84" height="25" relativeTo="RecoveryInfo" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="速度"/>
+                <label id="HatredInfo" hide="false" width="84" height="25" relativeTo="SpeedInfo" point="topleft" relativePoint="topright" offsetX="2" offsetY="0" align="left" fontName="Default-20" fontSize="20" color="ffffffff" text="仇恨"/>
+                <image id="SkillIcon" hide="false" width="186" height="70" relativeTo="HeroPropertiesView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="37" src="png/ui/windows/HeroFullInfoWindow/skill_name_background.png"/>
+                <image id="SkillQualityIcon" hide="false" width="31" height="30" relativeTo="SkillIcon" point="topleft" relativePoint="topleft" offsetX="10" offsetY="22" src="png/ui/icons/skill_quality_a.png"/>
+                <label id="SkillNameTf" hide="false" width="105" height="35" point="topleft" relativePoint="topleft" offsetX="43" offsetY="60" align="left" fontSize="22" fontName="Default-22" text=""/>
+                <RichText id="SkillNameTf2" hide="true" width="130" height="60" point="topleft" relativePoint="topleft" offsetX="43" offsetY="40" center="true" needClip="false"/>
+                <RichText id="SkillDescription" hide="false" width="450" height="50" point="topleft" relativePoint="topleft" offsetX="190" offsetY="50" center="true" needClip="true"/>
+            </view>
+            <view id="FateInfoView" hide="false" width="640" height="105" relativeTo="MainPart" point="top" relativePoint="top" offsetX="0" offsetY="625"></view>
+            <view id="NoneFateInfoView" hide="true" width="640" height="105" relativeTo="MainPart" point="top" relativePoint="top" offsetX="0" offsetY="625">
+                <image id="DefaultBG" hide="false" width="640" height="105" relativeTo="HeroPropertiesView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/none_fate_background.png"/>
+                <label id="Content" hide="false" width="640" height="35" point="topleft" relativePoint="topleft" offsetX="20" offsetY="30" align="left" fontSize="24" fontName="Default-24" text="该武侠无缘分"/>
+            </view>
+        </scrollView>
+        <view id="LeftPart" hide="false" width="640" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <image id="HeaderBG" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="20" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+            <label id="HeroLevelTf" hide="false" width="63" height="30" point="top" relativePoint="top" offsetX="-20" offsetY="25" align="center" fontName="Default-30" fontSize="30" text="lv 100"/>
+            <!--<button id="UpgradeButton" width="151" height="72" point="topright" relativePoint="topright" offsetX="-10" offsetY="23" onClick="OnUpgradeClicked" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-24" text="升星进阶" fontSize="24"/>-->
+            <view id="HeroStarsContainer" hide="false" width="155" height="35" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="115" offsetY="21">
+                <image id="HeroStar1" hide="true" width="22" height="23" relativeTo="HeroStarsContainer" point="topleft" relativePoint="topleft" offsetX="0" offsetY="16" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar1" hide="true" width="22" height="23" relativeTo="HeroStarsContainer" point="topleft" relativePoint="topleft" offsetX="0" offsetY="16" src="png/ui/icons/star_rare_off.png"/>
+                <image id="HeroStar2" hide="true" width="22" height="23" relativeTo="HeroStar1" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar2" hide="true" width="22" height="23" relativeTo="HeroStar1" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_off.png"/>
+                <image id="HeroStar3" hide="true" width="22" height="23" relativeTo="HeroStar2" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar3" hide="true" width="22" height="23" relativeTo="HeroStar2" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_off.png"/>
+                <image id="HeroStar4" hide="true" width="22" height="23" relativeTo="HeroStar3" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar4" hide="true" width="22" height="23" relativeTo="HeroStar3" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_off.png"/>
+                <image id="HeroStar5" hide="true" width="22" height="23" relativeTo="HeroStar4" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_on.png"/>
+                <image id="HeroEmptyStar5" hide="true" width="22" height="23" relativeTo="HeroStar4" point="topleft" relativePoint="topright" offsetX="4" offsetY="0" src="png/ui/icons/star_rare_off.png"/>
+                <image id="HeroStarFeiSheng" hide="true" width="140" height="49" relativeTo="HeroStarsContainer" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src=""/>
+            </view>
+            <image id="ElementTypeIcon" hide="false" width="34" height="34" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="105" offsetY="58" src="png/ui/windows/HeroFullInfoWindow/element_icon_fire.png"/>
+            <label id="HeroNameLabel" hide="false" width="215" height="30" relativeTo="ElementTypeIcon" point="topleft" relativePoint="topright" offsetX="3" offsetY="3" align="left" fontName="Default-22" fontSize="22" text="令狐少侠"/>
+            <button id="ImproveHeroButton" width="216" height="93" point="topright" relativePoint="topright" offsetX="-10" offsetY="10" onClick="OnImproveHeroButtonPressed" backImage="png/ui/windows/HeroFullInfoWindow/improve_hero_button_on.png" model="click" fontName="Default-24" text="" fontSize="24"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,10 @@
+{"description":"skill_desc_1","icon":"Qizhuangruniu_01.png","id":1001,"levelCap":60,"name":"Cường Tráng","pointMod":100,"requireLevel":2,"skillType":1,"skillValueAdd":1000.0,"soulMod":10000}
+{"description":"skill_desc_2","icon":"Jianbukecui_01.png","id":1002,"levelCap":60,"name":"Kiên Định","pointMod":150,"requireLevel":3,"skillType":3,"skillValueAdd":1000.0,"soulMod":15000}
+{"description":"skill_desc_3","icon":"Fengmangbilu_01.png","id":1003,"levelCap":60,"name":"Phá Kích","pointMod":200,"requireLevel":4,"skillType":2,"skillValueAdd":2000.0,"soulMod":30000}
+{"description":"skill_desc_4","icon":"Qizhuangruniu_01.png","id":1004,"levelCap":60,"name":"Hoạt Huyết","pointMod":250,"requireLevel":5,"skillType":1,"skillValueAdd":2000.0,"soulMod":15000}
+{"description":"skill_desc_5","icon":"Jianbukecui_01.png","id":1005,"levelCap":60,"name":"Thiết Bì","pointMod":300,"requireLevel":6,"skillType":3,"skillValueAdd":2000.0,"soulMod":20000}
+{"description":"skill_desc_6","icon":"Wuxikechen_01.png","id":1006,"levelCap":60,"name":"Bền Bỉ","pointMod":400,"requireLevel":7,"skillType":23,"skillValueAdd":50.0,"soulMod":20000}
+{"description":"skill_desc_7","icon":"Zhanwubusheng_01.png","id":1007,"levelCap":60,"name":"Bạo Tức","pointMod":500,"requireLevel":8,"skillType":7,"skillValueAdd":50.0,"soulMod":50000}
+{"description":"skill_desc_8_vn","icon":"Wanjianchuanxin_01.png","id":1008,"levelCap":60,"name":"Kích Sát","pointMod":600,"requireLevel":9,"skillType":8,"skillValueAdd":0.010,"soulMod":10000}
+{"description":"skill_desc_9","icon":"Poshangshu_01.png","id":1009,"levelCap":60,"name":"Phá Thương Thuật","pointMod":2500,"requireLevel":10,"skillType":24,"skillValueAdd":600.0,"soulMod":100000}
+{"description":"skill_desc_10","icon":"Yincangshu_01.png","id":1010,"levelCap":40,"name":"Ẩn Nặc Thuật","pointMod":600,"requireLevel":10,"skillType":22,"skillValueAdd":30.0,"soulMod":100000}

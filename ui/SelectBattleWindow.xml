@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="SelectBattleWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/CtrlUtilities.lua;ui/Events.lua;ui/Json.lua;ui/SelectBattleWindow.lua">
+    </script>
+    
+    <view id="MainWindow" hide="false"  width="640" height="814" point="CENTER" needClip="true" relativePoint="CENTER" offsetY="73" >
+        <!--<view id="SceneButtonBar" hide="false" width="640" height="350" relativeTo="HomeWindow" point="top" relativePoint="top" offsetX="0" offsetY="0">
+         <image id="Bg" hide="false" mode="1" width="640" height="350" src="png/ui/windows/HomeWindow/character_frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+         </view>-->
+        <group id="BgMask" width="640" height="814" relativePoint="center" relativeTo="MainWindow" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="B3000000" >
+        </group>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="0" flipV="true" flipH="true"/>
+        
+        <view id="RightPart" hide="false" width="640" height="827" relativeTo="MainWindow" point="topright" relativePoint="topright" offsetX="0" offsetY="0">
+            <view id="ChapterStarStatus" hide="true" width="352" height="89" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="144" offsetY="102">
+                <image id="Bg" hide="false" mode="1" width="352" height="89" src="" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+                <!--<image id="StarIcon" hide="false" mode="1" width="43" height="43" src="png/ui/icons/battle_level_star.png" point="topleft" relativePoint="topleft" offsetX="89" offsetY="7"/>-->
+                <label id="StarStatus" hide="false" width="100" height="30" point="topleft" relativePoint="topleft" offsetX="123" offsetY="28" align="left" fontName="Default-30" fontSize="30" text=""/>
+                <image id="RewardBg" hide="false" mode="1" width="55" height="55" src="png/ui/generalBackground/reward_item_background_silver.png" point="topleft" relativePoint="topleft" offsetX="222" offsetY="15"/>
+                <image id="RewardIcon" hide="false" mode="1" width="45" height="45" src="png/Item/jiaxuexiao.png" relativeTo="RewardBg" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5"/>
+                <label id="RewardCountTf" hide="false" width="46" height="25" point="topleft" relativePoint="topleft" offsetX="225" offsetY="43" align="left" fontName="Default-20" fontSize="20" text="X10"/>
+                <button id="GetReward" hide="true" width="352" height="89" relativeTo="ChapterStarStatus" point="topleft" relativePoint="topleft" onClick="OnGetChapterRewardButtonPressed"/>
+            </view>
+            <scrollview id="TaskList" width="635" height="670" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topleft" relativeTo="RightPart" point="topleft" offsetX="5" offsetY="110">
+            </scrollview>
+
+            <button id="DeleteCheerButton" hide="false" width="151" height="72" point="topleft" relativePoint="topleft" relativeTo="RightPart" offsetX="320" offsetY="33" onClick="OnDeleteCheerButtonPressed" textImage="png/ui/generalButtons/FriendCheer.png" model="down"/>
+            <image id="DeleteCheerImage" hide="true" mode="1" width="38" height="37" src="png/ui/generalBackground/decline_icon.png" point="center" relativePoint="center" offsetX="0" offsetY="0" relativeTo="DeleteCheerButton" touch="false" />
+
+            <button id="BackToHomeButton" hide="false" width="151" height="72" point="topleft" relativePoint="topleft" relativeTo="RightPart" offsetX="476" offsetY="33" onClick="OnBackToHomeButtonPressed" textImage="png/ui/generalButtons/back_to_home_btn%s.png" model="down"/>
+            
+            <view id="GoToPVEBattleRankButtonView" hide="false" width="151" height="72" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="476" offsetY="33">
+                <button id="GoToPVEBattleRankButton" width="151" height="72" point="topleft" relativePoint="topleft" relativeTo="GoToPVEBattleRankButtonView" offsetX="0" offsetY="0" onClick="OnGoToPVEBattleRankButtonPressed" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+                <label id="GoToPVEBattleRankButtonText" hide="false" width="151" height="30" point="center" relativePoint="center" relativeTo="GoToPVEBattleRankButton" offsetX="0" offsetY="0" fontSize="24" fontName="Default-24" align="center" text="排行榜" touch="false" />
+            </view>
+            
+            <view id="SaodangView" hide="false" width="85" height="86" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="370" offsetY="23">
+                <button id="SaodangButton" width="85" height="86" point="topleft" relativePoint="topleft" relativeTo="SaodangView" offsetX="0" offsetY="0" onClick="OnHeroSaodangButtonPressed" textImage="png/ui/windows/SelectBattleWindow/btn_hero_saodang%s.png" model="down"/>
+                <button id="SaodangVIPLockButton" width="85" height="86" point="topleft" relativePoint="topleft" relativeTo="SaodangView" offsetX="0" offsetY="0" onClick="OnHeroSaodangButtonPressed" textImage="png/ui/windows/SelectBattleWindow/icon_saodang_vip_required%s.png" model="down"/>
+                <!--<label id="SaodangButtonLabel" hide="false" width="151" height="30" point="center" relativePoint="center" relativeTo="GetPVEBattleRankRewardButton" offsetX="0" offsetY="0" fontSize="24" fontName="Default-24" align="center" text="一键扫荡" touch="false" />-->
+            </view>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="320" height="72" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="3" offsetY="33">
+            <!--<view id="DescriptionPart" hide="false" width="415" height="84" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                <image id="DescriptionBg" hide="false" mode="1" width="415" height="84"  relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/header_title_base.png"/>
+                <label id="DescriptionLabel" hide="false" width="260" height="70" relativeTo="DescriptionPart" point="center" relativePoint="center" offsetX="30" offsetY="0" align="left" text="关卡描述"/>
+            </view>-->
+            
+            <view id="DescriptionPart" hide="false" width="320" height="57" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                <!--<image id="DescriptionBg" hide="false" mode="1" width="480" height="57"  relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="27" offsetY="1" src="png/ui/windows/HeroFullInfoWindow/header_title_base.png"/>-->
+                <label id="HeroNameLabel" hide="false" width="320" height="35" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="118" offsetY="19" align="left" fontName="Default-30" fontSize="30" text="本章节的名称"/>
+            </view>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+        </view>
+        <image id="BottomWordBg" hide="false" mode="1" width="640" height="52" src="png/ui/generalBackground/Billboard.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        
+        <!--遮罩层-->
+        <view id="MaskView" hide="true" needClip="true" width="640" height="814" relativeTo="MainWindow" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <group id="BGMask" hide="false" width="640" height="814" relativePoint="center" point="center" offsetX="0" offsetY="0" fillColor="B3000000" lineColor="ff000000" roundRect="false" />
+        </view>
+        <view id="SaodangPart" hide="true" needClip="false" width="490" height="470" relativeTo="MainWindow" relativePoint="top" point="top" offsetX="0" offsetY="115">
+            <image id="Bg" hide="false" mode="1" width="490" height="470" src="png/ui/windows/SelectBattleWindow/saodang_panel_background.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <view id="CheckBuyNumView" hide="false" width="490" height="470" relativePoint="top" point="top" offsetX="0" offsetY="0">
+                <!--<image id="SlideBgC" hide="false" mode="1" width="471" height="38" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="85" src="png/ui/generalBackground/slide_bg_c.png"/>
+                 <image id="SlideBgL" hide="false" mode="1" width="16" height="38" relativeTo="SlideBgC" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+                 <image id="SlideBgR" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgC" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>-->
+                
+                <!--<image id="SlideStripL" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>-->
+                <label id="TaskName" hide="false" width="320" height="75" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="65" align="center" fontSize="24" fontName="Default-24" text="关卡名称" color="FFF7EBD8" />
+                <image id="SlideStripC" hide="false" mode="1" width="425" height="24" relativeTo="CheckBuyNumView" point="topleft" relativePoint="topleft" offsetX="33" offsetY="229" src="png/ui/windows/SelectBattleWindow/slide_strip.png"/>
+                
+                <image id="SlideItem" hide="false" mode="1" width="87" height="88" relativeTo="SlideStripC" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-29" src="png/ui/windows/SelectBattleWindow/saodang_slide_item.png" />
+                
+                <button id="SlideBtn" width="640" height="70" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="200"  onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideSpeedValueSlider"/>
+                
+                <label id="BuyNumTitle" hide="false" width="70" height="38" relativeTo="CheckBuyNumView" point="topleft" relativePoint="topleft" offsetX="146" offsetY="155" align="right" fontSize="30" fontName="Default-30" text="扫荡" color="FFF7EBD8" />
+                <label id="BuyNum" hide="false" width="70" height="40" relativeTo="BuyNumTitle" point="topleft" relativePoint="topright" offsetX="7" offsetY="0" align="center" fontSize="40" fontName="DefaultFont40" text="1" />
+                <label id="BuyNumTitleRight" hide="false" width="70" height="40" relativeTo="BuyNum" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="次" color="FFF7EBD8"/>
+                
+                <label id="CostNumTitle" hide="false" width="100" height="38" relativeTo="CheckBuyNumView" point="topleft" relativePoint="topleft" offsetX="30" offsetY="300" align="left" fontSize="20" fontName="Default-20" text="消耗体力" color="FFF7EBD8" />
+                <label id="CostNum" hide="false" width="100" height="38" relativeTo="CostNumTitle" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" align="left" fontSize="30" fontName="Default-30" text="1" color="FFC72D2D"/>
+                
+                <label id="FreeTimesLeft" hide="false" width="235" height="38" relativeTo="CheckBuyNumView" point="topleft" relativePoint="topleft" offsetX="230" offsetY="300" align="right" fontSize="20" fontName="Default-20" text="剩余免费次数" color="FFF7EBD8" />
+                
+                <button id="ConfirmButtonFree" hide="false" width="240" height="69" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="375" onClick="OnConfirmSaodangButtonPressed" textImage="png/ui/windows/SelectBattleWindow/btn_complete_now%s.png" model="down"/>
+                
+                <view id="ConfirmButtonPayView" hide="false" width="240" height="69" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="375">
+                    <button id="ConfirmButtonPay" width="240" height="69" relativeTo="ConfirmButtonPayView" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnConfirmSaodangButtonPressed" textImage="png/ui/windows/SelectBattleWindow/btn_saodang_pay%s.png" model="down"/>
+                    <label id="YuanbaoCount" hide="false" width="50" height="30" relativeTo="ConfirmButtonPay" point="topleft" relativePoint="topleft" offsetX="5" offsetY="18" align="right" fontSize="24" fontName="Default-24" text="10" touch="false"/>
+                    <image id="YuanBaoIcon" hide="false" width="36" height="36" relativeTo="YuanbaoCount" point="topleft" relativePoint="topright" offsetX="5" offsetY="-3" src="png/item/resource/Yuan_bao_01_small.png"/>
+                </view>
+                
+                <button id="ClostButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="Background" offsetX="5" offsetY="30" onClick="CloseSaodangPanel" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+            </view>
+        </view>
+        
+        <view id="BuyTimesPanel" hide="true" needClip="false" width="490" height="469" relativeTo="MainWindow" relativePoint="top" point="top" offsetX="0" offsetY="115">
+            <image id="Bg" hide="false" mode="1" width="490" height="469" src="png/ui/windows/SelectBattleWindow/buy_task_times_panel_background.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <label id="TaskName" hide="false" width="320" height="75" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="65" align="center" fontSize="24" fontName="Default-24" text="关卡名称" color="FFF7EBD8" />
+            <image id="SlideStripC" hide="false" mode="1" width="425" height="24" relativeTo="CheckBuyNumView" point="topleft" relativePoint="topleft" offsetX="33" offsetY="229" src="png/ui/windows/SelectBattleWindow/slide_strip.png"/>
+            
+            <image id="SlideItem" hide="false" mode="1" width="87" height="88" relativeTo="SlideStripC" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-29" src="png/ui/windows/SelectBattleWindow/icon_buy_task_times_small.png" />
+            
+            <button id="SlideBtn" width="640" height="70" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="200"  onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideSpeedValueSliderBuyTimes"/>
+            
+            <label id="BuyNumTitle" hide="false" width="70" height="38" relativeTo="CheckBuyNumView" point="topleft" relativePoint="topleft" offsetX="146" offsetY="155" align="right" fontSize="30" fontName="Default-30" text="购买" color="FFF7EBD8" />
+            <label id="BuyNum" hide="false" width="70" height="40" relativeTo="BuyNumTitle" point="topleft" relativePoint="topright" offsetX="10" offsetY="0" align="center" fontSize="40" fontName="DefaultFont40" text="1" />
+            <label id="BuyNumTitleRight" hide="false" width="70" height="40" relativeTo="BuyNum" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="次" />
+            
+            
+            <!--<label id="BuyTimesLeft" hide="false" width="300" height="38" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="300" align="left" fontSize="24" fontName="Default-24" text="剩余免费次数" color="FFF7EBD8" />-->
+            <RichText id="BuyTimesLeft" hide="false" width="480" height="30" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="300" center="true" needClip="true"/>
+            
+            <view id="ConfirmButtonPayView" hide="false" width="240" height="69" relativeTo="CheckBuyNumView" point="top" relativePoint="top" offsetX="0" offsetY="380">
+                <button id="ConfirmButtonPay" width="240" height="69" relativeTo="ConfirmButtonPayView" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="OnBuyPlusTimeConfirmed" textImage="png/ui/windows/SelectBattleWindow/btn_buy_task_times_panel%s.png" model="down"/>
+                <label id="YuanbaoCount" hide="false" width="50" height="30" relativeTo="ConfirmButtonPay" point="topleft" relativePoint="topleft" offsetX="15" offsetY="18" align="right" fontSize="30" fontName="Default-30" text="10" touch="false"/>
+                <image id="YuanBaoIcon" hide="false" width="36" height="36" relativeTo="YuanbaoCount" point="topleft" relativePoint="topright" offsetX="5" offsetY="-3" src="png/item/resource/Yuan_bao_01_small.png"/>
+            </view>
+            
+            <button id="ClostButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="Background" offsetX="5" offsetY="20" onClick="CloseBuyTimesPanel" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+        
+        <view id="HeroSaodangPanel" hide="true" needClip="false" width="539" height="649" relativeTo="MainWindow" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <image id="Bg" hide="false" mode="1" width="539" height="649" src="png/ui/windows/SelectBattleWindow/hero_saodang_panel_background.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+            <label id="Title" hide="false" width="300" height="30" relativeTo="HeroSaodangPanel" point="top" relativePoint="top" offsetX="0" offsetY="95" align="center" fontSize="24" fontName="Default-24" text="扫荡 XX 层" touch="false"/>
+            <view id="PageViewContainer" hide="false" width="528" height="375" relativePoint="top" point="top" offsetX="0" offsetY="140" needClip="true"/>
+            <!--<label id="Description" hide="false" width="200" height="30" relativeTo="HeroSaodangPanel" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-100" align="center" fontSize="20" fontName="Default-20" text="今日所有关卡都已扫荡完" touch="false"/>-->
+            <RichText id="Description" hide="false" width="300" height="40" relativeTo="HeroSaodangPanel" point="topleft" relativePoint="topleft" offsetX="0" offsetY="515" center="false" needClip="true"/>
+            <view id="ConfirmButtonContainer" hide="false" width="240" height="69" relativeTo="HeroSaodangPanel" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" >
+                <button id="ConfirmButton" hide="false" width="240" height="69" relativeTo="HeroSaodangPanel" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnConfirmHeroSaodangButton" textImage="png/ui/windows/SelectBattleWindow/btn_complete_now%s.png" model="down"/>
+            </view>
+            
+            <button id="ClostButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="Background" offsetX="5" offsetY="20" onClick="CloseHeroSaodangPanel" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+            <!--左右滑动箭头-->
+            <view id="SaodangScrollUpButton" hide="false" width="46" height="45" point="topleft" relativeTo="HeroSaodangPanel" relativePoint="topleft" offsetX="30" offsetY="470">
+                <image id="UpButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+                <image id="UpButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+                <image id="UpButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+            </view>
+            <view id="SaodangScrollDownButton" hide="false" width="46" height="45" point="topleft" relativeTo="HeroSaodangPanel" relativePoint="topleft" offsetX="465" offsetY="470">
+                <image id="DownButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                <image id="DownButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                <image id="DownButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+            </view>
+        </view>
+    </view>
+ 
+</ui>

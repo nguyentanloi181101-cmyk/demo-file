@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="CustomerServiceWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/CustomerServiceWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="InfoView" hide="false" width="571" height="380" point="top" relativePoint="top" offsetX="0" offsetY="180">
+                <image id="BgTop" hide="false" mode="1" width="571" height="54" src="png/ui/windows/MailBoxWindow/mail_bg_top.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <image id="BgCenter" hide="false" mode="1" width="571" height="220" src="png/ui/windows/MailBoxWindow/mail_bg_center.png" point="top" relativePoint="bottom" relativeTo="BgTop" offsetX="0" offsetY="0"/>
+                <image id="BgBottom" hide="false" mode="1" width="571" height="17" src="png/ui/windows/MailBoxWindow/mail_bg_bottom.png" point="top" relativePoint="bottom" relativeTo="BgCenter" offsetX="0" offsetY="0"/>
+                <label id="QuestionHint" hide="false" width="500" height="24" point="topleft" relativePoint="topleft" offsetX="20" offsetY="15" align="left" fontName="Default-24" text="" fontSize="24"/>
+                <label id="ClickHint" hide="false" width="571" height="30" point="left" relativePoint="left" relativeTo="BgCenter" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+                <Editor id="QuestionEditor" width="520" height="200" point="left" relativeTo="BgCenter" relativePoint="left" offsetX="26" offsetY="0" fontName="Default-24" fontSize="24" color="FFFFFFFF" align="left" returnType="ok" willShow="OnQuestionKeyboardShow" willHide="OnQuestionKeyboardHide" maxLength="150" done="true" multLine="true"/>
+                <button id="SendButton" width="151" height="72" point="top" relativePoint="bottom" relativeTo="BgBottom" offsetX="0" offsetY="5" onClick="OnSendQuestion" backImage="png/ui/generalButtons/ok_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            </view>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+    </view>
+</ui>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="Conversation" hideRelease="true" z="998">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/Conversation.lua">
+    </script>
+    
+    <view id="MainView" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true" offsetX="0" offsetY="0">
+        <view id="TopPart" hide="true" width="640" height="600" point="top" relativePoint="top" needClip="true" offsetX="0" offsetY="0">
+            <group id="Bg" hide="false" width="640" height="600" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="AA000000" lineColor="AA000000" roundRect="false" />
+            <view id="Portrait" hide="false" width="640" height="620" point="topright" relativePoint="topright" offsetX="0" offsetY="-160" >
+                <image id="LeftImg" hide="false" width="480" height="465" src="png/role/yangguo4/portrait/1.png" point="left" relativePoint="left" offsetX="0" offsetY="0" flipH="true" />
+                <image id="RightImg" hide="false" width="480" height="465" src="png/role/yangguo4/portrait/1.png" point="left" relativePoint="left" offsetX="0" offsetY="0" />
+                <view id="LeftName" hide="true" width="50" height="100" point="bottomleft" relativePoint="bottomleft" offsetX="35" offsetY="50">
+                    <image id="Img" hide="false" width="48" height="163" src="png/ui/roleInfo/ren_wo_xing_name.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                </view>
+                <view id="RightName" hide="true" width="50" height="100" point="bottomright" relativePoint="bottomright" offsetX="-35" offsetY="50">
+                    <image id="Img" hide="false" width="48" height="163" src="png/ui/roleInfo/ren_wo_xing_name.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+                </view>
+            </view>
+        </view>
+        <view id="BottomPart" hide="true" width="640" height="400" point="bottom" relativePoint="bottom" needClip="true" offsetX="0" offsetY="0">
+            <group id="Background" hide="false" width="640" height="385" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0" fillColor="ff000000" lineColor="00000000" roundRect="false" />
+            <image id="Line" hide="false" width="640" height="29" relativeTo="BottomPart" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/ui/generalBackground/message_frame_top.png"/>
+            <RichText id="Content" hide="false" width="600" height="305" relativeTo="BottomPart" point="top" relativePoint="top" offsetX="0" offsetY="30" center="false" needClip="true"/>
+        </view>
+        
+        <view id="WholeBlackPart" hide="true" width="640" height="960" point="bottom" relativePoint="bottom" needClip="true" offsetX="0" offsetY="0">
+            <group id="Background" hide="false" width="640" height="960" relativePoint="bottom" point="bottom" offsetX="0" offsetY="0" fillColor="ff000000" lineColor="00000000" roundRect="false" />
+            <RichText id="Content" hide="false" width="600" height="450" relativeTo="BottomPart" point="top" relativePoint="top" offsetX="0" offsetY="350" center="false" needClip="true"/>
+        </view>
+        <button id="GoToNextStepButton" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0" onClick="OnGoToNextStepButtonPressed"/>
+        
+       
+        <button id="SkipStoryLine" hide="true" width="150" height="100" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="0" onClick="OnPressSkipStoryLine"/>
+        <label id="Skip" hide="true" align="CENTER" fontName="Default-24" fontSize="24" text="跳過>>" width="150" height="100" point="CENTER" relativePoint="CENTER" relativeTo="SkipStoryLine" offsetX="0" offsetY="0" touch="false"/>
+    </view>
+
+    <view id="MainView2" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" needClip="true" offsetX="0" offsetY="0">
+        <group id="shadeBg" hide="false" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0" fillColor="AA000000" lineColor="AA000000" roundRect="false" />
+        <view id="BottomView" hide="false" width="640" height="960" point="bottom" relativePoint="bottom" needClip="true" offsetX="0" offsetY="0">
+
+            <view id="LeftView" hide="true" width="640" height="336" point="bottom" relativePoint="bottom" needClip="true" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="ChattingBg" hide="false" width="640" height="336" relativeTo="LeftView" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/generalBackground/Chatting_bg.png"/>
+                <label id="Name" hide="false" align="left" fontName="Default-30" fontSize="30" text="任我行：" width="150" height="100" point="left" relativePoint="left" relativeTo="LeftView" offsetX="20" offsetY="-100" touch="false"/>
+            </view>
+<!---->
+            <view id="RightView" hide="false" width="620" height="640" point="bottomright" relativePoint="bottomright" needClip="false" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="Portrait" hide="false" width="620" height="640" relativeTo="RightView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/role/xinrenwoxing5/portrait/1.png"/>
+            </view>
+
+            <view id="RichTextView" hide="false" width="280" height="170" point="bottomleft" relativePoint="bottomleft" needClip="true" offsetX="40" offsetY="-60" DrawBB="false">
+                <RichText id="Content" hide="false" width="280" height="170" relativeTo="RichTextView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" center="false" needClip="true"/>
+            </view>
+            
+            <button id="GoToNextStepButton2" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0" onClick="OnGoToNextStepButton2Pressed"/>
+        </view>
+    </view>
+</ui>

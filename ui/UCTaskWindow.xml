@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="UCTaskWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Json.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/UCTaskWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate" needClip="true">
+        <view id="RightView" hide="false" width="497" height="647" point="right" relativePoint="right" offsetX="-5" offsetY="5" needClip="true" DrawBB="false">
+            <image id="Background" hide="false" width="497" height="647" offsetX="0" offsetY="0" src="png/ui/windows/UCTaskWindow/tastBg.png"/>
+
+            <RichText id="RuleInfo" hide="false" width="330" height="60" point="topleft" relativePoint="topleft" offsetX="115" offsetY="135"/>
+
+            <button id="UCVipButton" hide="false" width="151" height="72" point="topleft" relativePoint="topleft" offsetX="315" offsetY="225" onClick="OnPressUCVipButton" textImage="png/ui/generalButtons/cancle_btn%s.png" model="click" />
+            <label id="UCVipButtonLabel" hide="false" width="151" height="72" relativeTo="UCVipButton" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="立即开通" fontSize="24" touch="false"/>
+
+            <view id="RewardsView" hide="false" width="400" height="135" point="top" relativePoint="top" offsetY="340" DrawBB="false">
+                <scrollview id="RewardsList" width="400" height="135" Horizontal="false" isDrawLine="false" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="0">
+
+                </scrollview>
+            </view>
+
+            <image id="rewardBg" hide="false" width="151" height="72" point="bottom" relativePoint="bottom" offsetY="-43" src="png/ui/generalButtons/ok_btn_on.png"/>
+            <button id="ReceiveRewardsBtn" hide="false" width="151" height="72" point="bottom" relativePoint="bottom" offsetY="-43" onClick="OnPressReceiveRewardsBtn" textImage="png/ui/generalButtons/ok_btn%s.png" model="down" />
+            <label id="rewardsLabel" hide="false" width="151" height="72" relativeTo="ReceiveRewardsBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="立即领取" fontSize="24" touch="false"/>
+        </view>
+        <view id="LeftView" hide="false" width="133" height="550" point="left" relativePoint="left" offsetX="5" needClip="false" DrawBB="false">
+            <scrollview id="TitleList" width="133" height="550" Horizontal="false" isDrawLine="false" needClip="false" relativePoint="top" point="top" offsetX="0" offsetY="0">
+            </scrollview>
+        </view>
+    </view>
+</ui>

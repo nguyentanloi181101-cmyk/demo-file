@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="VipWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/VipWindow.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <!-- 背景 -->
+        <image id="Bg" hide="false" mode="1" width="640" height="793" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" src="png/ui/windows/ShopWindow/shop_bg.png"/>
+        <!-- 背景1 -->
+        <image id="TopBg1" hide="false" mode="1" width="486" height="121" src="png/ui/windows/VipWindow/top_bg1.png" point="top" relativePoint="top" offsetX="0" offsetY="150" />
+        <!-- 背景2 -->
+        <image id="TopBg2" hide="true" mode="1" width="640" height="38" src="png/ui/windows/VipWindow/top_bg2.png" point="top" relativePoint="top" offsetX="0" offsetY="240" />
+        <!-- 背景左 -->
+        <image id="LeftBg" hide="false" mode="1" width="91" height="826" src="png/ui/windows/VipWindow/edge_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" />
+        <!-- 背景右 -->
+        <image id="RightBg" hide="false" mode="1" width="91" height="826" src="png/ui/windows/VipWindow/edge_bg.png" point="topright" relativePoint="topright" offsetX="0" offsetY="143" flipH="true"/>
+        
+    
+        
+        <view id="RightPart" hide="false" width="640" height="660" relativeTo="TopBg2" point="top" relativePoint="bottom" offsetY="-35" needClip="true">
+            <!-- 顶部背景 -->
+            <image id="InfoBg" hide="false" mode="1" width="536" height="85" src="png/ui/windows/VipWindow/vip_info_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="" />
+            <!-- 经验条背景 -->
+            <image id="StripBg" hide="false" mode="1" width="348" height="34" src="png/ui/windows/VipWindow/vip_strip_bg.png" relativeTo="InfoBg" point="top" relativePoint="top" offsetX="0" offsetY="5" />
+            <!-- 经验条 -->
+            <image id="VipStrip" hide="false" mode="1" width="338" height="24" src="png/ui/windows/VipWindow/vip_strip.png" relativeTo="StripBg" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+            <!-- 左箭头 -->
+            <image id="VipFrameLeft" hide="false" mode="1" width="105" height="32" src="png/ui/frames/vip_arrow.png" relativeTo="InfoBg" point="topleft" relativePoint="topleft" offsetX="9" offsetY="7" />
+            <!-- 右箭头 -->
+            <image id="VipFrameRight" hide="false" mode="1" width="105" height="32" src="png/ui/frames/vip_arrow.png" relativeTo="InfoBg" point="topright" relativePoint="topright" offsetX="-9" offsetY="7" flipH="true"/>
+            <!-- 当前vip等级 -->
+            <view id="LeftVipView" hide="false" width="75" height="20" relativeTo="VipFrameLeft" point="topleft" relativePoint="topleft" offsetX="5" offsetY="6">
+                <image id="img" hide="false" mode="1" width="75" height="20" src="png/ui/words/word_vip_10.png" relativeTo="LeftView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+            </view>
+            <!-- 下级vip等级 -->
+            <view id="RightVipView" hide="false" width="75" height="20" relativeTo="VipFrameRight" point="topleft" relativePoint="topleft" offsetX="18" offsetY="6">
+                <image id="img" hide="false" mode="1" width="75" height="20" src="png/ui/words/word_vip_11.png" relativeTo="LeftView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+            </view>
+            <!-- vip点数 -->
+            <label id="VipPointLabel" hide="false" width="160" height="40" relativeTo="InfoBg" point="top" relativePoint="top" offsetX="0" offsetY="3" align="center" fontName="Default-20" text="2000/10000" fontSize="20"/>
+            <!-- vip提示 -->
+            <label id="VipInfoLabel" hide="false" width="160" height="40" relativeTo="InfoBg" point="top" relativePoint="top" offsetX="0" offsetY="39" align="center" fontName="Default-20" text="" fontSize="20"/>
+            
+            <!-- 箭头左 -->
+            <view id="ScrollUpButton" hide="false" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="5" offsetY="320">
+                <image id="UpButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+                <image id="UpButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+                <image id="UpButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+            </view>
+            <!-- 箭头右 -->
+            <view id="ScrollDownButton" hide="false" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="589" offsetY="320">
+                <image id="DownButton3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                <image id="DownButton2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                <image id="DownButton1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+            </view>
+            
+            <!-- 描述背景框 -->
+            <image id="Bg" hide="false" mode="1" width="532" height="570" point="top" relativePoint="top" offsetX="0" offsetY="95" src="png/ui/windows/VipWindow/top_up_big_bg.png"/>
+            <!-- pageview -->
+            <view id="VipPagesView" hide="false" width="512" height="660" relativeTo="Bg" relativePoint="top" point="top" offsetX="0" offsetY="0" needClip="true" />
+            <!-- 左翻按钮 -->
+            <button id="LeftBtn" width="46" height="45" relativeTo="ScrollUpButton" point="topright" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnLeftBtnClicked" textImage="" model="down"/>
+            <!-- 右翻按钮 -->
+            <button id="RightBtn" width="46" height="45" relativeTo="ScrollDownButton" point="topright" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnRightBtnClicked" textImage="" model="down"/>
+        </view>
+
+        <!-- 底部 条 -->
+        <image id="Billboard" hide="false" mode="1" width="640" height="52" src="png/ui/generalBackground/Billboard.png" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        
+        <!-- 左上 -->
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            <!-- 充值面板 -->
+            <button id="TopUpButton" width="151" height="72" point="topright" relativePoint="topright" offsetX="3" offsetY="23" onClick="OnTopUpBtnClicked" textImage="png/ui/generalButtons/top_up_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

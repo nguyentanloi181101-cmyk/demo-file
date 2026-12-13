@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="RechargeWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/RechargeWindow.lua;ui/Json.lua">
+    </script>
+
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <!-- 背景 -->
+        <image id="Bg" hide="true" mode="1" width="640" height="793" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" src="png/ui/windows/ShopWindow/shop_bg.png"/>
+        <!-- 背景 1 -->
+        <image id="TopBg1" hide="false" mode="1" width="486" height="121" src="png/ui/windows/VipWindow/top_bg1.png" point="top" relativePoint="top" offsetX="0" offsetY="150" />
+        <!-- 背景 2 -->
+        <image id="TopBg2" hide="true" mode="1" width="640" height="38" src="png/ui/windows/VipWindow/top_bg2.png" point="top" relativePoint="top" offsetX="0" offsetY="240" />
+        <!-- 背景 3 -->
+        <image id="LeftBg" hide="false" mode="1" width="91" height="826" src="png/ui/windows/VipWindow/edge_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" />
+        <!-- 背景 4 -->
+        <image id="RightBg" hide="false" mode="1" width="91" height="826" src="png/ui/windows/VipWindow/edge_bg.png" point="topright" relativePoint="topright" offsetX="0" offsetY="143" flipH="true"/>
+        
+        <view id="TopView" hide="false" width="527" height="130" relativeTo="TopBg2" point="top" relativePoint="bottom" offsetY="-35" >
+            <!-- 顶部背景 -->
+            <image id="TitleImg" hide="false" mode="1" width="527" height="130" src="png/ui/windows/VipWindow/title_img.png" relativeTo="TopView" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+            <!-- 顶部背景遮罩 -->
+            <image id="TitleImgMask" hide="true" mode="1" width="527" height="102" src="png/ui/windows/VipWindow/title_img_mask.png" relativeTo="TitleImg" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+            
+            <!-- 首冲奖品12345 -->
+            <image id="RewardImg1" hide="false" mode="1" width="73" height="74" src="" relativeTo="TitleImg" point="topleft" relativePoint="topleft" offsetX="15" offsetY="46" />
+            <image id="RewardImg2" hide="false" mode="1" width="73" height="74" src="" relativeTo="RewardImg1" point="left" relativePoint="right" offsetX="10" offsetY="0" />
+            <image id="RewardImg3" hide="false" mode="1" width="73" height="74" src="" relativeTo="RewardImg2" point="left" relativePoint="right" offsetX="9" offsetY="0" />
+            <image id="RewardImg4" hide="false" mode="1" width="73" height="74" src="" relativeTo="RewardImg3" point="left" relativePoint="right" offsetX="10" offsetY="0" />
+            <image id="RewardImg5" hide="false" mode="1" width="73" height="74" src="" relativeTo="RewardImg4" point="left" relativePoint="right" offsetX="9" offsetY="0" />
+            
+            <view id="RewardAction1" hide="false" width="73" height="74" relativeTo="RewardImg1" point="center" relativePoint="center" offsetY="0" needClip="false" />
+            <view id="RewardAction2" hide="false" width="73" height="74" relativeTo="RewardImg2" point="center" relativePoint="center" offsetY="0" needClip="false" />
+            <view id="RewardAction3" hide="false" width="73" height="74" relativeTo="RewardImg3" point="center" relativePoint="center" offsetY="0" needClip="false" />
+            <view id="RewardAction4" hide="false" width="73" height="74" relativeTo="RewardImg4" point="center" relativePoint="center" offsetY="0" needClip="false" />
+            <view id="RewardAction5" hide="false" width="73" height="74" relativeTo="RewardImg5" point="center" relativePoint="center" offsetY="0" needClip="false" />
+
+            <!-- 背景 -->
+            <label id="RewardLabel1" hide="false" width="73" height="40" relativeTo="RewardImg1" point="right" relativePoint="right" offsetX="0" offsetY="30" align="right" fontName="Default-20" text="0" fontSize="20"/>
+            <label id="RewardLabel2" hide="false" width="73" height="40" relativeTo="RewardImg2" point="right" relativePoint="right" offsetX="0" offsetY="30" align="right" fontName="Default-20" text="0" fontSize="20"/>
+            <label id="RewardLabel3" hide="false" width="73" height="40" relativeTo="RewardImg3" point="right" relativePoint="right" offsetX="0" offsetY="30" align="right" fontName="Default-20" text="0" fontSize="20"/>
+            <label id="RewardLabel4" hide="false" width="73" height="40" relativeTo="RewardImg4" point="right" relativePoint="right" offsetX="0" offsetY="30" align="right" fontName="Default-20" text="0" fontSize="20"/>
+            <label id="RewardLabel5" hide="false" width="73" height="40" relativeTo="RewardImg5" point="right" relativePoint="right" offsetX="0" offsetY="30" align="right" fontName="Default-20" text="0" fontSize="20"/>
+            <!-- 首冲奖品按钮 12345 -->
+            <button id="1" width="73" height="74" relativeTo="RewardImg1" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnRewardClick" textImage="" model="down"/>
+            <button id="2" width="73" height="74" relativeTo="RewardImg2" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnRewardClick" textImage="" model="down"/>
+            <button id="3" width="73" height="74" relativeTo="RewardImg3" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnRewardClick" textImage="" model="down"/>
+            <button id="4" width="73" height="74" relativeTo="RewardImg4" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnRewardClick" textImage="" model="down"/>
+            <button id="5" width="73" height="74" relativeTo="RewardImg5" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnRewardClick" textImage="" model="down"/>
+
+            <!-- 首冲领取按钮 图片 -->
+            <image id="GetRewardBtn" hide="false" mode="1" width="101" height="55" src="png/ui/windows/ActivitysWindow/LevelRewards/reach_icon.png" relativeTo="TitleImg" point="right" relativePoint="right" offsetX="-3" offsetY="0" />
+            <!-- 首冲领取按钮 -->
+            <button id="TitleImgButton" width="527" height="102" relativeTo="TitleImg" point="topright" relativePoint="topright" offsetX="0" offsetY="0" onClick="OnTitleBtnClick" textImage="" model="down"/>
+        </view>
+
+        <view id="RightPart" hide="false" width="640" height="690" relativeTo="TopView" point="top" relativePoint="bottom" offsetY="-2" needClip="true">
+            <!-- vip 背景 -->
+            <image id="InfoBg" hide="false" mode="1" width="536" height="85" src="png/ui/windows/VipWindow/vip_info_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="" />
+            <!-- vip 条 背景 -->
+            <image id="StripBg" hide="false" mode="1" width="348" height="34" src="png/ui/windows/VipWindow/vip_strip_bg.png" relativeTo="InfoBg" point="top" relativePoint="top" offsetX="0" offsetY="5" />
+            <!-- vip 条 -->
+            <image id="VipStrip" hide="false" mode="1" width="338" height="24" src="png/ui/windows/VipWindow/vip_strip.png" relativeTo="StripBg" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+            <!-- vip 背景 条左 -->
+            <image id="VipFrameLeft" hide="false" mode="1" width="105" height="32" src="png/ui/frames/vip_arrow.png" relativeTo="InfoBg" point="topleft" relativePoint="topleft" offsetX="9" offsetY="7" />
+            <!-- vip 背景 条右-->
+            <image id="VipFrameRight" hide="false" mode="1" width="105" height="32" src="png/ui/frames/vip_arrow.png" relativeTo="InfoBg" point="topright" relativePoint="topright" offsetX="-9" offsetY="7" flipH="true"/>
+            <!-- vip 当前等级 -->
+            <view id="LeftVipView" hide="false" width="75" height="20" relativeTo="VipFrameLeft" point="topleft" relativePoint="topleft" offsetX="5" offsetY="6">
+                <image id="img" hide="false" mode="1" width="75" height="20" src="png/ui/words/word_vip_10.png" relativeTo="LeftView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+            </view>
+            <!-- vip 下一等级 -->
+            <view id="RightVipView" hide="false" width="75" height="20" relativeTo="VipFrameRight" point="topleft" relativePoint="topleft" offsetX="18" offsetY="6">
+                <image id="img" hide="false" mode="1" width="75" height="20" src="png/ui/words/word_vip_11.png" relativeTo="LeftView" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+            </view>
+            <!-- vip 点数 -->
+            <label id="VipPointLabel" hide="false" width="160" height="40" relativeTo="InfoBg" point="top" relativePoint="top" offsetX="0" offsetY="3" align="center" fontName="Default-20" text="2000/10000" fontSize="20"/>
+            <!-- vip 提示 -->
+            <label id="VipInfoLabel" hide="false" width="160" height="40" relativeTo="InfoBg" point="top" relativePoint="top" offsetX="0" offsetY="39" align="center" fontName="Default-20" text="您当前为VIP1, 再充值500元达到VIP2" fontSize="20"/>
+            <!-- list -->
+            <scrollview id="ListView" hide="false" width="640" height="469" relativeTo="RightPart" point="topleft" relativePoint="topleft" offsetX="0" offsetY="83" needClip="true" Horizontal="false" isDrawLine="true" >
+            </scrollview>
+
+            <view id="TWPayView" hide="false" width="640" height="200" point="center" relativePoint="center" offsetX="0" offsetY="-5">
+                <button id="PayButton" width="295" height="69" point="top" relativePoint="top" offsetX="0" offsetY="10" onClick="OnTWPayBtnClicked" backImage="png/ui/generalButtons/yellow_long_btn%s.png" model="click" fontName="Default-30" fontSize="30" text="進入儲值頁面"/>
+                <label id="PayInfoLabel" hide="false" width="640" height="40" relativeTo="PayButton" point="top" relativePoint="bottom" offsetX="0" offsetY="13" align="center" fontName="Default-24" text="每一項面額皆有一次機會獲得首儲雙倍好禮!!" fontSize="24" color="FF58f37c"/>
+                <label id="TWPayInfoHint1" hide="true" width="640" height="24" relativeTo="PayInfoLabel" point="top" relativePoint="bottom" offsetX="0" offsetY="13" align="center" fontName="Default-24" text="儲值完畢後可能會需要等待30秒至1分鐘入帳" fontSize="24" color="FFFC5F40"/>
+                <label id="TWPayInfoHint2" hide="true" width="640" height="24" relativeTo="TWPayInfoHint1" point="top" relativePoint="bottom" offsetX="0" offsetY="20" align="center" fontName="Default-24" text="首儲時若是未拿到首儲獎勵，請重新登入遊戲領取" fontSize="24" color="FFFC5F40"/>
+            </view>
+        </view>
+        
+        <!-- 底部背景 图片 -->
+        <image id="Billboard" hide="false" mode="1" width="640" height="52" src="png/ui/generalBackground/Billboard.png" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        
+        <view id="LeftPart" hide="false" width="610" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+            <button id="VipButton" width="151" height="72" point="topright" relativePoint="topright" offsetX="3" offsetY="23" onClick="OnVipInfoBtnClick" textImage="png/ui/generalButtons/vip_btn%s.png" model="down"/>
+            <button id="SwitchPayTypeButton" hide="true" width="150" height="69" point="topright" relativePoint="topleft" relativeTo="VipButton" offsetX="-15" offsetY="1" onClick="OnSwitchPayClicked" backImage="png/ui/generalButtons/yellow_small_btn%s.png" model="click" fontName="Default-24" fontSize="24" text="Eazy2Pay"/>
+            <button id="PayButton58Play" hide="true" width="150" height="69" point="topright" relativePoint="topleft" relativeTo="VipButton" offsetX="-15" offsetY="1" onClick="On58PlayClicked" backImage="png/ui/generalButtons/yellow_small_btn%s.png" model="click" fontName="Default-24" fontSize="24" text="線上儲值" textColor="0XFF0000"/>
+        </view>
+
+        <view id="RechargeTipzPannel" hide="true" width="640" height="960" relativeTo="MainWindow" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <group id="Bg" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false" />
+            <button id="CloseButton" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnCloseButtonPressed" model="down"/>
+            
+            <view id="RechargeButtonView" hide="false" width="323" height="233" relativeTo="MainWindow" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="false">
+                <image id="btnBg" hide="false" mode="1" width="323" height="233" src="png/ui/generalBackground/rule_info_bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+        </view>
+    </view>
+</ui>

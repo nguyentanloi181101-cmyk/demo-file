@@ -1,0 +1,11 @@
+// MDH_TY_VO_OFFLINE_R3: local reputation, original shop rules and recorded battle statistics.
+function arenaR3Clean(v){
+ const int=x=>Number.isSafeInteger(x)&&x>=0;
+ if(!v||!int(v.points)||!int(v.last)||!/^\d{4}-\d{2}-\d{2}$/.test(v.day)||!v.daily||!v.total||!Array.isArray(v.records)||v.records.length>30)throw Error('Dữ liệu Danh Vọng không hợp lệ.');
+ const counts=o=>{if(Array.isArray(o)||typeof o!=='object'||Object.entries(o).some(([k,n])=>!/^\d+$/.test(k)||!int(n)))throw Error('Lượt đổi không hợp lệ.');return {...o};};
+ const records=v.records.map(r=>{if(!r||!int(r.at)||!int(r.id)||!Array.isArray(r.rows)||r.rows.length>10||r.rows.some(a=>!a||![0,1].includes(a.side)||!int(a.slot)||a.slot>4||!int(a.damage)||!int(a.speed)||typeof a.name!=='string'||a.name.length>160))throw Error('Chiến tích không hợp lệ.');return {at:r.at,id:r.id,rows:r.rows.map(a=>({side:a.side,slot:a.slot,name:a.name,damage:a.damage,speed:a.speed}))};});
+ return {points:v.points,last:v.last,day:v.day,daily:counts(v.daily),total:counts(v.total),records};
+}
+function arenaR3Rate(table,rankNo){const keys=Object.keys(table||{}).map(Number).filter(n=>Number.isSafeInteger(n)&&n>0).sort((a,b)=>a-b);if(!keys.length)throw Error('Thiếu bảng arena_point gốc.');const k=keys.find(n=>rankNo<=n),p=k===undefined?1:Number(table[k]?.point);if(!Number.isSafeInteger(p)||p<0)throw Error('Điểm Danh Vọng gốc không hợp lệ.');return p;}
+function arenaR3Accrue(v,now,day,rate){const s=v?arenaR3Clean(v):{points:0,last:now,day,daily:{},total:{},records:[]};if(day>s.day){s.day=day;s.daily={};}const ticks=Math.max(0,Math.floor((now-s.last)/600000));const add=ticks*rate;if(!Number.isSafeInteger(add+s.points))throw Error('Danh Vọng vượt giới hạn.');s.points+=add;s.last+=ticks*600000;return s;}
+function arenaR3Quote(s,row,level,vip){const price=Number(row.point),daily=Number(row.dailyCountCap),total=Number(row.countCap),double=Number(row.doubleVip),lv=Number(row.requiredLv);if(![price,daily,total,double,lv].every(n=>Number.isSafeInteger(n)&&n>=0)||price<=0)throw Error('Giá đổi gốc không hợp lệ.');const left=daily?Math.max(0,daily*(double>0&&vip>=double?2:1)-(s.daily[row.id]||0)):total?Math.max(0,total-(s.total[row.id]||0)):Infinity;return {price,left,reason:level<lv?'Cần cấp '+lv:left<=0?'Hết lượt đổi':s.points<price?'Không đủ Danh Vọng':''};}

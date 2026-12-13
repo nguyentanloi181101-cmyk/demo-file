@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ShowActivityHeroWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/ShowActivityHeroWindow.lua;ui/Json.lua;ui/ActionParser.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <!-- <image id="Bg" hide="false" mode="1" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/show_activityHero_bg.png"/> -->
+        <image id="TalentBg" hide="false" mode="1" width="640" height="960" src="" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0"/>
+        <view id="ProfileBgView" width="640" height="960" relativePoint="top" point="top" offsetX="0" offsetY="0">
+            <image id="ProfileBg" hide="false" mode="1" width="640" height="960" src="" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+        </view>
+        <image id="Title" hide="false" mode="1" width="398" height="85" src="png/ui/words/new_hero_comming.png" point="top" relativePoint="top" offsetX="0" offsetY="30"/>
+        <button id="CloseButton" width="58" height="54" point="topright" relativePoint="topright" offsetX="-10" offsetY="25" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/close_btn%s.png" model="click"/>
+        
+        <image id="MaterialStage" hide="false" mode="1" width="437" height="205" point="top" relativePoint="top" offsetX="0" offsetY="646" src="png/ui/windows/UpgradeHeroWindow/material_stage.png"/>
+        <view id="UpgradeBgCloudView" hide="false" width="640" height="573" point="topleft" relativePoint="topleft" offsetX="0" offsetY="404">
+        </view>
+        <view id="HeroRoleStageView" hide="false" mode="1" width="2" height="2" point="top" relativePoint="center" relativeTo="MaterialStage" offsetX="0" offsetY="-40"/>
+        
+        <view id="HeroBaseInfoView" hide="false" width="182" height="548" point="topleft" relativePoint="topleft" offsetX="10" offsetY="150" DrawBB="false">
+            <image id="TalentTitle" hide="false" mode="1" width="70" height="33" point="topleft" relativePoint="topleft" offsetX="30" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/word_zizhi.png"/>
+            <label id="TalentValue" hide="false" width="40" height="30" point="topleft" relativePoint="topright" relativeTo="TalentTitle" offsetX="12" offsetY="2" align="left" fontSize="30" fontName="Default-30" text="" color="FFFFF43C"/>
+            <image id="HeroTypeBg" hide="false" mode="1" width="150" height="60" point="top" relativePoint="top" offsetX="0" offsetY="40" src="png/ui/windows/HeroFullInfoWindow/description_background_blue.png"/>
+            <image id="HeroTypeIcon" hide="false" mode="1" width="50" height="51" point="left" relativePoint="left" relativeTo="HeroTypeBg" offsetX="10" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/type_icon_bisha.png"/>
+            <image id="HeroTypeName" hide="false" mode="1" width="78" height="41" point="right" relativePoint="right" relativeTo="HeroTypeBg" offsetX="-10" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/type_word_bisha.png"/>
+
+            <image id="InfoBg" hide="false" mode="1" width="182" height="387" point="topleft" relativePoint="topleft" offsetX="2" offsetY="110" src="png/ui/generalBackground/hero_baseInfo_bg.png"/>
+            <label id="InitAttr" hide="false" width="80" height="20" point="topleft" relativePoint="topleft" relativeTo="InfoBg" offsetX="8" offsetY="12" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="GrowTitle" hide="false" width="60" height="20" point="topleft" relativePoint="topright" relativeTo="InitAttr" offsetX="20" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FF55C72D"/>
+            <!-- 血 -->
+            <label id="HpTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="InitAttr" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="HpValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="HpTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <label id="HpGrowValue" hide="false" width="60" height="20" point="topleft" relativePoint="topright" relativeTo="HpValue" offsetX="17" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="120" color="FF55C72D"/>
+            <!-- 攻 -->
+            <label id="AttackTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="HpTitle" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="AttackValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="AttackTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <label id="AttackGrowValue" hide="false" width="60" height="20" point="topleft" relativePoint="topright" relativeTo="AttackValue" offsetX="17" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="120" color="FF55C72D"/>
+            <!-- 防 -->
+            <label id="DefTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="AttackTitle" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="DefValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="DefTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <label id="DefGrowValue" hide="false" width="60" height="20" point="topleft" relativePoint="topright" relativeTo="DefValue" offsetX="17" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="120" color="FF55C72D"/>
+            <!-- 回 -->
+            <label id="RecTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="DefTitle" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="RecValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="RecTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <label id="RecGrowValue" hide="false" width="60" height="20" point="topleft" relativePoint="topright" relativeTo="RecValue" offsetX="17" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="120" color="FF55C72D"/>
+            <!-- 速 -->
+            <label id="SpeedTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="RecTitle" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="SpeedValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="SpeedTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <!-- 暴 -->
+            <label id="CritTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="SpeedTitle" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="CritValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="CritTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <!-- 仇 -->
+            <label id="HateTitle" hide="false" width="20" height="20" point="topleft" relativePoint="bottomleft" relativeTo="SpeedTitle" offsetX="0" offsetY="6" align="left" fontSize="20" fontName="Default-20" text="" color="FFDE6B26"/>
+            <label id="HateValue" hide="false" width="50" height="20" point="topleft" relativePoint="topright" relativeTo="HateTitle" offsetX="10" offsetY="0" align="left" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            
+            <!-- <image id="LeaderSkillBg" hide="false" mode="1" width="147" height="42" point="topleft" relativePoint="bottomleft" relativeTo="HateTitle" offsetX="-10" offsetY="10" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png"/>
+            <image id="SkillQuality" hide="false" mode="1" width="31" height="30" point="left" relativePoint="left" relativeTo="LeaderSkillBg" offsetX="10" offsetY="0" src=""/>
+            <RichText id="LeaderSkillInfo" hide="false" width="160" height="85" point="topleft" relativePoint="bottomleft" relativeTo="LeaderSkillBg" offsetX="5" offsetY="2" center="true"/> -->
+            
+            <image id="BigSkillBg" hide="false" mode="1" width="147" height="42" point="topleft" relativePoint="topleft" relativeTo="InfoBg" offsetX="3" offsetY="205" src="png/ui/windows/HeroFullInfoWindow/skill_name.png"/>
+            <label id="BigSkillName" hide="false" width="183" height="20" point="topleft" relativePoint="bottomleft" relativeTo="BigSkillBg" offsetX="-2" offsetY="2" align="center" fontSize="20" fontName="Default-20" text="" color="FFFFFFFF"/>
+            <image id="BigSkillQuality" hide="false" mode="1" width="31" height="30" point="left" relativePoint="left" relativeTo="BigSkillBg" offsetX="10" offsetY="0" src=""/>
+            <RichText id="BigSkillInfo" hide="false" width="160" height="75" point="topleft" relativePoint="bottomleft" relativeTo="BigSkillBg" offsetX="5" offsetY="25" center="true"/>
+        </view>
+        
+        <image id="HeroDesIcon" hide="false" mode="1" width="92" height="445" src="png/ui/roleInfo/wei_xiao_bao_des.png" point="topright" relativePoint="topright" offsetX="-20" offsetY="170"/>
+        <scrollview id="HeroList" width="110" height="480" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="topright" point="topright" offsetX="-10" offsetY="220">
+        </scrollview>
+        
+        <image id="QualityBg" hide="false" mode="1" width="257" height="67" point="top" relativePoint="top" offsetX="0" offsetY="730" src="png/ui/windows/HeroFullInfoWindow/description_background_orange.png"/>
+        <view id="HeroStarView" hide="false" width="257" height="35" point="top" relativePoint="top" relativeTo="QualityBg" offsetX="0" offsetY="-15">
+        </view>
+        <label id="HeroName" hide="false" width="257" height="30" point="center" relativePoint="center" relativeTo="QualityBg" offsetX="0" offsetY="7" align="center" fontSize="30" fontName="Default-30" text="1"/>
+        <image id="LevelBg" hide="false" mode="1" width="86" height="86" point="right" relativePoint="left" relativeTo="QualityBg" offsetX="20" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/level_background.png"/>
+        <label id="LevelValue" hide="false" width="30" height="30" point="center" relativePoint="center" relativeTo="LevelBg" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="1"/>
+        <image id="ElementIcon" hide="false" mode="1" width="86" height="86" point="left" relativePoint="right" relativeTo="QualityBg" offsetX="-20" offsetY="0" src="png/ui/windows/HeroFullInfoWindow/element_icon_fire.png"/>
+        
+        <label id="ActivityTime" hide="false" width="640" height="22" point="top" relativePoint="bottom" relativeTo="QualityBg" offsetX="0" offsetY="10" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+        <label id="GetHeroHint" hide="false" width="640" height="22" point="top" relativePoint="bottom" relativeTo="ActivityTime" offsetX="0" offsetY="5" align="center" fontSize="22" fontName="Default-22" color="FFF7EBD8"/>
+        
+        <button id="GetHeroButton" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-25" onClick="OnGetHero" backImage="png/ui/generalButtons/yellow_small_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+        <image id="UnTouchButtonImage" hide="false" mode="1" width="150" height="69" point="center" relativePoint="center" relativeTo="GetHeroButton" offsetX="0" offsetY="0" src="png/ui/generalButtons/yellow_small_btn_on.png"/>
+        <label id="GetHeroButtonText" hide="false" width="150" height="69" point="center" relativePoint="center" relativeTo="GetHeroButton" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" color="FFF7EBD8" touch="false"/>
+
+        <view id="ShowPrizeView" hide="false" width="120" height="70" point="bottom" relativePoint="bottom" relativeTo="MainWindow" offsetX="-150" offsetY="-15">
+            <label id="Pricelabel" hide="false" width="85" height="35" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="right" fontSize="22" fontName="Default-22" color="FFF7EBD8" text="20000"/>
+            <image id="ElementIcon" hide="false" mode="1" width="31" height="24" point="right" relativePoint="right" relativeTo="Pricelabel" offsetX="35" offsetY="0" src="png/ui/windows/ChatingSystem/YuanBao.png"/>
+            <image id="ElementIcon" hide="false" mode="1" width="125" height="2" point="left" relativePoint="left" relativeTo="Pricelabel" offsetX="0" offsetY="0" src="png/ui/windows/ShopWindow/red_line.png"/>
+
+
+            <label id="ShowPricelabel" hide="false" width="85" height="35" point="topleft" relativePoint="topleft" offsetX="0" offsetY="35" align="right" fontSize="22" fontName="Default-22" color="FFF7EBD8" text="1000"/>
+            <image id="ElementIcon" hide="false" mode="1" width="31" height="24" point="right" relativePoint="right" relativeTo="ShowPricelabel" offsetX="35" offsetY="0" src="png/ui/windows/ChatingSystem/YuanBao.png"/>
+        </view>
+    </view>
+</ui>

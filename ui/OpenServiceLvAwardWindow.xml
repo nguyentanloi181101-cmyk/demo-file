@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="OpenServiceLvAwardWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/OpenServiceLvAwardWindow.lua;ui/Json.lua;ui/OpenServiceActivitysSetting.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="467" height="614" point="center" relativePoint="center" offsetX="65" offsetY="5" onUpdate="TimerUpdate" needClip="true">
+        <image id="Bg" hide="false" mode="1" width="467" height="614" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/OpenServiceActivitysWindow/LevelAward/LvAward_bg.png"/>
+
+        <RichText id="AvtivityTimeLabel" hide="false" width="430" height="90" point="top" relativePoint="top" offsetX="0" offsetY="100" center="true"/>
+
+        <label id="TargetLabel" hide="false" width="60" height="56" point="top" relativePoint="top" offsetX="0" offsetY="235" align="center" fontName="Default-30" text="12" fontSize="30" color="FFF7EBD8"/>
+
+        <label id="LevelLabel" hide="false" width="60" height="56" point="top" relativePoint="top" offsetX="-15" offsetY="300" align="center" fontName="Default-24" text="当前等级：XX级" fontSize="24" color="FFF7EBD8"/>
+
+        <view id="AwardView" hide="false" width="467" height="82" point="bottom" relativePoint="bottom" offsetY="-100" DrawBB="false">
+        	<image id="AwardBg1" hide="false" mode="1" width="81" height="82" point="left" relativePoint="left" offsetX="30" offsetY="0" src="png/ui/frames/item_bg.png"/>
+        	<image id="AwardItem1" hide="false" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="AwardBg1" offsetX="0" offsetY="0" src="png/item/equip2/Dagougun_01.png"/>
+        	<label id="count1" hide="false" width="60" height="30" point="topright" relativePoint="topright" relativeTo="AwardBg1" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="X100" fontSize="20" color="FFF7EBD8"/>
+        	<button id="MessageTipButton1" hide="false" mode="1" width="81" height="82" point="left" relativePoint="left" offsetX="30" offsetY="0" onClick="OnGetAwardMessageButtonPressed" textImage="" model="down"/>
+
+        	<image id="AwardBg2" hide="false" mode="1" width="81" height="82" point="left" relativePoint="left" offsetX="140" offsetY="0" src="png/ui/frames/item_bg.png"/>
+        	<image id="AwardItem2" hide="false" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="AwardBg2" offsetX="0" offsetY="0" src="png/item/equip2/Dagougun_01.png"/>
+        	<label id="count2" hide="false" width="60" height="30" point="topright" relativePoint="topright" relativeTo="AwardBg2" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="X100" fontSize="20" color="FFF7EBD8"/>
+        	<button id="MessageTipButton2" hide="false" mode="1" width="81" height="82" point="left" relativePoint="left" offsetX="140" offsetY="0" onClick="OnGetAwardMessageButtonPressed" textImage="" model="down"/>
+
+        	<image id="AwardBg3" hide="true" mode="1" width="81" height="82" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/frames/item_bg.png"/>
+        	<image id="AwardItem3" hide="true" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="AwardBg3" offsetX="0" offsetY="0" src="png/item/equip2/Dagougun_01.png"/>
+        	<label id="count3" hide="false" width="60" height="30" point="topright" relativePoint="topright" relativeTo="AwardBg3" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="X100" fontSize="20" color="FFF7EBD8"/>
+        	<button id="MessageTipButton3" hide="true" mode="1" width="81" height="82" point="center" relativePoint="center" offsetX="20" offsetY="0" onClick="OnGetAwardMessageButtonPressed" textImage="" model="down"/>
+
+        	<image id="AwardBg4" hide="false" mode="1" width="81" height="82" point="right" relativePoint="right" offsetX="-140" offsetY="0" src="png/ui/frames/item_bg.png"/>
+        	<image id="AwardItem4" hide="false" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="AwardBg4" offsetX="0" offsetY="0" src="png/item/equip2/Dagougun_01.png"/>
+        	<label id="count4" hide="false" width="60" height="30" point="topright" relativePoint="topright" relativeTo="AwardBg4" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="X100" fontSize="20" color="FFF7EBD8"/>
+        	<button id="MessageTipButton4" hide="false" mode="1" width="81" height="82" point="right" relativePoint="right" offsetX="-140" offsetY="0" onClick="OnGetAwardMessageButtonPressed" textImage="" model="down"/>
+
+        	<image id="AwardBg5" hide="false" mode="1" width="81" height="82" point="right" relativePoint="right" offsetX="-30" offsetY="0" src="png/ui/frames/item_bg.png"/>
+        	<image id="AwardItem5" hide="false" mode="1" width="72" height="72" point="center" relativePoint="center" relativeTo="AwardBg5" offsetX="0" offsetY="0" src="png/item/equip2/Dagougun_01.png"/>
+        	<label id="count5" hide="false" width="60" height="30" point="topright" relativePoint="topright" relativeTo="AwardBg5" offsetX="0" offsetY="0" align="right" fontName="Default-20" text="X100" fontSize="20" color="FFF7EBD8"/>
+        	<button id="MessageTipButton5" hide="false" mode="1" width="81" height="82" point="right" relativePoint="right" offsetX="-30" offsetY="0" onClick="OnGetAwardMessageButtonPressed" textImage="" model="down"/>
+
+   		</view>
+
+   		<image id="imag1" hide="false" mode="1" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" src="png/ui/generalButtons/green_empty_btn.png"/>
+   		<image id="imag2" hide="false" mode="1" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" src="png/ui/generalButtons/green_empty_btn_on.png"/>
+   		<button id="Button" hide="false" mode="1" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" onClick="OnGetAwardButtonPressed" textImage="" model="click"/>
+   		<label id="ButtonLabel" hide="false" width="170" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" align="center" fontName="Default-30" text="领  取" fontSize="30" color="FFF7EBD8" touch="false"/>
+
+    </view>
+</ui>

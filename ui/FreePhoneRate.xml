@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="FreePhoneRate" hideRelease="true" z="900">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/FreePhoneRate.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="795" point="center" relativePoint="center" offsetY="80" needClip="true" DrawBB="false">
+    	<image id="DecorateLeft" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-17" flipV="true"/>
+    	<image id="DecorateRight" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topright" relativePoint="topright" offsetX="0" offsetY="-17" flipV="true" flipH="true"/>
+
+    	<view id="LeftPart" hide="false" white="640" height="70" point="top" relativePoint="top" offsetY="0" needClip="false" DrawBB="false">
+    		<button id="backButton" width="94" height="72" point="left" relativePoint="left" offsetX="15" offsetY="8" onClick="onGoBackBtnPress" textImage="png/ui/generalButtons/back_btn%s.png" model="click"/>
+    	</view>
+
+    	<view id="RightPart" hide="false" width="569" height="710" relativeTo="MainWindow" point="bottom" relativePoint="bottom" offsetY="0" needClip="false" DrawBB="false">
+    		<image id="FrameRight" hide="false" mode="1" width="569" height="710" src="png/ui/windows/FreePhoneRate/Frame.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+    		<image id="TopBg" hide="false" mode="1" width="545" height="89" src="png/ui/windows/FreePhoneRate/Title.png" point="top" relativePoint="top" offsetX="0" offsetY="13"/>
+
+    		<view id="MainShowView" hide="false" width="531" height="561" relativeTo="RightPart" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" DrawBB="false">
+    			<image id="Bg" hide="false" mode="1" width="531" height="561" src="png/ui/windows/FreePhoneRate/Bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+    			<view id="LabelView" hide="false" width="531" height="70" relativeTo="Bg" point="top" relativePoint="top" offsetX="0" offsetY="10" DrawBB="false">
+    				<label id="DeadLineTime" hide="false" width="531" height="30" relativeTo="LabelView" point="top" relativePoint="top" offsetX="0" offsetY="0" align="center" fontName="Default-20" fontSize="20" text="XXXX年XX月XX日-XXXX年XX月XX日"/>
+                    <label id="SiChuanPlayerGotYuanBao" hide="false" width="531" height="40" relativeTo="LabelView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" align="center" fontName="Default-20" fontSize="20" color="fffd7d4a" text="(四川地区不支持返话费的用户将获得相同等值的游戏元宝)"/>
+    			</view>
+
+                <view id="CompleteMessageView" hide="false" width="531" height="110" relativeTo="LabelView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="120" DrawBB="false">
+                    <image id="AchieveImage" hide="false" mode="1" width="80" height="76" src="png/ui/windows/FreePhoneRate/Achieve.png" point="left" relativePoint="left" offsetX="10" offsetY="0"/>
+                    <image id="MoJiBg" hide="false" mode="1" width="407" height="75" src="png/ui/windows/FreePhoneRate/Moji.png" point="left" relativePoint="left" offsetX="65" offsetY="-10"/>
+                    <image id="IndexNumImg" hide="false" mode="1" width="28" height="55" src="png/ui/windows/FreePhoneRate/1.png" point="left" relativePoint="left" offsetX="110" offsetY="-10"/>
+
+                    <label id="CompleteMsgLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="bottom" relativePoint="bottom" offsetX="-50" offsetY="5" align="left" color="ff7dd3fb" fontName="Default-30" fontSize="30" text="完善信息资料"/>
+                    <label id="BindinPhone" hide="false" width="138" height="56" relativeTo="MoJiBg" point="top" relativePoint="top" offsetX="-5" offsetY="-10" align="center" fontName="Default-22" fontSize="22" color="ffffffff" text="与账号完成手机绑定"/>
+                    <label id="AwardLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="bottom" relativePoint="bottom" offsetX="-20" offsetY="38" align="center" fontName="Default-24" fontSize="24" color="ff7dd3fb " text="获得250元宝"/>
+
+                    <!--png/ui/windows/FreePhoneRate/ComMsg.png-->
+                    <button id="CompleteMessageBtn" width="138" height="56" point="right" relativePoint="right" offsetX="-10" offsetY="0" onClick="CompleteMessageBtnPress" textImage="" model="click"/>
+                    <label id="btnLab" hide="false" width="138" height="56" relativeTo="CompleteMessageBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" color="ffffffff" text="点击完善" touch="false"/>
+                </view>
+
+                <view id="ReturnPhoneExpenseView" hide="false" width="531" height="110" relativeTo="CompleteMessageView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="120" DrawBB="false">
+                    <image id="AchieveImage" hide="false" mode="1" width="80" height="76" src="png/ui/windows/FreePhoneRate/Achieve.png" point="left" relativePoint="left" offsetX="10" offsetY="0"/>
+                    <image id="MoJiBg" hide="false" mode="1" width="407" height="75" src="png/ui/windows/FreePhoneRate/Moji.png" point="left" relativePoint="left" offsetX="65" offsetY="-10"/>
+                    <image id="IndexNumImg" hide="false" mode="1" width="28" height="55" src="png/ui/windows/FreePhoneRate/2.png" point="left" relativePoint="left" offsetX="110" offsetY="-10"/>
+
+                    <label id="SupplementLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="bottom" relativePoint="bottom" offsetX="-50" offsetY="5" align="left" color="fffdfa50" fontName="Default-30" fontSize="30" text="累计充值100元"/>
+                    <label id="ReturnPhoneExpenseLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="top" relativePoint="top" offsetX="-5" offsetY="-10" align="center" fontName="Default-22" fontSize="22" color="ffffffff" text="即可参与话费返还"/>
+                    <label id="CurrentSuplementLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="bottom" relativePoint="bottom" offsetX="-40" offsetY="38" align="left" fontName="Default-24" fontSize="24" color="fffdfa50" text="目前已充值100元"/>
+                </view>
+
+                <view id="ReturnPhoneExpense" hide="false" width="531" height="240" relativeTo="ReturnPhoneExpenseView" point="bottom" relativePoint="bottom" offsetX="0" offsetY="185" DrawBB="false">
+                    <image id="AchieveImage" hide="true" mode="1" width="80" height="76" src="png/ui/windows/FreePhoneRate/Achieve.png" point="left" relativePoint="left" offsetX="10" offsetY="0"/>
+                    <image id="MoJiBg" hide="false" mode="1" width="407" height="75" src="png/ui/windows/FreePhoneRate/Moji.png" point="left" relativePoint="left" offsetX="65" offsetY="-10"/>
+                    <image id="IndexNumImg" hide="false" mode="1" width="28" height="55" src="png/ui/windows/FreePhoneRate/3.png" point="left" relativePoint="left" offsetX="110" offsetY="-10"/>
+
+                    <label id="Return5YuanPhoneExpense" hide="false" width="138" height="56" relativeTo="MoJiBg" point="bottom" relativePoint="bottom" offsetX="-50" offsetY="5" align="left" color="ff6ae673" fontName="Default-30" fontSize="30" text="每5级返还5元话费"/>
+                    <label id="DeadLevelLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="top" relativePoint="top" offsetX="-5" offsetY="-10" align="center" fontName="Default-22" fontSize="22" color="ffffffff" text="30级开始，50级封顶"/>
+                    <label id="CurrentLevelAndReturnCoinLab" hide="false" width="138" height="56" relativeTo="MoJiBg" point="bottom" relativePoint="bottom" offsetX="0" offsetY="45" align="center" fontName="Default-24" fontSize="24" color="ff6ae673" text="目前等级XX,已返还XX元.剩余下月返还"/>
+
+
+                    <button id="gotAwardBtn" width="138" height="56" point="right" relativePoint="right" offsetX="-10" offsetY="90" onClick="gotAwardBtnPress" textImage="" model="click"/>
+                    <label id="btnGotLab" hide="false" width="138" height="56" relativeTo="gotAwardBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" fontSize="24" color="ffffffff" text="获    取" touch="false"/>
+                </view>
+
+                <view id="ReturnPhoneExpenseView" hide="false" width="531" height="50" relativeTo="Bg" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-5" DrawBB="false">
+                    <label id="NoticingLab" hide="false" width="531" height="40" relativeTo="ReturnPhoneExpenseView" point="left" relativePoint="left" offsetX="5" offsetY="0" align="left" fontName="Default-20" fontSize="20" color="fffd7d4a" text="注意:"/>
+                    <label id="Msglab" hide="false" width="531" height="40" relativeTo="ReturnPhoneExpenseView" point="right" relativePoint="right" offsetX="0" offsetY="0" align="right" fontName="Default-18" fontSize="18" color="ffffffff" text="以上符合条件的用户将在达成条件后24小时后审核并发奖。"/>
+                </view>
+    		</view>
+    	</view>
+    </view>
+</ui>

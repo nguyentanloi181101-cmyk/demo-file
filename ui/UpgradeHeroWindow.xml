@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="UpgradeHeroWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Json.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/ActionParser.lua;ui/UpgradeHeroWindow.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate" needClip="true">
+        <image id="QualityBg" hide="false" mode="1" width="640" height="960" src="" point="CENTER" relativePoint="CENTER" offsetX="0" offsetY="0"/>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="UpgradeBgFazhenBig" hide="false" mode="1" width="545" height="496" point="center" relativePoint="center" offsetX="0" offsetY="-130" src="png/ui/windows/UpgradeHeroWindow/upgrade_bg_fazhen_big.png"/>
+            <image id="UpgradeBgFazhenSmall" hide="false" mode="1" width="314" height="343" relativeTo="UpgradeBgFazhenBig" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/UpgradeHeroWindow/upgrade_bg_fazhen_small.png"/>
+            <image id="MaterialStage" hide="false" mode="1" width="437" height="205" point="topleft" relativePoint="topleft" offsetX="101" offsetY="486" src="png/ui/windows/UpgradeHeroWindow/material_stage.png"/>
+            <view id="UpgradeBgCloudView" hide="false" width="640" height="573" point="topleft" relativePoint="topleft" offsetX="0" offsetY="244">
+            </view>
+            <image id="DockRectBg" hide="false" mode="1" width="640" height="128" point="topleft" relativePoint="topleft" offsetX="0" offsetY="605" src="png/ui/generalBackground/dock_rect_bg.png"/>
+            <image id="UpgradeBgCover" hide="false" mode="1" width="640" height="369" point="topleft" relativePoint="topleft" offsetX="0" offsetY="94" src="png/ui/windows/UpgradeHeroWindow/upgrade_bg_cover.png"/>
+            
+            <view id="LeftHeroStage" hide="false" width="191" height="90" point="topleft" relativePoint="topleft" offsetX="17" offsetY="305">
+                <image id="Stage" hide="false" mode="1" width="191" height="90" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/commonStage.png"/>
+            </view>
+            <view id="RightHeroStage" hide="false" width="191" height="90" point="topleft" relativePoint="topleft" offsetX="432" offsetY="305">
+                <image id="Stage" hide="false" mode="1" width="191" height="90" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EditTeamWindow/commonStage.png"/>
+            </view>
+            
+            <view id="LeftMaterial" hide="false" width="90" height="111" point="topleft" relativePoint="topleft" offsetX="144" offsetY="427">
+                <image id="Stage" hide="false" mode="1" width="89" height="31" point="topleft" relativePoint="topleft" offsetX="0" offsetY="69" src="png/ui/windows/UpgradeHeroWindow/material_stage_small.png"/>
+            </view>
+            <view id="CenterMaterial" hide="false" width="90" height="111" point="topleft" relativePoint="topleft" offsetX="275" offsetY="427">
+                <image id="Stage" hide="false" mode="1" width="89" height="31" point="topleft" relativePoint="topleft" offsetX="0" offsetY="69" src="png/ui/windows/UpgradeHeroWindow/material_stage_small.png"/>
+            </view>
+            <view id="RightMaterial" hide="false" width="90" height="111" point="topleft" relativePoint="topleft" offsetX="404" offsetY="427">
+                <image id="Stage" hide="false" mode="1" width="89" height="31" point="topleft" relativePoint="topleft" offsetX="0" offsetY="69" src="png/ui/windows/UpgradeHeroWindow/material_stage_small.png"/>
+            </view>
+            
+            <view id="HeroInfo" hide="false" width="200" height="262" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="219" offsetY="151">
+                <label id="LevelTitle" hide="false" width="40" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentLevel" hide="false" width="30" height="22" point="topleft" relativePoint="topleft" offsetX="45" offsetY="-1" align="left" fontName="Default-22" text="" fontSize="22" color="FFFFFFFF"/>
+                <label id="NextLevel" hide="true" width="30" height="22" point="topleft" relativePoint="topleft" offsetX="143" offsetY="-3" align="left" fontName="Default-22" text="" fontSize="22"/>
+                
+                <label id="HpTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="30" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentHp" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="30" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextHp" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="30" align="left" fontName="Default-20" text="" fontSize="20"/>
+                
+                <label id="DamageTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="60" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentDamage" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="60" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextDamage" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="60" align="left" fontName="Default-20" text="" fontSize="20"/>
+                
+                <label id="DefenseTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="90" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentDefense" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="90" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextDefense" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="90" align="left" fontName="Default-20" text="" fontSize="20"/>
+                
+                <label id="RecoverTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="120" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentRecover" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="120" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextRecover" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="120" align="left" fontName="Default-20" text="" fontSize="20"/>
+                
+                <label id="SpeedTitle" hide="true" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentSpeed" hide="true" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="150" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextSpeed" hide="true" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="150" align="left" fontName="Default-20" text="" fontSize="20"/>
+                
+                <label id="CriticalTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentCritical" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="150" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextCritical" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="150" align="left" fontName="Default-20" text="" fontSize="20"/>
+
+                <label id="AgainstTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="180" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentAgainst" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="180" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextAgainst" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="180" align="left" fontName="Default-20" text="" fontSize="20"/>
+
+                <label id="HitPointTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="210" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentHitPoint" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="210" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextHitPoint" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="210" align="left" fontName="Default-20" text="" fontSize="20"/>
+
+                <label id="SideStepTitle" hide="false" width="30" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="240" align="left" fontName="Default-20" text="" fontSize="20" color="FFDE6B26"/>
+                <label id="CurrentSideStep" hide="false" width="50" height="20" point="topleft" relativePoint="topleft" offsetX="30" offsetY="240" align="left" fontName="Default-20" text="" fontSize="20"/>
+                <label id="NextSideStep" hide="false" width="54" height="20" point="topleft" relativePoint="topleft" offsetX="143" offsetY="240" align="left" fontName="Default-20" text="" fontSize="20"/>
+                
+                <image id="ScrollBtn3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="90" offsetY="123" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                <image id="ScrollBtn2" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="90" offsetY="123" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                <image id="ScrollBtn1" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="90" offsetY="123" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+                
+                <RichText id="UpgradeInfo" hide="true" width="250" height="35" point="topleft" relativePoint="topleft" offsetX="-30" offsetY="200" center="true"/>
+                <RichText id="UpgradeInfo2" hide="true" width="250" height="35" point="topleft" relativePoint="topleft" offsetX="-30" offsetY="230" center="true"/>
+            </view>
+            <view id="SixStarFeisheng" hide="false" width="270" height="36.3" point="top" relativePoint="top" offsetX="0" offsetY="96">
+                <image id="FeiSheng" hide="false" width="270" height="36.3" point="top" relativePoint="top" offsetX="0" offsetY="0" src="png/arena/StageTitle/titlebg.png" flipH="true"/>
+                <label id="FeiShengLabel" hide="false" width="270" height="36.3" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" color="FFe4cd6a" />
+            </view>
+            <view id="FeiShengSkill" hide="false" width="640" height="40" point="top" relativePoint="top" offsetX="0" offsetY="386" needClip="false">
+                <image id="FeiShengSkillBegan" hide="false" width="130" height="36" point="left" relativePoint="left" offsetX="52" offsetY="0" src="png/ui/frames/vip_arrow.png" />
+                <label id="FeiShengSkillBeganLabel" hide="false" width="125" height="36" point="left" relativePoint="left" offsetX="50" offsetY="-2" align="center" fontName="Default-20" text="真技能名称" fontSize="20" />
+                <button id="FeiShengSkillBeganButton" hide="false" width="130" height="36" point="left" relativePoint="left" offsetX="52" offsetY="0" onHold="ShowItemInfo" onTouchEnd="OnHideSkillTip"/>
+
+                <!-- <RichText id="RuleRichText" hide="false" width="200" height="200" point="center" relativePoint="center" offsetX="0" offsetY="0" center="true"/>
+                <label id="FeiShengSkillEndLabel" hide="false" width="200" height="36" point="center" relativePoint="center" offsetX="-54" offsetY="-2" align="center" fontName="Default-20" text="真技能名称" fontSize="20"  /> -->
+
+                <image id="FeiShengSkillEnd" hide="false" width="130" height="36" point="right" relativePoint="right" offsetX="-48" offsetY="0" src="png/ui/frames/vip_arrow.png" />
+                <label id="FeiShengSkillEndLabel" hide="false" width="125" height="36" point="right" relativePoint="right" offsetX="-54" offsetY="-2" align="center" fontName="Default-20" text="真技能名称" fontSize="20"  />
+                <button id="FeiShengSkillEndButton" hide="false" width="130" height="36" point="right" relativePoint="right" offsetX="-48" offsetY="0" onHold="ShowItemInfo" onTouchEnd="OnHideSkillTip"/>
+            </view>
+
+            
+            <image id="CoinIcon" hide="false" mode="1" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="235" offsetY="544" src="png/item/resource/Liang_shi_01_small.png"/>
+            <label id="CoinLabel" hide="false" width="104" height="26" point="topleft" relativePoint="topleft" offsetX="282" offsetY="550" align="left" fontName="Default-24" text="" fontSize="24"/>
+            <label id="LevelHintLabel" hide="false" width="300" height="22" point="top" relativePoint="top" offsetX="0" offsetY="555" align="center" fontName="Default-22" text="" fontSize="22" color="FFC72D2D"/>
+            <button id="UpgradeButton" width="170" height="69" point="topleft" relativePoint="topleft" offsetX="230" offsetY="588" onClick="OnUpgradeButtonPressed" backImage="png/ui/generalButtons/green_empty_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+            <view id="ParticleFX" hide="false" width="10" height="10" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            </view>
+            <button id="CheckMaxLevelButton" hide="true" width="150" height="69 " point="topleft" relativePoint="topleft" offsetX="476" offsetY="23" onClick="OnCheckButtonPressed" textImage="png/ui/generalButtons/check_max_btn%s.png" model="down"/>
+
+        </view>
+       
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="160" height="40" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" align="left" fontName="Default-30" text="" fontSize="30"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+        
+        <image id="BottomLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="694"/>
+        <image id="BottomRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="694" flipH="true"/>
+        <view id="FXVIEWLEFT" hide="false" width="100" height="100" point="left" relativePoint="left" offsetX="60" offsetY="-70">
+            <ParticleView id="FX" hide="false" action="qipaoYX" width="100" height="100" point="left" relativePoint="left"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+        </view>
+        <view id="FXVIEWRIGHT" hide="false" width="100" height="100" point="right" relativePoint="right" offsetX="-60" offsetY="-70">
+            <ParticleView id="FXright" hide="false" action="qipaoYX" width="100" height="100" point="right" relativePoint="right"  motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+        </view>
+        <view id="SiillTip" hide="false" width="210" height="120" point="top" relativePoint="top" offsetX="0" offsetY="393" needClip="true" >
+            <image id="BG" hide="false" width="210" height="120" point="top" relativePoint="top" offsetX="0"  offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+            <RichText id="SiillInfo" hide="false" width="180" height="100" point="top" relativePoint="top" offsetX="2" offsetY="10" center="true"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="RookieGuideMask" z="990" >
+    <script include="ui/Json.lua;ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/RookieGuideMask.lua">
+    </script>
+    
+    <group id="BgL" width="0" height="0" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false">
+        <button id="b" width="0" height="0" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressRookieGuideMask" model="down"/>
+    </group>
+    <group id="BgR" width="0" height="0" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false">
+        <button id="b" width="0" height="0" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressRookieGuideMask" model="down"/>
+    </group>
+    <group id="BgT" width="0" height="0" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false">
+        <button id="b" width="0" height="0" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressRookieGuideMask" model="down"/>
+    </group>
+    <group id="BgB" width="0" height="0" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false">
+        <button id="b" width="0" height="0" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressRookieGuideMask" model="down"/>
+    </group>
+    
+    <group id="TBg" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="00000000" roundRect="false" />
+    
+    <button id="click" hide="true"  width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressClickLayer" model="down"/>
+    <view id="TopPanel" needClip="false" hide="true" width="471" height="115" point="top" relativePoint="top" offsetX="50" offsetY="40" >
+        <image id="Img" hide="false" width="471" height="115" src="png/ui/frames/rookie_guide.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+        <RichText id="Desc" width="380" height="80"  point="right" relativePoint="right" offsetX="-20" offsetY="0" fontName="Default-24" fontSize="24"  align="center" color="FFFFFFFF" ></RichText>
+        <image id="GuideImg" hide="true" width="212" height="199" src="png/ui/tutorial/TutorialGuide.png" point="left" relativePoint="left" offsetX="-130" offsetY="-20" flipH="true" />
+        <image id="DevilImg" hide="true" width="221" height="275" src="png/ui/tutorial/devil.png" point="left" relativePoint="left" offsetX="-120" offsetY="-40" flipH="false" />
+        <image id="GuoxiangImg" hide="true" width="175" height="179" src="png/ui/tutorial/guoxiang.png" point="left" relativePoint="left" offsetX="-110" offsetY="-20" flipH="true" />
+        <image id="XiaobaoImg" hide="true" width="212" height="199" src="png/ui/tutorial/TutorialGuideXiaoBao.png" point="left" relativePoint="left" offsetX="-130" offsetY="-20" flipH="true" />
+        <image id="YuanchengzhiImg" hide="true" width="196" height="170" src="png/ui/tutorial/yuanchengzhi.png" point="left" relativePoint="left" offsetX="-130" offsetY="-20" flipH="true" />
+    </view>
+    
+    
+    <view id="DescMark1" needClip="false" hide="true" width="170" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="170" height="45" src="png/ui/generalButtons/rookie_guide_1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+        <image id="A" hide="false" width="49" height="42" src="png/ui/generalButtons/rookie_guide_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="1" />
+        <label id="Text" align="center" fontName="attrName-Bold" fontSize="20" text="无敌销魂散" width="150" height="45" point="center" relativeTo="C" relativePoint="center" offsetX="0" offsetY="0"/>
+    </view>
+    
+    <view id="DescMark2" needClip="false" hide="true" width="170" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="170" height="45" src="png/ui/generalButtons/rookie_guide_1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+        <image id="A" hide="false" width="49" height="42" src="png/ui/generalButtons/rookie_guide_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="1" />
+        <label id="Text" align="center" fontName="attrName-Bold" fontSize="20" text="无敌销魂散" width="150" height="45" point="center" relativeTo="C" relativePoint="center" offsetX="0" offsetY="0"/>
+    </view>
+    
+    <view id="DescMark3" needClip="false" hide="true" width="170" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="170" height="45" src="png/ui/generalButtons/rookie_guide_1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+        <image id="A" hide="false" width="49" height="42" src="png/ui/generalButtons/rookie_guide_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="1" />
+        <label id="Text" align="center" fontName="attrName-Bold" fontSize="20" text="无敌销魂散" width="150" height="45" point="center" relativeTo="C" relativePoint="center" offsetX="0" offsetY="0"/>
+    </view>
+    
+    <view id="DescMark4" needClip="false" hide="true" width="170" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="170" height="45" src="png/ui/generalButtons/rookie_guide_1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+        <image id="A" hide="false" width="49" height="42" src="png/ui/generalButtons/rookie_guide_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="1" />
+        <label id="Text" align="center" fontName="attrName-Bold" fontSize="20" text="无敌销魂散" width="150" height="45" point="center" relativeTo="C" relativePoint="center" offsetX="0" offsetY="0"/>
+    </view>
+    
+    <view id="DescMark5" needClip="false" hide="true" width="170" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="170" height="45" src="png/ui/generalButtons/rookie_guide_1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+        <image id="A" hide="false" width="49" height="42" src="png/ui/generalButtons/rookie_guide_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="1" />
+        <label id="Text" align="center" fontName="attrName-Bold" fontSize="20" text="无敌销魂散" width="150" height="45" point="center" relativeTo="C" relativePoint="center" offsetX="0" offsetY="0"/>
+    </view>
+    
+    <view id="DescMark6" needClip="false" hide="true" width="170" height="80" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="170" height="45" src="png/ui/generalButtons/rookie_guide_1.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" flipV="true" />
+        <image id="A" hide="false" width="49" height="42" src="png/ui/generalButtons/rookie_guide_2.png" point="top" relativePoint="top" offsetX="0" offsetY="-1" flipV="true" />
+        <label id="Text" align="center" fontName="attrName-Bold" fontSize="20" text="无敌销魂散" width="150" height="45" point="center" relativeTo="C" relativePoint="center" offsetX="0" offsetY="1"/>
+    </view>
+    
+    <view id="FingerTip" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+    
+    <view id="BurstAttackTip" needClip="false" hide="true" width="250" height="426" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="Bg" hide="false" width="250" height="426" src="png/ui/tutorial/bishaji.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+        <image id="F" hide="false" width="94" height="92" src="png/ui/tutorial/finger1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    </view>
+    
+    <view id="FingerTip1" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+    <view id="FingerTip2" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+    <view id="FingerTip3" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+    <view id="FingerTip4" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+    <view id="FingerTip5" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+    <view id="FingerTip6" needClip="false" hide="true" width="121" height="162" point="center" relativePoint="center" offsetX="0" offsetY="0" touch="false">
+        <image id="C" hide="false" width="73" height="100" src="png/ui/tutorial/finger.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+    </view>
+</ui>
+
+
+
+
+
+
+
+
+
+
+
+              

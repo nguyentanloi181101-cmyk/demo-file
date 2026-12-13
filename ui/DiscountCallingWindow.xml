@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="DiscountCallingWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/DiscountCallingWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="Bg" hide="false" mode="1" width="640" height="693" src="png/ui/windows/DiscountCallingWindow/discount_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150"/>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <image id="Title" hide="false" mode="1" width="472" height="48" src="png/ui/windows/DiscountCallingWindow/discount_title.png" point="top" relativePoint="top" offsetX="0" offsetY="41"/>
+            <label id="PayValue" width="50" height="30" relativeTo="Title" point="topleft" relativePoint="topleft" offsetX="92" offsetY="10" align="center" fontName="Default-30" text="" fontSize="30" color="FFFFF43C"/>
+            <RichText id="ActiityDes" hide="false" width="360" height="65" point="topleft" relativePoint="topleft" offsetX="55" offsetY="105" center="true"/>
+            <image id="RuleIcon" hide="false" mode="1" width="107" height="29" src="png/ui/words/activity_rule.png" point="topleft" relativePoint="topleft" offsetX="25" offsetY="200"/>
+            <RichText id="RuleInfo" hide="false" width="375" height="180" point="topleft" relativePoint="topleft" offsetX="25" offsetY="240" center="true"/>
+             <label id="PayHint" width="375" height="24" point="topleft" relativePoint="topleft" offsetX="27" offsetY="450" align="center" fontName="Default-24" text="" fontSize="24" color="FFFFF43C"/>
+             <label id="CallCountHint" width="170" height="24" point="topleft" relativePoint="topleft" offsetX="105" offsetY="490" align="right" fontName="Default-24" text="" fontSize="24" color="FFFFF43C"/>
+             <label id="CallCountLabel" width="20" height="30" point="topleft" relativePoint="topright" relativeTo="CallCountHint" offsetX="5" offsetY="-3" align="center" fontName="Default-30" text="" fontSize="30" color="FFFFFFFF"/>
+            <button id="PayButton" width="172" height="72 " point="topleft" relativePoint="topleft" offsetX="134" offsetY="551" onClick="onPayBtnClicked" textImage="png/ui/windows/ActivitysWindow/FirstPay/pay_btn%s.png" model="down"/>
+            
+            <view id="HighCallView" hide="false" width="183" height="517" relativePoint="topright" point="topright" offsetX="-20" offsetY="100">
+                <image id="CallBg" mode="1" width="196" height="529" point="topleft" relativePoint="topleft" offsetX="-6" offsetY="-6" src="png/ui/windows/DiscountCallingWindow/call_bg.png"/>
+                <view id="ProfileView" hide="false" width="179" height="463" relativePoint="topleft" point="topleft" offsetX="2" offsetY="50" needClip="true">
+                    <image id="HighProfileIcon" hide="false" mode="1" width="574" height="47" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src=""/>
+                </view>
+                <image id="HighCover" mode="1" width="183" height="517" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/CallHeroWindow/high_cover.png"/>
+                <label id="FreeTime" hide="false" width="183" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="310" align="center" fontSize="20" fontName="Default-20" text="免费召唤1次" color="FF55C72D"/>
+                <label id="GoldenFree" hide="false" width="183" height="20" point="topleft" relativePoint="topleft" offsetX="0" offsetY="310" align="center" fontSize="20" fontName="Default-20" text="" color="FF55C72D"/>
+                <image id="Quality1" mode="1" width="70" height="50" point="top" relativePoint="top" offsetX="-32" offsetY="330" src="png/ui/windows/CallHeroWindow/quality_mid_icon.png"/>
+                <image id="Quality2" mode="1" width="70" height="50" point="top" relativePoint="top" offsetX="32" offsetY="330" src="png/ui/windows/CallHeroWindow/quality_high_icon.png"/>
+                <view id="PriceView" hide="false" width="183" height="60" relativePoint="topleft" point="topleft" offsetX="0" offsetY="375" needClip="true">
+                    <image id="PriceIcon" hide="false" mode="1" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="38" offsetY="12" src="png/item/resource/Yuan_bao_01_small.png"/>
+                    <label id="PrePrice" hide="false" width="49" height="27" relativeTo="PriceIcon" point="topleft" relativePoint="topright" offsetX="20" offsetY="-10" align="left" fontSize="20" fontName="Default-20" text=""/>
+                    <image id="RedLine" hide="false" mode="1" width="61" height="14" point="topleft" relativePoint="topleft" relativeTo="PrePrice" offsetX="-13" offsetY="3" src="png/ui/windows/DiscountCallingWindow/red_line.png"/>
+                    <label id="Price" hide="false" width="49" height="27" relativeTo="PriceIcon" point="topleft" relativePoint="topright" offsetX="25" offsetY="15" align="left" fontSize="20" fontName="Default-20" text=""/>
+                </view>
+                <view id="CallButtonView" hide="false" width="151" height="69" relativePoint="top" point="top" offsetX="0" offsetY="436" needClip="true">
+                    <button id="CallButton" width="150" height="69" point="top" relativePoint="top" offsetX="0" offsetY="0" onClick="onHandleHigherCall" backImage="png/ui/generalButtons/yellow_small_btn%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+                </view>
+            </view>
+            <label id="TimerLabel" hide="false" width="196" height="24" relativeTo="HighCallView" point="topleft" relativePoint="bottomleft" offsetX="0" offsetY="10" align="center" fontSize="24" fontName="Default-24" text=""/>
+        </view>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+        </view>
+    </view>
+</ui>

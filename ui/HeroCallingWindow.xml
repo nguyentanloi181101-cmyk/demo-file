@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ui id="HeroCallingWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/HeroCallingWindow.lua;ui/Json.lua">
+    </script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" onUpdate="TimerUpdate" needClip="true">
+        <group id="Cover" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="DD000000" roundRect="false">
+        </group>
+		<view id="TopRightPanel" hide="false" width="320" height="960" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="320" offsetY="0">
+			<image id="TaijiDoorRight" hide="false" mode="1" width="326" height="960" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="-5" offsetY="0" src="png/ui/windows/HeroCallingWindow/taiji_door_right.png"/>
+			<image id="TaijiRight" hide="false" mode="1" width="443" height="570" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="-149" offsetY="184" src="png/ui/windows/HeroCallingWindow/taiji_right.png"/>
+		</view>
+		<view id="TopLeftPanel" hide="false" width="320" height="960" relativeTo="MainWindow" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0">
+			<image id="TaijiDoorLeft" hide="false" mode="1" width="326" height="960" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/HeroCallingWindow/taiji_door_left.png"/>
+			<image id="TaijiLeft" hide="false" mode="1" width="440" height="570" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="38" offsetY="182" src="png/ui/windows/HeroCallingWindow/taiji_left.png"/>
+			<button id="BackButton" hide="true" width="320" height="960 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/ba%s.png" model="down"/>
+		</view>
+        
+        <view id="TaijiCenter" hide="false" width="540" height="540" relativeTo="MainWindow" relativePoint="center" point="center" offsetX="0" offsetY="-20">
+            <view id="Taiji" hide="false" width="540" height="540" relativePoint="center" point="center" offsetX="0" offsetY="0">
+                <image id="Img" hide="false" mode="1" width="540" height="540"  point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/HeroCallingWindow/taiji.png"/>
+            </view>
+        </view>
+        
+        <view id="ParticleFX" hide="false" width="10" height="10" relativeTo="TaijiCenter" relativePoint="center" point="center" offsetX="5" offsetY="5">
+        </view>
+        <view id="ParticleFX2" hide="false" width="10" height="10" relativeTo="TaijiCenter" relativePoint="center" point="center" offsetX="5" offsetY="5">
+        </view>
+
+	</view>
+    
+    
+    <button id="FinishButton" hide="true" width="100%" height="100%" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" onClick="OnPressFinishButton" model="down"/>
+    
+</ui>
+
+
+ 
+
+
+ 
+  
+
+
+ 
+

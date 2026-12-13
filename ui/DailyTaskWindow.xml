@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="DailyTaskWindow" hideRelease="true">
+	<script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/DailyTaskWindow.lua;ui/Json.lua">
+	</script>
+	<view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <view id="RightPart" hide="false" width="640" height="815" point="topleft" relativePoint="topleft" offsetY="143" >
+            <!-- 任务入口 -->
+            <label id="TaskBtnLabel" hide="true" width="150" height="40" relativeTo="TaskBtn" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-30" text="" fontSize="30"/>
+            <view id="NewPointView" hide="true" width="30" height="30" relativeTo="TaskBtn" point="topright" relativePoint="topright" offsetX="0" offsetY="10">
+               <image id="IconBg" hide="false" mode="1" width="30" height="30" src="png/ui/icons/topleft_red.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" />
+               <label id="NewPointNum" hide="false" width="30" height="30" relativeTo="PieceNewPointView" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontName="Default-20" text="0" fontSize="20"/>
+            </view>
+           <!-- 活跃度 进度背景 -->
+            <image id="ProgressBg" width="560" height="26"  point="top" relativePoint="top" offsetX="0" offsetY="140" src="png/ui/checkUpdate/progressbg.png"/>
+            <!-- 活跃度 进度条 -->
+            <image id="progress" width="541" height="15"  point="center" relativePoint="center" relativeTo="ProgressBg" offsetX="0" offsetY="0" src="png/ui/checkUpdate/progress.png"/>
+            <!-- 活跃度背景 -->
+            <view id="progressView" hide="false" width="600" height="55" relativeTo="progress" point="left" relativePoint="left" offsetY="0" />
+            <!-- 任务列表 -->
+            <scrollview id="RightPartListView" hide="false" width="640" height="595" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="220" needClip="true" Horizontal="false" isDrawLine="true" >               
+            </scrollview>
+        </view>
+        <!-- 左上角 -->
+        <view id="LeftPart" hide="false" width="400" height="84" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="DescriptionPart" hide="false" width="583" height="80" relativeTo="LeftPart" point="topleft" relativePoint="topleft" offsetX="30" offsetY="24">                
+                <label id="DescriptionInfo" hide="false" width="160" height="40" relativeTo="DescriptionPart" point="topleft" relativePoint="topleft" offsetX="80" offsetY="15" align="left" fontName="Default-30" text="" fontSize="30"/>
+            </view>
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

@@ -1,0 +1,6 @@
+{"contentArray":[["10011_1","white"],["10011_2","red"],["10011_3","white"]],"id":10011,"imageSrc":"header_image_yuanchengzhi.png","nextStepId":10012,"position":0}
+{"contentArray":[["10012_1","white"],["10012_2","red"],["10012_3","white"]],"id":10012,"imageSrc":"header_image_xuannv.png","nextStepId":10013,"position":1}
+{"contentArray":[["10013_1","white"],["10013_2","red"],["10013_3","white"]],"id":10013,"imageSrc":"header_image_xiaobao.png","nextStepId":-1,"position":0}
+{"contentArray":[["10021_1","white"],["10021_2","red"],["10021_3","white"]],"id":10021,"imageSrc":"header_image_xianger.png","nextStepId":10022,"position":0}
+{"contentArray":[["10022_1","white"],["10022_2","red"],["10022_3","white"]],"id":10022,"imageSrc":"header_image_boss.png","nextStepId":10023,"position":1}
+{"contentArray":[["10023_1","white"],["10023_2","green"],["10023_3","white"]],"id":10023,"imageSrc":"header_image_boss.png","nextStepId":-1,"position":1}

@@ -1,0 +1,4 @@
+{"condition":0,"id":"uc_dailylogin","info":"开通九游会员，领取超值特权礼包，成为高富帅玩家。每日登录即可领取","items":{"1":{"id":1,"value":10000},"11":{"id":11,"value":10000},"5003":{"id":5003,"value":30}},"sortId":2,"statName":"每日礼包"}
+{"condition":0,"id":"uc_fristlogin","info":"开通九游会员，领取超值特权礼包，成为高富帅玩家。开通九游会员即可领取","items":{"1":{"id":1,"value":30000},"11":{"id":11,"value":30000},"2015":{"id":2015,"value":1},"5003":{"id":5003,"value":100}},"sortId":1,"statName":"首次礼包"}
+{"condition":0,"id":"uc_fristpay","info":"开通九游会员，领取超值特权礼包，成为高富帅玩家。首次充值即可领取","items":{"1":{"id":1,"value":50000},"11":{"id":11,"value":50000},"2016":{"id":2016,"value":1},"5004":{"id":5004,"value":1}},"sortId":3,"statName":"首充礼包"}
+{"condition":15,"id":"uc_level","info":"开通九游会员，领取超值特权礼包，成为高富帅玩家。达到15级即可领取","items":{"22336":{"id":22336,"value":10}},"sortId":4,"statName":"专属武侠"}

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="AllianceCastleWindow" hideRelease="true">
+    <script include="ui/Events.lua;ui/Constants.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/AllianceCastleWindow.lua">
+    </script> 
+    <view id="MainWindow" hide="false" width="640" height="960" point="center" relativePoint="center" needClip="true" offsetX="0" offsetY="0">
+        <image id="Bg" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/Bg.png" />
+        <view id="CastleView" hide="false" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0" >
+            <view id="Castle1" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="10" offsetY="-20" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP1.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="1" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+
+            <view id="Castle2" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="-190" offsetY="110" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/2.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP2.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="2" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+
+            <view id="Castle3" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="180" offsetY="150" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/3.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP2.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="3" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+
+            <view id="Castle4" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="-10" offsetY="305" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP3.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="4" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+
+            <view id="Castle5" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="-180" offsetY="503" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/5.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP3.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="5" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+
+            <view id="Castle6" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="180" offsetY="470" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/6.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP3.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="6" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+
+            <view id="Castle7" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="20" offsetY="680" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/7.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="253" height="84" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/bg_TOP3.png" point="center" relativePoint="center" offsetX="0" offsetY="80" />
+                <label id="AllianceName" hide="false" width="170" height="50" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="30" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="7" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastleClick" model="down" />
+            </view>
+        </view>
+
+        <view id="Castle9View" hide="true" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0" >
+            <view id="Castle1" hide="false" width="300" height="300" point="top" relativePoint="top" offsetX="10" offsetY="-40" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg1.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-73" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="1" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle2" hide="false" width="300" height="300" relativeTo="Castle1" point="top" relativePoint="bottom" offsetX="-150" offsetY="-175" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/2.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-65" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="2" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle3" hide="false" width="300" height="300" relativeTo="Castle1" point="top" relativePoint="bottom" offsetX="145" offsetY="-175" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/3.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-65" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="3" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle4" hide="false" width="300" height="300" relativeTo="Castle2" point="top" relativePoint="bottom" offsetX="0" offsetY="-125" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg3.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-40" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="4" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle5" hide="false" width="300" height="300" relativeTo="Castle3" point="top" relativePoint="bottom" offsetX="10" offsetY="-125" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/5.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg3.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-40" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="5" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle6" hide="false" width="300" height="300" relativeTo="Castle1" point="top" relativePoint="bottom" offsetX="2" offsetY="180" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/6.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg4.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-45" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="6" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle7" hide="false" width="300" height="300" relativeTo="Castle6" point="top" relativePoint="bottom" offsetX="-190" offsetY="-195" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/7.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg4.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-40" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="7" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle8" hide="false" width="300" height="300" relativeTo="Castle6" point="top" relativePoint="bottom" offsetX="190" offsetY="-195" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/8.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg4.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-40" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="8" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+
+            <view id="Castle9" hide="false" width="300" height="300" relativeTo="Castle6" point="top" relativePoint="bottom" offsetX="0" offsetY="-60" >
+                <image id="Img" width="300" height="300" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/9.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <image id="AllianceNameBg" width="188" height="53" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle9/NameBg4.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-50" />
+                <label id="AllianceName" hide="false" width="188" height="53" relativeTo="AllianceNameBg" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                <image id="SignUpMark" hide="true" width="82" height="38" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/SignUpMark.png" point="center" relativePoint="center" offsetX="-40" offsetY="-20"/>
+                <label id="SignUpMarkLabel" hide="true" width="82" height="38" relativeTo="SignUpMark" point="center" relativePoint="center" offsetX="0" offsetY="0" align="center" fontSize="22" fontName="Default-22" text="已报名" color="FF58f37c" touch="false" />
+                <button id="9" width="200" height="200" point="center" relativePoint="center"  offsetX="0" offsetY="0" onClick="OnSelectCastle9Click" model="down" />
+            </view>
+        </view>
+
+        <view id="OpenTimeView" hide="false" width="256" height="36" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0" >
+            <image id="bg" width="256" height="36" src="png/ui/windows/AllianceCrossServerCastlePKWindow/Castle/openTimeBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            <label id="OpenTimeLabel" hide="false" width="256" height="36" point="center" relativePoint="center" offsetX="0" offsetY="0" align="left" fontSize="30" fontName="Default-30" text="" color="FFFFFFFF" touch="false" />
+        </view>
+        <button id="BackButton" width="128" height="80" point="topleft" relativePoint="topleft" relativeTo="MainWindow" offsetX="20" offsetY="20" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+
+        <button id="Rule" width="93" height="69" point="topright" relativePoint="topright" offsetX="-20" offsetY="20" onClick="ShowRulePanelView"  special1FgImage="png/ui/generalButtons/blue_small_btn.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+
+        <view id="SignUpView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <view id="SignUpInfo" hide="false" width="616" height="726" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-10" >
+                <image id="bg" width="616" height="726" src="png/ui/windows/AllianceCrossServerCastlePKWindow/SignUp/Bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+                <label id="AllianceRank" hide="false" width="50" height="36" point="top" relativePoint="top" offsetX="-210" offsetY="37" align="center" fontSize="24" fontName="Default-24" text="排名" color="FF20ebe5" touch="false" />
+                <label id="AllianceName" hide="false" width="50" height="36" point="top" relativePoint="top" offsetX="-70" offsetY="37" align="center" fontSize="24" fontName="Default-24" text="帮会" color="FF20ebe5" touch="false" />
+                <label id="Count" hide="false" width="100" height="36" point="top" relativePoint="top" offsetX="70" offsetY="37" align="center" fontSize="24" fontName="Default-24" text="投入数量" color="FF20ebe5" touch="false" />
+
+                <scrollview id="SignUpList" hide="false" width="562" height="400" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="74">
+                </scrollview>
+
+                <view id="BlankPromptView" hide="false" width="562" height="400" relativePoint="top" point="top" offsetX="0" offsetY="74" >
+                    <RichText id="BlankPrompt" hide="false" width="562" height="400" point="center" relativePoint="center" offsetX="0" offsetY="0" center="true" text=""/>
+                </view>
+
+                <view id="SelfInfo" hide="false" width="571" height="129" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-100" >
+                    <image id="Bg" width="571" height="129" src="png/ui/windows/AllianceCrossServerCastlePKWindow/SignUp/SelfRankBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="Icon" width="44" height="44" src="png/ui/windows/AllianceCrossServerCastlePKWindow/SignUp/RankIcon1.png" point="left" relativePoint="left" offsetX="53" offsetY="0" />
+                    <label id="Rank" hide="false" width="44" height="44" point="center" relativePoint="center" relativeTo="Icon" offsetX="0" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="21" color="FFFFFFFF" touch="false" />
+                    <label id="AllianceName" hide="false" width="100" height="36" point="center" relativePoint="center" relativeTo="Icon" offsetX="142" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false" />
+                    <label id="Count" hide="false" width="100" height="36" point="center" relativePoint="center" relativeTo="Icon" offsetX="282" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="88888" color="FFFFFFFF" touch="false"/>
+
+                    <button id="LookPutInfo" width="134" height="46" point="right" relativePoint="right" offsetX="-20" offsetY="-26" onClick="ShowPutOnView"  special1FgImage="png/ui/generalButtons/gang_small_btn.png" style="1" special1Width="134" special1Height="46" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+
+                    <button id="PutOn" width="134" height="46" point="right" relativePoint="right" offsetX="-20" offsetY="26" onClick="ShowSelectCountWindow"  special1FgImage="png/ui/generalButtons/gang_red_btn_on.png" style="1" special1Width="134" special1Height="46" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+                </view>
+
+                <button id="GoToBattle" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-20" onClick="OnGoToBattleWindow"  special1FgImage="png/ui/generalButtons/light_green_big_btn.png" style="1" special1Width="290" special1Height="69" special1ZoomOutRatio="96" fontName="Default-24" fontSize="24" text="" />
+
+                <button id="SignUpBtn" hide="true" width="295" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-80" onClick="SendSignUp"  special1FgImage="png/ui/generalButtons/light_green_big_btn.png" style="1" special1Width="290" special1Height="69" special1ZoomOutRatio="96" fontName="Default-24" fontSize="24" text="" />
+
+                <RichText id="SelectError" hide="true" width="400" height="100" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-80" center="true" text=""/>
+            </view>
+
+            <button id="HideSignUp" width="128" height="80" point="topleft" relativePoint="topleft" offsetX="20" offsetY="20" onClick="HideSignUpfoView" textImage="png/ui/generalButtons/back_btn%s.png" model="down" />
+
+            <button id="GetReward" width="93" height="69" point="topright" relativePoint="topright" offsetX="-20" offsetY="20" onClick="ShowRewardView"  special1FgImage="png/ui/generalButtons/blue_small_btn.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+        </view>
+
+        <view id="RewardView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <group id="Bg" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false" />
+            
+            <view id="DailyRewardInfo" hide="false" width="618" height="539" point="top" relativePoint="top" offsetX="0" offsetY="215" >
+                <image id="bg" width="618" height="539" src="png/ui/windows/AllianceCrossServerCastlePKWindow/GetReward/Bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+                <label id="BangZhu" hide="false" width="139" height="56" point="left" relativePoint="left" offsetX="35" offsetY="-165" align="left" fontSize="24" fontName="Default-24" text="帮主:" color="FFFFFFFF" touch="false"/>
+                <view id="BangZhuReward" hide="false" width="336" height="85" point="left" relativePoint="left" offsetX="118" offsetY="-165" >
+                </view>
+
+                <button id="1" width="93" height="69" point="left" relativePoint="right" relativeTo="BangZhuReward" offsetX="40" offsetY="0" onClick="OnSendGetRewardClick"  special1FgImage="png/ui/generalButtons/doMagic.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+                
+                <label id="FuBangZhu" hide="false" width="139" height="56" point="left" relativePoint="left" relativeTo="BangZhu" offsetX="" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false"/>
+                <view id="FuBangZhuReward" hide="false" width="336" height="85" point="left" relativePoint="left" relativeTo="BangZhuReward" offsetX="0" offsetY="100" >
+                </view>
+
+                <button id="2" width="93" height="69" point="left" relativePoint="right" relativeTo="FuBangZhuReward" offsetX="40" offsetY="0" onClick="OnSendGetRewardClick"  special1FgImage="png/ui/generalButtons/doMagic.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+                
+                <label id="BangZhong" hide="false" width="139" height="56" point="left" relativePoint="left" relativeTo="FuBangZhu" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="" color="FFFFFFFF" touch="false"/>
+                <view id="BangZhongReward" hide="false" width="336" height="85" point="left" relativePoint="left" relativeTo="FuBangZhuReward" offsetX="0" offsetY="100" >
+                </view>
+
+                <button id="3" width="93" height="69" point="left" relativePoint="right" relativeTo="BangZhongReward" offsetX="40" offsetY="0" onClick="OnSendGetRewardClick"  special1FgImage="png/ui/generalButtons/doMagic_on.png" style="1" special1Width="93" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+                
+                <button id="OkBtn" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-35" onClick="HideRewardView"  special1FgImage="png/ui/generalButtons/blue_empty_btn.png" style="1" special1Width="150" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+            </view>
+            
+            <view id="RankRewardInfo" hide="true" width="618" height="539" point="top" relativePoint="top"  offsetX="0" offsetY="215" >
+                <image id="bg" width="618" height="539" src="png/ui/windows/AllianceCrossServerCastlePKWindow/GetReward/Bg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+
+                <label id="FirstLabel" hide="false" width="139" height="56" point="left" relativePoint="left" offsetX="35" offsetY="-165" align="left" fontSize="24" fontName="Default-24" text="1～200名:" color="FFFFFFFF" touch="false"/>
+                <view id="FirstReward" hide="false" width="336" height="85" point="right" relativePoint="right" offsetX="-80" offsetY="-165" >
+                </view>
+
+                <label id="SecondLabel" hide="false" width="139" height="56" point="left" relativePoint="left" relativeTo="FirstLabel" offsetX="" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="200～500名:" color="FFFFFFFF" touch="false"/>
+                <view id="SecondReward" hide="false" width="336" height="85" point="right" relativePoint="right" relativeTo="FirstReward" offsetX="0" offsetY="100" >
+                </view>
+
+                <label id="OtherLabel" hide="false" width="139" height="56" point="left" relativePoint="left" relativeTo="SecondLabel" offsetX="0" offsetY="100" align="left" fontSize="24" fontName="Default-24" text="500～1000名" color="FFFFFFFF" touch="false"/>
+                <view id="OtherReward" hide="false" width="336" height="85" point="right" relativePoint="right" relativeTo="SecondReward" offsetX="0" offsetY="100" >
+                </view>
+
+                <!-- <button id="OkBtn" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-35" onClick="HideRewardView" textImage="png/ui/generalButtons/blue_empty_btn%s.png" model="down" /> -->
+
+                <button id="OkBtn" width="150" height="69" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-35" onClick="HideRewardView"  special1FgImage="png/ui/generalButtons/blue_empty_btn.png" style="1" special1Width="150" special1Height="69" special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="" />
+            </view>
+
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="DailyRewardInfo" offsetX="5" offsetY="-5" onClick="HideRewardView" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+
+            <view id="PagingView" hide="false" width="527" height="127" point="top" relativePoint="top" offsetX="0" offsetY="128" >
+                <view id="DailyReward" hide="false" width="139" height="56" point="left" relativePoint="left" offsetX="0" offsetY="0" >
+                    <image id="Bg" width="139" height="56" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                    <image id="OnBg" width="142" height="70" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                    <label id="title" hide="false" width="139" height="56" point="center" relativePoint="center" offsetX="0" offsetY="5" align="center" fontSize="24" fontName="Default-24" text="排名奖励" color="FFFFFFFF" touch="false"/>
+                    <button id="2"  width="139" height="56" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPageBtnClick"  model="down" />
+                </view>
+                <view id="RankReward" hide="false" width="139" height="56" point="left" relativePoint="right" relativeTo="DailyReward" offsetX="0" offsetY="0" >
+                    <image id="Bg" width="139" height="56" src="png/ui/windows/AllianceHallWindow/top_btn_bg.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                    <image id="OnBg" width="142" height="70" hide="true" src="png/ui/windows/AllianceHallWindow/top_btn.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                    <label id="title" hide="false" width="139" height="56" point="center" relativePoint="center" offsetX="0" offsetY="5" align="center" fontSize="24" fontName="Default-24" text="排名奖励" color="FFFFFFFF" touch="false"/>
+                    <button id="1"  width="139" height="56" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPageBtnClick"  model="down" />
+                </view>
+            </view>
+        </view>
+        <view id="PutOnView" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <group id="Bg" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false" />
+
+            <view id="PutOnInfo" hide="false" width="619" height="672" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+                <image id="bg" width="619" height="672" src="png/ui/windows/AllianceHallWindow/copyReward.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <scrollview id="ListView" hide="false" width="592" height="577" Horizontal="false" isDrawLine="true" needClip="true" relativePoint="top" point="top" offsetX="0" offsetY="58">
+                </scrollview>
+
+                <view id="BlankPromptView" hide="true" width="592" height="577" relativePoint="top" point="top" offsetX="0" offsetY="58" >
+                    <RichText id="BlankPrompt" hide="false" width="562" height="400" point="center" relativePoint="center" offsetX="0" offsetY="0" center="true" text=""/>
+                </view>
+            </view>
+            <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="PutOnInfo" offsetX="5" offsetY="-5" onClick="HidePutOnView" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+        </view>
+
+        <!-- 批量使用 view -->
+        <view id="SelectPutOnNumView" hide="true" width="640" height="960" relativePoint="topleft" point="topleft" offsetX="0" offsetY="0">
+            <!-- 批量使用 背景 -->
+            <image id="Bg" hide="false" mode="1" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/windows/EquipmentWindow/black_bg.png"/>
+            
+            <!-- 批量使用 边框 上 -->
+            <image id="frameTop" hide="false" mode="1" width="640" height="29" point="topleft" relativePoint="topleft" offsetX="0" offsetY="323" src="png/ui/generalBackground/message_frame_top.png"/>
+            <!-- 批量使用 边框 中 -->
+            <image id="frameCenter" hide="false" mode="1" width="640" height="279" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="28" src="png/ui/generalBackground/message_frame_center.png"/>
+            <!-- 批量使用 边框 下 -->
+            <image id="frameBottom" hide="false" mode="1" width="640" height="22" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="0" offsetY="300" src="png/ui/generalBackground/message_frame_bottom.png"/>
+            
+            <!-- 批量使用 label -->
+            <label id="Info1" hide="false" width="471" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="10" offsetY="45" align="center" fontSize="24" fontName="Default-24" text=""/>
+            
+            <!-- 批量使用 划块槽 -->
+            <image id="SlideBgC" hide="false" mode="1" width="420" height="38" relativeTo="frameTop" point="top" relativePoint="top" offsetX="-50" offsetY="105" src="png/ui/generalBackground/slide_bg_c.png"/>
+            <image id="SlideBgL" hide="false" mode="1" width="16" height="38" relativeTo="SlideBgC" point="topright" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_l.png"/>
+            <image id="SlideBgR" hide="false" mode="1" width="15" height="38" relativeTo="SlideBgC" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_bg_r.png"/>
+            
+            <!-- 批量使用 划块条 -->
+            <image id="SlideStripL" hide="false" mode="1" width="14" height="29" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="4" offsetY="4" src="png/ui/generalBackground/slide_strip_l.png"/>
+            <image id="SlideStripC" hide="false" mode="1" width="466" height="29" relativeTo="SlideStripL" point="topleft" relativePoint="topright" offsetX="0" offsetY="0" src="png/ui/generalBackground/slide_strip_c.png"/>
+            
+            <!-- 批量使用 划块图 -->
+            <image id="SlideItem" hide="false" mode="1" width="55" height="67" relativeTo="SlideStripC" point="topleft" relativePoint="topright" offsetX="-2" offsetY="-19" src="png/ui/generalButtons/slide_item.png" />
+            <!-- 批量使用 划块按钮 -->
+            <button id="SlideBtn" width="640" height="76" relativeTo="SlideBgL" point="topleft" relativePoint="topleft" offsetX="-85" offsetY="-19"  onClick="OnSlideDown" textImage="" model="down" onSlide="OnSlideSpeedValueSlider"/>
+            
+            <!-- 批量使用 使用标题 -->
+            <label id="UseNumTitle" hide="false" width="100" height="38" relativeTo="frameTop" point="top" relativePoint="topleft" offsetX="293" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="" color="FF55C72D" />
+            <!-- 批量使用 使用数量 -->
+            <label id="UseNum" hide="false" width="100" height="38" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="370" offsetY="160" align="left" fontSize="24" fontName="Default-24" text="1" />
+
+            <!-- 批量使用 确定按钮 -->
+            <button id="OkButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" onClick="UseStart" textImage="png/ui/generalButtons/ok_btn%s.png" model="down"/>
+
+            <!-- 批量使用 取消按钮 -->
+            <button id="CancleButton" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" onClick="HideSelectCountWindow" textImage="png/ui/generalButtons/cancle_btn%s.png" model="down"/>
+            
+            <!-- 批量使用 确定label -->
+            <label id="OkLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="125" offsetY="220" align="center" fontSize="30" fontName="Default-30" text="" touch="false" />
+            <!-- 批量使用 取消label -->
+            <label id="CancleLabel" hide="false" width="151" height="72" relativeTo="frameTop" point="topleft" relativePoint="topleft" offsetX="373" offsetY="220" align="center" fontSize="30" fontName="Default-30" text=""  touch="false"/>
+            
+            <!-- 批量使用 最大按钮 -->
+            <button id="MaxButton" width="93" height="69" relativeTo="SlideBgR" point="left" relativePoint="right" offsetX="20" offsetY="0" onClick="GoToMaxNum" textImage="png/ui/generalButtons/blue_small_btn%s.png" model="click"/>
+            <!-- 批量使用 最大label -->
+            <label id="MaxButtonLabel" hide="false" width="93" height="69" relativeTo="MaxButton" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="center" fontSize="30" fontName="Default-30" text="" touch="false" />
+        </view>
+
+        <!-- 规则面板 -->
+        <view id="RulePanelView" hide="true" width="640" height="960" relativeTo="MainWindow" relativePoint="center" point="center" offsetX="0" offsetY="0">
+            <view id="Rule" hide="false" width="524" height="558" relativePoint="center" point="center" offsetX="0" offsetY="0">
+                <image id="BG" hide="false" width="524" height="558" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalBackground/rule_and_reward_panel_background.png"/>
+                <label id="Title" hide="false" width="524" height="25" relativeTo="RulePanelView" point="top" relativePoint="top" offsetX="0" offsetY="30" align="center" fontSize="30" fontName="Default-30" text="" color="FFF7EBD8" touch="false" />
+                <RichText id="RuleRichText" hide="false" width="450" height="450" point="top" relativePoint="top" offsetX="0" offsetY="75" center="false" text="sdasdasdaswsd"/>
+                <button id="ClostRulePanelButton" hide="false" mode="1" width="58" height="55" point="topright" relativePoint="topright" relativeTo="RulePanelView" offsetX="0" offsetY="0" onClick="HideRulePanelView" textImage="png/ui/generalButtons/close_btn%s.png" model="down" />
+            </view>
+            
+        </view>
+    </view>
+</ui>

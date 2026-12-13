@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="JiangHuJi" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/Json.lua;ui/JiangHuJi.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true" onUpdate="TimerUpdate">
+        <image id="Bg1" hide="false" mode="1" width="640" height="960" src="png/ui/windows/Fortress/backgrounds/thien_ngoai.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <image id="Bg0" hide="false" mode="1" width="640" height="960" src="png/ui/windows/Fortress/backgrounds/thien_ngoai.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0"/>
+        <view id="RightPart" hide="false" width="640" height="830" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <view id="NovelView" hide="false" DrawBB="false" needClip="true" width="640" height="665" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="0">                
+                <scrollview id="List" width="640" height="515" Horizontal="false" isDrawLine="true" needClip="true" relativeTo="NovelView" point="top" relativePoint="top" offsetX="0" offsetY="100">
+                </scrollview>                
+                <view id="Title" hide="false" DrawBB="false" width="300" height="86" point="top" relativePoint="top" offsetX="0" offsetY="25">                    
+                    <image id="img" hide="false" mode="1" width="280" height="86" src="png/ui/windows/JiangHuJi/title_btn.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                </view>          
+                <button id="HelpButton" hide="true" width="56" height="58" point="left" relativePoint="right" relativeTo="Title"  offsetX="100" offsetY="0" onClick="" textImage="png/ui/windows/JiangHuJi/Rule.png" model="down"/>
+
+                <view id="BottomBar" hide="false" DrawBB="false" width="640" height="55" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+                    <image id="Bg" hide="false" mode="1" width="640" height="55" src="png/ui/windows/JiangHuJi/bottomBar.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="Count" hide="false" touch="false" width="100" height="20" point="left" relativePoint="left" offsetX="35" offsetY="0" align="left" fontSize="22" fontName="Default-22" text="Book Num: 0/99"/>
+                    <image id="AddImg" hide="false" mode="1" width="36" height="38" src="png/ui/windows/JiangHuJi/add_btn.png" point="left" relativePoint="right" relativeTo="Count" offsetX="20" offsetY="0"/>
+                    <button id="AddBtn" width="55" height="55" point="center" relativePoint="center" relativeTo="AddImg" offsetX="0" offsetY="0" onClick="OnClickAddSlotButton" textImage="" model="down"/>
+                </view> 
+            </view>       
+
+            <view id="UpgradeView" hide="true" DrawBB="false" needClip="true" width="640" height="665" relativeTo="RightPart" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <view id="Title" hide="false" DrawBB="false" width="300" height="86" point="top" relativePoint="top" offsetX="0" offsetY="5">                    
+                    <image id="Img" hide="false" mode="1" width="328" height="40" src="png/ui/windows/JiangHuJi/title.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="Word" hide="false" touch="false" width="246" height="30" point="center" relativePoint="center" offsetX="0" offsetY="-2" align="center" fontSize="28" fontName="Default-28" text="Thiên Long Bát Bộ"/>
+                </view>                
+                <view id="Base" hide="false" DrawBB="false" width="290" height="420" point="topleft" relativePoint="topleft" offsetX="20" offsetY="85">
+                    <image id="TitleBg" hide="false" mode="1" width="185" height="39" src="png/ui/windows/JiangHuJi/title_option_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+                    <label id="TitleWord" hide="false" touch="false" width="185" height="39" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="-1" align="center" fontSize="22" fontName="Default-22" text="Mặc Định"/>
+
+                    <view id="AttrView" hide="false" DrawBB="false" width="290" height="370" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-7">
+                        <image id="Bg" hide="false" mode="1" width="290" height="370" src="png/ui/windows/JiangHuJi/table_on.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                        <view id="Lv" hide="false" DrawBB="false" width="180" height="33" point="top" relativePoint="top" offsetX="0" offsetY="18">
+                            <label id="LevelWord" hide="false" touch="false" width="100" height="33" point="left" relativePoint="left" offsetX="10" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="Cấp : "/>
+                        </view>
+                        <view id="Attr" hide="false" DrawBB="false" width="230" height="240" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-65">
+                            <scrollview id="List" width="230" height="240" Horizontal="false" isDrawLine="false" needClip="true" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                            </scrollview>
+                        </view>
+                        <button id="BaseBtn" width="290" height="370" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnClickUpgradeSelectButton" textImage="" model="down"/>
+                    </view>
+                </view>
+                <view id="Advance" hide="false" DrawBB="false" width="290" height="420" point="topleft" relativePoint="topleft" offsetX="330" offsetY="85">
+                    <image id="TitleBg" hide="false" mode="1" width="185" height="39" src="png/ui/windows/JiangHuJi/title_option_on.png" point="top" relativePoint="top" offsetX="0" offsetY="-5"/>
+                    <label id="TitleWord" hide="false" touch="false" width="185" height="39" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="-1" align="center" fontSize="22" fontName="Default-22" text="Nâng Cao"/>
+
+                    <view id="AttrView" hide="false" DrawBB="false" width="290" height="370" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-7">
+                        <image id="Bg" hide="false" mode="1" width="290" height="370" src="png/ui/windows/JiangHuJi/table_on.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                        <view id="Lv" hide="false" DrawBB="false" width="180" height="33" point="top" relativePoint="top" offsetX="0" offsetY="18">
+                            <label id="LevelWord" hide="false" touch="false" width="100" height="33" point="left" relativePoint="left" offsetX="10" offsetY="0" align="center" fontSize="24" fontName="Default-24" text="Cấp : "/>
+                        </view>
+                        <view id="Attr" hide="false" DrawBB="false" width="230" height="240" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-65">
+                            <scrollview id="List" width="230" height="240" Horizontal="false" isDrawLine="false" needClip="true" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                            </scrollview>
+                        </view>
+                        <button id="AdvanceBtn" width="290" height="370" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnClickUpgradeSelectButton" textImage="" model="down"/>
+                    </view>
+                </view>
+                <view id="BottomBar" hide="false" DrawBB="false" width="640" height="169" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+                    <image id="Bg" hide="false" mode="1" width="630" height="169" src="png/ui/windows/JiangHuJi/upgrade_detail.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                    <label id="TitleWord" hide="false" touch="false" width="200" height="20" point="top" relativePoint="top" offsetX="0" offsetY="11" align="center" fontSize="16" fontName="Default-16" text="Nâng cấp chỉ số Nâng Cao"/>
+                    <scrollview id="List" width="430" height="90" Horizontal="true" isDrawLine="false" needClip="true" point="left" relativePoint="left" offsetX="35" offsetY="3">
+                    </scrollview>
+                    <image id="LeftIndicator" hide="false" mode="1" width="24" height="40" src="png/ui/windows/JiangHuJi/matArrow.png" relativeTo="List" point="left" relativePoint="left" offsetX="-4" offsetY="0" flipH="true"/>
+                    <image id="RightIndicator" hide="false" mode="1" width="24" height="40" src="png/ui/windows/JiangHuJi/matArrow.png" relativeTo="List" point="right" relativePoint="right" offsetX="4" offsetY="0"/>
+                    <scrollview id="List2" width="430" height="36" Horizontal="true" isDrawLine="false" needClip="true" point="topleft" relativePoint="bottomleft" relativeTo="List" offsetX="0" offsetY="0">
+                    </scrollview>                    
+                    <image id="UpgradeImg" hide="false" mode="1" width="114" height="42" src="png/ui/windows/JiangHuJi/upgrade_btn_off.png" point="topright" relativePoint="topright" offsetX="-35" offsetY="60"/>
+                    <button id="UpgradeBtn" width="114" height="70" point="center" relativePoint="center" relativeTo="UpgradeImg" offsetX="0" offsetY="0" onClick="OnClickUpgradeButton" textImage="" model="down"/>
+                    <label id="Chance" hide="false" touch="false" width="114" height="20" relativeTo="UpgradeBtn" point="top" relativePoint="bottom" offsetX="0" offsetY="0" align="center" fontSize="18" fontName="Default-18" text=""/>
+                    <image id="MaxLevel" hide="false" mode="1" width="277" height="67" src="png/ui/windows/JiangHuJi/maxlevel.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                </view> 
+            </view>
+            <group id="Mask" hide="true" width="640" height="830"  point="CENTER" relativePoint="CENTER" relativeTo="RightPart" offsetX="0" offsetY="0" lineColor="BB000000" fillColor="BB000000" roundRect="false" />                    
+        </view>
+        
+        <view id="LeftPart" hide="false" width="94" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="BackButton" width="94" height="72" point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/windows/JiangHuJi/back_btn.png" model="down"/>
+        </view>        
+    </view>
+</ui>

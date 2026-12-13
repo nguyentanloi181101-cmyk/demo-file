@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="HeroAltarWindow" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/HeroAltarWindow.lua;ui/Json.lua">
+    </script>
+    <view id="MainWindow" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" offsetY="0" needClip="true">
+        <image id="Bg" hide="false" mode="1" width="640" height="810" src="png/ui/windows/HeroAltarWindow/altar_bg.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150"/>
+        <image id="TopLeftCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143" flipV="true"/>
+        <image id="TopRightCorner" hide="false" mode="1" width="163" height="160" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="477" offsetY="143" flipV="true" flipH="true"/>
+        <view id="RightPart" hide="false" width="640" height="817" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <button id="RankButton" width="127" height="69" point="topright" relativePoint="topright" offsetX="-10" offsetY="23" onClick="OnGotoRanking" backImage="png/ui/generalButtons/blue_normal_btn%s.png" model="down" fontName="Default-30" text="" fontSize="30"/>
+
+            <view id="RewardsView" width="300" height="160" point="left" relativePoint="left" offsetX="30" offsetY="-150">
+                <label id="RewardsTitle" hide="false" width="90" height="30" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" align="left" fontName="Default-30" text="" fontSize="30" touch="false" color="FFFFF43C"/>
+            </view>
+            
+            <label id="FreeHint" width="300" height="24" point="center" relativePoint="top" offsetX="0" offsetY="475" align="center" fontName="Default-24" text="" fontSize="24" color="FF55C72D"/>
+            <button id="UpgradeButton" width="297" height="72" point="top" relativePoint="top" offsetX="0" offsetY="500" onClick="OnUpgradeButtonPressed" backImage="png/ui/windows/ActivitysWindow/Exchange/exchangeBg%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+
+            <view id="CommonButtonView" width="297" height="72" point="top" relativePoint="top" offsetX="-150" offsetY="500">
+                <button id="CommonButton" width="297" height="72" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnCommonBtnClick" backImage="png/ui/windows/ActivitysWindow/Exchange/exchangeBg%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+                <label id="BtnName" hide="false" width="130" height="24" point="left" relativePoint="left" offsetX="25" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" touch="false"/>
+                <label id="Count" hide="false" width="60" height="24" point="left" relativePoint="right" offsetX="0" offsetY="0" relativeTo="BtnName" align="left" fontName="Default-24" text="" fontSize="24" touch="false"/>
+                <image id="Yuanbao" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="left" relativePoint="right" relativeTo="Count" offsetX="7" offsetY="0"/>
+            </view>
+
+            <view id="TenButtonView" width="297" height="72" point="top" relativePoint="top" offsetX="150" offsetY="500">
+                <button id="TenButton" width="297" height="72" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" onClick="OnTenBtnClick" backImage="png/ui/windows/ActivitysWindow/Exchange/exchangeBg%s.png" model="click" fontName="Default-30" fontSize="30" text=""/>
+                <label id="BtnName" hide="false" width="130" height="24" point="left" relativePoint="left" offsetX="25" offsetY="0" align="center" fontName="Default-24" text="" fontSize="24" touch="false"/>
+                <label id="Count" hide="false" width="60" height="24" point="left" relativePoint="right" offsetX="0" offsetY="0" relativeTo="BtnName" align="left" fontName="Default-24" text="" fontSize="24" touch="false" color="FFFFF43C"/>
+                <image id="Yuanbao" hide="false" mode="1" width="36" height="36" src="png/item/resource/Yuan_bao_01_small.png" point="left" relativePoint="right" relativeTo="Count" offsetX="7" offsetY="0"/>
+            </view>
+
+            <image id="AuraBg" hide="false" mode="1" width="261" height="43" point="left" relativePoint="left" offsetX="10" offsetY="-30" src="png/ui/windows/HeroAltarWindow/info_bg.png"/>
+            <image id="RankBg" hide="false" mode="1" width="261" height="43" point="left" relativePoint="left" offsetX="10" offsetY="30" src="png/ui/windows/HeroAltarWindow/info_bg.png"/>
+            <RichText id="AuraValue" hide="false" width="250" height="30" point="left" relativePoint="left" relativeTo="AuraBg" offsetX="35" offsetY="0" center="true"/>
+            <RichText id="RankValue" hide="false" width="250" height="30" point="left" relativePoint="left" relativeTo="RankBg" offsetX="35" offsetY="0" center="true"/>
+        </view>
+        
+        <image id="RuleIcon" hide="true" mode="1" width="123" height="35" point="topleft" relativePoint="topleft" offsetX="35" offsetY="746" src="png/ui/windows/HeroAltarWindow/activity_rule.png"/>
+        <image id="RewardHintIcon" hide="false" mode="1" width="167" height="25" point="topleft" relativePoint="topleft" offsetX="448" offsetY="753" src="png/ui/windows/HeroAltarWindow/reward_hint.png"/>
+        <RichText id="RuleInfo" hide="false" width="570" height="135" point="topleft" relativePoint="topleft" offsetX="30" offsetY="795" center="true"/>
+        
+        <view id="ParticleFX" hide="false" width="10" height="10" relativePoint="center" point="center" offsetX="0" offsetY="-15">
+        </view>
+        
+        <view id="LeftPart" hide="false" width="470" height="95" relativeTo="MainWindow" point="topleft" relativePoint="topleft" offsetX="0" offsetY="143">
+            <label id="DescriptionInfo" hide="false" width="640" height="22" point="topleft" relativePoint="topleft" offsetX="0" offsetY="100" align="center" fontName="Default-22" text="" fontSize="22"/>
+            <button id="BackButton" width="94" height="72 " point="topleft" relativePoint="topleft" offsetX="3" offsetY="23" onClick="OnGoBackButtonPressed" textImage="png/ui/generalButtons/back_btn%s.png" model="down"/>
+        </view>
+    </view>
+</ui>

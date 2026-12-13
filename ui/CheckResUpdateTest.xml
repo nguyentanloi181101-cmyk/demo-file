@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="ResourceUpdateTest" hideRelease="true">
+    <script include="ui/Constants.lua;ui/Json.lua;ui/CheckResUpdateTest.lua">
+    </script>
+	
+    
+    <view id="MainFrame" hide="false" width="640" height="960" point="CENTER" relativePoint="CENTER" >
+        <image id="Logo" hide="false" mode="1" width="451" height="298" point="top" relativePoint="top" offsetX="0" offsetY="5" src="png/ui/windows/LoginWindow/logo.png"/>
+        
+        <image id="word" width="398" height="70"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-150" src="png/ui/checkUpdate/word.png"/>
+        
+        <image id="ProgressBg" width="560" height="44"  point="bottom" relativePoint="bottom" offsetX="0" offsetY="-90" src="png/ui/checkUpdate/progressbg.png"/>
+        <image id="progress" width="541" height="25"  point="center" relativePoint="center" relativeTo="ProgressBg" offsetX="0" offsetY="0" src="png/ui/checkUpdate/progress.png"/>
+        
+        <label id="UpdateDesc" hide="false" align="LEFT" fontName="Default-18" fontSize="18" text="正在下载游戏资源更新，请稍后..." width="150" height="24" point="topleft" relativePoint="bottomleft" relativeTo="ProgressBg" offsetX="25" offsetY="3"/>
+        <label id="FirstDesc" hide="false" align="CENTER" fontName="Default-18" fontSize="18" text="正在检查游戏资源更新，请稍后 ..." width="150" height="24" point="center" relativePoint="center" relativeTo="UpdateDesc" offsetX="180" offsetY="0"/>
+        
+        
+        <label id="DownloadPercent" hide="false" align="RIGHT" fontName="Default-18" fontSize="18" text="50%" width="60" height="24" point="left" relativePoint="right" relativeTo="UpdateDesc" offsetX="180" offsetY="0"/>
+        <label id="DownloadSpeed" hide="false" align="RIGHT" fontName="Default-18" fontSize="18" text="239KB/s" width="100" height="24" point="left" relativePoint="right" relativeTo="DownloadPercent" offsetX="8" offsetY="0"/>
+        
+        <label id="Tip" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="紫色武侠最高可升至5星，拥有最强大的必杀技能和领队技能。" color="FFDE6B26" width="150" height="24" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-25"/>
+        
+    </view>
+    <button id="CancelVideoBtn" hide="true" width="640" height="960" point="CENTER" relativePoint="CENTER" relativeTo="MainFrame" offsetX="0" offsetY="0" onClick="OnPressCancelVideoBtn" model="click"/>
+    
+    <image id="T" hide="false" mode="1" width="760" height="88" src="png/ui/background/h.png"   point="bottom"  relativePoint="top"     relativeTo="MainFrame" offsetX="0" offsetY="0" flipV="true"/>
+    <image id="B" hide="false" mode="1" width="760" height="88" src="png/ui/background/h.png"   point="top"     relativePoint="bottom"  relativeTo="MainFrame" offsetX="0" offsetY="0"/>
+    <image id="L" hide="false" mode="1" width="60" height="960" src="png/ui/background/v.png"   point="right"   relativePoint="left"    relativeTo="MainFrame" offsetX="0" offsetY="0" />
+    <image id="R" hide="false" mode="1" width="60" height="960" src="png/ui/background/v.png"   point="left"    relativePoint="right"   relativeTo="MainFrame" offsetX="0" offsetY="0" flipH="true"/>
+    
+</ui>

@@ -1,0 +1,1094 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui id="Arena"    hideRelease="true">
+    <script include="ui/Json.lua;ui/Constants.lua;ui/Events.lua;ui/CtrlUtilities.lua;ui/SoundFX.lua;ui/ParticlesFX.lua;ui/ActionParser.lua;ui/ArenaData.lua;ui/ArenaPetPassiveSkill.lua;ui/ArenaRivalPetPassiveSkill.lua;ui/NewArenaBattle.lua;ui/ArenaBase.lua;ui/ArenaChallenger.lua;ui/ArenaConfirm.lua;ui/ArenaTitle.lua;ui/ArenaHistory.lua;ui/ExtraTeamAttrib.lua;ui/ExtraAllianceSkillAttrib.lua;ui/ArenaRangkingList.lua;">
+    </script>
+
+    <!-- 战斗 -->
+    <view id="MainFrame" needClip="true" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onUpdate="TimerUpdate">
+        <view id="VSFieldFrame" needClip="true" hide="false" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0" >
+            <view id="BL" hide="false" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="Bg" hide="false" width="640" height="960" src="png/arena/battleUI/ArenaFieldBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            
+            <view id="PetStand" hide="true" width="640" height="250" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <view id="Rival" hide="true" width="640" height="250" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                </view>
+                <view id="RivalFX" hide="true" width="640" height="250" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                    <ParticleView id="FX" hide="false" action="" width="100" height="100" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="0" loopCount="1" clip="false" touch="false" />
+                </view>
+                <view id="Our" hide="true" width="640" height="250" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                </view>
+                <view id="OurFX" hide="true" width="640" height="250" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                    <ParticleView id="FX" hide="false" action="" width="100" height="100" point="CENTER" relativePoint="CENTER" motionID="0" offsetX="0" offsetY="0" loopCount="1" clip="false" touch="false" />
+                </view>
+            </view>
+
+            <view id="ML" hide="false" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0">
+            </view>
+            <view id="FL" hide="false" width="640" height="960" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <view id="HPLayer" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                </view>
+                <view id="BPLayer" hide="false" width="640" height="960" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+                </view>
+            </view>
+            <view id="CountDown" hide="false" width="120" height="100" point="top" relativePoint="top" offsetX="0" offsetY="0">
+                <image id="text" width="71" height="29" src="png/arena/RoundNumber.png" point="top" relativePoint="top" offsetX="0" offsetY="0"/>
+                <image id="1" width="20" height="26" src="png/ui/numbers/normal/0.png" point="left" relativePoint="left" offsetX="18" offsetY="-4"/>
+                <image id="2" width="20" height="26" src="png/ui/numbers/normal/0.png" point="right" relativePoint="right" offsetX="-65" offsetY="-4"/>
+                <image id="3" width="44" height="28" src="png/arena/Round_20.png" point="right" relativePoint="right" offsetX="-28" offsetY="-2"/>
+            </view>
+        </view> 
+        
+        <view id="BurstAttackCutInB2E" hide="true" needClip="true" width="640" height="600" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="Bg" width="640" height="600" relativePoint="topleft" point="topleft" relativeTo="BurstAttackCutInB2E" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false" />
+            <view id="ParticleBg" needClip="true" hide="false" width="640" height="600" point="center" relativePoint="center" offsetX="0" offsetY="-50">
+                <ParticleView id="FX" hide="false" action="ui-1" width="100" height="100" point="CENTER" relativePoint="CENTER" relativeTo="ParticleBg" motionID="0" offsetX="50" offsetY="50" loopCount="-1" clip="false" touch="false" />
+            </view>
+            <view id="Portrait" hide="false" width="640" height="620" point="topright" relativePoint="topright" offsetX="80" offsetY="-180">
+                <image id="Img" hide="false" width="480" height="465" src="" point="left" relativePoint="left" offsetX="0" offsetY="0" />
+            </view>
+            <view id="CutIn" hide="false" width="663" height="247" point="bottomleft" relativePoint="bottomleft" offsetX="-110" offsetY="-40">
+                <image id="Img" hide="false" width="663" height="247" src="png/battle/UI/SkillNameBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="BurstAttackName" hide="false" width="100" height="80" point="left" relativePoint="left" relativeTo="CutIn" offsetX="180" offsetY="20">
+                <image id="Img" hide="false" width="100" height="80" src="" point="left" relativePoint="left" offsetX="0" offsetY="0" mode="4" />
+            </view>
+        </view>
+        <view id="BurstAttackCutInE2B" hide="true" needClip="true" width="640" height="600" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0">
+            <group id="Bg" width="640" height="600" relativePoint="topleft" point="topleft" relativeTo="BurstAttackCutInE2B" offsetX="0" offsetY="0" lineColor="00000000" fillColor="88000000" roundRect="false" />
+            <view id="ParticleBg" needClip="true" hide="false" width="640" height="600" point="center" relativePoint="center" offsetX="0" offsetY="50">
+                <ParticleView id="FX" hide="false" action="ui-1" width="100" height="100" point="CENTER" relativePoint="CENTER" relativeTo="ParticleBg" motionID="0" offsetX="50" offsetY="50" loopCount="-1" clip="false" touch="false" />
+            </view>
+            <view id="Portrait" hide="false" width="640" height="620" point="topleft" relativePoint="topleft" offsetX="-80" offsetY="-180">
+                <image id="Img" hide="false" width="480" height="465" src="" point="right" relativePoint="right" offsetX="0" offsetY="0" flipH="true" />
+            </view>
+            <view id="CutIn" hide="false" width="663" height="247" point="bottomright" relativePoint="bottomright" offsetX="110" offsetY="-40">
+                <image id="Img" hide="false" width="663" height="247" src="png/battle/UI/SkillNameBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" flipH="true" />
+            </view>
+            <view id="BurstAttackName" hide="false" width="100" height="80" point="right" relativePoint="right" relativeTo="CutIn" offsetX="-180" offsetY="20">
+                <image id="Img" hide="false" width="100" height="80" src="" point="right" relativePoint="right" offsetX="0" offsetY="0" mode="5" />
+            </view>
+        </view>
+
+        <view id="SkyBuffView" hide="true" width="320" height="35" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="-368">
+            <image id="SkyBg" hide="false" width="320" height="35" src="png/ui/windows/SelectArenaBattleWindow/buff_bg.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+        </view>
+        
+        <view id="VSPanelFrame" hide="false" width="640" height="328" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-35">
+            <view id="E" hide="false" width="408" height="164" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" >
+                <view id="1" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="3" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c1" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="3" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame1" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="10" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue1" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame1" offsetX="10" offsetY="0"/>
+                
+                <view id="2" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="84" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c2" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="84" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame2" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="91" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue2" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame2" offsetX="10" offsetY="0"/>
+                
+                <view id="3" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="165" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c3" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="165" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame3" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="172" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue3" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame3" offsetX="10" offsetY="0"/>
+                
+                <view id="4" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="246" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c4" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="246" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame4" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="253" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue4" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame4" offsetX="10" offsetY="0"/>
+                
+                <view id="5" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="327" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c5" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="327" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame5" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="334" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue5" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame5" offsetX="10" offsetY="0"/>
+                
+                
+            </view>
+            <view id="EnemyInfo" hide="false" width="232" height="164" point="topright" relativePoint="topright" offsetX="0" offsetY="0">
+                <image id="bg" width="209" height="144" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/arena/battleUI/messageframe.png" flipH="true" />
+                <view id="BattleRatingNumFrame" hide="false" width="199" height="32" point="top" relativePoint="top" offsetX="0" offsetY="45" renderScale="1.5" renderScaleAnchor="center">
+                    <label id="Num" align="center" fontName="fightingNum-White-32" fontSize="32" text="56789" width="199" height="32" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                </view>
+                <image id="namebg" width="199" height="37" point="top" relativePoint="top" offsetX="0" offsetY="93" src="png/arena/battleUI/namebg.png" />
+                <image id="vip" width="35" height="28" point="left" relativePoint="left" relativeTo="namebg" offsetX="4" offsetY="0" src="png/arena/v5.png" />
+                <label id="playerName" align="center" fontName="Default-20" fontSize="20" text="一级牛魔王他儿子" width="150" height="32" point="left" relativePoint="left" relativeTo="namebg" offsetX="44" offsetY="0"/>
+            </view>
+            <view id="O" hide="false" width="408" height="164" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="0" >
+                <view id="1" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="3" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c1" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="3" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame1" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="10" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue1" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame1" offsetX="10" offsetY="0"/>
+                
+                <view id="2" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="84" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c2" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="84" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame2" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="91" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue2" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame2" offsetX="10" offsetY="0"/>
+                
+                <view id="3" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="165" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c3" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="165" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame3" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="172" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue3" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame3" offsetX="10" offsetY="0"/>
+                
+                <view id="4" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="246" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c4" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="246" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame4" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="253" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue4" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame4" offsetX="10" offsetY="0"/>
+                
+                <view id="5" hide="true" width="101" height="162" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="327" offsetY="0" renderScale="0.7716" renderScaleAnchor="topleft">
+                    <image id="HeadBg" hide="false" width="97" height="97" src="png/battle/UI/headbg_purple.png" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="HeadIcon" hide="false" width="97" height="97" src="" point="top" relativePoint="top" offsetX="0" offsetY="2" />
+                    <image id="Pro" hide="false" width="28" height="33" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="125" />
+                    <image id="StarLevel" hide="false" width="97" height="26" src="" point="topleft" relativePoint="topleft" offsetX="2" offsetY="98" />
+                    <image id="HeadFrame" hide="false" width="101" height="162" src="png/battle/UI/headframe_purple.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    
+                    
+                    <group id="HP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="FF51CA47" roundRect="false" />
+                    <group id="HPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="125" lineColor="00000000" fillColor="4451CA47" roundRect="false" />
+                    
+                    <group id="BP" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="FF52BAFD" roundRect="false" />
+                    <group id="BPFrame" hide="false" width="64" height="10" relativePoint="topleft" point="topleft" offsetX="32" offsetY="141" lineColor="00000000" fillColor="4452BAFD" roundRect="false" />
+                    
+                    <image id="BPFlash1" hide="true" width="64" height="10" src="png/battle/UI/BPFlash1.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="BPFlash2" hide="true" width="64" height="10" src="png/battle/UI/BPFlash2.png" point="center" relativePoint="center" relativeTo="BPFrame" offsetX="0" offsetY="0" />
+                    <image id="PetSkillBuff" hide="true" width="31" height="30" src="" relativePoint="topleft" point="topleft" offsetX="5" offsetY="5" />
+                    
+                    <view id="AbnormalFX" hide="true" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="0">
+                        <ParticleView id="FX" hide="false" action="yunxuan" width="60" height="52" point="bottomright" relativePoint="bottomright" motionID="0" offsetX="0" offsetY="0" loopCount="-1" clip="false" touch="false" />
+                    </view>
+                    <image id="Dead" hide="false" width="84" height="54" src="png/battle/UI/Dead.png" point="center" relativePoint="center" relativeTo="HeadIcon" offsetX="0" offsetY="0" />
+                    <view id="RestoreBPView" hide="false" width="97" height="97" point="CENTER" relativePoint="CENTER" relativeTo="HeadIcon" offsetX="0" offsetY="20">
+                    </view>
+                </view>
+                <image id="c5" hide="true" width="78" height="125" point="topleft" relativePoint="topleft" relativeTo="O" offsetX="327" offsetY="0" src="png/battle/UI/emptyslot.png" />
+                <image id="SpeedFrame5" hide="true" width="64" height="26" point="topleft" relativePoint="topleft" relativeTo="E" offsetX="334" offsetY="133" src="png/arena/battleUI/speedframe.png" />
+                <label id="SpeedValue5" hide="true" align="center" fontName="ColorNumber-White-14" fontSize="14" text="123" width="35" height="15" point="center" relativePoint="center" relativeTo="SpeedFrame5" offsetX="10" offsetY="0"/>
+            </view>
+            <view id="SelfInfo" hide="false" width="232" height="164" point="bottomleft" relativePoint="bottomleft" offsetX="0" offsetY="0">
+                <image id="bg" width="209" height="144" point="center" relativePoint="center" offsetX="0" offsetY="0" src="png/arena/battleUI/messageframe.png" />
+                <view id="BattleRatingNumFrame" hide="false" width="199" height="32" point="top" relativePoint="top" offsetX="0" offsetY="45" renderScale="1.5" renderScaleAnchor="center">
+                    <label id="Num" align="center" fontName="fightingNum-White-32" fontSize="32" text="56789" width="199" height="32" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                </view>
+                <image id="namebg" width="199" height="37" point="top" relativePoint="top" offsetX="0" offsetY="93" src="png/arena/battleUI/namebg.png" />
+                <image id="vip" width="35" height="28" point="left" relativePoint="left" relativeTo="namebg" offsetX="4" offsetY="0" src="png/arena/v6.png" />
+                <label id="playerName" align="center" fontName="Default-20" fontSize="20" text="一级牛魔王他孙子" width="150" height="32" point="left" relativePoint="left" relativeTo="namebg" offsetX="44" offsetY="0"/>
+            </view>
+            
+            <view id="VSResultStat" needClip="false" hide="false" width="640" height="478" point="bottom" relativePoint="bottom" offsetX="0" offsetY="15">
+                <image id="Bg" width="640" height="478" src="png/arena/battleUI/statBg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                
+                <view id="r1" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="32" offsetY="19">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="90" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="131" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="89" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="187" offsetY="59" />
+                </view>
+                <view id="r2" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="32" offsetY="107">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="90" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="131" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="89" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="187" offsetY="59" />
+                </view>
+                <view id="r3" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="32" offsetY="195">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="90" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="131" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="89" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="187" offsetY="59" />
+                </view>
+                <view id="r4" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="32" offsetY="283">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="90" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="131" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="89" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="187" offsetY="59" />
+                </view>
+                <view id="r5" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="32" offsetY="372">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="5" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="90" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="131" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="89" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="87" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="187" offsetY="59" />
+                </view>
+                
+                <view id="s1" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="322" offsetY="19">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="7" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="9" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="120" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="59" />
+                </view>
+                <view id="s2" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="322" offsetY="107">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="7" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="9" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="120" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="59" />
+                </view>
+                <view id="s3" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="322" offsetY="195">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="7" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="9" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="120" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="59" />
+                </view>
+                <view id="s4" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="322" offsetY="283">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="7" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="9" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="120" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="59" />
+                </view>
+                <view id="s5" hide="false" width="284" height="85" point="topleft" relativePoint="topleft" offsetX="322" offsetY="372">
+                    <image id="HeadBg" width="75" height="75" src="png/ui/frames/green_bg.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="HeadIcon" width="71" height="71" src="" relativeTo="HeadBg" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <image id="HeadFrame" width="75" height="75" src="png/ui/frames/green_frame.png" point="topleft" relativePoint="topleft" offsetX="204" offsetY="5" />
+                    <image id="Pro" width="34" height="40" src="png/item/pro/1.png" point="topleft" relativePoint="topleft" offsetX="160" offsetY="3" />
+                    <label id="Name" width="148" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="10" />
+                    <group id="BarBg" width="190" height="16" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="7" offsetY="44" lineColor="00000000" fillColor="FF42311F" roundRect="false"></group>
+                    <group id="Bar" width="186" height="12" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="9" offsetY="46" lineColor="00000000" fillColor="FF62B21D" roundRect="false"></group>
+                    <label id="Speed" width="77" height="25" fontName="Default-20" fontSize="20" text="西门小哼哼 +1" align="RIGHT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="120" offsetY="59" />
+                    <label id="AP" width="92" height="25" fontName="Default-20" fontSize="20" text="1048576" align="LEFT" point="TOPLEFT" relativePoint="TOPLEFT" offsetX="5" offsetY="59" />
+                </view>
+            </view>
+            <button id="AutoAtkPrompt" hide="true" width="640" height="328" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressAutoAtkPrompt" />
+        </view>
+       
+        <view id="VSIntro" needClip="false" hide="true" width="640" height="400" point="center" relativePoint="center" relativeTo="VSFieldFrame" offsetX="0" offsetY="-150" >
+            <view id="ParticleBg" needClip="false" hide="false" width="640" height="300" point="center" relativePoint="center" offsetX="0" offsetY="0">
+                <ParticleView id="FX" hide="false" action="" width="100" height="100" point="CENTER" relativePoint="CENTER" relativeTo="ParticleBg" motionID="0" offsetX="0" offsetY="0" loopCount="1" clip="false" touch="false" />
+            </view>
+            <label id="EnemyName" hide="false" width="200" height="40" fontName="Default-30" fontSize="30" text="xx1" align="center" point="left" relativePoint="left" offsetX="85" offsetY="-5" />
+            <label id="MyName" hide="false" width="200" height="40" fontName="Default-30" fontSize="30" text="xx2" align="center" point="right" relativePoint="right"  offsetX="-85" offsetY="-5" />
+        </view>
+        
+        <view id="VSResultFrame" hide="true" width="640" height="494" point="top" relativePoint="top" relativeTo="VSFieldFrame" offsetX="0" offsetY="0" >
+            <image id="Bg" width="640" height="300" src="png/ui/generalBackground/message_frame_center.png" point="center" relativePoint="center" offsetX="0" offsetY="40"/>
+            <image id="Bg1" width="600" height="87" src="png/arena/VSBg.png" point="top" relativePoint="top" offsetX="0" offsetY="85"/>
+            <image id="Win" hide="true" width="341" height="84" src="png/arena/win.png" point="top" relativePoint="top" offsetX="0" offsetY="50"/>
+            <image id="Lose" hide="true" width="348" height="84" src="png/arena/lose.png" point="top" relativePoint="top" offsetX="0" offsetY="50"/>
+            <label id="HpMessage" hide="true" width="400" height="30" fontName="Default-20" fontSize="20" text="由于您剩余百分比血量较高，挑战成功！" align="center" point="center" relativePoint="top" offsetX="0" offsetY="150" />
+            <view id="Reputation" hide="false" width="250" height="50" point="center" relativePoint="center" offsetX="180" offsetY="-45" >
+                <image id="1" width="48" height="26" src="png/arena/BattleEndText3.png" point="left" relativePoint="left" offsetX="0" offsetY="0"/>
+                <image id="2" width="23" height="30" src="png/arena/+.png" point="left" relativePoint="left" offsetX="78" offsetY="0"  />
+                <view id="2b" width="100" height="50" point="left" relativePoint="left" offsetX="100" offsetY="0" renderScaleX="0.8" renderScaleY="0.8" renderScaleAnchor="4">
+                    <label id="3" width="100" height="50" fontName="Battle-Cure" fontSize="64" text="0" align="left" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                </view>
+                <image id="4" hide="true" width="24" height="27" src="png/arena/BattleEndText2.png" point="left" relativePoint="left" offsetX="180" offsetY="0"/>
+            </view>
+            <view id="Desc" hide="false" width="365" height="148" point="center" relativePoint="center" offsetX="0" offsetY="80" >
+                <image id="bg" width="365" height="148" src="png/arena/BattleEndText1.png" point="center" relativePoint="center" offsetX="0" offsetY="0"/>
+                <label id="rank" width="150" height="30" fontName="Default-24" fontSize="24" text="12580" align="left" point="topleft" relativePoint="topleft" offsetX="140" offsetY="0" />
+                <label id="repu" width="150" height="30" fontName="Default-24" fontSize="24" text="12580" align="left" point="topleft" relativePoint="topleft" offsetX="190" offsetY="40" />
+                <label id="repu2" width="135" height="30" fontName="Default-24" fontSize="24" text="2213001" align="left" point="topleft" relativePoint="topleft" offsetX="213" offsetY="81" />
+                <label id="countleft" width="150" height="30" fontName="Default-24" fontSize="24" text="122" align="left" point="topleft" relativePoint="topleft" offsetX="200" offsetY="120" />
+            </view>
+            <view id="BanPickResult" hide="true" width="365" height="148" point="center" relativePoint="center" offsetX="0" offsetY="80" >
+                <label id="GradeAddLabel" width="150" height="30" fontName="Default-24" color="FFFFF43C" fontSize="24" text="段位分" align="left" point="topleft" relativePoint="topleft" offsetX="50" offsetY="0" />
+                <image id="AddIcon" width="23" height="30" src="png/arena/+.png" relativeTo="GradeAddLabel" point="left" relativePoint="right" offsetX="15" offsetY="0"  />
+                <label id="GradeAddNum" width="150" height="30" relativeTo="AddIcon" fontName="Battle-Cure" fontSize="32" text="0" align="left" point="left" relativePoint="right" offsetX="20" offsetY="-6" />
+
+                <label id="CurrentGradeLabel" width="150" height="30" fontName="Default-24" color="FFFFF43C" fontSize="24" text="" align="left" point="topleft" relativePoint="topleft" offsetX="50" offsetY="40" />
+                <label id="CurrentGradePoint" width="150" height="30" relativeTo="CurrentGradeLabel" fontName="Default-24" fontSize="24" text="0" align="left" point="left" relativePoint="right" offsetX="20" offsetY="0" />
+
+                <label id="GradeInfoLabel" width="150" height="30" fontName="Default-24" fontSize="24" color="FFFFF43C" text="" align="left" point="topleft" relativePoint="topleft" offsetX="50" offsetY="81" />
+                <label id="GradeInfo" width="150" height="30" relativeTo="GradeInfoLabel" fontName="Default-24" fontSize="24" color="FFFFFFFF" text="" align="left" point="left" relativePoint="right" offsetX="20" offsetY="0" />
+            </view>
+        </view>
+        
+        <image id="VSResultStatTitle" width="148" height="44" src="png/ui/windows/EndBattleWindow/title_2.png" point="top" relativePoint="bottom" relativeTo="VSResultFrame" offsetX="0" offsetY="-50" />
+        
+        <image id="TopleftCorner" width="80" height="80" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="-5" flipV="true"/>
+        <image id="TopRightCorner" width="80" height="80" src="png/ui/windows/HomeWindow/corner_base.png" point="topright" relativePoint="topright" offsetX="0" offsetY="-5" flipV="true" flipH="true"/>
+        
+        <button id="ResultContinue" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressResultContinueBtn" />
+        
+        <view id="BackPlay" hide="true" width="200" height="50" point="bottomright" relativeTo="VSResultFrame" relativePoint="bottomright" offsetX="-47" offsetY="-55">
+            <button id="shareButton" width="57" height="61" point="bottomright" relativePoint="bottomright" offsetX="-80" offsetY="0" onClick="OnShareButtonPressed" textImage="png/arena/history/share.png"/>
+            <button id="playButton" width="57" height="61" point="bottomright" relativePoint="bottomright" offsetX="0" offsetY="0" onClick="OnBackPlayButtonPressed" textImage="png/arena/history/backplay.png"/>
+        </view>
+
+        <button id="SpeedUpSwitcher" hide="true" width="130" height="80" point="bottom" relativeTo="VSPanelFrame" relativePoint="top" offsetX="0" offsetY="0" onClick="OnPressSpeedUpSwitch" model="down"/>
+        <image id="SpeedUpSwitcherImg" hide="true" width="104" height="60" src="png/arena/accel.png" point="bottom" relativePoint="bottom" relativeTo="SpeedUpSwitcher" offsetX="0" offsetY="0" />
+
+        <!-- 修改 width 新增十个被动技能栏 -->
+        <view id="OurPetPassiveSkillIndicator" hide="true" width="200" height="36" point="topright" relativePoint="topright" offsetX="-10" offsetY="10">
+            <view id="PetPassiveSkill1" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="0" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill2" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="40" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill3" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="80" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill4" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill5" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="160" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill6" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill7" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="40" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill8" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="80" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill9" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill10" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="160" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+        </view>
+
+        <view id="RivalPetPassiveSkillIndicator" hide="true" width="200" height="36" point="topleft" relativePoint="topleft" offsetX="15" offsetY="10">
+            <view id="PetPassiveSkill1" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill2" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="40" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill3" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="80" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill4" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="120" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill5" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="160" offsetY="0" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill6" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="0" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill7" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="40" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill8" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="80" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill9" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="120" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+            <view id="PetPassiveSkill10" hide="true" width="36" height="36" point="topleft" relativePoint="topleft" offsetX="160" offsetY="40" >
+                  <image id="img" hide="false" width="36" height="36" src="" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+            </view>
+        </view>
+    </view>
+    
+    <!--  -->
+    <view id="UIMainFrame" needClip="false" hide="false" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+        <view id="Challenge" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" DrawBB="true">
+            <image id="Bg" width="640" height="1163" src="png/arena/MainBg2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="203" />
+            <!-- 主页面的5个人 -->
+            <view id="Challenger" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" >
+                <!-- 台 -->
+                <view id="StageView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" touch="false">
+                </view>
+                <!-- 云 -->
+                <view id="YunView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" touch="false">
+                    <image id="Yum1" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="380" offsetY="650" />
+                    <image id="Yum2" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="-95" offsetY="594" />
+                    <image id="Yum3" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="355" />
+                    <image id="Yum4" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="357" /> 
+                    <image id="Yum5" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="379" offsetY="191" />
+                    <image id="Yum6" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="-78" offsetY="178" />
+                </view>
+                <!-- 人 -->
+                <view id="RoleView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" touch="false">    
+                </view>
+                <view id="ButtonView" hide="false" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">  
+                </view>
+            </view>
+            <view id="RankingListView" hide="true" width="640" height="800" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0">
+                <button id="SlideViewButton" hide="false" width="640" height="800" point="bottom" relativePoint="bottom"  onSlideY="OnSlideScreen" onClick="OnButtonPressed" model="click" offsetX="0" offsetY="0" />
+                <!-- 台 -->
+                <view id="StageView" hide="false" width="640" height="2172" point="topright" relativePoint="topright" offsetX="0" offsetY="0" touch="false" DrawBB="true">
+                </view >
+                <!-- 云 -->
+                <view id="YunView" hide="false" width="640" height="2172" point="top" relativePoint="top" offsetX="0" offsetY="0" touch="false" >
+                    <image id="Yum1" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="2550" />
+                    <image id="Yum2" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="2594" />
+                    <image id="Yum3" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="379" offsetY="2555" />
+                    <image id="Yum4" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="-95" offsetY="2357" /> 
+                    <image id="Yum5" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="2291" />
+                    <image id="Yum6" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="2279" />
+
+                    <image id="Yum7" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="379" offsetY="2050" />
+                    <image id="Yum8" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="-78" offsetY="1994" />
+                    <image id="Yum9" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="1755" />
+                    <image id="Yum10" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="1757" />
+                    <image id="Yum19" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="380" offsetY="1591" />
+                    <image id="Yum11" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="-95" offsetY="1579" />
+
+                    <image id="Yum12" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="1350" />
+                    <image id="Yum13" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="1294" />
+                    <image id="Yum14" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="379" offsetY="1055" />
+                    <image id="Yum15" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="-78" offsetY="1057" />
+                    <image id="Yum20" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="891" />
+                    <image id="Yum16" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="879" />
+
+                     
+
+                    <image id="Yum17" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="380" offsetY="650" />
+                    <image id="Yum21" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="-95" offsetY="594" />
+                    <image id="Yum18" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="517" offsetY="355" />
+                    <image id="Yum22" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="106" offsetY="357" /> 
+                    <image id="Yum23" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="379" offsetY="191" />
+                    <image id="Yum24" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="-78" offsetY="179" />
+
+                    <!-- <image id="Yum25" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="-260" offsetY="650" />
+                    <image id="Yum26" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="-765" offsetY="594" />
+                    <image id="Yum27" width="551" height="257" src="png/arena/yun1.png" point="topleft" relativePoint="topleft" offsetX="-123" offsetY="355" />
+                    <image id="Yum28" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="-534" offsetY="357" /> 
+                    <image id="Yum29" width="493" height="202" src="png/arena/yun2.png" point="topleft" relativePoint="topleft" offsetX="-261" offsetY="191" />
+                    <image id="Yum30" width="425" height="158" src="png/arena/yun3.png" point="topleft" relativePoint="topleft" offsetX="-718" offsetY="179" /> -->
+
+                </view>
+                <view id="RoleView" hide="false" width="640" height="2172" point="top" relativePoint="top" offsetX="0" offsetY="0" touch="false">
+                </view>
+            </view>
+            <!-- 当前声望 -->
+            <view id="CurrentRepu" hide="false" width="241" height="156" point="bottomleft" relativePoint="bottomleft" relativeTo="Challenger" offsetX="0" offsetY="-30" >
+                <image id="Img" width="241" height="156" src="png/arena/selfrepubg.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                <label id="1" offsetX="-25" offsetY="15"  width="150" height="35" align="left" point="top" relativePoint="top" fontName="Default-22" fontSize="22" text="个人当前声望" />
+                <label id="2" offsetX="0"   offsetY="38" width="150" height="35" align="right" point="top" relativePoint="top" fontName="Default-22" fontSize="22" text="--" />
+                <label id="3" offsetX="-25" offsetY="75" width="150" height="35" align="left" point="top" relativePoint="top" fontName="Default-22" fontSize="22" text="每小时获得声望" />
+                <label id="4" offsetX="0"   offsetY="100" width="150" height="35" align="right" point="top" relativePoint="top" fontName="Default-22" fontSize="22" text="--" />
+            </view>
+            
+            <!-- 比武记录 -->
+            <view id="ArenaHistoryEntry" hide="true" width="150" height="69" point="bottomright" relativePoint="bottomright" relativeTo="Challenger" offsetX="-5" offsetY="-40" >
+                <button id="ArenaHistory" width="150" height="69" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="ShowArenaHistoryPanel" style="1" special1Width="150" special1Height="69" special1FgImage="png/arena/history/btn.png"  special1ZoomOutRatio="95" />
+                <image id="ArenaHistoryUnread" hide="true" width="29" height="31" src="png/ui/icons/red_point.png" point="topright" relativePoint="topright" offsetX="0" offsetY="0" />
+            </view>      
+        </view>
+        
+        <!-- 队伍阵容信息（敌人，自己） -->
+        <view id="Affirmance" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <image id="Bg" width="640" height="1163" src="png/arena/MainBg2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+            
+            <view id="EnemyTeam" hide="false" width="640" height="240" point="center" relativePoint="center" offsetX="0" offsetY="-110" >
+                <image id="TitleBar" width="421" height="43" src="png/arena/ColorBar.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="TitleText" width="113" height="33" src="png/arena/difangzhenrong.png" point="center" relativePoint="center" relativeTo="TitleBar" offsetX="0" offsetY="1" />
+                <image id="Bg" width="640" height="194" src="png/ui/generalBackground/BottomFrame_1.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-6" />
+                <image id="InfoBarBg" hide="true" width="606" height="32" src="png/arena/InfoBar.png" point="top" relativePoint="top" offsetX="0" offsetY="57" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="bottom" relativeTo="InfoBarBg" offsetX="0" offsetY="5" />
+                
+                <image id="LeaderSkillLabel" hide="true" width="147" height="42" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="-5" offsetY="0" />
+                <image id="LeaderSkillQuality" hide="true" width="31" height="30" src="png/ui/icons/skill_quality_a.png" point="left" relativePoint="left" relativeTo="LeaderSkillLabel" offsetX="10" offsetY="-3" />
+
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="450" height="26" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="150" offsetY="1"/>
+                
+                <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="等级25" width="80" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="8" offsetY="1"/>
+                <label id="Name" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="asdf好帅呀" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="104" offsetY="1"/>
+                <image id="VipLevel" width="35" height="28" src="png/arena/v12.png" point="left" relativePoint="right" relativeTo="Name" offsetX="3" offsetY="0" />
+                
+                <label id="OfficialStageName" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="asdf好帅呀" width="120" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="300" offsetY="1"/>
+                <image id="OfficialStageToken" width="28" height="28" src="png/arena/v12.png" point="right" relativePoint="left" relativeTo="OfficialStageName" offsetX="0" offsetY="0" />
+                
+                <label id="BattlePointLabel" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="战 力" width="50" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="444" offsetY="1"/>
+                <label id="BattlePoint" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="234567" width="100" height="26" point="left" relativePoint="left" relativeTo="InfoBarBg" offsetX="503" offsetY="1"/>
+                
+                <view id="1" width="105" height="105" point="left" relativePoint="left" offsetX="60" offsetY="30" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true"  width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="1" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="2" width="105" height="105" point="left" relativePoint="right" relativeTo="1" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="2" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="3" width="105" height="105" point="left" relativePoint="right" relativeTo="2" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="3" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="4" width="105" height="105" point="left" relativePoint="right" relativeTo="3" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="4" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+                
+                <view id="5" width="105" height="105" point="left" relativePoint="right" relativeTo="4" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/fire_bg.png" point="center" relativePoint="center" />
+                    <image id="Bg1"  width="105" height="105" src="png/ui/frames/hero_frame_empty.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="png/role/linghuchong4/portrait/3.png" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/fire_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="false" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="5" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+
+                <view id="6" hide="true" width="105" height="105" point="left" relativePoint="right" relativeTo="5" offsetX="0" offsetY="0" >
+                    <image id="Bg"  width="100" height="100" src="png/ui/frames/orange_bg.png" point="center" relativePoint="center" />
+                    <image id="Card"  width="97" height="97" src="" point="center" relativePoint="center" />
+                    <image id="Frame"  width="105" height="105" src="png/ui/frames/orange_frame.png" point="center" relativePoint="center" />
+                    <image id="Element"  width="22" height="22" src="png/ui/icons/element_water.png" point="topleft" relativePoint="topleft" offsetX="3" offsetY="3" />
+                    <image id="KungFu"  hide="true" width="24" height="24" src="" point="topleft" relativePoint="topleft" offsetX="26" offsetY="2" />
+                    <image id="LeaderMark" hide="true" width="59" height="51" src="png/ui/windows/EditTeamWindow/leader_flag.png" point="topright" relativePoint="topright" offsetX="5" offsetY="-5" />
+                    <label id="Level" hide="true" align="CENTER" fontName="Default-20" fontSize="20" text="80级" width="80" height="20" point="top" relativePoint="top" offsetX="0" offsetY="-3"/>
+                    <button id="6" width="105" height="105" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressCardDetailButton" />
+                </view>
+            </view>
+            
+            <view id="OurTeam" hide="false" width="640" height="240" point="center" relativePoint="center" offsetX="0" offsetY="150" >
+                <image id="TitleBar" width="421" height="43" src="png/arena/ColorBar1.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+                <image id="TitleText" width="113" height="33" src="png/arena/wofangzhenrong.png" point="center" relativePoint="center" relativeTo="TitleBar" offsetX="0" offsetY="1" />
+                <image id="Bg" width="640" height="194" src="png/ui/generalBackground/BottomFrame_2.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-6" />
+                <image id="InfoBar2Bg" hide="true" width="606" height="32" src="png/arena/InfoBar2.png" point="top" relativePoint="top" offsetX="0" offsetY="50" />
+                <image id="LeaderSkillLabel" hide="true" width="147" height="42" src="png/ui/windows/HeroFullInfoWindow/leader_skill.png" point="left" relativePoint="left" relativeTo="InfoBar2Bg"  offsetX="-5" offsetY="0" />
+                <image id="LeaderSkillQuality" hide="true" width="31" height="30" src="png/ui/icons/skill_quality_a.png" point="left" relativePoint="left" relativeTo="LeaderSkillLabel" offsetX="10" offsetY="-3" />
+                <label id="LeaderSkillDesc" hide="true" align="LEFT" fontName="Default-20" fontSize="20" text="" width="450" height="26" point="left" relativePoint="left" relativeTo="InfoBar2Bg" offsetX="150" offsetY="1"/>
+                
+                <view id="OurTeamPages" hide="false" needClip="true" width="640" height="180" point="center" relativePoint="center" offsetX="8" offsetY="54" >
+                </view>
+                
+                <view id="ScrollLeftIndicator" hide="true" width="46" height="45" point="left" relativePoint="left" offsetX="3" offsetY="20">
+                    <image id="3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_3.png"/>
+                    <image id="2" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_2.png"/>
+                    <image id="1" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_up_btn_1.png"/>
+                </view>
+                <view id="ScrollRightIndicator" hide="true" width="46" height="45" point="right" relativePoint="right" offsetX="-3" offsetY="20">
+                    <image id="3" hide="false" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_3.png"/>
+                    <image id="2" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_2.png"/>
+                    <image id="1" hide="true" mode="1" width="46" height="45" point="topleft" relativePoint="topleft" offsetX="0" offsetY="0" src="png/ui/generalButtons/scroll_down_btn_1.png"/>
+                </view>
+                <button id="left" hide="true" width="46" height="110" point="center" relativePoint="center" relativeTo="ScrollLeftIndicator" offsetX="0" offsetY="0" onClick="ShowPrevTeamPage" />
+                <button id="right" hide="true" width="46" height="110" point="center" relativePoint="center" relativeTo="ScrollRightIndicator" offsetX="0" offsetY="0" onClick="ShowNextTeamPage" />
+            </view>
+            
+            <image id="OurTeamInfoBg" width="640" height="90" src="png/ui/generalBackground/message_frame_center.png" point="top" relativePoint="bottom" relativeTo="OurTeam" offsetX="0" offsetY="-6" />
+            <RichText id="OurTeamInfoDesc" width="560" height="72"  point="center" relativePoint="center" relativeTo="OurTeamInfoBg" offsetX="0" offsetY="0" fontName="Default-24"  align="center" color="FFFFFFFF" >
+            </RichText>
+            
+            <button id="Fight" width="197" height="93" point="top" relativePoint="bottom" relativeTo="OurTeamInfoBg" offsetX="0" offsetY="-1" onClick="OnPressFightButton" style="1" special1Width="197" special1Height="93" special1FgImage="png/ui/generalButtons/start_war_btn.png"  special1ZoomOutRatio="95" >
+            </button>
+        </view>
+        
+        <view id="StageTitleList" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <image id="Bg" width="634" height="692" src="png/arena/StageTitle/bg.png" point="center" relativePoint="center" offsetX="0" offsetY="100" />
+            <scrollview id="List" hide="false" width="480" height="580" relativeTo="Bg" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="true" Horizontal="false" isDrawLine="false" >
+            </scrollview>
+            <image id="TitleBg" width="254" height="50" src="png/arena/StageTitle/titlebg3.png" point="top" relativePoint="top" relativeTo="Bg" offsetX="0" offsetY="5" />
+            <image id="TitleText" width="65" height="32" src="png/arena/StageTitle/w2.png" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="0" />
+        </view>
+        
+        <!-- 兑换 -->
+        <view id="RepuExchange" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0">
+            <image id="TitleBg" width="559" height="45" src="png/arena/repu_excg_bar.png" point="top" relativePoint="top" offsetX="0" offsetY="240" />
+            <label id="RepuTitle" hide="false" offsetX="170" offsetY="0" width="120" height="25" align="left" point="left" relativePoint="left" relativeTo="TitleBg" fontName="Default-22" fontSize="22" text="当前声望  : " />
+            <label id="CurrRepu" hide="false" offsetX="0" offsetY="0" width="120" height="25" align="left" point="left" relativePoint="right" relativeTo="RepuTitle" fontName="Default-22" fontSize="22" text="1048576" />
+            <scrollview id="List" hide="false" width="580" height="636" point="top" relativePoint="bottom" relativeTo="TitleBg" offsetX="0" offsetY="5" needClip="true" Horizontal="false" isDrawLine="true" >
+            </scrollview>
+        </view>
+        
+        <!-- 忽略，功能估计被删了 -->
+        <view id="StageTitleDetailInfo" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <image id="Bg" width="634" height="692" src="png/arena/StageTitle/bg.png" point="center" relativePoint="center" offsetX="0" offsetY="100" />
+            <image id="TitleBg" width="254" height="50" src="png/arena/StageTitle/titlebg3.png" point="top" relativePoint="top" relativeTo="Bg" offsetX="0" offsetY="5" />
+            <image id="TitleText" width="111" height="32" src="png/arena/StageTitle/w3.png" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="0" />
+            
+            <view id="TitleDetail" hide="false" width="480" height="580" relativeTo="Bg" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="false" Horizontal="false" isDrawLine="false" >
+                <view id="para1" hide="false" width="458" height="106" point="top" relativePoint="top" offsetX="0" offsetY="15" >
+                    <image id="main" width="458" height="106" src="png/arena/StageTitle/ww5.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <label id="pos1" hide="false" offsetX="0" offsetY="0" width="115" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="西门小哼哼" />
+                    <label id="pos2" hide="false" offsetX="120" offsetY="39" width="140" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="一瓶是啊刷地宫稍" />
+                    <label id="pos3" hide="false" offsetX="336" offsetY="39" width="120" height="25" align="left" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="唔怕发送" />
+                    <image id="pos4" hide="false" offsetX="420" offsetY="38" width="28" height="28" point="topleft" relativePoint="topleft" src="png/item/arena_token_small/Sanpinlingpai_01.png" />
+                    <RichText id="pos5" hide="false" offsetX="111" offsetY="82" width="345" height="60" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" align="left" color="FFFFFFFF" />
+                </view>
+                <image id="sline1" width="481" height="4" src="png/arena/StageInfoLine.png" point="top" relativePoint="top" relativeTo="TitleDetail" offsetX="0" offsetY="170" />
+                
+                <view id="para2" hide="false" width="385" height="99" point="topleft" relativePoint="bottomleft" relativeTo="para1" offsetX="0" offsetY="60" >
+                    <image id="main" width="385" height="99" src="png/arena/StageTitle/ww4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <label id="pos1" hide="false" offsetX="255" offsetY="-1" width="82" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="23134" />
+                    <label id="pos2" hide="false" offsetX="255" offsetY="37" width="82" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="2033" />
+                </view>
+                
+                <image id="subbg" hide="false" width="480" height="50" src="png/arena/StageTitle/listitem.png" point="top" relativePoint="top" relativeTo="TitleDetail" offsetX="0" offsetY="312" />
+                <image id="sline2" width="481" height="4" src="png/arena/StageInfoLine.png" point="bottom" relativePoint="top" relativeTo="subbg" offsetX="0" offsetY="-2" />
+                <image id="sline3" width="481" height="4" src="png/arena/StageInfoLine.png" point="top" relativePoint="bottom" relativeTo="subbg" offsetX="0" offsetY="2" />
+                <view id="para3" hide="false" width="360" height="23" point="topleft" relativePoint="bottomleft" relativeTo="para2" offsetX="0" offsetY="45" >
+                    <image id="main" width="360" height="23" src="png/arena/StageTitle/ww8.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <label id="pos1" hide="false" offsetX="186" offsetY="-1" width="128" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="10000000" />
+                </view>
+                
+                <view id="para4" hide="false" width="287" height="58" point="topleft" relativePoint="bottomleft" relativeTo="para3" offsetX="0" offsetY="40" >
+                    <image id="main" width="287" height="58" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <label id="pos1" hide="false" offsetX="94" offsetY="-1" width="125" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="10000000" />
+                    <label id="pos2" hide="false" offsetX="289" offsetY="-1" width="150" height="25" align="left" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="10000000" />
+                    <image id="pos3" hide="true" offsetX="435" offsetY="-3" width="32" height="32" point="topleft" relativePoint="topleft" src="png/item/arena_token_small/Sanpinlingpai_01.png" />
+                    <RichText id="pos4" hide="true" offsetX="63" offsetY="35" width="360" height="60" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" align="left" color="FFFFFFFF" />
+                </view>
+                
+                <image id="pibg1" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="80" offsetY="425" />
+                <image id="pii1" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg1" offsetX="0" offsetY="0" />
+                <label id="pid1" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg1" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg2" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="145" offsetY="425" />
+                <image id="pii2" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg2" offsetX="0" offsetY="0" />
+                <label id="pid2" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg2" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg3" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="210" offsetY="425" />
+                <image id="pii3" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg3" offsetX="0" offsetY="0" />
+                <label id="pid3" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg3" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg4" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="275" offsetY="425" />
+                <image id="pii4" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg4" offsetX="0" offsetY="0" />
+                <label id="pid4" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg4" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="stamp" width="76" height="80" src="png/arena/StageTitle/ww6.png" point="bottomright" relativePoint="bottomright" offsetX="-15" offsetY="-15" />
+                
+            </view>
+        </view>
+        
+        <view id="TopPanel" needClip="false" hide="false" width="640" height="240" point="top" relativePoint="top" offsetX="0" offsetY="0" >
+            <image id="TopleftCorner" width="120" height="120" src="png/ui/windows/HomeWindow/corner_base.png" point="topleft" relativePoint="topleft" offsetX="0" offsetY="150" flipV="true"/>
+            <image id="TopRightCorner" width="120" height="120" src="png/ui/windows/HomeWindow/corner_base.png" point="topright" relativePoint="topright" offsetX="0" offsetY="150" flipV="true" flipH="true"/>
+            <image id="Bg" hide="true" width="640" height="177" src="png/ui/modules/Header/header_ui.png" point="top" relativePoint="top" offsetX="0" offsetY="0" />
+            
+            <group id="Bg1" hide="true" width="640" height="55" relativePoint="bottom" point="bottom" offsetX="0" offsetY="-10" lineColor="00000000" fillColor="33000000" ></group>
+            <label id="Title" hide="false" align="LEFT" fontName="Default-30" fontSize="30" text="" width="200" height="22" point="left" relativePoint="left" relativeTo="Bg1" offsetX="105" offsetY="0"/>
+            
+            
+            <button id="BackButton" hide="false" width="94" height="72" point="left" relativePoint="left" relativeTo="Bg1" offsetX="10" offsetY="0" onClick="OnPressBackButton" style="1" special1Width="94" special1Height="72" special1FgImage="png/ui/generalButtons/back_btn.png"  special1ZoomOutRatio="95" >
+            </button>
+            
+            <button id="RankList" hide="false" width="127" height="69" point="right" relativePoint="right" relativeTo="Bg1" offsetX="-110" offsetY="0" onClick="OnPressRankListButton" style="1" special1Width="127" special1Height="72" special1FgImage="png/ui/generalButtons/blue_normal_btn.png"  special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="排行榜" >
+            </button>
+            
+            <button id="OfficialStage" hide="false" width="96" height="69" point="right" relativePoint="right" relativeTo="Bg1" offsetX="-10" offsetY="-1" onClick="OnPressRepuExchangeButton" style="1" special1Width="93" special1Height="69" special1FgImage="png/ui/generalButtons/blue_small_btn.png"  special1ZoomOutRatio="95" fontName="Default-24" fontSize="24" text="奖励" >
+            </button>
+        </view>
+        
+        <view id="StageTitleGet" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <group id="BgMask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" ></group>
+            <image id="Bg" width="634" height="692" src="png/arena/StageTitle/bg.png" point="center" relativePoint="center" offsetX="0" offsetY="100" />
+            <image id="TitleBg" width="254" height="50" src="png/arena/StageTitle/titlebg3.png" point="top" relativePoint="top" relativeTo="Bg" offsetX="0" offsetY="5" />
+            <image id="TitleText" width="139" height="32" src="png/arena/StageTitle/w4.png" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="0" />
+            
+            <view id="GetTitle" hide="false" width="480" height="580" relativeTo="Bg" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="false" Horizontal="false" isDrawLine="false" >
+                <view id="para1" hide="false" width="466" height="61" point="top" relativePoint="top" offsetX="0" offsetY="15" >
+                    <image id="main" width="466" height="61" src="png/arena/StageTitle/ww11.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+                    <label id="pos1" hide="false" offsetX="0" offsetY="0" width="117" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="西门小哼哼" />
+                    <label id="pos2" hide="false" offsetX="94" offsetY="38" width="115" height="25" align="center" point="topleft" relativePoint="topleft" fontName="Default-20" fontSize="20" text="2351235" />
+                </view>
+                
+                <image id="subbg" width="433" height="66" src="png/arena/StageTitle/titlebg.png" point="top" relativePoint="bottom" relativeTo="para1" offsetX="15" offsetY="25" />
+                <image id="subTitle" width="81" height="29" src="png/arena/StageTitle/w1.png" point="left" relativePoint="left" relativeTo="subbg" offsetX="45" offsetY="3" />
+                <label id="subTitleText" offsetX="15" offsetY="-2" width="100" height="25" align="left" point="left" relativePoint="right" relativeTo="subTitle" fontName="Default-30" fontSize="30" text="一级牛魔王" />
+                
+                <image id="subTitle2" width="47" height="58" src="png/arena/StageTitle/ww10.png" point="topleft" relativePoint="topleft" offsetX="15" offsetY="210" />
+                <label id="subTitle2Name" offsetX="35" offsetY="-3" width="150" height="25" align="left" point="topleft" relativePoint="topright" relativeTo="subTitle2" fontName="Default-22" fontSize="22" text="武断萨嘎水" />
+
+                <image id="pibg1" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="100" offsetY="245" />
+                <image id="pii1" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg1" offsetX="0" offsetY="0" />
+                <label id="pid1" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg1" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg2" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="165" offsetY="245" />
+                <image id="pii2" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg2" offsetX="0" offsetY="0" />
+                <label id="pid2" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg2" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg3" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="230" offsetY="245" />
+                <image id="pii3" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg3" offsetX="0" offsetY="0" />
+                <label id="pid3" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg3" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg4" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="295" offsetY="245" />
+                <image id="pii4" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg4" offsetX="0" offsetY="0" />
+                <label id="pid4" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg4" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="para2" width="452" height="23" src="png/arena/StageTitle/ww9.png" point="bottomleft" relativePoint="topleft" relativeTo="subTitle2" offsetX="0" offsetY="165" />
+                <label id="tokenName" offsetX="118" offsetY="-1" width="92" height="25" align="center" point="topleft" relativePoint="topleft" relativeTo="para2" fontName="Default-20" fontSize="20" text="一级牛魔王" />
+                <image id="tokenImg" hide="false" offsetX="213" offsetY="-6" width="28" height="28" point="topleft" relativePoint="topleft" relativeTo="para2" src="png/item/arena_token_small/Sanpinlingpai_01.png" />
+                <RichText id="tokenAttrib" offsetX="5" offsetY="5" width="440" height="60" point="topleft" relativePoint="bottomleft" relativeTo="para2" fontName="Default-20" fontSize="20" align="left" color="FFFFFFFF" />
+                
+                <image id="para3" width="445" height="23" src="png/arena/StageTitle/ww1.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-100" />
+                
+                <image id="stamp" width="76" height="80" src="png/arena/StageTitle/ww6.png" point="bottomright" relativePoint="bottomright" offsetX="-15" offsetY="-15" />
+                
+                <button id="ConfirmButton" hide="false" width="96" height="72" point="bottom" relativePoint="bottom" offsetX="0" offsetY="-15" onClick="OnPressNewTitleConfirmButton" style="1" special1Width="96" special1Height="72" special1FgImage="png/ui/generalButtons/accept_btn.png"  special1ZoomOutRatio="95" />
+            </view>
+        </view>
+                
+        <view id="DailyRewardGet" hide="true" width="640" height="960" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+            <group id="BgMask" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="99000000" ></group>
+            <image id="Bg" width="634" height="692" src="png/arena/StageTitle/bg.png" point="center" relativePoint="center" offsetX="0" offsetY="100" />
+            <image id="TitleBg" width="254" height="50" src="png/arena/StageTitle/titlebg3.png" point="top" relativePoint="top" relativeTo="Bg" offsetX="0" offsetY="5" />
+            <image id="TitleText" width="113" height="32" src="png/arena/daily/ww1.png" point="center" relativePoint="center" relativeTo="TitleBg" offsetX="0" offsetY="0" />
+            
+            <view id="GetReward" hide="false" width="634" height="692" relativeTo="Bg" point="center" relativePoint="center" offsetX="0" offsetY="0" needClip="false" Horizontal="false" isDrawLine="false" >
+                <image id="w2" width="135" height="23" src="png/arena/daily/ww2.png" point="topleft" relativePoint="topleft" offsetX="100" offsetY="80" />
+                <image id="titlebg" width="196" height="33" src="png/arena/StageTitle/titlebg2.png" point="topleft" relativePoint="topleft" offsetX="292" offsetY="76" />
+                <label id="titletext" offsetX="5" offsetY="0" width="160" height="25" align="center" point="left" relativePoint="left" relativeTo="titlebg" fontName="Default-20" fontSize="20" text="一瓶郑国打" />
+                
+                <image id="w3" width="91" height="22" src="png/arena/daily/ww3.png" point="topleft" relativePoint="topleft" offsetX="100" offsetY="150" />
+                
+                <image id="pibg1" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="195" offsetY="170" />
+                <image id="pii1" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg1" offsetX="0" offsetY="0" />
+                <label id="pid1" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg1" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg2" width="60" height="60" src="png/ui/frames/item_bg.png" point="left" relativePoint="right" relativeTo="pibg1" offsetX="10" offsetY="0" />
+                <image id="pii2" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg2" offsetX="0" offsetY="0" />
+                <label id="pid2" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg2" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg3" width="60" height="60" src="png/ui/frames/item_bg.png" point="left" relativePoint="right" relativeTo="pibg2" offsetX="10" offsetY="0" />
+                <image id="pii3" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg3" offsetX="0" offsetY="0" />
+                <label id="pid3" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg3" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="pibg4" width="60" height="60" src="png/ui/frames/item_bg.png" point="left" relativePoint="right" relativeTo="pibg3" offsetX="10" offsetY="0" />
+                <image id="pii4" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="pibg4" offsetX="0" offsetY="0" />
+                <label id="pid4" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="pibg4" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="w4" width="111" height="22" src="png/arena/daily/ww4.png" point="topleft" relativePoint="topleft" offsetX="100" offsetY="265" />
+                <label id="currentRepu" offsetX="20" offsetY="0" width="200" height="22" align="left" point="left" relativePoint="right" relativeTo="w4" fontName="Default-22" fontSize="22" text="20000000" />
+                
+                <image id="w5" width="43" height="22" src="png/arena/daily/ww5.png" point="topleft" relativePoint="topleft" offsetX="100" offsetY="315" />
+                <label id="RepuDis" offsetX="15" offsetY="0" width="100" height="22" align="center" point="left" relativePoint="right" relativeTo="w5" fontName="Default-22" fontSize="22" text="20000000" />
+                <image id="w6" width="157" height="22" src="png/arena/daily/ww6.png" point="left" relativePoint="right" relativeTo="RepuDis" offsetX="15" offsetY="0" />
+                
+                
+                <image id="NextTitlebg" width="196" height="33" src="png/arena/StageTitle/titlebg2.png" point="topleft" relativePoint="topleft" offsetX="222" offsetY="350" />
+                <label id="NextTitle" offsetX="5" offsetY="0" width="160" height="25" align="center" point="left" relativePoint="left" relativeTo="NextTitlebg" fontName="Default-20" fontSize="20" text="一瓶郑国打" />
+                
+                <image id="w7" width="226" height="22" src="png/arena/daily/ww7.png" point="topleft" relativePoint="topleft" offsetX="100" offsetY="410" />
+                
+                <image id="npibg1" width="60" height="60" src="png/ui/frames/item_bg.png" point="topleft" relativePoint="topleft" offsetX="195" offsetY="435" />
+                <image id="npii1" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="npibg1" offsetX="0" offsetY="0" />
+                <label id="npid1" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="npibg1" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="npibg2" width="60" height="60" src="png/ui/frames/item_bg.png" point="left" relativePoint="right" relativeTo="npibg1" offsetX="10" offsetY="0" />
+                <image id="npii2" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="npibg2" offsetX="0" offsetY="0" />
+                <label id="npid2" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="npibg2" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="npibg3" width="60" height="60" src="png/ui/frames/item_bg.png" point="left" relativePoint="right" relativeTo="npibg2" offsetX="10" offsetY="0" />
+                <image id="npii3" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="npibg3" offsetX="0" offsetY="0" />
+                <label id="npid3" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="npibg3" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="npibg4" width="60" height="60" src="png/ui/frames/item_bg.png" point="left" relativePoint="right" relativeTo="npibg3" offsetX="10" offsetY="0" />
+                <image id="npii4" width="50" height="50" src="png/arena/StageTitle/ww7.png" point="center" relativePoint="center" relativeTo="npibg4" offsetX="0" offsetY="0" />
+                <label id="npid4" offsetX="0" offsetY="50" width="60" height="15" align="center" point="top" relativePoint="top" relativeTo="npibg4" fontName="ColorNumber-White-14" fontSize="14" text="00000" />
+                
+                <image id="stamp" width="76" height="80" src="png/arena/StageTitle/ww6.png" point="topleft" relativePoint="topleft" offsetX="465" offsetY="540" />
+                <button id="ConfirmButton" hide="false" width="96" height="72" point="topleft" relativePoint="topleft" offsetX="265" offsetY="540" onClick="OnPressDailyRewardConfirmButton" style="1" special1Width="96" special1Height="72" special1FgImage="png/ui/generalButtons/accept_btn.png"  special1ZoomOutRatio="95" />
+            </view>
+        </view>
+    </view>
+
+    <view id="BillBoardFrame" needClip="true" hide="false" width="640" height="52" point="bottom" relativePoint="bottom" relativeTo="MainFrame" offsetX="0" offsetY="0" >
+        <image id="Bg" hide="false" width="640" height="52" src="png/ui/generalBackground/Billboard.png" point="center" relativeTo="MainFrame" relativePoint="center" offsetX="0" offsetY="0" />
+    </view>
+
+    <view id="RulesGuide" hide="true" width="592" height="888" point="center" relativePoint="center" offsetX="0" offsetY="0" >
+        <button id="Continue" hide="false" width="592" height="888" point="center" relativePoint="center" offsetX="0" offsetY="0" onClick="OnPressRulesGuidePage" />
+        <image id="Bg" width="592" height="888" src="png/arena/pvpguide.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    </view>
+
+    <group id="ArenaHistoryMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="00000000" fillColor="CC000000" roundRect="false" />
+    <view id="ArenaHistory" hide="true" width="640" height="730" point="center" relativePoint="center" offsetX="0" offsetY="40">
+        <image id="bg" width="560" height="696" src="png/arena/history/bg.png" point="bottom" relativePoint="bottom" offsetX="0" offsetY="0" />
+        <button id="close" width="90" height="90" point="topright" relativePoint="topright" relativeTo="bg" offsetX="30" offsetY="0" onClick="OnPressCloseArenaHistoryPanelBtn" style="1" special1Width="58" special1Height="54" special1FgImage="png/ui/generalButtons/close_btn.png"  special1ZoomOutRatio="95" />
+        <scrollview id="List" hide="false" width="546" height="580" point="top" relativePoint="top" relativeTo="bg" offsetX="0" offsetY="90" needClip="true" Horizontal="false" isDrawLine="true" >
+        </scrollview>
+        <label id="Nothing" hide="true" offsetX="0" offsetY="0" width="120" height="25" align="center" point="center" relativePoint="center" relativeTo="List" fontName="Default-24" fontSize="24" text="暂无比武记录" />
+    </view>
+
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgNormal.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgPressed.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgDanger.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/RolePanelBgDead.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/ui/icons/small_star_1.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/ui/icons/big_star_off.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText4.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText5.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText6.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <image id="PreLoad" hide="true" width="1" height="1" src="png/arena/BattleEndText7.png" point="center" relativePoint="center" offsetX="0" offsetY="0" />
+    <group id="BanPickBattleMask" hide="true" width="640" height="960" relativePoint="center" point="center" offsetX="0" offsetY="0" lineColor="ff000000" fillColor="ff000000" roundRect="false" />
+</ui>
+
+
